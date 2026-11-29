@@ -3,6 +3,7 @@ import { exigir, pode } from "./permissoes.js";
 import { recalcular, registrar } from "./financeiro.js";
 import { validarData } from "./datas.js";
 import { conferirVersao } from "./concorrencia.js";
+import { validar as validarCliente, gravarNaTransacao as gravarCliente } from "./clientes.js";
 export const STATUS = ["Agendado", "Confirmado", "Em atendimento", "Realizado", "Cancelado", "Falta", "A classificar"];
 export const FLUXO = { Agendado: "Confirmado", Confirmado: "Em atendimento", "Em atendimento": "Realizado" };
 const LIBERA = ["Cancelado", "Falta"];
@@ -45,8 +46,8 @@ export async function livres(data, ini = "08:00", fimExp = "19:00") {
   for (const a of dia) { const s = min(a.horario_agendado), e = s + (a.duracao_min || 60); if (s - cur >= 30) r.push([hhmm(cur), hhmm(s)]); cur = Math.max(cur, e); }
   if (f - cur >= 30) r.push([hhmm(cur), hhmm(f)]); return r;
 }
-export function validar(d) {
-  if (!d.cliente_id) return "Selecione uma cliente cadastrada ou preencha o cadastro rápido.";
+export function validar(d, { clienteNova = false } = {}) {
+  if (!d.cliente_id && !clienteNova) return "Selecione uma cliente cadastrada ou preencha o cadastro rápido.";
   const ed = validarData(d.data, "operacao", { comFaixa: false }); if (ed) return ed; // 11.4: regra única (datas.js); a faixa é conferida em salvar()
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.horario_agendado || "")) return "Informe um horário válido (00:00–23:59).";
   if ((d.servico || "").trim().length < 2) return "Informe o serviço.";
@@ -54,11 +55,16 @@ export function validar(d) {
   if (!FORMAS.includes(d.forma_pagamento)) return "Selecione a forma de pagamento.";
   return null;
 }
-export async function salvar(d, recebidoInicial = 0, { versaoLida = null } = {}) { // 11.5: versaoLida = versão que a tela de edição leu
+/** 11.5: versaoLida = versão que a tela de edição leu (B1). novaCliente = { nome, telefone } do cadastro rápido (B2):
+ *  cliente e agendamento (e o recebido inicial) são gravados na MESMA transação: se o agendamento falhar (conflito de
+ *  horário, data fora da faixa, erro de gravação), a cliente também não fica gravada. */
+export async function salvar(d, recebidoInicial = 0, { versaoLida = null, novaCliente = null } = {}) {
   exigir("agenda.gravar");
-  const erro = validar(d); if (erro) throw new Error(erro);
+  if (novaCliente) { if (d.id) throw new Error("Cadastro rápido de cliente só vale para um novo agendamento."); exigir("clientes.gravar"); const ec = validarCliente(novaCliente); if (ec) throw new Error(ec); }
+  const erro = validar(d, { clienteNova: !!novaCliente }); if (erro) throw new Error(erro);
   const dur = d.duracao_min || 60;
   return transacao(["atendimentos", "pagamentos", "servicos", "clientes", "auditoria"], "readwrite", async (t) => {
+    if (novaCliente) d = { ...d, cliente_id: await gravarCliente(t, novaCliente) }; // mesma regra de telefone duplicado de sempre
     const todos = await t.atendimentos.todos();
     const atual = d.id ? await t.atendimentos.get(d.id) : null;
     if (d.id) conferirVersao("atendimentos", atual, versaoLida); // 11.5 (B1)

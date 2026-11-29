@@ -69,9 +69,9 @@ globalThis.SALAO_VERSAO = {
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
     "js/app.js": "a2002693d4e579a69c36833b97781ed4c7d2abe5d467aa27e67d8dc572739654",
     "js/charts.js": "8e51d9d70753157c1cf6e9b92d8598023d36fafa77f1ada699e06eb884867c1f",
-    "js/data/agenda.js": "9bd6afb8d07fd55bdcaaf0d841031ffddb13dd4a09849206b626301c79042e8d",
+    "js/data/agenda.js": "0e78112678eda19afb27947377645ff9d3c33594e4ba66dfbf055f3e25463af2",
     "js/data/backup.js": "f9594adce808b4ec4bd917be632a474b63c7556bd9d5489fed44ce9e6e934790",
-    "js/data/clientes.js": "67839d22e89c38ac77066b748145d5fec4dabf6c0b9270054a576fb7fbb4ba41",
+    "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
     "js/data/database.js": "0dd031eea94e01334a094c4cef8592d59e375095f0311eb743753ec0e78b3523",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
@@ -93,7 +93,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "3b83e5a5a209d1a73422a356a0dd2109ce0ef0be65aa3abe9fe5b4e99ae64a59",
     "js/ui/util.js": "2313ae637591d69c6d3a49a6a8e351e2cda51166fd96a8391fb9b0534da386f4",
-    "js/ui/views.js": "9ab90aaca11acd597a0d5f54303c89fca93fa19f1d851ce68c613068721fa272",
+    "js/ui/views.js": "5f9a4da01b09f7b836aa53a7ae95fbaafd55fa65a7b1f57e8a8319b465e49bd8",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "2d100c1c1796ace31a65e3c74ee11b6d38a4c503c6f25ec5bb829e7365a20d15"
   }

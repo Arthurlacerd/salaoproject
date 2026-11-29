@@ -146,10 +146,10 @@ async function formAtendimento(id, q) {
     const tg = $("#toggle-nova"); if (tg) tg.onclick = () => { const a2 = $("#nova-fields").hidden; $("#nova-fields").hidden = !a2; $("#cliente-existente").disabled = a2; tg.innerHTML = a2 ? `${ic("x", 18)} Usar cliente já cadastrada` : `${ic("plus", 18)} Cadastrar nova cliente aqui`; };
     const pg = () => { const comb = $("#forma").value === "A combinar", s = $("#stpg"); if (!s) return; if (comb) s.value = "Pendente"; [...s.options].forEach((o) => (o.disabled = comb && o.value !== "Pendente")); $("#campo-rec").hidden = !["Pago", "Parcial"].includes(s.value); if (s.value === "Pago") $("#valor-rec").value = $("#valor").value; }; if ($("#stpg")) { $("#forma").onchange = pg; $("#stpg").onchange = pg; }
     ligarForm("#f-at", async (d) => {
-      let cid = +d.cliente_id; if (!id && $("#nova-fields") && !$("#nova-fields").hidden) cid = await Cli.salvar({ nome: d.novo_nome, telefone: d.novo_tel });
+      const nova = !id && $("#nova-fields") && !$("#nova-fields").hidden ? { nome: d.novo_nome, telefone: d.novo_tel } : null, cid = nova ? null : +d.cliente_id; // 11.5 (B2): cliente nova vai junto, na mesma transação
       const valor = parseMoeda(d.valor); if (Number.isNaN(valor)) throw new Error("Informe um valor válido, ex.: 90,00.");
       let rec = 0; if (!id && ["Pago", "Parcial"].includes(d.status_pagamento)) { rec = parseMoeda(d.valor_recebido); if (Number.isNaN(rec) || rec <= 0) throw new Error("Informe quanto já foi recebido."); }
-      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento, observacoes: d.observacoes }, rec, { versaoLida: vLida }); // 11.5 (B1)
+      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento, observacoes: d.observacoes }, rec, { versaoLida: vLida, novaCliente: nova }); // 11.5 (B1, B2)
       toast(id ? "Atendimento atualizado." : "Agendamento salvo com sucesso!"); location.hash = id ? `#/atendimento/${id}` : `#/agenda?data=${d.data}`; return novoId; });
   } };
 }

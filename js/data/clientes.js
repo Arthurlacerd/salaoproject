@@ -52,17 +52,21 @@ export function validar(d) {
 export async function salvar(d, { permitirDuplicada = false, versaoLida = null } = {}) { // 11.5: versaoLida = versão que a tela de edição leu
   exigir("clientes.gravar");
   const erro = validar(d); if (erro) throw new Error(erro);
-  return transacao(["clientes", "auditoria"], "readwrite", async (t) => {
-    const todos = await t.clientes.todos();
-    const nasc = d.data_nascimento || null, antes = d.id ? todos.find((c) => c.id === d.id) : null;
-    if (d.id) conferirVersao("clientes", antes, versaoLida); // 11.5 (B1): alterada em outra aba? nada é gravado
-    if (nasc && (!antes || antes.data_nascimento !== nasc)) { const ef = validarData(nasc, "nascimento", { nome: "data de nascimento" }); if (ef) throw new Error(ef); } // faixa só quando informada/alterada
-    const dup = todos.find((c) => c.id !== d.id && dig(c.telefone) === dig(d.telefone));
-    if (dup && !permitirDuplicada) { const e = new Error(`Já existe uma cliente com este telefone: ${dup.nome}.`); e.duplicada = true; throw e; }
-    const reg = { nome: d.nome.trim(), telefone: d.telefone.trim(), data_nascimento: d.data_nascimento || null, observacoes: (d.observacoes || "").slice(0, 2000), preferencias: (d.preferencias || "").slice(0, 500), atualizado_em: agora() };
-    if (d.id) { const ant = await t.clientes.get(d.id); await t.clientes.salvar({ ...ant, ...reg }); await auditar(t, "edicao", "cliente", d.id, `Cliente editada: ${reg.nome}`); return d.id; }
-    const id = await t.clientes.adicionar({ ...reg, criado_em: agora() }); await auditar(t, "criacao", "cliente", id, `Cliente cadastrada: ${reg.nome}`); return id;
-  });
+  return transacao(["clientes", "auditoria"], "readwrite", (t) => gravarNaTransacao(t, d, { permitirDuplicada, versaoLida }));
+}
+/** 11.5 (B2): grava a cliente DENTRO de uma transação já aberta (que inclua "clientes" e "auditoria"), com as mesmas
+ *  regras de salvar(): faixa da data, telefone duplicado, versão lida e auditoria. Quem chama já conferiu permissão e
+ *  validar(d). Se a transação de quem chama falhar depois, a cliente também não fica gravada. */
+export async function gravarNaTransacao(t, d, { permitirDuplicada = false, versaoLida = null } = {}) {
+  const todos = await t.clientes.todos();
+  const nasc = d.data_nascimento || null, antes = d.id ? todos.find((c) => c.id === d.id) : null;
+  if (d.id) conferirVersao("clientes", antes, versaoLida); // 11.5 (B1): alterada em outra aba? nada é gravado
+  if (nasc && (!antes || antes.data_nascimento !== nasc)) { const ef = validarData(nasc, "nascimento", { nome: "data de nascimento" }); if (ef) throw new Error(ef); } // faixa só quando informada/alterada
+  const dup = todos.find((c) => c.id !== d.id && dig(c.telefone) === dig(d.telefone));
+  if (dup && !permitirDuplicada) { const e = new Error(`Já existe uma cliente com este telefone: ${dup.nome}.`); e.duplicada = true; throw e; }
+  const reg = { nome: d.nome.trim(), telefone: d.telefone.trim(), data_nascimento: d.data_nascimento || null, observacoes: (d.observacoes || "").slice(0, 2000), preferencias: (d.preferencias || "").slice(0, 500), atualizado_em: agora() };
+  if (d.id) { const ant = await t.clientes.get(d.id); await t.clientes.salvar({ ...ant, ...reg }); await auditar(t, "edicao", "cliente", d.id, `Cliente editada: ${reg.nome}`); return d.id; }
+  const id = await t.clientes.adicionar({ ...reg, criado_em: agora() }); await auditar(t, "criacao", "cliente", id, `Cliente cadastrada: ${reg.nome}`); return id;
 }
 /** 11.4: corrige (nova data) ou remove (null) uma data de nascimento gravada INVÁLIDA. Ação do administrador, com
  *  auditoria. Só o campo data_nascimento muda; uma data já válida é recusada (use a edição normal da cliente). */
