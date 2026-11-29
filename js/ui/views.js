@@ -18,6 +18,7 @@ import * as Diag from "../data/diagnostico.js";
 import * as Integ from "../data/integridade.js";
 import { INFO } from "../data/database.js";
 import { dataValida, faixa } from "../data/datas.js";
+import { versaoDoRegistro } from "../data/concorrencia.js";
 
 // 11.4: limites dos campos de data (faixa de negócio de datas.js). Um valor já gravado, válido e fora da faixa amplia os
 // limites para não bloquear a edição dos outros campos (a faixa só vale para datas informadas ou alteradas).
@@ -121,6 +122,7 @@ rota(/^agenda$/, async (_, q) => {
 async function formAtendimento(id, q) {
   const [cs, ss, cfg] = [(await Cli.listarNomes()), await Srv.listar({ apenasAtivos: true }), await config()]; // 11.4: só as clientes (mesma ordem)
   const a = id ? await Ag.obter(id) : null; if (id && !a) return { html: vazio("Atendimento não encontrado") };
+  const vLida = a ? versaoDoRegistro("atendimentos", a) : null; // 11.5 (B1): versão que esta tela leu
   const P = lerParametros(q, { cliente: PARAM.id(), data: PARAM.data(hojeISO), inicio: PARAM.hora("") }); // 11.4: validados (cliente precisa existir)
   const v = a || { cliente_id: cs.some((c) => c.id === P.cliente) ? P.cliente : "", data: P.data, horario_agendado: P.inicio, duracao_min: 60, servico: "", valor_centavos: 0, forma_pagamento: "", observacoes: "" };
   const html = cab("AGENDA E HISTÓRICO", id ? "Editar / remarcar atendimento" : "Novo agendamento", "Escolha o serviço: duração e valor são preenchidos, e você pode ajustar.", `<button class="button button-light" type="button" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
@@ -147,7 +149,7 @@ async function formAtendimento(id, q) {
       let cid = +d.cliente_id; if (!id && $("#nova-fields") && !$("#nova-fields").hidden) cid = await Cli.salvar({ nome: d.novo_nome, telefone: d.novo_tel });
       const valor = parseMoeda(d.valor); if (Number.isNaN(valor)) throw new Error("Informe um valor válido, ex.: 90,00.");
       let rec = 0; if (!id && ["Pago", "Parcial"].includes(d.status_pagamento)) { rec = parseMoeda(d.valor_recebido); if (Number.isNaN(rec) || rec <= 0) throw new Error("Informe quanto já foi recebido."); }
-      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento, observacoes: d.observacoes }, rec);
+      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento, observacoes: d.observacoes }, rec, { versaoLida: vLida }); // 11.5 (B1)
       toast(id ? "Atendimento atualizado." : "Agendamento salvo com sucesso!"); location.hash = id ? `#/atendimento/${id}` : `#/agenda?data=${d.data}`; return novoId; });
   } };
 }
@@ -183,9 +185,10 @@ rota(/^clientes$/, async (_, q) => {
 });
 async function formCliente(id) {
   const c = id ? await Cli.detalhe(id) : {}; if (id && !c) return { html: vazio("Cliente não encontrada") };
+  const vLida = id ? versaoDoRegistro("clientes", c) : null; // 11.5 (B1): versão que esta tela leu
   const html = cab("CRM", id ? "Editar cliente" : "Nova cliente", "", `<button class="button button-light" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
   `<form class="panel form-panel" id="f-cli"><div class="form-grid"><label class="field">Nome<input name="nome" required maxlength="120" value="${esc(c.nome)}"></label><label class="field">Telefone<input name="telefone" type="tel" required maxlength="30" value="${esc(c.telefone)}"></label>${avisoDataGravada(c.data_nascimento, "data de nascimento")}<label class="field">Aniversário<input type="date" name="data_nascimento" value="${esc(c.data_nascimento)}" ${limitesData("nascimento", c.data_nascimento)}></label><label class="field">Preferências<input name="preferencias" maxlength="500" value="${esc(c.preferencias)}"></label><label class="field field-full">Observações<textarea name="observacoes" rows="3" maxlength="2000">${esc(c.observacoes)}</textarea></label></div><div class="form-actions"><button class="button" type="submit">Salvar</button></div></form>`;
-  return { html, depois: (el) => ligarForm("#f-cli", async (d) => { try { const nid = await Cli.salvar({ ...d, id }); toast("Cliente salva."); location.hash = `#/cliente/${nid}`; } catch (e) { if (e.duplicada && (await confirmar(e.message + " Salvar mesmo assim?", { perigo: false }))) { const nid = await Cli.salvar({ ...d, id }, { permitirDuplicada: true }); location.hash = `#/cliente/${nid}`; } else throw e; } }, el) };
+  return { html, depois: (el) => ligarForm("#f-cli", async (d) => { try { const nid = await Cli.salvar({ ...d, id }, { versaoLida: vLida }); toast("Cliente salva."); location.hash = `#/cliente/${nid}`; } catch (e) { if (e.duplicada && (await confirmar(e.message + " Salvar mesmo assim?", { perigo: false }))) { const nid = await Cli.salvar({ ...d, id }, { permitirDuplicada: true, versaoLida: vLida }); /* mesma versão lida */ location.hash = `#/cliente/${nid}`; } else throw e; } }, el) };
 }
 rota(/^cliente\/novo$/, () => formCliente(null)); rota(/^cliente\/(\d+)\/editar$/, (m) => formCliente(+m[1]));
 rota(/^cliente\/(\d+)$/, async (m) => {
@@ -205,8 +208,9 @@ rota(/^servicos$/, async () => {
 });
 async function formServico(id) {
   const s = id ? (await Srv.listar()).find((x) => x.id === id) : { duracao_min: 60, categoria: "Outros", preco_centavos: 0, ativo: 1 }; if (!s) return { html: vazio("Serviço não encontrado") };
+  const vLida = id ? versaoDoRegistro("servicos", s) : null; // 11.5 (B1): versão que esta tela leu
   const html = cab("CATÁLOGO", id ? "Editar serviço" : "Novo serviço") + `<form class="panel form-panel" id="f-srv"><div class="form-grid"><label class="field">Nome<input name="nome" required maxlength="120" value="${esc(s.nome)}"></label><label class="field">Categoria<select name="categoria">${opts(Srv.CATEGORIAS, s.categoria)}</select></label><label class="field">Duração (min)<input name="duracao_min" type="number" min="5" max="720" step="5" value="${s.duracao_min}" required></label><label class="field">Preço (R$)<input name="preco" inputmode="decimal" value="${(s.preco_centavos / 100).toFixed(2).replace(".", ",")}"></label><label class="field check-field"><span><input type="checkbox" name="ativo" ${s.ativo ? "checked" : ""}> Ativo</span></label></div><div class="form-actions"><button class="button" type="submit">Salvar</button><a class="button button-light" href="#/servicos">Cancelar</a></div></form>`;
-  return { html, depois: (el) => ligarForm("#f-srv", async (d) => { const p = parseMoeda(d.preco || "0"); if (Number.isNaN(p)) throw new Error("Preço inválido."); await Srv.salvar({ id, nome: d.nome, categoria: d.categoria, duracao_min: d.duracao_min, preco_centavos: p, ativo: !!d.ativo }); toast("Serviço salvo."); location.hash = "#/servicos"; }, el) };
+  return { html, depois: (el) => ligarForm("#f-srv", async (d) => { const p = parseMoeda(d.preco || "0"); if (Number.isNaN(p)) throw new Error("Preço inválido."); await Srv.salvar({ id, nome: d.nome, categoria: d.categoria, duracao_min: d.duracao_min, preco_centavos: p, ativo: !!d.ativo }, { versaoLida: vLida }); toast("Serviço salvo."); location.hash = "#/servicos"; }, el) };
 }
 rota(/^servico\/novo$/, () => formServico(null)); rota(/^servico\/(\d+)$/, (m) => formServico(+m[1]));
 // ============================ FINANCEIRO / DESPESAS ============================
@@ -225,10 +229,10 @@ rota(/^financeiro$/, async (_, q) => {
 rota(/^despesas$/, async (_, q) => {
   const P = lerParametros(q, { editar: PARAM.id(), cat: PARAM.enumerado(Fin.CATEGORIAS_DESP, "") }), all = await Fin.listarDespesas({ categoria: P.cat }); // 11.4: validados
   const d = P.editar ? all.find((x) => x.id === P.editar) || null : null, ed = d ? d.id : 0; // o id só vale se a despesa existir
-  const v = d || { data: hojeISO(), categoria: "Outras despesas", forma_pagamento: "Pix" };
+  const v = d || { data: hojeISO(), categoria: "Outras despesas", forma_pagamento: "Pix" }, vLida = d ? versaoDoRegistro("despesas", d) : null; // 11.5 (B1)
   const html = cab("FINANCEIRO", "Despesas", `Total listado: ${moeda(all.reduce((s, x) => s + x.valor_centavos, 0))}`) + `<form class="panel form-panel" id="f-desp"><h2 class="form-section-title">${d ? "Editar despesa" : "Nova despesa"}</h2><div class="form-grid"><label class="field">Descrição<input name="descricao" required maxlength="120" value="${esc(v.descricao)}"></label><label class="field">Valor (R$)<input name="valor" required inputmode="decimal" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label>${d ? avisoDataGravada(d.data) : ""}<label class="field">Data<input type="date" name="data" required value="${esc(v.data)}" ${limitesData("operacao", d ? d.data : null)}></label><label class="field">Categoria<select name="categoria">${opts(Fin.CATEGORIAS_DESP, v.categoria)}</select></label><label class="field">Forma<select name="forma">${opts(Fin.FORMAS_DESP, v.forma_pagamento)}</select></label></div><div class="form-actions"><button class="button" type="submit">Salvar despesa</button>${d ? `<a class="button button-light" href="#/despesas">Cancelar</a>` : ""}</div></form>
   <section class="panel">${all.length ? `<div class="table-wrap"><table class="responsive-table"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th></th></tr></thead><tbody>${all.map((x) => `<tr><td data-label="Data">${esc(dataBR(x.data))}</td><td data-label="Descrição">${esc(x.descricao)}</td><td data-label="Categoria">${esc(x.categoria)}</td><td class="num" data-label="Valor">${moeda(x.valor_centavos)}</td><td class="row-actions"><a class="text-link" href="#/despesas?editar=${x.id}">Editar</a><button class="text-link" data-del="${x.id}">Excluir</button></td></tr>`).join("")}</tbody></table></div>` : vazio("Nenhuma despesa registrada")}</section>`;
-  return { html, depois: (el, rec) => { ligarForm("#f-desp", async (f) => { const val = parseMoeda(f.valor); if (Number.isNaN(val)) throw new Error("Valor inválido."); await Fin.salvarDespesa({ id: ed || undefined, descricao: f.descricao, valor_centavos: val, data: f.data, categoria: f.categoria, forma_pagamento: f.forma }); toast("Despesa salva."); if (ed) location.hash = "#/despesas"; else rec(); }, el);
+  return { html, depois: (el, rec) => { ligarForm("#f-desp", async (f) => { const val = parseMoeda(f.valor); if (Number.isNaN(val)) throw new Error("Valor inválido."); await Fin.salvarDespesa({ id: ed || undefined, descricao: f.descricao, valor_centavos: val, data: f.data, categoria: f.categoria, forma_pagamento: f.forma }, { versaoLida: vLida }); toast("Despesa salva."); if (ed) location.hash = "#/despesas"; else rec(); }, el);
     el.querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (await confirmar("Excluir esta despesa?")) { await Fin.excluirDespesa(+b.dataset.del); toast("Despesa excluída."); rec(); } })); } };
 });
 // ============================ DADOS / PRIVACIDADE / CONFIG / USUÁRIOS / AUDITORIA / INSTALAR ============================

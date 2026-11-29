@@ -2,6 +2,7 @@ import { transacao, ler, agora, auditar, hoje, obter as obterRegistro, lerPorInd
 import { exigir, pode } from "./permissoes.js";
 import { recalcular, registrar } from "./financeiro.js";
 import { validarData } from "./datas.js";
+import { conferirVersao } from "./concorrencia.js";
 export const STATUS = ["Agendado", "Confirmado", "Em atendimento", "Realizado", "Cancelado", "Falta", "A classificar"];
 export const FLUXO = { Agendado: "Confirmado", Confirmado: "Em atendimento", "Em atendimento": "Realizado" };
 const LIBERA = ["Cancelado", "Falta"];
@@ -53,13 +54,14 @@ export function validar(d) {
   if (!FORMAS.includes(d.forma_pagamento)) return "Selecione a forma de pagamento.";
   return null;
 }
-export async function salvar(d, recebidoInicial = 0) {
+export async function salvar(d, recebidoInicial = 0, { versaoLida = null } = {}) { // 11.5: versaoLida = versão que a tela de edição leu
   exigir("agenda.gravar");
   const erro = validar(d); if (erro) throw new Error(erro);
   const dur = d.duracao_min || 60;
   return transacao(["atendimentos", "pagamentos", "servicos", "clientes", "auditoria"], "readwrite", async (t) => {
     const todos = await t.atendimentos.todos();
     const atual = d.id ? await t.atendimentos.get(d.id) : null;
+    if (d.id) conferirVersao("atendimentos", atual, versaoLida); // 11.5 (B1)
     if (!atual || atual.data !== d.data) { const ef = validarData(d.data, "operacao"); if (ef) throw new Error(ef); } // faixa só quando a data é informada/alterada
     const st = atual ? atual.status_atendimento : "Agendado";
     if (!LIBERA.includes(st)) { const c = conflito(todos, d.data, d.horario_agendado, dur, d.id);

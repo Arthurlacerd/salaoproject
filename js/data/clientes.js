@@ -1,6 +1,7 @@
 import { transacao, ler, agora, hoje, norm, auditar, sessao } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { validarData, dataValida } from "./datas.js";
+import { conferirVersao } from "./concorrencia.js";
 const dig = (t) => String(t || "").replace(/\D/g, "");
 export async function listar({ q = "", inativasDias = 0 } = {}) {
   exigir("clientes.ler");
@@ -48,12 +49,13 @@ export function validar(d) {
   if (d.data_nascimento) { const ed = validarData(d.data_nascimento, "nascimento", { comFaixa: false, nome: "data de nascimento" }); if (ed) return ed; } // 11.4: regra única (datas.js); vazio = sem data
   return null;
 }
-export async function salvar(d, { permitirDuplicada = false } = {}) {
+export async function salvar(d, { permitirDuplicada = false, versaoLida = null } = {}) { // 11.5: versaoLida = versão que a tela de edição leu
   exigir("clientes.gravar");
   const erro = validar(d); if (erro) throw new Error(erro);
   return transacao(["clientes", "auditoria"], "readwrite", async (t) => {
     const todos = await t.clientes.todos();
     const nasc = d.data_nascimento || null, antes = d.id ? todos.find((c) => c.id === d.id) : null;
+    if (d.id) conferirVersao("clientes", antes, versaoLida); // 11.5 (B1): alterada em outra aba? nada é gravado
     if (nasc && (!antes || antes.data_nascimento !== nasc)) { const ef = validarData(nasc, "nascimento", { nome: "data de nascimento" }); if (ef) throw new Error(ef); } // faixa só quando informada/alterada
     const dup = todos.find((c) => c.id !== d.id && dig(c.telefone) === dig(d.telefone));
     if (dup && !permitirDuplicada) { const e = new Error(`Já existe uma cliente com este telefone: ${dup.nome}.`); e.duplicada = true; throw e; }

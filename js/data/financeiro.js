@@ -1,6 +1,7 @@
 import { transacao, ler, agora, auditar, hoje, sessao, lerPorIndice, chaveSimples } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { validarData, dataValida } from "./datas.js";
+import { conferirVersao } from "./concorrencia.js";
 export const FORMAS_DESP = ["Dinheiro", "Pix", "Débito", "Crédito", "Transferência", "Boleto", "Não informado"];
 export const CATEGORIAS_DESP = ["Produtos e materiais", "Aluguel", "Água e energia", "Internet e telefone", "Manutenção", "Marketing", "Taxas e tarifas", "Equipamentos", "Outras despesas"];
 export function statusPagamento(total, recebido, estorno, atual) {
@@ -50,7 +51,7 @@ export async function corrigirDataLancamento(id, nova) {
 export async function pagamentosDe(aid) { exigir("agenda.ler"); return (chaveSimples(aid) ? await lerPorIndice("pagamentos", "atendimento_id", aid) : await ler("pagamentos")).filter((p) => p.atendimento_id === aid) /* 11.4: índice atendimento_id */.sort((a, b) => a.id - b.id); }
 // ---- despesas ----
 export async function listarDespesas({ de, ate, categoria } = {}) { exigir("despesas.gravar"); return (await ler("despesas")).filter((d) => (!de || d.data >= de) && (!ate || d.data <= ate) && (!categoria || d.categoria === categoria)).sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id); }
-export async function salvarDespesa(d) {
+export async function salvarDespesa(d, { versaoLida = null } = {}) { // 11.5: versaoLida = versão que a tela de edição leu
   exigir("despesas.gravar");
   const desc = (d.descricao || "").trim();
   if (!desc || desc.length > 120) throw new Error("Informe uma descrição com até 120 caracteres.");
@@ -59,6 +60,7 @@ export async function salvarDespesa(d) {
   if (!CATEGORIAS_DESP.includes(d.categoria)) throw new Error("Selecione uma categoria válida.");
   return transacao(["despesas", "auditoria"], "readwrite", async (t) => {
     const ant = d.id ? await t.despesas.get(d.id) : null;
+    if (d.id) conferirVersao("despesas", ant, versaoLida); // 11.5 (B1)
     if (!ant || ant.data !== d.data) { const ef = validarData(d.data, "operacao"); if (ef) throw new Error(ef); } // faixa só quando a data é informada/alterada
     const reg = { descricao: desc, categoria: d.categoria, data: d.data, valor_centavos: d.valor_centavos, forma_pagamento: FORMAS_DESP.includes(d.forma_pagamento) ? d.forma_pagamento : "Não informado", observacoes: (d.observacoes || "").slice(0, 500) };
     if (d.id) { const a = ant; await t.despesas.salvar({ ...a, ...reg }); await auditar(t, "edicao", "despesa", d.id, `Despesa editada: ${desc}`); return d.id; }
