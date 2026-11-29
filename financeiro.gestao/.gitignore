@@ -1,0 +1,13 @@
+# FINANCEIRO.GESTÃO — Git guarda CÓDIGO. Dados financeiros pessoais ficam só no IndexedDB do aparelho.
+# Nunca versione backups: este repositório é público.
+*.financeirobackup
+*.financeirobackup.*
+backup*.json
+# saídas dos testes de navegador (capturas, relatórios)
+tests/e2e/saida/
+# dependências locais (o projeto não tem nenhuma obrigatória)
+node_modules/
+# sistema / editores
+.DS_Store
+Thumbs.db
+*.log

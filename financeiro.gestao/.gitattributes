@@ -1,0 +1,5 @@
+# Os hashes de integridade (js/versao.js) são calculados sobre os bytes do repositório, que são os publicados.
+# Fixar LF evita que um checkout no Windows (CRLF) gere hashes diferentes.
+* text=auto eol=lf
+*.png binary
+*.financeirobackup -text

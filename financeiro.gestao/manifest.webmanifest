@@ -1,0 +1,19 @@
+{
+  "name": "FINANCEIRO.GESTÃO",
+  "short_name": "Financeiro",
+  "description": "Gestor financeiro pessoal 100% local: compara o planejado com o realizado. Seus dados ficam neste dispositivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1b64be",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

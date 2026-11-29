@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- adaptável (maskable): fundo sem cantos; o desenho fica dentro da zona segura (círculo de 80%) -->
+  <rect width="512" height="512" fill="#1b64be"/>
+  <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <rect x="120" y="282" width="68" height="118" rx="20" fill="#ffffff" opacity="0.72"/>
+    <rect x="222" y="214" width="68" height="186" rx="20" fill="#ffffff" opacity="0.86"/>
+    <rect x="324" y="132" width="68" height="268" rx="20" fill="#ffffff"/>
+  </g>
+</svg>
