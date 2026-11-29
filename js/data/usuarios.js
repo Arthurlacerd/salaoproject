@@ -1,4 +1,4 @@
-import { transacao, ler, agora, auditar, sessao, definirConfig } from "./database.js";
+import { transacao, ler, obter, agora, auditar, sessao, definirConfig, sessaoConfere } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { hashLegivel } from "./senha.js";
 const ITER = 150000, enc = new TextEncoder(); // formato do hash: ver senha.js (inalterado desde a 10.1)
@@ -44,6 +44,8 @@ export async function restaurarSessao() {
   sessao.usuario = publico(u); return sessao.usuario;
 }
 export function sair() { sessao.usuario = null; sessionStorage.removeItem("salao_sessao"); }
+/** 11.5 (C2): o usuário desta sessão ainda existe, está ativo e com o mesmo perfil? (conferido a cada navegação) */
+export async function sessaoAindaValida() { return !sessao.usuario || sessao.usuario.id == null || sessaoConfere(await obter("usuarios", sessao.usuario.id)); }
 export async function listar() { exigir("usuarios.gerir"); return (await ler("usuarios")).map(publico); }
 export async function criar({ nome, usuario, perfil, senha }) {
   exigir("usuarios.gerir"); const e = validarSenha(senha); if (e) throw new Error(e);

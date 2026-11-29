@@ -137,8 +137,8 @@ export async function restaurar(rel, { prova } = {}) {
   const copia = await guardarCopia({ restauracao: { sem_login: semLogin } });
   await aplicar(T, { substituirUsuarios: temUsuarios, config: "mesclar", adminValido: temUsuarios ? adminDoBackup : adminUtilizavel, semUsuarios: semLogin,
     resumo: `Backup restaurado (${v.criado_em || "data não informada"}, origem ${v.origem})${semLogin ? " sem login, em aparelho sem usuários" : ""}; cópia do estado anterior guardada` });
+  if (temUsuarios || semLogin) sair(); // 11.5 (C2): antes do registro abaixo — os usuários já foram substituídos
   await registrarEstadoApos(copia.id, { desfazivel: atuais.some(adminUtilizavel) });
-  if (temUsuarios || semLogin) sair();
   return { contagens: v.contagens, usuariosSubstituidos: temUsuarios, copia: { id: copia.id, criado_em: copia.criado_em } };
 }
 
@@ -176,8 +176,8 @@ export async function desfazerUltimaRestauracao() {
   const nova = await guardarCopia({ restauracao: { sem_login: !admin, desfazer: true } }); // o desfazer também pode ser desfeito
   await aplicar(doc.tabelas, { substituirUsuarios: "usuarios" in doc.tabelas, config: "substituir", adminValido: adminUtilizavel,
     resumo: `Restauração desfeita${admin ? "" : " sem login"}: estado de ${c.criado_em} recuperado; cópia do estado substituído guardada` });
+  sair(); // 11.5 (C2): antes do registro abaixo — os usuários podem ter sido substituídos
   await registrarEstadoApos(nova.id, { desfazivel });
-  sair();
   return { recuperado: c.criado_em, inconsistente: !!c.inconsistente };
 }
 

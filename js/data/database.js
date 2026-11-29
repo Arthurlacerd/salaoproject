@@ -22,9 +22,19 @@ const req = (r) => new Promise((ok, erro) => { r.onsuccess = () => ok(r.result);
 
 /** Executa `fn` em UMA transação (tudo ou nada). Dentro dela só use await nas operações recebidas.
  *  opcoes.durability ("strict"): pedida ao navegador quando ele oferece; a correção nunca depende dela. */
+// 11.5 (C2): sessão ativa. Toda transação de ESCRITA com alguém logado confere, DENTRO da própria transação, que o
+// usuário ainda existe, está ativo e tem o mesmo perfil. Se não (desativado ou alterado em outra aba), nada é gravado e
+// o app encerra a sessão (aoEncerrarSessao, registrado pelo app.js). Continua local-first: não é autenticação de servidor.
+export const MSG_SESSAO_ENCERRADA = "Sua sessão foi encerrada: este usuário foi desativado ou alterado. Entre novamente.";
+let aoEncerrarSessao = null;
+export function quandoSessaoEncerrar(fn) { aoEncerrarSessao = fn; }
+export const sessaoConfere = (u) => !!(sessao.usuario && u && u.ativo && u.perfil === sessao.usuario.perfil);
+export function erroSessaoEncerrada() { const e = new Error(MSG_SESSAO_ENCERRADA); e.codigo = "SESSAO_ENCERRADA"; return e; }
+export function avisarSessaoEncerrada() { try { if (aoEncerrarSessao) aoEncerrarSessao(); } catch (_) {} }
 export async function transacao(stores, modo, fn, opcoes = {}) {
   const db = await abrir();
-  let t; if (opcoes.durability) { try { t = db.transaction(stores, modo, { durability: opcoes.durability }); } catch (_) { t = db.transaction(stores, modo); } } else t = db.transaction(stores, modo);
+  const conferir = modo === "readwrite" && sessao.usuario != null && sessao.usuario.id != null, escopo = conferir && !stores.includes("usuarios") ? [...stores, "usuarios"] : stores;
+  let t; if (opcoes.durability) { try { t = db.transaction(escopo, modo, { durability: opcoes.durability }); } catch (_) { t = db.transaction(escopo, modo); } } else t = db.transaction(escopo, modo);
   const api = {};
   for (const s of stores) {
     const o = t.objectStore(s);
@@ -36,7 +46,10 @@ export async function transacao(stores, modo, fn, opcoes = {}) {
   }
   const fim = new Promise((ok, erro) => { t.oncomplete = ok; t.onerror = () => erro(t.error); t.onabort = () => erro(t.error || new Error("Operação cancelada.")); });
   let saida;
-  try { saida = await fn(api); } catch (e) { try { t.abort(); } catch (_) {} await fim.catch(() => {}); throw e; }
+  try {
+    if (conferir && !sessaoConfere(await req(t.objectStore("usuarios").get(sessao.usuario.id)))) throw erroSessaoEncerrada(); // antes de qualquer escrita
+    saida = await fn(api);
+  } catch (e) { try { t.abort(); } catch (_) {} await fim.catch(() => {}); if (e && e.codigo === "SESSAO_ENCERRADA") avisarSessaoEncerrada(); throw e; }
   await fim;
   return saida;
 }
