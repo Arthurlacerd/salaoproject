@@ -284,7 +284,9 @@ rota(/^dados$/, async () => {
       try {
       if (/\.csv$/i.test(f.name)) { const r = await Bkp.analisarCSV(await f.text()); if (!vigente()) return leituraDescartada(); el.querySelector("#previa").innerHTML = r.erro ? `<div class="alert erro">${esc(r.erro)}</div>` : `<section class="panel panel-pad"><h2>Prévia — clientes (CSV)</h2><div class="kpi-grid kpi-grid-sm"><div class="kpi"><span class="stat-label">Encontrados</span><strong>${r.linhas}</strong></div><div class="kpi kpi-accent"><span class="stat-label">Válidos</span><strong>${r.validos.length}</strong></div><div class="kpi kpi-warn"><span class="stat-label">Duplicados</span><strong>${r.duplicados.length}</strong></div><div class="kpi"><span class="stat-label">Inválidos</span><strong>${r.invalidos.length}</strong></div></div>${r.invalidos.length + r.duplicados.length ? `<details open class="legend"><summary>Não serão importados</summary><ul class="plain-list">${[...r.invalidos, ...r.duplicados].map((i) => `<li>Linha ${i.linha} — ${esc(i.nome || "(sem nome)")}: ${i.motivo}</li>`).join("")}</ul></details>` : ""}${r.validos.length ? `<button class="button" id="ok-csv">Importar ${r.validos.length} cliente(s)</button>` : ""}</section>`;
         const ok = el.querySelector("#ok-csv"); if (ok) ok.onclick = async () => { ok.disabled = true;
-          try { const n = await Bkp.importarClientes(r.validos); toast(`${n} cliente(s) importado(s).`); location.hash = "#/clientes"; }
+          try { const { importadas, ignoradas } = await Bkp.importarClientes(r.validos); toast(`${importadas} importadas, ${ignoradas.length} ignoradas.`); // 11.5 (B3)
+            if (ignoradas.length) toast("Ignoradas: " + ignoradas.slice(0, 5).map((x) => `linha ${x.linha} (${x.nome}): ${x.motivo}`).join("; ") + (ignoradas.length > 5 ? `; e mais ${ignoradas.length - 5}.` : "."), "aviso");
+            location.hash = "#/clientes"; }
           catch (err) { falhou("A importação falhou e nenhuma cliente foi importada", err); ok.disabled = false; } }; return; }
       const rel = await Rst.analisarArquivo(f); if (!vigente()) return leituraDescartada();
       await mostrarPrevia(el, rel, f.name, { vigente });

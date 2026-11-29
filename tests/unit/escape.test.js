@@ -17,6 +17,7 @@ const EXCECOES = [
   [/confirmar\(`Excluir \$\{c\.nome\}/, "texto do modal de confirmação: o modal escapa o corpo (util.js, esc(corpo))"],
   [/Referências \(não aplicadas automaticamente\)/, "texto do modal (pedir): o modal escapa o corpo"],
   [/Remover a data de nascimento inválida/, "texto do modal de confirmação: o modal escapa o corpo"],
+  [/toast\("Ignoradas: "/, "aviso da importação de CSV (11.5, B3): toast() grava com textContent (util.js)"],
 ];
 
 /** Todas as expressões ${...} do arquivo, em qualquer profundidade (inclusive dentro de templates aninhados). */

@@ -27,7 +27,7 @@ T("Exportar backup (Dados e Manutenção): a confirmação aparece depois que a 
 T("Importar CSV, salvar despesa e salvar cliente: a confirmação aparece na tela seguinte", async () => {
   const { ctx, page } = await aparelho();
   await ir(page, "dados", "#analisar"); await page.setInputFiles("#arq", { name: "c.csv", mimeType: "text/csv", buffer: Buffer.from("nome;telefone\nNova Cliente CSV;(11) 95555-0009\n") });
-  await page.click("#analisar"); await page.waitForSelector("#ok-csv"); await marcarTela(page); await page.click("#ok-csv"); await page.waitForURL(/#\/clientes$/); await sobrevive(page, "1 cliente(s) importado(s).");
+  await page.click("#analisar"); await page.waitForSelector("#ok-csv"); await marcarTela(page); await page.click("#ok-csv"); await page.waitForURL(/#\/clientes$/); await sobrevive(page, "1 importadas, 0 ignoradas."); // 11.5 (B3): mensagem especificada
   await ir(page, "despesas", "#f-desp"); await marcarTela(page);
   await page.fill('#f-desp [name="descricao"]', "Despesa da mensagem"); await page.fill('#f-desp [name="valor"]', "10"); await page.click('#f-desp [type="submit"]'); await sobrevive(page, "Despesa salva.");
   await ir(page, "cliente/novo", "#f-cli"); await marcarTela(page);

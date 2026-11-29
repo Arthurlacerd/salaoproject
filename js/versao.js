@@ -70,7 +70,7 @@ globalThis.SALAO_VERSAO = {
     "js/app.js": "a2002693d4e579a69c36833b97781ed4c7d2abe5d467aa27e67d8dc572739654",
     "js/charts.js": "8e51d9d70753157c1cf6e9b92d8598023d36fafa77f1ada699e06eb884867c1f",
     "js/data/agenda.js": "0e78112678eda19afb27947377645ff9d3c33594e4ba66dfbf055f3e25463af2",
-    "js/data/backup.js": "f9594adce808b4ec4bd917be632a474b63c7556bd9d5489fed44ce9e6e934790",
+    "js/data/backup.js": "d7212fb798d83c01e08768d840e6c34df40a89e183ae37968af3d46e193f1398",
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
     "js/data/database.js": "0dd031eea94e01334a094c4cef8592d59e375095f0311eb743753ec0e78b3523",
@@ -93,7 +93,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "3b83e5a5a209d1a73422a356a0dd2109ce0ef0be65aa3abe9fe5b4e99ae64a59",
     "js/ui/util.js": "2313ae637591d69c6d3a49a6a8e351e2cda51166fd96a8391fb9b0534da386f4",
-    "js/ui/views.js": "5f9a4da01b09f7b836aa53a7ae95fbaafd55fa65a7b1f57e8a8319b465e49bd8",
+    "js/ui/views.js": "a48b3c61ec4989ac1d56f17d969c2bf662f2da29116e2984f08fa60ee2461743",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "2d100c1c1796ace31a65e3c74ee11b6d38a4c503c6f25ec5bb829e7365a20d15"
   }
