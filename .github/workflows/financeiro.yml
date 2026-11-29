@@ -1,0 +1,27 @@
+# Verificação do FINANCEIRO.GESTÃO (pasta financeiro.gestao/): build (lista de cache + SHA-256 + manifest + SW +
+# versão/migrações + CSP) e testes unitários. Só Node, sem dependências. Não interfere no workflow do Salão.gestão.
+# Os testes de navegador (Playwright) rodam localmente antes do PR: npm test (veja financeiro.gestao/README.md).
+name: Verificar FINANCEIRO.GESTÃO
+on:
+  pull_request:
+    paths: ["financeiro.gestao/**", ".github/workflows/financeiro.yml"]
+  push:
+    branches: [main]
+    paths: ["financeiro.gestao/**", ".github/workflows/financeiro.yml"]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: financeiro.gestao
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build (somente verificação — não altera arquivos)
+        run: node tools/construir.mjs --verificar
+      - name: Testes unitários
+        run: node --test "tests/unit/*.test.js"

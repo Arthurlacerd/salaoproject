@@ -6,6 +6,9 @@ Nenhum dado é enviado a servidores.
 
 - **Versão atual:** veja `js/versao.js` (fonte única da versão). Novidades: `docs/CHANGELOG_11_2.md`.
 - **Publicado em:** GitHub Pages, a partir da branch `main` (pasta raiz), em `https://<usuario>.github.io/salaoproject/`.
+- **Outro aplicativo neste repositório:** a pasta `financeiro.gestao/` contém o **FINANCEIRO.GESTÃO**, um gestor
+  financeiro pessoal independente (banco, caches, build, testes e workflow próprios). Ele não altera nenhum arquivo do
+  Salão.gestão e o build do Salão não o inclui. Documentação: `financeiro.gestao/README.md`.
 
 ## Estrutura
 

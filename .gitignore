@@ -1,3 +1,6 @@
 tests/e2e/saida/
 node_modules/
 __pycache__/
+# FINANCEIRO.GESTÃO (pasta financeiro.gestao/): backups financeiros pessoais nunca entram no repositório
+*.financeirobackup
+financeiro.gestao/tests/e2e/saida/
