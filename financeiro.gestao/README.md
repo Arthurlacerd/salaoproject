@@ -298,6 +298,7 @@ Sem Playwright, os testes de navegador aparecem como **ignorados**, e não como 
 | `e2e/atualizacao` | publicação inconsistente recusada; nunca atualiza sozinho; remover versões é manual; migração sintética de estrutura+dados com cópia antes e sem downgrade |
 | `e2e/convivencia` | com o **Salão.gestão real** na mesma origem: autocorreção do shell, bancos e caches isolados, os dois offline |
 | `e2e/seguranca_diagnostico`, `e2e/responsivo` | XSS e URL adulterada sem execução; CSP; Diagnóstico honesto e sem dados pessoais; 13 telas sem rolagem lateral de 320 a 1440 px |
+| `e2e/fluxos` | guardar/retirar numa meta (valor = soma das movimentações); receita prevista → recebida; filtros do histórico; troca de moeda só muda o símbolo |
 
 ---
 
