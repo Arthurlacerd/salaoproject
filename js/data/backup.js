@@ -1,4 +1,4 @@
-import { transacao, ler, agora, norm, auditar, VERSAO_APP, VERSAO_BANCO, VERSAO_SCHEMA, INFO, TABELAS, config } from "./database.js";
+import { transacao, ler, contar, agora, norm, auditar, VERSAO_APP, VERSAO_BANCO, VERSAO_SCHEMA, INFO, TABELAS, config } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { FORMATO, VERSAO_FORMATO, canonico, sha256 } from "./formatos_backup.js";
 import { analisarTexto, analisarDoc, AVISO_INCONSISTENTE, LIMITE_BYTES } from "./validacao_backup.js";
@@ -150,7 +150,7 @@ export async function importarClientes(validos) {
   });
 }
 export async function diagnostico() {
-  const cont = {}; for (const t of TABELAS) cont[t] = (await ler(t)).length;
+  const cont = {}; for (const t of TABELAS) cont[t] = await contar(t); // 11.5 (D1): count(), sem ler a tabela inteira só para contar
   let uso = null, quota = null, persistente = null;
   try { const e = await navigator.storage.estimate(); uso = e.usage; quota = e.quota; persistente = await navigator.storage.persisted(); } catch (_) {}
   const sn = await snapshots(); return { cont, uso, quota, persistente, ultimoDownload: localStorage.getItem("salao_ultimo_download"), ultimoSnapshot: sn[0]?.criado_em || null, snapshots: sn };
