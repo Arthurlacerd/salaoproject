@@ -91,7 +91,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "3b83e5a5a209d1a73422a356a0dd2109ce0ef0be65aa3abe9fe5b4e99ae64a59",
     "js/ui/util.js": "c51f8664606c66c24a7a8489edc3521cba12f603778315329c0a2a83b2cff828",
-    "js/ui/views.js": "5cb0bd5ad15b543becf74f515baf96fbba47f68ee0e9df26460fe3a51f8f1db4",
+    "js/ui/views.js": "f79473674ca5fc13d3b4f7de01fc82d327547f5af78be1ff4dc862f9b7d9311d",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "2d100c1c1796ace31a65e3c74ee11b6d38a4c503c6f25ec5bb829e7365a20d15"
   }
