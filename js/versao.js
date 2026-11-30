@@ -7,16 +7,18 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.4.0",
-  "data": "2026-11-28",
+  "versao": "11.5.0",
+  "data": "2026-11-30",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Segurança: endereços (links) com parâmetros adulterados não executam mais código no aplicativo",
-    "Datas: uma única regra antes de gravar (agendamento, pagamento, estorno, despesa, aniversário e CSV); datas impossíveis ou com ano de 5 dígitos são recusadas, e o CSV não depende mais do fuso",
-    "Integridade dos dados: registros antigos com data inválida são localizados e corrigidos só pelo administrador, com confirmação e registro na auditoria",
-    "Backup: aviso fixo em Dados e item no Diagnóstico quando os dados estão inconsistentes; a última cópia local restaurável nunca é apagada pela limpeza automática",
-    "Desempenho: Hoje, Clientes e o agendamento ficam mais rápidos com muitos dados, sem mudar o que é mostrado"
+    "Segurança: todo texto vindo dos dados gravados é mostrado como texto nas telas, nunca como código",
+    "Duas abas: salvar uma edição não apaga mais em silêncio o que outra aba gravou; o aviso mostra o que aconteceu e permite recarregar os dados",
+    "Cadastro rápido de cliente no agendamento: se o agendamento falhar, a cliente não fica cadastrada pela metade",
+    "Importação de clientes (CSV): telefones já cadastrados entre a prévia e a confirmação são ignorados com o motivo, sem duplicar",
+    "Sessão: um usuário desativado ou alterado em outra aba sai na hora e não grava mais nada",
+    "Atualização do aplicativo: um formulário com alterações não salvas não é mais recarregado no meio da digitação",
+    "Teclado: a busca não prende mais o Tab e o atalho «Pular para o conteúdo» leva ao conteúdo"
   ],
   "arquivos": [
     "css/ds11.css",

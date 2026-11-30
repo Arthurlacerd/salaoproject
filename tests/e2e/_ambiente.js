@@ -16,6 +16,8 @@ export const REF_ANTERIOR = process.env.SALAO_REF_ANTERIOR || "b8061f2adda083ff7
 
 let pw = null; try { pw = createRequire(import.meta.url)("playwright"); } catch (_) {}
 /** Motivo para pular os testes de navegador (Playwright/Chromium ausente), ou false. */
+// 11.5 (E1): no CI (SALAO_EXIGIR_NAVEGADOR=1) a falta do Playwright é ERRO, nunca "pulado" — sem falso verde.
+if (!pw && process.env.SALAO_EXIGIR_NAVEGADOR === "1") throw new Error("SALAO_EXIGIR_NAVEGADOR=1, mas o Playwright não está disponível: os testes de navegador não podem ser pulados.");
 export const semNavegador = pw ? false : "Playwright não disponível (veja docs/BUILD.md › Testes de integração)";
 
 const TIPOS = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", webmanifest: "application/manifest+json", png: "image/png", woff: "font/woff", json: "application/json", txt: "text/plain; charset=utf-8" };
