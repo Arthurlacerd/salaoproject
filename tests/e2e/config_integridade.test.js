@@ -4,6 +4,7 @@
 // Só marcadores controlados de teste (nenhum payload destrutivo).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { semNavegador, versaoAtual, servidor, navegador, abrir, configurarAdmin, semear, limpar } from "./_ambiente.js";
 
 let dir, srv, nav;
@@ -129,6 +130,35 @@ T("primeiro acesso com nome do salão só de espaços: não grava nome vazio, ap
   await abrir(page, srv.url); await configurarAdmin(page, { salao: "    " });
   assert.equal(await page.evaluate(async () => (await (await import("./js/data/database.js")).ler("config")).some((l) => l.chave === "nome_sistema")), false);
   assert.equal(await page.title(), "Salão.gestão"); assert.deepEqual(erros, []);
+  await ctx.close();
+});
+
+T("2ª rodada: configuração inválida gravada direto no banco NÃO sai em backup manual, exportação, cópia (snapshot) nem backup automático; válidas e desconhecidas saem; checksum confere", async () => {
+  const ctx = await nav.newContext({ timezoneId: "America/Sao_Paulo", locale: "pt-BR" }), page = await ctx.newPage(), baixados = [];
+  await abrir(page, srv.url); await configurarAdmin(page); await semear(page);
+  page.on("download", async (d) => { const p = await d.path(); if (p) baixados.push(readFileSync(p, "utf8")); });
+  const r = await page.evaluate(async (MAL) => {
+    const D = await import("./js/data/database.js"), B = await import("./js/data/backup.js"), F = await import("./js/data/formatos_backup.js");
+    await D.definirConfig("tema", "escuro"); await D.definirConfig("cor_fundo", "#eeeeee"); // válidas (precisam continuar no backup)
+    await D.transacao(["config"], "readwrite", async (t) => { await t.config.salvar({ chave: "cor_principal", valor: MAL }); await t.config.salvar({ chave: "nome_sistema", valor: "" });
+      await t.config.salvar({ chave: "agenda_inicio", valor: "99:99" }); await t.config.salvar({ chave: "chave_futura", valor: "preservada" }); });
+    await D.definirConfig("backup_automatico", "1");
+    const confere = async (texto) => { const doc = JSON.parse(texto), cfg = Object.fromEntries(doc.tabelas.configuracoes_sistema.map((c) => [c.chave, c.valor]));
+      return { cfg, sha: (await F.sha256(F.canonico(doc.tabelas))) === doc.sha256, valido: (await B.validar(texto)).ok, cont: doc.contagens.configuracoes_sistema === doc.tabelas.configuracoes_sistema.length }; };
+    const exportacao = await confere(await B.exportarTexto());
+    const copia = await B.snapshot("manual"); const snapshot = await confere(await B.snapshotTexto(copia.id));
+    // backup automático do dia (apaga a marca do dia para forçar)
+    for (const b of await D.ler("backups")) if (b.motivo === "automatico") await D.transacao(["backups"], "readwrite", (t) => t.backups.apagar(b.id));
+    const auto = await B.backupAutomatico(); const automatico = auto ? await confere(await B.snapshotTexto(auto.id)) : null;
+    await B.baixar(); return { exportacao, snapshot, automatico };
+  }, MALICIOSAS.cor_principal);
+  await page.waitForTimeout(800); const manual = baixados.length ? JSON.parse(baixados[0]) : null;
+  for (const [onde, x] of Object.entries(r)) {
+    assert.ok(x, `${onde}: gerado`); assert.equal(x.sha, true, `${onde}: checksum`); assert.equal(x.valido, true, `${onde}: valida`); assert.equal(x.cont, true, `${onde}: contagem`);
+    for (const k of ["cor_principal", "nome_sistema", "agenda_inicio"]) assert.equal(k in x.cfg, false, `${onde}: ${k} inválida não exportada`);
+    assert.equal(x.cfg.tema, "escuro", `${onde}: válida exportada`); assert.equal(x.cfg.cor_fundo, "#eeeeee"); assert.equal(x.cfg.chave_futura, "preservada", `${onde}: desconhecida preservada`);
+  }
+  assert.ok(manual, "backup manual baixado"); assert.ok(!JSON.stringify(manual).includes("onerror"), "backup manual sem o valor malicioso"); assert.equal(manual.tabelas.configuracoes_sistema.find((c) => c.chave === "tema")?.valor, "escuro");
   await ctx.close();
 });
 

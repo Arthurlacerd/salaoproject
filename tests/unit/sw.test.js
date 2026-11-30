@@ -50,6 +50,20 @@ test("service worker: retorno só para versão >= a mínima segura (mesma da pá
   // emergência: desafixa e serve a versão atual sem consultar compativel()
   assert.match(codigo, /if \(emergencia\) await desafixar\(\);\s*const fix = emergencia \? null : await fixada\(\)/);
 });
+test("11.5.1 service worker: versões anteriores à 11.5.1 só são fixadas pelo retorno que conferiu as configurações; pino sem a marca não é servido", async () => {
+  const { VERSAO_CONFIG_SEGURA } = await import("../../js/data/manutencao.js");
+  const c = codigo.match(/const VERSAO_CONFIG_SEGURA = "([^"]+)"/); assert.ok(c, "constante no sw.js"); assert.equal(c[1], VERSAO_CONFIG_SEGURA, "sw.js e manutencao.js com o mesmo valor");
+  const linha = (re) => { const m = codigo.match(re); assert.ok(m, String(re)); return m[0]; };
+  const exige = new Function(`${linha(/const vnum = [^\n]*/)}\n${linha(/const maior = [^\n]*/)}\n${linha(/const VERSAO_CONFIG_SEGURA = [^\n]*/)}\n${linha(/const exigeConferencia = [^\n]*/)}\nreturn exigeConferencia;`)();
+  for (const v of ["11.3.0", "11.4.0", "11.5.0"]) assert.equal(exige(v), true, v);
+  for (const v of ["11.5.1", "11.5.2", "11.6.0", "11.10.0", "12.0.0"]) assert.equal(exige(v), false, v);
+  const fixar = codigo.slice(codigo.indexOf('d.tipo === "fixar-versao"'), codigo.indexOf('d.tipo === "desafixar"'));
+  assert.ok(fixar.indexOf("configuracoesConferidas !== true") >= 0 && fixar.indexOf("configuracoesConferidas !== true") < fixar.indexOf('put("fixada"'), "recusa antes de gravar o pino");
+  assert.match(codigo, /async function fixada\(\) \{[\s\S]*?if \(exigeConferencia\(versao\) && !\(await conferida\(versao\)\)\) \{ await desafixar\(\); return null; \}/, "pino sem conferência é desafixado em vez de servido");
+  assert.match(codigo, /async function desafixar\(\) \{[^\n]*delete\("fixada-conferida"\)/, "desafixar remove também a marca");
+  assert.doesNotMatch(codigo, /indexedDB/i, "continua sem tocar no IndexedDB");
+  assert.match(ler("js/data/manutencao.js"), /await normalizarConfiguracoes\([^)]*\);[^\n]*\n\s*await prepararAtualizacao\("pre_retorno_versao"\); const r = await swMsg\(\{ tipo: "fixar-versao", versao, configuracoesConferidas: true \}\)/, "a página normaliza antes de pedir o pino");
+});
 test("service worker: instalação grava só depois de validar TODOS os arquivos (sem versão parcial)", () => {
   const i = codigo.indexOf('addEventListener("install"'), trecho = codigo.slice(i, codigo.indexOf('addEventListener("activate"'));
   assert.ok(trecho.indexOf("prontos.push") < trecho.indexOf("c.put"), "precisa validar tudo antes de gravar");
