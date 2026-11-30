@@ -117,7 +117,7 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/e2e/config_integridade.test.js` | 11.5.1: backup com HTML/JavaScript nas configurações (nada executa), recuperação com nome vazio, valores corrompidos no banco, gravação validada, tela em 390/768/1280 px |
 | `tests/e2e/retorno_config_segura.test.js` | 11.5.1: retorno para a 11.5.0 (git) normaliza antes as configurações inválidas (auditoria com o valor anterior); o service worker recusa fixar versões anteriores à 11.5.1 sem essa conferência e não serve um pino sem a marca |
 | `tests/e2e/config_expediente.test.js` | 11.5.1: regra cruzada do expediente (início < fim, padrões das ausentes) na exportação (manual, cópia, automático) e na restauração (mesclar × substituir, prévia, decisão na transação) |
-| `tests/e2e/observacoes_atendimento.test.js` | 11.6.0: formulários de agendamento sem Observações (e sem apagar as antigas); Concluir → modal → salvar (só o mesmo atendimento, auditoria); cancelar/Escape/fora; vazio, idêntico, HTML, limite; permissões, sessão, conflito, falhas sem gravação parcial; demais modais |
+| `tests/e2e/observacoes_atendimento.test.js` | 11.6.0: formulários de agendamento sem Observações (e sem apagar as antigas); Concluir → modal → salvar; Registrar/Editar observações na tela do atendimento; conflito com rascunho preservado e substituição só com confirmação explícita; cancelar/Escape/fora; vazio, idêntico, HTML, limite; permissões, sessão, falhas sem gravação parcial; demais modais |
 
 ### Testes de integração
 

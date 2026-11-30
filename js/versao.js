@@ -12,9 +12,9 @@ globalThis.SALAO_VERSAO = {
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Atendimento: ao concluir, abre «Observações do atendimento» para registrar o que foi feito; cancelar não desfaz a conclusão",
+    "Atendimento: ao concluir, abre «Observações do atendimento» para registrar o que foi feito; cancelar não desfaz a conclusão; depois, «Registrar/Editar observações» na tela do atendimento",
     "Agendamento: o formulário de novo agendamento, edição e remarcação não tem mais Observações, e editar ou remarcar não apaga as observações já registradas",
-    "Observações salvas com segurança: só o atendimento correspondente, com registro na auditoria e proteção contra alteração em outra aba"
+    "Observações salvas com segurança: só o atendimento correspondente, com registro na auditoria; se outra aba alterou o atendimento, o texto digitado é preservado e só substitui com sua confirmação"
   ],
   "arquivos": [
     "css/ds11.css",

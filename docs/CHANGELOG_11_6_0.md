@@ -29,6 +29,18 @@ substituía as observações gravadas.
    começa com observações vazias; editar ou remarcar (data, horário, serviço, valor…) **preserva** as observações
    existentes — inclusive as gravadas por versões anteriores.
 5. Confirmar, Iniciar, Falta, Cancelar, Editar/remarcar e Pagamento continuam iguais e não abrem o modal.
+6. **Registrar ou editar depois da conclusão:** na tela de um atendimento **Realizado**, a ação **Registrar observações**
+   (sem observações) ou **Editar observações** (com observações) abre o mesmo editor com o texto atual, sem concluir de
+   novo e sem mudar a situação. Aparece para quem pode concluir atendimento (`agenda.gravar` ou `agenda.andamento`).
+7. **Conflito sem perder o que foi escrito:** se o atendimento mudou em outra aba, nada é gravado e o rascunho é
+   preservado. O app lê o atendimento de novo e mostra, lado a lado (só leitura), as **observações salvas agora** e o
+   **seu texto**. Opções:
+   - **Voltar ao editor** — o rascunho volta ao editor; salvar de novo mostra a comparação outra vez (nunca grava por
+     cima sem confirmação). Escape ou clicar fora também voltam ao editor. O foco começa nesta opção.
+   - **Substituir pelo meu texto** — confirmação explícita: só então a gravação é tentada de novo, com a versão que
+     acabou de ser mostrada; se o atendimento mudar outra vez, o conflito é detectado de novo.
+   - Desistir (Cancelar no editor) não grava nada.
+   Se o atendimento foi excluído ou deixou de estar realizado, o texto digitado é mostrado para cópia (nada é gravado).
 
 ## Persistência e segurança
 
@@ -46,7 +58,11 @@ substituía as observações gravadas.
   é ignorado — o agendamento não escreve mais observações).
 - Modal: `pedir()` (`js/ui/util.js`) aceita `tipo: "textarea"` e `maxlength`; Enter quebra linha nesse campo e Tab passa
   por ele. Os demais modais (campo de uma linha, confirmação) não mudam.
-- Um aviso de falha ou conflito ao salvar as observações aparece depois do redesenho da tela (que descarta avisos de erro).
+- Um único editor (`editarObservacoes`, em `js/ui/views.js`) serve ao fluxo de Concluir e à ação da tela do atendimento;
+  a única gravação continua sendo `Ag.registrarObservacoes` (validação, permissão, sessão, auditoria e `conferirVersao`
+  dentro da transação — nada disso foi afrouxado).
+- Modal: `comparar()` (`js/ui/util.js`) mostra textos só para leitura e pede uma decisão; `cancelar: null` mostra só o
+  botão de confirmar. Os demais modais não mudam.
 
 ## Compatibilidade
 
@@ -59,13 +75,14 @@ substituía as observações gravadas.
 | Arquivo | Cobre |
 |---|---|
 | `tests/unit/observacoes.test.js` | `registrarObservacoes` recusa identificador, texto, limite e versão inválidos e quem não pode concluir, antes de abrir o banco |
-| `tests/e2e/observacoes_atendimento.test.js` | formulários sem Observações e preservação das antigas; Concluir → modal → salvar (texto exato, demais campos idênticos, uma auditoria); cancelar, Escape, clicar fora; vazio, idêntico, HTML/JS, limite; falha ao concluir e outras situações sem modal; funcionário registra; sem permissão e sessão encerrada não gravam; inexistente, não Realizado, conflito pela tela, falha forçada sem gravação parcial; demais modais |
+| `tests/e2e/observacoes_atendimento.test.js` | ação Registrar/Editar observações na tela do atendimento (só Realizado, permissões, auditoria, situação intacta); conflito real com rascunho longo preservado, comparação, voltar ao editor, 2º conflito, substituição só com confirmação explícita, desistência sem gravação, atendimento que deixou de estar realizado; formulários sem Observações e preservação das antigas; Concluir → modal → salvar (texto exato, demais campos idênticos, uma auditoria); cancelar, Escape, clicar fora; vazio, idêntico, HTML/JS, limite; falha ao concluir e outras situações sem modal; funcionário registra; sem permissão e sessão encerrada não gravam; inexistente, não Realizado, conflito pela tela, falha forçada sem gravação parcial; demais modais |
 
 `tests/e2e/concorrencia_edicao.test.js` e `tests/e2e/atualizacao_formulario.test.js` usavam o campo Observações do
 formulário de agendamento, removido por esta versão: os mesmos cenários passam a usar o campo Serviço, com a mesma
 cobertura. `atualizacao` e `compat_versoes` incluem a 11.5.1 como origem.
 
-## Limitação conhecida
+## Limitações conhecidas
 
-O modal só aparece ao **Concluir**. Depois de cancelar (ou de um conflito), não há nesta versão outra ação na tela para
-registrar ou editar as observações de um atendimento já realizado — fica como decisão para uma versão futura.
+- A comparação mostra os dois textos inteiros, lado a lado; não destaca as diferenças linha a linha.
+- A tela do atendimento mostra as observações num parágrafo (as quebras de linha gravadas não aparecem como quebras na
+  leitura, como já acontecia antes); o editor mostra o texto com as quebras.
