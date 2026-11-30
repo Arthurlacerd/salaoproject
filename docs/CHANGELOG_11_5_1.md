@@ -58,6 +58,31 @@ logo depois do login, sem recuperação pela interface.
    - `VERSAO_MINIMA_RETORNO` continua 11.3.0: o retorno para 11.5.0 e 11.4.0 continua permitido, sempre com as
      configurações conferidas.
 
+   - A marca `configuracoesConferidas` é um **controle de compatibilidade** do fluxo de retorno (garante que o pedido
+     passou pela página que normaliza as configurações), **não** uma autenticação criptográfica de quem envia a mensagem:
+     o service worker não lê o IndexedDB e confia no código do próprio app, servido pela mesma origem.
+
+## Terceira rodada (revisão do PR #9) — validação cruzada do expediente
+
+8. **Uma única fonte de verdade para o conjunto de configurações.** `validarConjuntoConfiguracoes()` (pura, não altera a
+   entrada) valida cada chave e a regra cruzada `agenda_inicio < agenda_fim` sobre o conjunto **efetivo** — as chaves
+   ausentes da store valem o padrão (08:00 e 19:00), então `20:00` sem fim gravado (20:00–19:00) e `07:00` sem início
+   gravado (08:00–07:00) também são incoerentes. A regra existe uma vez só (`expedienteCoerente`). Antes, a leitura
+   aplicava a regra, mas a exportação e a restauração validavam só cada chave isolada e deixavam passar `20:00`–`10:00`.
+   - **Leitura** (`resolver`): par incoerente → padrões; as chaves do par presentes entram em `invalidas` (o Diagnóstico
+     mostra só os nomes).
+   - **Exportação** (`paraExportar` → `montar`: backup manual, exportação, cópias, backup automático, backups antes de
+     atualizar e de voltar, checksum do estado): chaves recusadas pela validação do conjunto não saem; o destino usa os
+     seus valores ou os padrões. Válidas e desconhecidas saem como antes; formato e checksum sem mudança.
+   - **Restauração** (`filtrarRestauracao`): a regra cruzada é aplicada ao **resultado** da operação — mesclagem
+     (restauração) = configurações do aparelho + as do backup; substituição (desfazer) = só as do backup. Se o resultado
+     for incoerente, os horários de expediente do backup são ignorados (na mesclagem fica o par do aparelho; na
+     substituição, os padrões); nunca um par incoerente é gravado. A decisão final é tomada **dentro da transação** da
+     restauração, com as configurações lidas nela (a prévia pode estar desatualizada), e conferida antes do commit.
+   - **Prévia:** além das configurações inválidas do próprio arquivo, avisa quando os horários do backup são
+     incompatíveis com o expediente atual deste aparelho (só os nomes).
+   - Sem regra nova de expediente (por dia, intervalos, feriados): só a coerência início < fim, que a tela já exigia.
+
 ## Compatibilidade
 
 - Backups de 10.1 a 11.5.0 continuam restauráveis: o formato não mudou e configurações históricas válidas são
@@ -71,6 +96,7 @@ logo depois do login, sem recuperação pela interface.
 |---|---|
 | `tests/unit/sw.test.js` (novo teste) | regra do service worker para fixar versões anteriores à 11.5.1 e constante igual à da página |
 | `tests/unit/configuracoes.test.js` | catálogo: os 8 casos da especificação, variações de payload, chaves técnicas e desconhecidas, gravação, restauração, e teste estático de que nenhum valor de configuração entra no HTML sem `esc()` |
+| `tests/e2e/config_expediente.test.js` | expediente incoerente (inclusive contra o padrão da chave ausente) não sai em backup manual, cópia nem backup automático; restauração A–D pela tela com aviso na prévia; mudança do expediente entre a prévia e a confirmação decidida na transação; desfazer (substituição) nunca grava par incoerente |
 | `tests/e2e/retorno_config_segura.test.js` | 11.5.0 real (git) → 11.5.1 pela tela: configuração inválida no banco → retorno para 11.5.0 normaliza antes (auditoria com o valor), 11.5.0 abre sem executar nada; service worker recusa fixar sem conferência e não serve pino sem a marca; retorno normal com configurações válidas; recuperação |
 | `tests/e2e/config_integridade.test.js` | configuração inválida no banco não sai em backup manual, exportação, cópia nem backup automático (checksum confere); backup malicioso pela tela (aviso, nada executa); recuperação com nome vazio (restauração → login → shell → Configurações → navegação); valores corrompidos no banco; gravação validada; primeiro acesso; configuração técnica fora do backup; Configurações em 390/768/1280 px |
 

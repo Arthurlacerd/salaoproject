@@ -115,6 +115,7 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/e2e/retorno_11_4.test.js` | 11.5: 11.4.0 (c7d1a9b) → atual → retorno para 11.4.0 pela tela: banco, backup e cópia legíveis |
 | `tests/e2e/config_integridade.test.js` | 11.5.1: backup com HTML/JavaScript nas configurações (nada executa), recuperação com nome vazio, valores corrompidos no banco, gravação validada, tela em 390/768/1280 px |
 | `tests/e2e/retorno_config_segura.test.js` | 11.5.1: retorno para a 11.5.0 (git) normaliza antes as configurações inválidas (auditoria com o valor anterior); o service worker recusa fixar versões anteriores à 11.5.1 sem essa conferência e não serve um pino sem a marca |
+| `tests/e2e/config_expediente.test.js` | 11.5.1: regra cruzada do expediente (início < fim, padrões das ausentes) na exportação (manual, cópia, automático) e na restauração (mesclar × substituir, prévia, decisão na transação) |
 
 ### Testes de integração
 
@@ -133,7 +134,7 @@ push na `main` (job `verificar`).
 
 Desde a 11.5, o job `navegador` instala `playwright@1.63.0` e o Chromium e roda, com `SALAO_EXIGIR_NAVEGADOR=1`, os testes
 de navegador de segurança de URL, datas, integridade, equivalência de desempenho, retorno 11.4 → 11.3.2, todos os testes da
-11.5 e o retorno curto 11.5 → 11.4.0, a integridade das configurações e o retorno seguro (11.5.1) (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
+11.5 e o retorno curto 11.5 → 11.4.0, a integridade das configurações, o expediente e o retorno seguro (11.5.1) (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
 Playwright **falha** (`tests/e2e/_ambiente.js`) em vez de pular, e o job reprova se algum teste aparecer como pulado: o CI
 não dá falso verde. Em falha, `tests/e2e/saida` fica disponível como artefato. O job passa a ser obrigatório para o PR depois
 de 3 execuções estáveis. Os testes `atualizacao` e `compat_versoes` (longos) continuam obrigatórios no processo local antes
