@@ -3,7 +3,8 @@
 **Tipo:** PATCH (veja `docs/VERSIONAMENTO.md`). Correção de segurança, integridade e robustez, sem mudança funcional.
 **Base:** 11.5.0. **Banco:** IndexedDB `salao_gestao`, versão nativa **1**, schema **2** — sem mudança e sem migration.
 **Formato `.salaobackup`:** v1, sem mudança estrutural (mesmas tabelas, mesmos campos, mesmo checksum).
-**Service worker e manifest:** sem mudança. Só a lista de cache e os hashes mudam, via build.
+**Service worker:** uma regra a mais no retorno de versão (2ª rodada, item 7); continua sem acessar o IndexedDB.
+**Manifest:** sem mudança. A lista de cache e os hashes mudam via build.
 
 ## Problemas corrigidos (já existiam antes da 11.5)
 
@@ -35,6 +36,28 @@ logo depois do login, sem recuperação pela interface.
 5. **Build:** o aviso de changelog procura o nome com os três números (`CHANGELOG_X_Y_Z.md`, padrão desde a 11.3.1);
    o nome antigo por série continua aceito. Isso elimina o aviso que a 11.5.0 emitia.
 
+## Segunda rodada (revisão do PR #9)
+
+6. **Backups não exportam mais configurações inválidas.** O backup lia a store `config` crua: um valor inválido gravado
+   direto no banco (por exemplo, por uma versão antiga) saía em backup manual, cópias locais (snapshots), backup
+   automático e no backup antes de atualizar/voltar. Agora `montar()` — que serve a todos esses caminhos, e também ao
+   checksum do estado — só exporta configurações conhecidas com valor válido; as desconhecidas saem como antes; formato,
+   estrutura das tabelas e checksum não mudam (`configuracoes.js › paraExportar`).
+7. **Retorno de versão seguro.** A 11.5.0 (e anteriores) lê a store `config` sem validar: voltar para ela com uma
+   configuração inválida gravada reativaria F1/F2.
+   - **Página** (`manutencao.js › voltarVersao`): antes do backup de retorno e do pino, `normalizarConfiguracoes()` torna
+     a normalização **durável** numa transação: valor inválido → padrão (técnica sem padrão → removida), com uma auditoria
+     por chave (`acao: "correcao"`, `campo`, `valor_anterior` = valor original, `valor_novo`). Nada some em silêncio; o
+     campo `valor_anterior` não é exibido por nenhuma tela de nenhuma versão. O modal de confirmação avisa quais chaves
+     serão normalizadas. Com tudo válido, nada muda.
+   - **Service worker** (`sw.js`, sem acesso ao IndexedDB, como sempre): versões anteriores a `VERSAO_CONFIG_SEGURA`
+     (11.5.1, mesmo valor em `manutencao.js`) só são fixadas se o pedido vier do retorno que normalizou as configurações
+     (`configuracoesConferidas`); o pedido vindo do código de uma versão antiga é recusado. Um pino dessas versões sem a
+     marca da conferência (`salao-meta › fixada-conferida`, por exemplo um pino feito por um service worker anterior)
+     não é servido: é desafixado e a versão atual abre. `?recuperar=1` e "Usar a mais recente" continuam iguais.
+   - `VERSAO_MINIMA_RETORNO` continua 11.3.0: o retorno para 11.5.0 e 11.4.0 continua permitido, sempre com as
+     configurações conferidas.
+
 ## Compatibilidade
 
 - Backups de 10.1 a 11.5.0 continuam restauráveis: o formato não mudou e configurações históricas válidas são
@@ -46,8 +69,10 @@ logo depois do login, sem recuperação pela interface.
 
 | Arquivo | Cobre |
 |---|---|
+| `tests/unit/sw.test.js` (novo teste) | regra do service worker para fixar versões anteriores à 11.5.1 e constante igual à da página |
 | `tests/unit/configuracoes.test.js` | catálogo: os 8 casos da especificação, variações de payload, chaves técnicas e desconhecidas, gravação, restauração, e teste estático de que nenhum valor de configuração entra no HTML sem `esc()` |
-| `tests/e2e/config_integridade.test.js` | backup malicioso pela tela (aviso, nada executa); recuperação com nome vazio (restauração → login → shell → Configurações → navegação); valores corrompidos no banco; gravação validada; primeiro acesso; configuração técnica fora do backup; Configurações em 390/768/1280 px |
+| `tests/e2e/retorno_config_segura.test.js` | 11.5.0 real (git) → 11.5.1 pela tela: configuração inválida no banco → retorno para 11.5.0 normaliza antes (auditoria com o valor), 11.5.0 abre sem executar nada; service worker recusa fixar sem conferência e não serve pino sem a marca; retorno normal com configurações válidas; recuperação |
+| `tests/e2e/config_integridade.test.js` | configuração inválida no banco não sai em backup manual, exportação, cópia nem backup automático (checksum confere); backup malicioso pela tela (aviso, nada executa); recuperação com nome vazio (restauração → login → shell → Configurações → navegação); valores corrompidos no banco; gravação validada; primeiro acesso; configuração técnica fora do backup; Configurações em 390/768/1280 px |
 
 `tests/e2e/atualizacao.test.js` e `tests/e2e/compat_versoes.test.js` passam a incluir a 11.5.0 como origem; o novo teste
 de navegador entra no job `navegador` do CI.
