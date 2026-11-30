@@ -1,5 +1,6 @@
 // Camada de acesso ao IndexedDB. Nenhuma outra parte do app fala direto com o IndexedDB.
 import { abrirBanco, versaoNativa, versaoLogica, TABELAS_BASE, pendentes, migrarDados } from "./migracoes.js";
+import { PADROES, resolver, conferirGravacao } from "./configuracoes.js";
 export const NOME_BANCO = "salao_gestao";
 export const INFO = globalThis.SALAO_VERSAO || { sistema: "Salão.gestão", versao: "0.0.0", data: "", banco: 1, schema: 1, alteracoes: [], arquivos: [] }; // fonte única: js/versao.js
 export const VERSAO_APP = INFO.versao;
@@ -71,9 +72,11 @@ export function auditar(t, acao, entidade, entidade_id, resumo = "", campo = nul
   return t.auditoria.adicionar({ quando: agora(), acao, entidade, entidade_id, campo, valor_anterior: anterior == null ? null : String(anterior), valor_novo: novo == null ? null : String(novo), resumo, usuario: sessao.usuario?.nome || "sistema" });
 }
 // ---- configurações (chave/valor) ----
-export const CONFIG_PADRAO = { nome_sistema: "Salão.gestão", cor_principal: "#a85e70", cor_fundo: "#f7efe4", tema: "claro", bloqueio_minutos: "30", agenda_inicio: "08:00", agenda_fim: "19:00", backup_automatico: "1", backup_antes_atualizar: "1" };
-export async function config() {
-  const linhas = await ler("config"); const c = { ...CONFIG_PADRAO };
-  for (const l of linhas) c[l.chave] = l.valor; return c;
-}
-export async function definirConfig(chave, valor) { return transacao(["config"], "readwrite", (t) => t.config.salvar({ chave, valor: String(valor) })); }
+// 11.5.1: padrões e validação vêm do catálogo central (configuracoes.js). Toda leitura e gravação passa por ele.
+export const CONFIG_PADRAO = PADROES;
+/** Configuração SEGURA: uma leitura da store; valor inválido vira o padrão; só chaves do catálogo. */
+export async function config() { return resolver(await ler("config")).config; }
+/** Igual a config(), com a lista das chaves cujo valor gravado foi recusado (Diagnóstico; nunca os valores). */
+export async function configVerificada() { return resolver(await ler("config")); }
+/** Gravação validada na camada de dados (não só na tela): chave do catálogo e valor válido, senão nada é gravado. */
+export async function definirConfig(chave, valor) { const v = String(valor); conferirGravacao(chave, v); return transacao(["config"], "readwrite", (t) => t.config.salvar({ chave, valor: v })); }

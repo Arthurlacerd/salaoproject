@@ -4,6 +4,7 @@
 // As mensagens citam tabela, posição, id e nome do campo — nunca o conteúdo dos registros (nomes, telefones, senhas…).
 import { detectar } from "./formatos_backup.js";
 import { validarConjunto, CODIGOS_ACESSO } from "./esquema_backup.js";
+import { filtrarRestauracao } from "./configuracoes.js";
 
 export const LIMITE_BYTES = 30 * 1024 * 1024, MAX_MENSAGENS = 25;
 export const AVISO_INCONSISTENTE = "Este backup representa um estado atualmente inconsistente e deve ser utilizado apenas para recuperação/análise.";
@@ -70,6 +71,10 @@ export async function analisarDoc(doc, { finalidade = "restaurar" } = {}) {
   if (/^\d+\./.test(String(meta.versao_app || "")) && Number(String(meta.versao_app).split(".")[0]) < 10)
     avisos.push(`Este arquivo informa a versão ${meta.versao_app}. A compatibilidade com backups da série 9.x não foi verificada: ele só pode ser restaurado se passar em todas as validações desta versão.`);
   if (!("usuarios" in tabelas)) avisos.push("Este backup não contém usuários: os usuários deste aparelho serão mantidos.");
+  if (Array.isArray(tabelas.configuracoes_sistema)) { // 11.5.1: só os NOMES das configurações recusadas, nunca os valores
+    const { ignoradas } = filtrarRestauracao(tabelas.configuracoes_sistema.filter((c) => c && typeof c === "object").map((c) => [c.chave, String(c.valor)]));
+    if (ignoradas.length) avisos.push(`Configurações com valor inválido serão ignoradas (fica o valor atual deste aparelho ou o padrão): ${ignoradas.join(", ")}.`);
+  }
   return relatorio(problemas, { avisos, contagens, meta, doc: { ...doc, tabelas } });
 }
 

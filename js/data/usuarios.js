@@ -25,7 +25,7 @@ export async function configurarPrimeiro({ nome, usuario, senha, salao }) {
     const id = await t.usuarios.adicionar({ usuario: (usuario || "admin").trim().toLowerCase(), nome: nome.trim(), perfil: "admin", senha_hash: h, ativo: 1, criado_em: agora() });
     sessao.usuario = { id, nome: nome.trim(), perfil: "admin" }; await auditar(t, "criacao", "usuario", id, "Administrador criado (primeiro acesso)"); return id;
   });
-  if (salao) await definirConfig("nome_sistema", salao.trim().slice(0, 40));
+  const nomeSalao = String(salao || "").trim().slice(0, 40); if (nomeSalao) await definirConfig("nome_sistema", nomeSalao); // 11.5.1: só espaços não grava nome vazio
   return entrar((usuario || "admin"), senha);
 }
 const TENT = { n: 0, ate: 0 };

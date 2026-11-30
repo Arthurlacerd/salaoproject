@@ -18,6 +18,7 @@ import * as Bkp from "./backup.js";
 import { analisarDoc, analisarArquivo, analisarTexto } from "./validacao_backup.js";
 import { canonico, sha256 } from "./formatos_backup.js";
 import { TABELAS_PERMITIDAS, usuarioValido } from "./esquema_backup.js";
+import { filtrarRestauracao } from "./configuracoes.js";
 import { analisarHash, hashLegivel } from "./senha.js";
 import { conferir, sair } from "./usuarios.js";
 import { exigir } from "./permissoes.js";
@@ -102,7 +103,8 @@ export async function encerrarDesfazerSemLogin() {
  *  semUsuarios: a autorização foi "aparelho sem usuários" (sem login) — conferido de novo dentro da transação. */
 async function aplicar(T, { substituirUsuarios, config, resumo, adminValido, semUsuarios = false }) {
   const stores = [...DADOS, "config", "usuarios"]; // "usuarios" sempre: a conferência do administrador é feita dentro da transação
-  const cfg = new Map((T.configuracoes_sistema || []).filter((c) => !Bkp.SENSIVEIS.includes(c.chave) && !Bkp.LOCAIS.includes(c.chave)).map((c) => [c.chave, String(c.valor)]));
+  // 11.5.1: valores de configuração passam pelo catálogo central — inválido é ignorado (nunca gravado, nunca executa)
+  const { aceitas: cfg } = filtrarRestauracao((T.configuracoes_sistema || []).filter((c) => !Bkp.SENSIVEIS.includes(c.chave) && !Bkp.LOCAIS.includes(c.chave)).map((c) => [c.chave, String(c.valor)]));
   try {
     await transacao(stores, "readwrite", async (t) => {
       if (semUsuarios && (await t.usuarios.contar()) > 0) throw new Error("autorização: o aparelho passou a ter usuários"); // nada gravado ainda
