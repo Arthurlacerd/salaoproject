@@ -18,7 +18,8 @@ import { semNavegador, versaoAtual, versaoGit, refExiste, servidor, navegador, a
 const PARTIDAS = [["11.1.0", process.env.SALAO_REF_ANTERIOR || "b8061f2adda083ff76476e10196960105a4b6813"], ["11.2.0", process.env.SALAO_REF_11_2 || "20218e20e782e241ad96b7912cccf0ef6b831bc8"],
   ["11.3.0", process.env.SALAO_REF_11_3 || "1e7acea9166443238cfe6ddb31108c3661dcd35b"], ["11.3.1", process.env.SALAO_REF_11_3_1 || "f6fc328f7110ad23c450bff1270e7298bd3f3f5d"],
   ["11.3.2", process.env.SALAO_REF_11_3_2 || "b67c23d8bff9a68f48270280525a6cdf69fb7f74"], // 11.4: também 11.3.2 → atual e o retorno atual → 11.3.2
-  ["11.4.0", process.env.SALAO_REF_11_4_0 || "c7d1a9b80cc677a21e3ca6eb3ab0b8ec5a6552bb"]]; // 11.5: também 11.4.0 (produção, c7d1a9b) → atual e o retorno atual → 11.4.0
+  ["11.4.0", process.env.SALAO_REF_11_4_0 || "c7d1a9b80cc677a21e3ca6eb3ab0b8ec5a6552bb"], // 11.5: também 11.4.0 (produção, c7d1a9b) → atual e o retorno atual → 11.4.0
+  ["11.5.0", process.env.SALAO_REF_11_5_0 || "50390d137146658858353b6d0a282241e246455d"]]; // 11.5.1: também 11.5.0 → atual e o retorno atual → 11.5.0
 const CACHE = (v) => "salao-static-v" + v;
 const cmpV = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 const DADOS_PRESERVADOS = ["clientes", "atendimentos", "pagamentos", "despesas", "usuarios", "servicos", "cliente", "atendimento", "schema", "migracoes"];

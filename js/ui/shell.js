@@ -26,13 +26,14 @@ export async function montar(rota) {
   document.documentElement.style.setProperty("--bg", cfg.cor_fundo);
   document.documentElement.setAttribute("data-bloqueio", cfg.bloqueio_minutos);
   document.title = cfg.nome_sistema;
+  const marca = (String(cfg.nome_sistema || "").trim().charAt(0) || "S").toUpperCase(); // 11.5.1: nunca lança, mesmo com nome inválido
   // 11.3.2: mensagens de sucesso e avisos não críticos sobrevivem ao redesenho; as de erro, não (ficam na tela em que aconteceram)
   const manter = [...document.querySelectorAll("#alertas > .alert:not(.erro)")];
   document.body.innerHTML = `
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <div class="shell">
    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
-    <a class="brand" href="#/hoje"><span class="brand-mark">${esc(cfg.nome_sistema[0].toUpperCase())}</span><span class="brand-copy"><span class="brand-name">${esc(cfg.nome_sistema)}</span><span class="brand-caption">GESTÃO DO SALÃO</span></span></a>
+    <a class="brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><span class="brand-copy"><span class="brand-name">${esc(cfg.nome_sistema)}</span><span class="brand-caption">GESTÃO DO SALÃO</span></span></a>
     <nav class="side-nav" aria-label="Navegação principal">${navLinks(rota)}</nav>
     <div class="side-foot"><span class="who">${esc(u.nome)}</span>${u.perfil !== "admin" ? `<a class="nav-link" href="#/minha-senha"><span class="nav-icon">${ic("key", 21)}</span><span class="nav-label">Minha senha</span></a>` : ""}
      <button class="nav-link logout-button" type="button" data-sair><span class="nav-icon">${ic("logout", 21)}</span><span class="nav-label">Sair</span></button></div>
@@ -40,7 +41,7 @@ export async function montar(rota) {
    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
    <div class="main-col">
     <header class="appbar"><div class="appbar-row">
-      <a class="mobile-brand" href="#/hoje"><span class="brand-mark">${esc(cfg.nome_sistema[0].toUpperCase())}</span><strong>${esc(cfg.nome_sistema)}</strong></a>
+      <a class="mobile-brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><strong>${esc(cfg.nome_sistema)}</strong></a>
       <button class="icon-button" type="button" id="menu-toggle" aria-label="Abrir ou recolher menu">${ic("menu", 22)}</button>
       <form class="global-search" role="search" id="busca-form" autocomplete="off"><label class="sr-only" for="busca-global">Buscar</label><input id="busca-global" type="search" placeholder="Buscar cliente, telefone, serviço…  (Ctrl+K)" maxlength="60"><div class="search-results" id="busca-resultados" hidden></div></form>
       <div class="header-actions"><span class="net-pill" id="net-pill" data-estado="online" role="status"><span class="net-dot"></span><span id="net-texto">Online</span></span>

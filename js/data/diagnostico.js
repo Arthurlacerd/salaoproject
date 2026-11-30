@@ -1,7 +1,7 @@
 // Diagnóstico do PWA (11.1; ampliado na 11.2): verifica NO PRÓPRIO APARELHO o que o Android precisa para instalar o app e funcionar offline.
 // Só lê: não altera dados, caches nem o service worker. O relatório NÃO contém dados pessoais: nada de clientes, telefones,
 // valores, hashes de senha, contagens de registros ou conteúdo de backups — apenas informações técnicas.
-import { INFO, VERSAO_BANCO, VERSAO_SCHEMA, ler, config, agora } from "./database.js";
+import { INFO, VERSAO_BANCO, VERSAO_SCHEMA, ler, configVerificada, agora } from "./database.js";
 import { snapshots, integridadeConhecida, ultimaCopiaRestauravel } from "./backup.js";
 import { avaliarTamanho, emMB, LIMITE_RESTAURACAO, tamanhoCopia } from "./tamanho_backup.js";
 
@@ -143,9 +143,11 @@ async function verificarOffline() {
   return item("offline", "Offline", ctrl ? "ok" : "aviso", `${lista.length} arquivos da versão ${INFO.versao} guardados neste aparelho` + (ctrl ? "" : " (recarregue para ativar)"));
 }
 
-async function verificarBanco(c) { // sem contagens nem conteúdo: só se o banco abre e em que versão
+async function verificarBanco(c, invalidas = []) { // sem contagens nem conteúdo: só se o banco abre e em que versão
   try { await ler("config");
-    return item("indexeddb", "IndexedDB", "ok", `Banco local abre e lê normalmente · estrutura v${VERSAO_BANCO} · dados v${c.schema_versao || "1"}/${VERSAO_SCHEMA}`);
+    const txt = `Banco local abre e lê normalmente · estrutura v${VERSAO_BANCO} · dados v${c.schema_versao || "1"}/${VERSAO_SCHEMA}`;
+    if (invalidas.length) return item("indexeddb", "IndexedDB", "aviso", `${txt} · configurações com valor inválido, usando o padrão: ${invalidas.join(", ")}`, "revise e salve em Configurações"); // 11.5.1: só os nomes
+    return item("indexeddb", "IndexedDB", "ok", txt);
   } catch (e) { return item("indexeddb", "IndexedDB", "erro", "Não foi possível ler o banco local: " + e.message); }
 }
 
@@ -193,9 +195,9 @@ function verificarInstalacao(nav) {
 }
 
 export async function executar() {
-  const ctx = {}, nav = navegador(); let c = {}; try { c = await config(); } catch (_) {}
+  const ctx = {}, nav = navegador(); let c = {}, invalidas = []; try { ({ config: c, invalidas } = await configVerificada()); } catch (_) {}
   const itens = [verificarVersao(c), await verificarHttps(), ...(await verificarManifest(ctx)), await verificarServiceWorker(ctx), await verificarCache(), await verificarOffline(),
-    await verificarBanco(c), ...(await (async () => { let sn = null; try { sn = await snapshots(); } catch (_) {} return [await verificarTamanhoBackup(sn), await verificarIntegridade(sn)]; })()), await verificarPersistencia(), await verificarAtualizacao(ctx, c), await verificarFalha(), verificarInstalacao(nav)];
+    await verificarBanco(c, invalidas), ...(await (async () => { let sn = null; try { sn = await snapshots(); } catch (_) {} return [await verificarTamanhoBackup(sn), await verificarIntegridade(sn)]; })()), await verificarPersistencia(), await verificarAtualizacao(ctx, c), await verificarFalha(), verificarInstalacao(nav)];
   return { itens, quando: agora(), versao: INFO.versao, banco: VERSAO_BANCO, schema: VERSAO_SCHEMA, nav, modo: modoExibicao(), online: navigator.onLine, identidade: ctx.identidade || "—", origem: location.origin, endereco: location.origin + location.pathname, instalacao: lerInstalacao() };
 }
 

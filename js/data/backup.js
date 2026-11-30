@@ -4,16 +4,17 @@ import { FORMATO, VERSAO_FORMATO, canonico, sha256 } from "./formatos_backup.js"
 import { analisarTexto, analisarDoc, AVISO_INCONSISTENTE, LIMITE_BYTES } from "./validacao_backup.js";
 import { bytesUtf8 } from "./tamanho_backup.js";
 import { paraInterna, validarData } from "./datas.js";
+import { paraExportar } from "./configuracoes.js";
 // 11.3: formato e checksum em formatos_backup.js; análise em validacao_backup.js; restauração segura em restauracao.js.
 export { FORMATO, VERSAO_FORMATO, canonico, sha256 };
 export const LIMITE = LIMITE_BYTES;
 // Chaves de configuração que nunca entram nem saem de um backup: senhas fora da tabela de usuários e preferências próprias
 // de cada aparelho (estas evitam regredir migrations ao restaurar).
 export const SENSIVEIS = ["senha_hash", "senha_versao"];
-export const LOCAIS = ["schema_versao", "historico_migracoes", "historico_versoes"];
+export const LOCAIS = ["schema_versao", "historico_migracoes", "historico_versoes", "ultima_verificacao_atualizacao"]; // 11.5.1: a última verificação de atualização é técnica, deste aparelho
 export async function montar({ incluirUsuarios = true } = {}) {
   const [cl, sv, at, pg, de, au, us, cfg] = await Promise.all(["clientes", "servicos", "atendimentos", "pagamentos", "despesas", "auditoria", "usuarios", "config"].map(ler));
-  const tabelas = { clientes: cl, servicos: sv, atendimentos: at, pagamentos: pg, despesas: de, auditoria: au, configuracoes_sistema: cfg.filter((c) => !SENSIVEIS.includes(c.chave) && !LOCAIS.includes(c.chave)).map((c) => ({ chave: c.chave, valor: String(c.valor) })) };
+  const tabelas = { clientes: cl, servicos: sv, atendimentos: at, pagamentos: pg, despesas: de, auditoria: au, configuracoes_sistema: paraExportar(cfg).filter((c) => !SENSIVEIS.includes(c.chave) && !LOCAIS.includes(c.chave)).map((c) => ({ chave: c.chave, valor: String(c.valor) })) }; // 11.5.1: configuração conhecida inválida não sai do aparelho
   if (incluirUsuarios) tabelas.usuarios = us;
   const doc = { formato: FORMATO, sistema: INFO.sistema, versao_formato: VERSAO_FORMATO, versao_app: VERSAO_APP, versao_banco: VERSAO_BANCO, versao_schema: VERSAO_SCHEMA, origem: "pwa", criado_em: new Date().toISOString().slice(0, 19),
     estrutura: { tabelas: Object.keys(tabelas), senhas: "somente hash PBKDF2 (nunca texto puro)" }, migracoes: ["idb_001", "dados_002"], contagens: Object.fromEntries(Object.entries(tabelas).map(([k, v]) => [k, v.length])), sha256: await sha256(canonico(tabelas)), tabelas };

@@ -8,7 +8,7 @@ import * as Bkp from "../data/backup.js";
 import * as Rst from "../data/restauracao.js";
 import { AVISO_INCONSISTENTE } from "../data/validacao_backup.js";
 import { avaliarTamanho, tamanhoCopia } from "../data/tamanho_backup.js";
-import { ler, config, definirConfig, agora, norm, transacao, auditar, sessao } from "../data/database.js";
+import { ler, config, configVerificada, definirConfig, agora, norm, transacao, auditar, sessao } from "../data/database.js";
 import { pode } from "../data/permissoes.js";
 import { ic, tile } from "./icones.js";
 import { acoesRapidas, qaHtml } from "./shell.js";
@@ -19,6 +19,7 @@ import * as Integ from "../data/integridade.js";
 import { INFO } from "../data/database.js";
 import { dataValida, faixa } from "../data/datas.js";
 import { versaoDoRegistro } from "../data/concorrencia.js";
+import { conferirGravacao } from "../data/configuracoes.js";
 
 // 11.4: limites dos campos de data (faixa de negócio de datas.js). Um valor já gravado, válido e fora da faixa amplia os
 // limites para não bloquear a edição dos outros campos (a faixa só vale para datas informadas ou alteradas).
@@ -303,6 +304,8 @@ export async function mostrarPrevia(el, rel, nome, { publico = false, vigente = 
   const erros = !rel.ok ? rel.erros : publico && !rel.temUsuarios ? [Rst.MENSAGENS.SEM_ACESSO_RESULTANTE] : null; // sem usuários, a restauração seria recusada
   if (erros) { if (!vigente()) return; box.innerHTML = `<div class="alert erro" data-restauracao="bloqueada"><div><strong>Restauração bloqueada — nada foi alterado.</strong><ul class="plain-list">${erros.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div></div>`; return; }
   const cmp = publico ? { atual: {} } : await Bkp.comparar(rel), inconsistente = publico ? false : (await Rst.estadoAtualConsistente()) === false;
+  const cfgAparelho = await Rst.configuracoesIgnoradasPeloAparelho(rel.doc); // 11.5.1: expediente × configurações deste aparelho
+  if (cfgAparelho.length) rel = { ...rel, avisos: [...rel.avisos, `Horários de expediente do backup incompatíveis com os deste aparelho serão ignorados (fica o expediente atual): ${cfgAparelho.join(", ")}.`] };
   if (!vigente()) return; // 11.3.2: uma escolha mais recente assumiu a prévia enquanto esta era conferida
   box.innerHTML = `<section class="panel panel-pad" data-restauracao="previa"><h2>Prévia da restauração — ${esc(nome)}</h2><dl class="facts"><div><dt>Gerado em</dt><dd>${esc(dataHoraBackup(rel.criado_em, rel.origem))}</dd></div><div><dt>Origem / versão</dt><dd>${esc(rel.origem)} · ${esc(rel.versao_app || "não informada")}</dd></div>${Object.entries(rel.contagens).map(([t, n]) => `<div><dt>${t.replace("_", " ")}</dt><dd>${n} no arquivo${cmp.atual[t] != null ? ` · ${cmp.atual[t]} agora` : ""}</dd></div>`).join("")}</dl>${rel.avisos.map((a) => `<div class="alert aviso">${esc(a)}</div>`).join("")}
   <div class="alert erro"><div><strong>A restauração substituirá os dados deste aparelho</strong> (clientes, agenda, atendimentos, pagamentos, despesas, serviços, configurações e histórico)${rel.temUsuarios ? " <strong>e também os usuários</strong>: depois dela, entre com um usuário do backup." : ". Os usuários deste aparelho serão mantidos."}</div></div>
@@ -345,10 +348,12 @@ rota(/^privacidade$/, async () => {
 });
 rota(/^config$/, async () => {
   const c = await config();
-  const html = cab("PERSONALIZAÇÃO", "Configurações") + `<form class="panel form-panel" id="f-cfg"><div class="form-grid"><label class="field">Nome do salão<input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}"></label><label class="field">Cor principal<input type="color" name="cor_principal" value="${c.cor_principal}"></label><label class="field">Tema<select name="tema">${opts([["claro", "Claro"], ["escuro", "Escuro"]], c.tema)}</select></label><label class="field">Expediente — início<input type="time" name="agenda_inicio" value="${c.agenda_inicio}"></label><label class="field">Expediente — fim<input type="time" name="agenda_fim" value="${c.agenda_fim}"></label><label class="field">Bloquear após (min sem uso; 0 desativa)<input type="number" name="bloqueio_minutos" min="0" max="720" value="${c.bloqueio_minutos}"></label><label class="field check-field"><span><input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}> Backup automático diário neste aparelho</span></label></div><div class="form-actions"><button class="button" type="submit">Salvar</button></div></form>
+  const html = cab("PERSONALIZAÇÃO", "Configurações") + `<form class="panel form-panel" id="f-cfg"><div class="form-grid"><label class="field">Nome do salão<input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}"></label><label class="field">Cor principal<input type="color" name="cor_principal" value="${esc(c.cor_principal)}"></label><label class="field">Tema<select name="tema">${opts([["claro", "Claro"], ["escuro", "Escuro"]], c.tema)}</select></label><label class="field">Expediente — início<input type="time" name="agenda_inicio" value="${esc(c.agenda_inicio)}"></label><label class="field">Expediente — fim<input type="time" name="agenda_fim" value="${esc(c.agenda_fim)}"></label><label class="field">Bloquear após (min sem uso; 0 desativa)<input type="number" name="bloqueio_minutos" min="0" max="720" value="${esc(c.bloqueio_minutos)}"></label><label class="field check-field"><span><input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}> Backup automático diário neste aparelho</span></label></div><div class="form-actions"><button class="button" type="submit">Salvar</button></div></form>
   <section class="panel panel-pad"><h2>Sistema</h2><dl class="facts"><div><dt>Salão.gestão</dt><dd>Versão ${esc(INFO.versao)} · ${dataBR(INFO.data)}</dd></div></dl><div class="form-actions"><a class="button" href="#/manutencao">${ic("wrench", 18)} Manutenção</a><a class="button button-light" href="#/diagnostico" id="cfg-diag">${ic("pulse", 18)} Diagnóstico</a><a class="button button-light" href="#/sobre">${ic("info", 18)} Sobre</a></div></section>`;
   return { html, depois: (el) => ligarForm("#f-cfg", async (d) => { if (!/^#[0-9a-f]{6}$/i.test(d.cor_principal)) throw new Error("Cor inválida."); const bm = +d.bloqueio_minutos; if (!(bm >= 0 && bm <= 720)) throw new Error("Bloqueio: 0 a 720 minutos."); if (d.agenda_inicio >= d.agenda_fim) throw new Error("O fim do expediente deve ser depois do início.");
-    for (const k of ["nome_sistema", "cor_principal", "tema", "agenda_inicio", "agenda_fim", "bloqueio_minutos"]) await definirConfig(k, d[k]); await definirConfig("backup_automatico", d.backup_automatico ? "1" : "0");
+    const novos = { nome_sistema: d.nome_sistema, cor_principal: d.cor_principal, tema: d.tema, agenda_inicio: d.agenda_inicio, agenda_fim: d.agenda_fim, bloqueio_minutos: d.bloqueio_minutos, backup_automatico: d.backup_automatico ? "1" : "0" };
+    for (const [k, v] of Object.entries(novos)) conferirGravacao(k, String(v ?? "")); // 11.5.1: tudo validado antes de gravar a primeira chave
+    for (const [k, v] of Object.entries(novos)) await definirConfig(k, v);
     await transacao(["auditoria"], "readwrite", (t) => auditar(t, "edicao", "configuracao", null, "Configurações alteradas")); toast("Configurações salvas."); location.reload(); }, el) };
 });
 rota(/^usuarios$/, async () => {
@@ -481,7 +486,8 @@ rota(/^manutencao$/, async () => {
       res.querySelector("#m-depois").onclick = () => (res.innerHTML = "");
       res.querySelector("#m-atualizar").onclick = (e2) => ocupado(e2.currentTarget, async () => { const ps = res.querySelector("#m-passos"); const log = [];
         await Man.aplicarAtualizacao((fase, b) => { if (fase === "backup") log.push(passo(false, "Criando backup automático…")); if (fase === "backup-ok") { log.length = 0; log.push(passo(true, "Backup automático criado"), passo(true, "Validado"), passo(true, `Dados preservados (${b.preservados.clientes} clientes, ${b.preservados.atendimentos} atendimentos)`), "<li><strong>Agora é seguro continuar.</strong></li>"); } if (fase === "baixando") log.push(passo(false, "Instalando a nova versão em segundo plano…")); if (fase === "ativando") log.push(passo(true, "Ativando — o aplicativo vai recarregar")); ps.innerHTML = log.join(""); }); }); });
-    el.querySelectorAll("[data-voltar]").forEach((b) => (b.onclick = () => ocupado(b, async () => { if (b.textContent.includes("mais recente")) { await Man.usarMaisRecente(); } else { if (!(await confirmar(`Voltar para a versão ${b.dataset.voltar}? Seus dados não serão alterados; um backup será criado antes.`, { perigo: false, titulo: "Voltar de versão" }))) return; await Man.voltarVersao(b.dataset.voltar); } toast("Versão trocada. Recarregando…"); setTimeout(() => location.reload(), 600); })));
+    el.querySelectorAll("[data-voltar]").forEach((b) => (b.onclick = () => ocupado(b, async () => { if (b.textContent.includes("mais recente")) { await Man.usarMaisRecente(); } else { const inval = (await configVerificada()).invalidas; // 11.5.1: o retorno normaliza antes as configurações inválidas
+        if (!(await confirmar(`Voltar para a versão ${b.dataset.voltar}? Seus dados não serão alterados; um backup será criado antes.${inval.length ? ` As configurações com valor inválido (${inval.join(", ")}) voltam ao valor padrão antes do retorno; o valor anterior fica registrado na auditoria.` : ""}`, { perigo: false, titulo: "Voltar de versão" }))) return; await Man.voltarVersao(b.dataset.voltar); } toast("Versão trocada. Recarregando…"); setTimeout(() => location.reload(), 600); })));
   } };
 });
 rota(/^sobre$/, async () => {
