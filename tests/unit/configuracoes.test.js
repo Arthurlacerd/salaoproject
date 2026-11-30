@@ -89,3 +89,62 @@ test("nenhum valor de configuração entra no HTML sem esc() (views.js e shell.j
   assert.deepEqual(falhas, []);
   assert.doesNotMatch(ler("js/ui/shell.js"), /nome_sistema\[0\]/, "o shell não indexa o nome (quebrava com nome vazio)");
 });
+
+// ---------- 11.5.1 (3ª rodada): validação cruzada do expediente com fonte única ----------
+import { validarConjuntoConfiguracoes, expedienteCoerente, paraExportar } from "../../js/data/configuracoes.js";
+const exp = (o) => { const r = validarConjuntoConfiguracoes(o); return [r.config.agenda_inicio, r.config.agenda_fim, r.invalidas]; };
+test("conjunto: tabela da especificação (início × fim, com padrões das ausentes)", () => {
+  assert.deepEqual(exp({ agenda_inicio: "09:00", agenda_fim: "18:00" }), ["09:00", "18:00", []]);
+  assert.deepEqual(exp({ agenda_inicio: "20:00", agenda_fim: "10:00" }), ["08:00", "19:00", ["agenda_fim", "agenda_inicio"]]);
+  assert.deepEqual(exp({ agenda_inicio: "20:00" }), ["08:00", "19:00", ["agenda_inicio"]], "fim ausente = 19:00 → 20:00–19:00 incoerente");
+  assert.deepEqual(exp({ agenda_fim: "07:00" }), ["08:00", "19:00", ["agenda_fim"]], "início ausente = 08:00 → 08:00–07:00 incoerente");
+  assert.deepEqual(exp({ agenda_inicio: "08:00", agenda_fim: "19:00" }), ["08:00", "19:00", []]);
+  assert.deepEqual(exp({ agenda_inicio: "10:00", agenda_fim: "10:00" }), ["08:00", "19:00", ["agenda_fim", "agenda_inicio"]], "igual é incoerente");
+  assert.deepEqual(exp({ agenda_inicio: "18:00", agenda_fim: "17:00" }), ["08:00", "19:00", ["agenda_fim", "agenda_inicio"]]);
+  assert.deepEqual(exp({}), ["08:00", "19:00", []], "as duas ausentes: padrões válidos");
+  assert.deepEqual(exp({ agenda_inicio: "07:00" }), ["07:00", "19:00", []], "só início, coerente com o fim padrão");
+});
+test("conjunto: valor individualmente inválido conta como o padrão na regra cruzada", () => {
+  assert.deepEqual(exp({ agenda_inicio: "99:99", agenda_fim: "07:00" }), ["08:00", "19:00", ["agenda_fim", "agenda_inicio"]], "início inválido → 08:00, que fica depois de 07:00");
+  assert.deepEqual(exp({ agenda_inicio: "99:99", agenda_fim: "18:00" }), ["08:00", "18:00", ["agenda_inicio"]]);
+  assert.deepEqual(exp({ agenda_inicio: "<img>", agenda_fim: null }), ["08:00", "19:00", ["agenda_fim", "agenda_inicio"]]);
+});
+test("conjunto: chaves desconhecidas ignoradas; demais configurações seguem; entrada nunca é alterada", () => {
+  const entrada = Object.freeze({ agenda_inicio: "20:00", agenda_fim: "10:00", tema: "escuro", cor_principal: "<b>", inventada: "x" });
+  const r = validarConjuntoConfiguracoes(entrada);
+  assert.equal(r.config.tema, "escuro"); assert.equal(r.config.cor_principal, "#a85e70"); assert.equal("inventada" in r.config, false);
+  assert.deepEqual(r.invalidas, ["agenda_fim", "agenda_inicio", "cor_principal"]);
+  assert.deepEqual(entrada, { agenda_inicio: "20:00", agenda_fim: "10:00", tema: "escuro", cor_principal: "<b>", inventada: "x" }, "sem mutação");
+  for (const x of [null, undefined, 5, "x", []]) assert.deepEqual(validarConjuntoConfiguracoes(x).invalidas, []);
+  assert.equal(expedienteCoerente({}), true); assert.equal(expedienteCoerente({ agenda_fim: "08:00" }), false);
+});
+test("leitura (resolver) usa a mesma regra do conjunto", () => {
+  const l = (o) => Object.entries(o).map(([chave, valor]) => ({ chave, valor }));
+  assert.deepEqual(resolver(l({ agenda_inicio: "20:00" })).invalidas, ["agenda_inicio"]);
+  assert.deepEqual([resolver(l({ agenda_fim: "07:00" })).config.agenda_inicio, resolver(l({ agenda_fim: "07:00" })).config.agenda_fim], ["08:00", "19:00"]);
+});
+test("exportação: par incoerente (inclusive contra o padrão da ausente) não sai; par válido, outras válidas e desconhecidas saem", () => {
+  const l = (o) => Object.entries(o).map(([chave, valor]) => ({ chave, valor })), chaves = (o) => paraExportar(l(o)).map((x) => x.chave).sort();
+  assert.deepEqual(chaves({ agenda_inicio: "20:00", agenda_fim: "10:00", tema: "escuro", inventada: "y" }), ["inventada", "tema"]);
+  assert.deepEqual(chaves({ agenda_inicio: "20:00", tema: "escuro" }), ["tema"], "20:00 com o fim padrão 19:00");
+  assert.deepEqual(chaves({ agenda_fim: "07:00" }), [], "07:00 com o início padrão 08:00");
+  assert.deepEqual(chaves({ agenda_inicio: "09:00", agenda_fim: "18:00", nome_sistema: "S" }), ["agenda_fim", "agenda_inicio", "nome_sistema"]);
+});
+test("restauração: regra cruzada sobre o resultado da operação (mesclar × substituir; sem o aparelho só o par inteiro)", () => {
+  const l = (o) => Object.entries(o).map(([chave, valor]) => ({ chave, valor })), aparelho = l({ agenda_inicio: "08:00", agenda_fim: "19:00", tema: "claro" });
+  const f = (pares, op) => { const r = filtrarRestauracao(Object.entries(pares), op); return [Object.fromEntries(r.aceitas), r.ignoradas]; };
+  // A — par incoerente no backup: ignorado em qualquer modo (até sem o aparelho)
+  for (const op of [undefined, { atuais: aparelho, modo: "mesclar" }, { atuais: aparelho, modo: "substituir" }]) assert.deepEqual(f({ agenda_inicio: "20:00", agenda_fim: "10:00", tema: "escuro" }, op), [{ tema: "escuro" }, ["agenda_fim", "agenda_inicio"]], JSON.stringify(op));
+  // B — só início, conflita com o fim do aparelho → ignorado (fica 08:00–19:00)
+  assert.deepEqual(f({ agenda_inicio: "20:00" }, { atuais: aparelho, modo: "mesclar" }), [{}, ["agenda_inicio"]]);
+  // C — só fim, conflita com o início do aparelho → ignorado
+  assert.deepEqual(f({ agenda_fim: "07:00" }, { atuais: aparelho, modo: "mesclar" }), [{}, ["agenda_fim"]]);
+  // D — par válido: restaurado sem normalização
+  assert.deepEqual(f({ agenda_inicio: "09:00", agenda_fim: "18:00" }, { atuais: aparelho, modo: "mesclar" }), [{ agenda_inicio: "09:00", agenda_fim: "18:00" }, []]);
+  // só início coerente com o fim DO APARELHO (que não é o padrão): aceito na mesclagem
+  assert.deepEqual(f({ agenda_inicio: "20:00" }, { atuais: l({ agenda_fim: "22:00" }), modo: "mesclar" }), [{ agenda_inicio: "20:00" }, []]);
+  // E — substituir: as do aparelho somem; 20:00 contra o fim padrão 19:00 é incoerente → ignorado (padrões)
+  assert.deepEqual(f({ agenda_inicio: "20:00" }, { atuais: l({ agenda_fim: "22:00" }), modo: "substituir" }), [{}, ["agenda_inicio"]]);
+  // sem o aparelho (análise do arquivo): só início não é decidido aqui
+  assert.deepEqual(f({ agenda_inicio: "20:00" }), [{ agenda_inicio: "20:00" }, []]);
+});

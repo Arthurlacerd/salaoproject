@@ -46,7 +46,7 @@ jobs:
             tests/e2e/escape_dados.test.js tests/e2e/concorrencia_edicao.test.js tests/e2e/atomicidade_agendamento.test.js \
             tests/e2e/importacao_csv.test.js tests/e2e/sessao_ativa.test.js tests/e2e/atualizacao_formulario.test.js \
             tests/e2e/teclado_foco.test.js tests/e2e/diagnostico_contagem.test.js tests/e2e/retorno_11_4.test.js \
-            tests/e2e/config_integridade.test.js tests/e2e/retorno_config_segura.test.js | tee saida-navegador.txt
+            tests/e2e/config_integridade.test.js tests/e2e/retorno_config_segura.test.js tests/e2e/config_expediente.test.js | tee saida-navegador.txt
           if grep -Eq '^# skipped [1-9]' saida-navegador.txt; then echo "::error::Há testes de navegador pulados (exigido: 0)"; exit 1; fi
       - name: Capturas e medidas dos testes (em caso de falha)
         if: failure()
