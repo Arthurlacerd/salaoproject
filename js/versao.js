@@ -7,15 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.5.1",
+  "versao": "11.6.0",
   "data": "2026-11-30",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Segurança: configurações vindas de um backup ou gravadas fora da tela nunca mais são executadas como código",
-    "Estabilidade: uma configuração inválida (por exemplo, nome do salão vazio) não derruba mais o aplicativo; o valor padrão é usado",
-    "Backup: configurações com valor inválido não saem do aparelho (backup, cópias) e são ignoradas na restauração, com aviso na prévia; a data da última verificação de atualização não vai mais para o backup",
-    "Retorno de versão: antes de voltar para uma versão anterior, configurações inválidas voltam ao padrão (o valor anterior fica na auditoria); o retorno para versões anteriores à 11.5.1 só é aceito por esse caminho"
+    "Atendimento: ao concluir, abre «Observações do atendimento» para registrar o que foi feito; cancelar não desfaz a conclusão",
+    "Agendamento: o formulário de novo agendamento, edição e remarcação não tem mais Observações, e editar ou remarcar não apaga as observações já registradas",
+    "Observações salvas com segurança: só o atendimento correspondente, com registro na auditoria e proteção contra alteração em outra aba"
   ],
   "arquivos": [
     "css/ds11.css",

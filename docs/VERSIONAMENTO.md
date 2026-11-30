@@ -38,5 +38,6 @@ também tem sua própria versão (v1), independente das três acima.
 | 11.4.0 | MINOR | 1 | 2 | Segurança de links, regra única de datas, integridade dos dados, desempenho |
 | 11.5.0 | MINOR | 1 | 2 | Escape consistente, edição em duas abas, atomicidade do cadastro rápido, CSV, sessão ativa, atualização com formulário aberto, teclado, testes de navegador no CI |
 | 11.5.1 | PATCH | 1 | 2 | Integridade das configurações: catálogo central com validação na leitura, gravação e restauração (configuração não executa código nem derruba o app) |
+| 11.6.0 | MINOR | 1 | 2 | Observações registradas depois de concluir o atendimento (modal), fora do formulário de agendamento; edições preservam as observações existentes; gravação com auditoria e controle de concorrência |
 
 Todas as versões acima usam **banco 1** e **schema 2**: nenhuma delas mudou a estrutura do IndexedDB.
