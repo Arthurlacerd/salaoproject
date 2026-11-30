@@ -38,20 +38,42 @@ export function valorValido(chave, valor) {
   try { return d.valido(valor) === true; } catch (_) { return false; }
 }
 
-/** Linhas da store ({chave, valor}) → configuração segura. Uma passada, sem leitura extra. Só chaves do catálogo.
- *  Devolve também as chaves cujo valor gravado foi recusado (para o Diagnóstico), nunca os valores. */
-export function resolver(linhas) {
-  const c = { ...PADROES }, invalidas = [];
-  for (const l of Array.isArray(linhas) ? linhas : []) {
-    if (!l || typeof l !== "object" || !Object.prototype.hasOwnProperty.call(CATALOGO, l.chave)) continue; // desconhecida: preservada no banco, nunca consumida
-    if (valorValido(l.chave, l.valor)) c[l.chave] = l.valor; else invalidas.push(l.chave);
+const temChave = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const PAR_EXPEDIENTE = ["agenda_inicio", "agenda_fim"];
+/** Par de expediente EFETIVO de um conjunto: valor válido presente, senão o padrão (a store não guarda os padrões). */
+function parEfetivo(e) { const v = (k) => (temChave(e, k) && valorValido(k, e[k]) ? e[k] : PADROES[k]); return [v("agenda_inicio"), v("agenda_fim")]; }
+/** 11.5.1 — regra cruzada única: o expediente termina depois de começar (agenda_inicio < agenda_fim), considerando os
+ *  padrões das chaves ausentes. Usada pela leitura, pela exportação e pela restauração (não há outra cópia desta regra). */
+export function expedienteCoerente(e) { const [i, f] = parEfetivo(e && typeof e === "object" ? e : {}); return i < f; }
+
+/** 11.5.1 — FONTE ÚNICA da validação de um CONJUNTO de configurações (função pura; não altera a entrada).
+ *  entrada: { chave: valor } com os valores gravados ou propostos (só os presentes; ausentes valem o padrão).
+ *  1) cada chave do catálogo: válida → usada; inválida → padrão (técnica sem padrão: ausente) e entra em "invalidas";
+ *  2) regra cruzada do expediente sobre o conjunto EFETIVO (com os padrões): incoerente → os dois voltam ao padrão e as
+ *     chaves do par PRESENTES na entrada entram em "invalidas". Chaves fora do catálogo são ignoradas (nunca consumidas).
+ *  Devolve { config, invalidas } — só nomes, nunca valores. */
+export function validarConjuntoConfiguracoes(entrada) {
+  const e = entrada && typeof entrada === "object" ? entrada : {}, config = { ...PADROES }, invalidas = new Set();
+  for (const k of Object.keys(CATALOGO)) {
+    if (!temChave(e, k)) continue;
+    if (valorValido(k, e[k])) config[k] = e[k]; else invalidas.add(k);
   }
-  if (c.agenda_inicio >= c.agenda_fim) { // par incoerente: o mesmo critério da tela (fim depois do início)
-    for (const k of ["agenda_inicio", "agenda_fim"]) if (c[k] !== PADROES[k]) invalidas.push(k);
-    c.agenda_inicio = PADROES.agenda_inicio; c.agenda_fim = PADROES.agenda_fim;
+  if (!expedienteCoerente(e)) {
+    for (const k of PAR_EXPEDIENTE) if (temChave(e, k)) invalidas.add(k);
+    config.agenda_inicio = PADROES.agenda_inicio; config.agenda_fim = PADROES.agenda_fim;
   }
-  return { config: c, invalidas: [...new Set(invalidas)].sort() };
+  return { config, invalidas: [...invalidas].sort() };
 }
+/** Linhas ({chave, valor}) → { chave: valor } só das chaves do catálogo (desconhecidas e linhas malformadas ficam de fora). */
+function doCatalogo(linhas) {
+  const e = {};
+  for (const l of Array.isArray(linhas) ? linhas : []) if (l && typeof l === "object" && temChave(CATALOGO, l.chave)) e[l.chave] = l.valor;
+  return e;
+}
+
+/** Linhas da store ({chave, valor}) → configuração segura (leitura). Uma passada, sem leitura extra. Só chaves do
+ *  catálogo. Devolve também as chaves cujo valor gravado foi recusado (para o Diagnóstico), nunca os valores. */
+export function resolver(linhas) { return validarConjuntoConfiguracoes(doCatalogo(linhas)); }
 
 /** Gravação: chave do catálogo e valor válido, senão erro (nada é gravado). */
 export function conferirGravacao(chave, valor) {
@@ -60,21 +82,32 @@ export function conferirGravacao(chave, valor) {
 }
 
 /** Exportação (backup, cópias, checksum do estado): linhas da store → as que podem sair do aparelho. Configuração
- *  conhecida com valor inválido NÃO é exportada (nem chega a outro aparelho ou a uma versão antiga); válidas e
- *  desconhecidas saem como antes. As técnicas são retiradas antes, por backup.js › LOCAIS. */
+ *  conhecida recusada pela validação do CONJUNTO (valor inválido, ou par de expediente incoerente — considerando os
+ *  padrões das ausentes) NÃO é exportada: o destino usa os seus valores ou os padrões. Válidas e desconhecidas saem como
+ *  antes. As técnicas são retiradas antes, por backup.js › LOCAIS. */
 export function paraExportar(linhas) {
-  return (Array.isArray(linhas) ? linhas : []).filter((l) => l && typeof l === "object" && (!Object.prototype.hasOwnProperty.call(CATALOGO, l.chave) || valorValido(l.chave, l.valor)));
+  const { invalidas } = resolver(linhas), fora = new Set(invalidas);
+  return (Array.isArray(linhas) ? linhas : []).filter((l) => l && typeof l === "object" && (!temChave(CATALOGO, l.chave) || !fora.has(l.chave)));
 }
-/** Restauração: separa o que pode ser gravado do que é ignorado. Chave do catálogo com valor inválido → ignorada
- *  (fica o valor atual do aparelho ou o padrão); chave técnica ("local") → nunca vem do backup; chave desconhecida →
- *  preservada como antes (compatibilidade), mas nunca consumida pelo app. */
-export function filtrarRestauracao(pares) {
-  const aceitas = new Map(), ignoradas = [];
+/** Restauração: separa o que pode ser gravado do que é ignorado.
+ *  - chave do catálogo com valor inválido → ignorada; chave técnica ("local") → nunca vem do backup; chave desconhecida →
+ *    preservada como antes (compatibilidade), mas nunca consumida pelo app;
+ *  - regra cruzada do expediente sobre o resultado EFETIVO da operação:
+ *      modo "mesclar" (restauração): configurações atuais do aparelho + as do backup por cima;
+ *      modo "substituir" (desfazer): só as do backup (as do aparelho são apagadas; ausentes = padrão);
+ *    se o resultado for incoerente, os horários de expediente DO BACKUP são ignorados (na mesclagem fica o par do
+ *    aparelho; na substituição, os padrões). Nunca um par incoerente é gravado pela restauração.
+ *  atuais = linhas atuais da store (null = análise sem o aparelho: a regra cruzada só vale quando o backup traz o par
+ *  inteiro, que é incoerente em qualquer aparelho). Na restauração efetiva, chamada DENTRO da transação. */
+export function filtrarRestauracao(pares, { atuais = null, modo = "mesclar" } = {}) {
+  const aceitas = new Map(), ignoradas = new Set(), doBackup = {};
   for (const [chave, valor] of pares) {
-    const d = Object.prototype.hasOwnProperty.call(CATALOGO, chave) ? CATALOGO[chave] : null;
-    if (!d) { aceitas.set(chave, valor); continue; }
-    if (d.escopo !== "salao") continue;
-    if (valorValido(chave, valor)) aceitas.set(chave, valor); else ignoradas.push(chave);
+    if (!temChave(CATALOGO, chave)) { aceitas.set(chave, valor); continue; }
+    if (CATALOGO[chave].escopo !== "salao") continue;
+    if (valorValido(chave, valor)) { doBackup[chave] = valor; aceitas.set(chave, valor); } else ignoradas.add(chave);
   }
-  return { aceitas, ignoradas: [...new Set(ignoradas)].sort() };
+  const parDoBackup = PAR_EXPEDIENTE.filter((k) => temChave(doBackup, k));
+  const efetivo = atuais === null ? (parDoBackup.length === 2 ? doBackup : null) : { ...(modo === "mesclar" ? doCatalogo(atuais) : {}), ...doBackup };
+  if (efetivo && parDoBackup.length && !expedienteCoerente(efetivo)) for (const k of parDoBackup) { aceitas.delete(k); ignoradas.add(k); }
+  return { aceitas, ignoradas: [...ignoradas].sort() };
 }

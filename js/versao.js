@@ -73,8 +73,8 @@ globalThis.SALAO_VERSAO = {
     "js/data/backup.js": "d173dc459a22f02949da4fe3342d6a3484de39eaa4f517fd9de164f5f0b6e799",
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
-    "js/data/configuracoes.js": "2667bd7b8d77cb952ab043fe98565af1c7e31c8ca8510c2682abe93c83c31542",
-    "js/data/database.js": "dbb13a4f45c07d1afadefbd7bafb35f3e1fd7c2f2e61b5c297d8fb8c9b07d44b",
+    "js/data/configuracoes.js": "547a2441b1dac2f3f4250f6b620444a215821a426fb63018fe04befccf958d10",
+    "js/data/database.js": "4e34cebe096aa97b227181d059371eea540ceefa7693daa07fbe6d1770071704",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
     "js/data/esquema_backup.js": "41678e8da2420b21bcc2a521926cd40bb6a989672e6c407911913760e52e8f59",
@@ -84,7 +84,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/manutencao.js": "a2615f4d0567f8d04be61aad2d96527498d1c63b49d3e49412cbec04c4bdd305",
     "js/data/migracoes.js": "6146ff3d650679d9616607357b834f7e066f7e1c9ba830c3ccf9440ac2c948f9",
     "js/data/permissoes.js": "28cd396691f1074b4268e93564a3f1f7c9e6ee7b4f5a2c34db561b44e9ef0668",
-    "js/data/restauracao.js": "a54ab7e3b3c2a1f7d4987d942321078da06b89a8f2d9ab2cea483352bec06add",
+    "js/data/restauracao.js": "627750aaf8a61fee27a532b14334e3ef6dc11e9962a3c0432e845029d0037c98",
     "js/data/senha.js": "57436641910bf3f4f4570159d5018bbd45be9d817e5d1dcdd3860535946fcb7d",
     "js/data/servicos.js": "87af85a38515cc7c8579e29a39acf71edc5dfda6c77cb017f9613f18e0860748",
     "js/data/tamanho_backup.js": "49c8bad66a561453e89e6457e323bb70e230ca36a8488f39c1241cea27a69f94",
@@ -94,7 +94,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "2313ae637591d69c6d3a49a6a8e351e2cda51166fd96a8391fb9b0534da386f4",
-    "js/ui/views.js": "546c38ad62ff2862b67db556e719cd1022cbbcad8352cac78fe3f5177a604a82",
+    "js/ui/views.js": "6aa50eac5f6d5190d26b0fe2f7d011d18c98c440f523ba73268f9bd326eae40c",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

@@ -94,7 +94,7 @@ export async function normalizarConfiguracoes(motivo) {
     }
     const { invalidas } = resolver(await t.config.todos()); // inclui o par início/fim do expediente
     if (invalidas.length) { // par incoerente: os dois campos válidos isoladamente, mas fim <= início
-      for (const k of invalidas) { const atual = await t.config.get(k); await t.config.salvar({ chave: k, valor: PADROES[k] });
+      for (const k of invalidas) { const atual = await t.config.get(k); if (atual && atual.valor === PADROES[k]) continue; await t.config.salvar({ chave: k, valor: PADROES[k] });
         await auditar(t, "correcao", "configuracao", null, `Configuração inválida normalizada (${motivo}): ${k}`, k, atual ? String(atual.valor) : null, PADROES[k]); feitas.push(k); }
     }
     if (resolver(await t.config.todos()).invalidas.length) throw new Error("Não foi possível normalizar as configurações; nada foi alterado.");

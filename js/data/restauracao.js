@@ -18,7 +18,7 @@ import * as Bkp from "./backup.js";
 import { analisarDoc, analisarArquivo, analisarTexto } from "./validacao_backup.js";
 import { canonico, sha256 } from "./formatos_backup.js";
 import { TABELAS_PERMITIDAS, usuarioValido } from "./esquema_backup.js";
-import { filtrarRestauracao } from "./configuracoes.js";
+import { filtrarRestauracao, expedienteCoerente } from "./configuracoes.js";
 import { analisarHash, hashLegivel } from "./senha.js";
 import { conferir, sair } from "./usuarios.js";
 import { exigir } from "./permissoes.js";
@@ -101,13 +101,26 @@ export async function encerrarDesfazerSemLogin() {
  *  do backup sobrescrevem; as demais do aparelho ficam) ou "substituir" (desfazer: volta exatamente às do estado anterior).
  *  adminValido: regra do administrador que PRECISA existir nos usuários resultantes (substituídos ou mantidos).
  *  semUsuarios: a autorização foi "aparelho sem usuários" (sem login) — conferido de novo dentro da transação. */
+/** Pares (chave, valor) de configuração de um backup, sem as sensíveis e as técnicas deste aparelho. */
+const paresConfig = (T) => (T.configuracoes_sistema || []).filter((c) => c && !Bkp.SENSIVEIS.includes(c.chave) && !Bkp.LOCAIS.includes(c.chave)).map((c) => [c.chave, String(c.valor)]);
+/** 11.5.1: para a PRÉVIA — configurações do backup que a restauração (mesclagem) ignoraria por causa das configurações
+ *  ATUAIS deste aparelho (regra cruzada do expediente), além das que a análise do arquivo já apontou. Só nomes. A decisão
+ *  final é tomada de novo dentro da transação da restauração. */
+export async function configuracoesIgnoradasPeloAparelho(doc) {
+  try {
+    const pares = paresConfig(doc?.tabelas || {}), soArquivo = new Set(filtrarRestauracao(pares).ignoradas);
+    return filtrarRestauracao(pares, { atuais: await ler("config"), modo: "mesclar" }).ignoradas.filter((k) => !soArquivo.has(k));
+  } catch (_) { return []; }
+}
 async function aplicar(T, { substituirUsuarios, config, resumo, adminValido, semUsuarios = false }) {
   const stores = [...DADOS, "config", "usuarios"]; // "usuarios" sempre: a conferência do administrador é feita dentro da transação
-  // 11.5.1: valores de configuração passam pelo catálogo central — inválido é ignorado (nunca gravado, nunca executa)
-  const { aceitas: cfg } = filtrarRestauracao((T.configuracoes_sistema || []).filter((c) => !Bkp.SENSIVEIS.includes(c.chave) && !Bkp.LOCAIS.includes(c.chave)).map((c) => [c.chave, String(c.valor)]));
+  const pares = paresConfig(T);
   try {
     await transacao(stores, "readwrite", async (t) => {
       if (semUsuarios && (await t.usuarios.contar()) > 0) throw new Error("autorização: o aparelho passou a ter usuários"); // nada gravado ainda
+      // 11.5.1: as configurações passam pelo catálogo central (inválida é ignorada) e a regra cruzada do expediente é
+      // decidida AQUI, com as configurações atuais lidas nesta transação (a prévia pode estar desatualizada)
+      const { aceitas: cfg } = filtrarRestauracao(pares, { atuais: await t.config.todos(), modo: config === "substituir" ? "substituir" : "mesclar" });
       for (const s of DADOS) await t[s].limpar();
       if (substituirUsuarios) await t.usuarios.limpar();
       if (config === "substituir") for (const c of await t.config.todos()) if (!Bkp.LOCAIS.includes(c.chave)) await t.config.apagar(c.chave);
@@ -122,6 +135,7 @@ async function aplicar(T, { substituirUsuarios, config, resumo, adminValido, sem
       if (!us.some(adminValido)) throw new Error("conferência de usuarios: nenhum administrador que consiga entrar");
       for (const [chave, valor] of cfg) { const c = await t.config.get(chave); if (!c || c.valor !== valor) throw new Error("conferência de configurações"); }
       if (config === "substituir" && (await t.config.todos()).filter((c) => !Bkp.LOCAIS.includes(c.chave)).length !== cfg.size) throw new Error("conferência de configurações");
+      if (!expedienteCoerente(Object.fromEntries((await t.config.todos()).map((c) => [c.chave, c.valor]))) && [...cfg.keys()].some((k) => k === "agenda_inicio" || k === "agenda_fim")) throw new Error("conferência de configurações: expediente"); // nunca grava um par incoerente
     }, { durability: "strict" });
   } catch (e) { throw new ErroRestauracao("GRAVACAO_FALHOU", MENSAGENS.GRAVACAO_FALHOU + tecnico(e)); }
 }
