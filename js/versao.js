@@ -7,18 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.5.0",
+  "versao": "11.5.1",
   "data": "2026-11-30",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Segurança: todo texto vindo dos dados gravados é mostrado como texto nas telas, nunca como código",
-    "Duas abas: salvar uma edição não apaga mais em silêncio o que outra aba gravou; o aviso mostra o que aconteceu e permite recarregar os dados",
-    "Cadastro rápido de cliente no agendamento: se o agendamento falhar, a cliente não fica cadastrada pela metade",
-    "Importação de clientes (CSV): telefones já cadastrados entre a prévia e a confirmação são ignorados com o motivo, sem duplicar",
-    "Sessão: um usuário desativado ou alterado em outra aba sai na hora e não grava mais nada",
-    "Atualização do aplicativo: um formulário com alterações não salvas não é mais recarregado no meio da digitação",
-    "Teclado: a busca não prende mais o Tab e o atalho «Pular para o conteúdo» leva ao conteúdo"
+    "Segurança: configurações vindas de um backup ou gravadas fora da tela nunca mais são executadas como código",
+    "Estabilidade: uma configuração inválida (por exemplo, nome do salão vazio) não derruba mais o aplicativo; o valor padrão é usado",
+    "Backup: a prévia avisa quais configurações com valor inválido serão ignoradas; a data da última verificação de atualização não vai mais para o backup"
   ],
   "arquivos": [
     "css/ds11.css",

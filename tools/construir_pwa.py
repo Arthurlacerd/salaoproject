@@ -252,9 +252,11 @@ def checar_versao(raiz: Path, dados: dict, rel_: Relatorio):
     if dados.get("schema") != logica:
         rel_.erro(f"versao.js: schema={dados.get('schema')} mas migracoes.js define versão lógica {logica}")
     if re.fullmatch(r"\d+\.\d+\.\d+", v):
-        maj, mnr, _ = v.split(".")
-        if not (raiz / f"docs/CHANGELOG_{maj}_{mnr}.md").is_file():
-            rel_.aviso(f"docs/CHANGELOG_{maj}_{mnr}.md não encontrado")
+        maj, mnr, pat = v.split(".")
+        # 11.5.1: o changelog da versão é docs/CHANGELOG_<maior>_<menor>_<patch>.md (padrão desde a 11.3.1; ver
+        # docs/VERSIONAMENTO.md); o nome antigo por série (CHANGELOG_<maior>_<menor>.md) continua aceito
+        if not any((raiz / f"docs/{n}").is_file() for n in (f"CHANGELOG_{maj}_{mnr}_{pat}.md", f"CHANGELOG_{maj}_{mnr}.md")):
+            rel_.aviso(f"docs/CHANGELOG_{maj}_{mnr}_{pat}.md não encontrado")
     if not any(r for r in rel_.erros if r.startswith(("versao.js", "migracoes.js"))):
         rel_.certo(f"versão {v} ({dados.get('data')}) · banco nativo v{nativa} · schema v{logica} · {len(lista)} migration(s)")
 
