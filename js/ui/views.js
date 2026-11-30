@@ -12,7 +12,7 @@ import { ler, config, configVerificada, definirConfig, agora, norm, transacao, a
 import { pode } from "../data/permissoes.js";
 import { ic, tile } from "./icones.js";
 import { acoesRapidas, qaHtml } from "./shell.js";
-import { pedir } from "./util.js";
+import { pedir, avisoConflito } from "./util.js";
 import * as Man from "../data/manutencao.js";
 import * as Diag from "../data/diagnostico.js";
 import * as Integ from "../data/integridade.js";
@@ -46,7 +46,18 @@ function cartao(a, volta = "") {
 }
 function ligarStatus(raiz, recarregar) {
   raiz.addEventListener("click", async (e) => { const b = e.target.closest("[data-status]"); if (!b) return; if (b.dataset.conf && !(await confirmar(b.dataset.conf))) return; const [id, st] = b.dataset.status.split(":"); b.disabled = true;
-    try { await Ag.mudarStatus(+id, st); toast("Situação atualizada."); await recarregar(); } catch (err) { toast(err.message, "erro"); b.disabled = false; } });
+    let a; try { a = await Ag.mudarStatus(+id, st); } catch (err) { toast(err.message, "erro"); b.disabled = false; return; } // falhou: sem modal
+    toast("Situação atualizada.");
+    if (st === "Realizado" && a && a.status_atendimento === "Realizado") await observacoesAposConcluir(a); // 11.6: só depois de concluído e gravado
+    await recarregar(); });
+}
+/** 11.6: depois de Concluir, oferece as observações do atendimento realizado. Cancelar, Escape ou fechar não grava nada e
+ *  não desfaz a conclusão. Começa com o texto já gravado (complementar, nunca substituir sem querer). */
+async function observacoesAposConcluir(a) {
+  const texto = await pedir("Observações do atendimento", { tipo: "textarea", rotulo: "Observações", valor: a.observacoes || "", maxlength: Ag.LIMITE_OBSERVACOES, ok: "Salvar observações", icone: "info" });
+  if (texto === null) return;
+  try { await Ag.registrarObservacoes(a.id, texto, { versaoLida: versaoDoRegistro("atendimentos", a) }); toast("Observações salvas."); }
+  catch (err) { if (err && err.codigo === "CONFLITO_EDICAO") avisoConflito(err.message); else toast(err.message, "erro"); }
 }
 export async function buscaGlobal(q) {
   const nq = norm(q), dq = q.replace(/\D/g, ""), r = [];
@@ -135,7 +146,7 @@ async function formAtendimento(id, q) {
    <label class="field">Duração (min)<input type="number" name="duracao_min" id="duracao" min="5" max="720" step="5" value="${v.duracao_min || 60}"></label><div class="field field-span2"><span class="conflict-box" id="conflito" role="status" hidden></span></div></div>
    <h2 class="form-section-title">Pagamento</h2><div class="form-grid"><label class="field">Forma<select name="forma_pagamento" id="forma" required><option value="">Selecione</option>${opts(Ag.FORMAS, v.forma_pagamento)}</select></label>
    ${id ? `<div class="field"><span>Situação do pagamento</span><div class="static-field">${esc(a.status_pagamento)} · recebido ${moeda(a.valor_recebido_centavos)}</div></div>` : `<label class="field">Situação<select name="status_pagamento" id="stpg">${opts(["Pendente", "Pago", "Parcial"], "Pendente")}</select></label><label class="field" id="campo-rec" hidden>Valor já recebido (R$)<input name="valor_recebido" id="valor-rec" inputmode="decimal"></label>`}
-   <label class="field field-full">Observações<textarea name="observacoes" rows="2" maxlength="2000">${esc(v.observacoes)}</textarea></label></div>
+   </div>
    <div class="form-actions"><button class="button" type="submit">${id ? "Salvar alterações" : "Salvar agendamento"}</button><a class="button button-light" href="#/agenda">Cancelar</a></div></form>`;
   return { html, depois: (el) => {
     const $ = (s) => el.querySelector(s), min = Ag.min, hhmm = Ag.hhmm; let tm;
@@ -150,7 +161,7 @@ async function formAtendimento(id, q) {
       const nova = !id && $("#nova-fields") && !$("#nova-fields").hidden ? { nome: d.novo_nome, telefone: d.novo_tel } : null, cid = nova ? null : +d.cliente_id; // 11.5 (B2): cliente nova vai junto, na mesma transação
       const valor = parseMoeda(d.valor); if (Number.isNaN(valor)) throw new Error("Informe um valor válido, ex.: 90,00.");
       let rec = 0; if (!id && ["Pago", "Parcial"].includes(d.status_pagamento)) { rec = parseMoeda(d.valor_recebido); if (Number.isNaN(rec) || rec <= 0) throw new Error("Informe quanto já foi recebido."); }
-      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento, observacoes: d.observacoes }, rec, { versaoLida: vLida, novaCliente: nova }); // 11.5 (B1, B2)
+      const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento }, rec, { versaoLida: vLida, novaCliente: nova }); // 11.6: sem observações (registradas ao concluir) // 11.5 (B1, B2)
       toast(id ? "Atendimento atualizado." : "Agendamento salvo com sucesso!"); location.hash = id ? `#/atendimento/${id}` : `#/agenda?data=${d.data}`; return novoId; });
   } };
 }
