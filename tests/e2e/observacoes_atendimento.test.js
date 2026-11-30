@@ -30,6 +30,8 @@ const reg = (page, id) => page.evaluate(async (id) => (await import("./js/data/d
 const audObs = (page, id) => page.evaluate(async (id) => (await (await import("./js/data/database.js")).ler("auditoria")).filter((a) => a.entidade === "atendimento" && a.entidade_id === id && a.campo === "observacoes")
   .map((a) => ({ acao: a.acao, anterior: a.valor_anterior, novo: a.valor_novo, usuario: a.usuario, quando: !!a.quando })), id);
 async function detalhe(page, id) { await page.evaluate((h) => { location.hash = h; }, `#/atendimento/${id}`); await page.waitForSelector(`#vista [data-status^="${id}:"], #vista h1`); await page.waitForTimeout(150); }
+const COMPARACAO = '.modal:has(h2:text-is("Observações alteradas em outra aba"))';
+const textosComparacao = (page) => page.$$eval(`${COMPARACAO} textarea[readonly]`, (l) => l.map((t) => t.value));
 const modalObs = (page) => page.waitForSelector('.modal:has(h2:text-is("Observações do atendimento")) #md-campo', { timeout: 10000 });
 async function semModalObs(page, ms = 700) { await page.waitForTimeout(ms); assert.equal(await page.$('.modal:has(h2:text-is("Observações do atendimento"))'), null, "o modal de observações não deveria abrir"); }
 
@@ -195,8 +197,11 @@ T("inexistente, situação diferente de Realizado, versão desatualizada (confli
   await detalhe(page, id); await page.click(`[data-status="${id}:Realizado"]`); const campo = await modalObs(page); await campo.fill("Da aba atrasada");
   await B.evaluate(async (id) => { const Ag = await import("./js/data/agenda.js"), a = await Ag.obter(id); await Ag.salvar({ ...a, servico: "Alterado na outra aba" }); }, id);
   await page.click(".modal [data-ok]");
-  await page.waitForSelector("#alertas .alert[data-conflito]", { timeout: 10000 });
-  assert.match(await page.textContent("#alertas .alert[data-conflito]"), /alterado em outra aba\. Nada foi salvo\./, "o aviso aparece depois do redesenho");
+  // 2ª rodada: o conflito abre a comparação (rascunho preservado) em vez de fechar com um aviso
+  await page.waitForSelector(COMPARACAO, { timeout: 10000 });
+  assert.match(await page.textContent(COMPARACAO), /alterado em outra aba\. Nada foi salvo\./);
+  await page.click(`${COMPARACAO} [data-no]`); assert.equal(await (await modalObs(page)).inputValue(), "Da aba atrasada", "voltou ao editor com o rascunho");
+  await page.click(".modal [data-no]"); await page.waitForFunction(() => !document.querySelector(".modal"));
   let a = await reg(page, id); assert.deepEqual([a.observacoes, a.servico, a.status_atendimento], ["Antes do conflito", "Alterado na outra aba", "Realizado"], "nada sobrescrito");
   assert.deepEqual(await audObs(page, id), []);
   // falha forçada na auditoria: a transação é desfeita inteira (observações não mudam)
@@ -219,5 +224,119 @@ T("os outros modais continuam iguais: campo de uma linha (Enter confirma, Escape
   await page.waitForSelector(".modal textarea#md-campo"); await page.keyboard.type("linha 1"); await page.keyboard.press("Enter"); await page.keyboard.type("linha 2");
   assert.ok(await page.$(".modal"), "Enter não fechou"); await page.keyboard.press("Tab"); assert.equal(await page.evaluate(() => document.activeElement.hasAttribute("data-no")), true, "Tab segue para os botões");
   await page.click(".modal [data-ok]"); assert.equal(await multi, "linha 1\nlinha 2");
+  await ctx.close();
+});
+
+// ---------- 11.6.0 (2ª rodada): editar depois da conclusão; conflito sem perder o rascunho ----------
+const acaoObs = (page) => page.$eval("#vista [data-obs]", (b) => b.textContent).catch(() => null);
+
+T("tela do atendimento: Registrar/Editar observações só em Realizado; abre preenchido, grava no mesmo atendimento, mostra na hora, sem mudar a situação; auditoria correta; idêntico sem auditoria", async () => {
+  const { ctx, page, erros } = await aparelho();
+  const sem = await criar(page, { hora: "13:00", situacao: "Realizado" }), com = await criar(page, { hora: "14:00", situacao: "Realizado", antigas: "Texto existente" }), emAndamento = await criar(page, { hora: "15:00" });
+  await detalhe(page, sem); assert.equal(await acaoObs(page), "Registrar observações");
+  await detalhe(page, emAndamento); assert.equal(await acaoObs(page), null, "não realizado: sem a ação");
+  await detalhe(page, com); assert.equal(await acaoObs(page), "Editar observações");
+  const antes = await reg(page, com);
+  await page.click("#vista [data-obs]"); const campo = await modalObs(page);
+  assert.equal(await campo.inputValue(), "Texto existente", "abre com o conteúdo atual");
+  await campo.fill("Texto existente\nComplemento posterior"); await page.click(".modal [data-ok]");
+  await page.waitForFunction(() => document.querySelector("#vista")?.textContent.includes("Complemento posterior"), null, { timeout: 10000 });
+  const depois = await reg(page, com), { observacoes: o1, ...r1 } = depois, { observacoes: o2, ...r2 } = antes;
+  assert.equal(o1, "Texto existente\nComplemento posterior"); assert.deepEqual(r1, r2, "nenhum outro campo mudou (situação continua Realizado, atualizado_em igual)");
+  assert.deepEqual(await audObs(page, com), [{ acao: "edicao", anterior: "Texto existente", novo: "Texto existente\nComplemento posterior", usuario: "Admin Teste", quando: true }]);
+  // idêntico: abre e salva sem mudar → sem auditoria nova
+  await page.click("#vista [data-obs]"); await modalObs(page); await page.click(".modal [data-ok]"); await page.waitForFunction(() => !document.querySelector(".modal")); await page.waitForTimeout(400);
+  assert.equal((await audObs(page, com)).length, 1, "texto idêntico não gera auditoria");
+  // registrar pela primeira vez (sem observações)
+  await detalhe(page, sem); await page.click("#vista [data-obs]"); const c2 = await modalObs(page); assert.equal(await c2.inputValue(), "");
+  await c2.fill("Primeiro registro"); await page.click(".modal [data-ok]"); await page.waitForFunction(() => document.querySelector("#vista [data-obs]")?.textContent === "Editar observações", null, { timeout: 10000 });
+  assert.equal((await reg(page, sem)).observacoes, "Primeiro registro"); assert.equal((await reg(page, sem)).status_atendimento, "Realizado");
+  // cancelar pela tela também não grava
+  await page.click("#vista [data-obs]"); await (await modalObs(page)).fill("não gravar"); await page.keyboard.press("Escape"); await page.waitForFunction(() => !document.querySelector(".modal"));
+  assert.equal((await reg(page, sem)).observacoes, "Primeiro registro");
+  assert.deepEqual(erros, []);
+  await ctx.close();
+});
+
+T("permissões da ação: funcionário (agenda.andamento) vê e grava; perfil sem permissão não vê a ação nem grava direto", async () => {
+  const { ctx, page } = await aparelho();
+  const id = await criar(page, { hora: "13:00", situacao: "Realizado", antigas: "Original" });
+  await page.evaluate(async () => { const U = await import("./js/data/usuarios.js"), D = await import("./js/data/database.js");
+    await U.criar({ nome: "Func Teste", usuario: "func", perfil: "funcionario", senha: "senha-func-123" });
+    const h = await U.hashSenha("senha-visit-123"); // perfil que não existe em permissoes.js: nenhuma permissão
+    await D.transacao(["usuarios"], "readwrite", (t) => t.usuarios.adicionar({ usuario: "visit", nome: "Sem Permissão", perfil: "visitante", senha_hash: h, ativo: 1, criado_em: "x" })); });
+  const logar = async (usuario, senha) => { const P = await ctx.newPage(); await abrir(P, srv.url); await P.waitForSelector('form#f input[name="senha"]');
+    await P.fill('input[name="usuario"]', usuario); await P.fill('input[name="senha"]', senha); await P.click('form#f button[type="submit"]'); await P.waitForSelector("#vista"); return P; };
+  const F = await logar("func", "senha-func-123");
+  await detalhe(F, id); assert.equal(await acaoObs(F), "Editar observações");
+  await F.click("#vista [data-obs]"); await (await modalObs(F)).fill("Pelo funcionário"); await F.click(".modal [data-ok]");
+  await F.waitForFunction(() => document.querySelector("#vista")?.textContent.includes("Pelo funcionário"), null, { timeout: 10000 });
+  assert.equal((await audObs(page, id)).pop().usuario, "Func Teste");
+  const X = await logar("visit", "senha-visit-123");
+  await X.evaluate((h) => { location.hash = h; }, `#/atendimento/${id}`); await X.waitForTimeout(800);
+  assert.equal(await X.$("#vista [data-obs]"), null, "sem permissão: a tela do atendimento nem abre (e não há ação)");
+  const r = await X.evaluate(async (id) => { const Ag = await import("./js/data/agenda.js"), D = await import("./js/data/database.js"), C = await import("./js/data/concorrencia.js"), a = await D.obter("atendimentos", id);
+    try { await Ag.registrarObservacoes(id, "invasão", { versaoLida: C.versaoDoRegistro("atendimentos", a) }); return "gravou"; } catch (e) { return e.message; } }, id);
+  assert.match(r, /permissão/); assert.equal((await reg(page, id)).observacoes, "Pelo funcionário");
+  await ctx.close();
+});
+
+T("conflito real: rascunho longo preservado, comparação com o salvo, voltar ao editor, 2º conflito detectado, substituição só com confirmação explícita e com a versão mais recente", async () => {
+  const { ctx, page, erros } = await aparelho();
+  const id = await criar(page, { hora: "13:00", situacao: "Realizado", antigas: "Original" });
+  const B = await ctx.newPage(); await abrir(B, srv.url); await entrar(B);
+  const outraAba = (fn, arg) => B.evaluate(fn, arg);
+  const rascunho = "Rascunho longo — " + "detalhe do procedimento. ".repeat(60).trim();
+  await detalhe(page, id); await page.click("#vista [data-obs]"); await (await modalObs(page)).fill(rascunho);
+  // a outra aba grava observações (pela operação oficial)
+  await outraAba(async (id) => { const Ag = await import("./js/data/agenda.js"), C = await import("./js/data/concorrencia.js"), D = await import("./js/data/database.js"), a = await D.obter("atendimentos", id);
+    await Ag.registrarObservacoes(id, "Salvo pela outra aba", { versaoLida: C.versaoDoRegistro("atendimentos", a) }); }, id);
+  await page.click(".modal [data-ok]");
+  await page.waitForSelector(COMPARACAO, { timeout: 10000 });
+  assert.match(await page.textContent(COMPARACAO), /alterado em outra aba\. Nada foi salvo\./, "aviso de conflito");
+  assert.deepEqual(await textosComparacao(page), ["Salvo pela outra aba", rascunho], "mostra o salvo agora e o rascunho");
+  assert.equal(await page.evaluate(() => document.activeElement.hasAttribute("data-no")), true, "foco começa em Voltar ao editor (Enter não substitui)");
+  assert.equal((await reg(page, id)).observacoes, "Salvo pela outra aba", "o salvo pela outra aba continua intacto");
+  // voltar ao editor: rascunho preservado
+  await page.click(`${COMPARACAO} [data-no]`); const campo = await modalObs(page);
+  assert.equal(await campo.inputValue(), rascunho, "rascunho de volta no editor"); assert.match(await page.textContent(".modal"), /Seu texto foi preservado/);
+  // salvar de novo sem confirmar: a comparação aparece de novo (nada gravado por cima)
+  await page.click(".modal [data-ok]"); await page.waitForSelector(COMPARACAO); assert.equal((await reg(page, id)).observacoes, "Salvo pela outra aba");
+  // antes de confirmar, a outra aba muda OUTRO campo: a substituição pedida esbarra num 2º conflito
+  await outraAba(async (id) => { const Ag = await import("./js/data/agenda.js"), a = await Ag.obter(id); await Ag.salvar({ ...a, servico: "Serviço da outra aba" }); }, id);
+  await page.click(`${COMPARACAO} [data-ok]`); // confirma substituir com a versão mostrada — que já mudou
+  await page.waitForSelector(COMPARACAO, { timeout: 10000 }); // o clique fecha a comparação anterior; esta é a do 2º conflito
+  assert.equal(await page.$$eval(".modal", (l) => l.length), 1); assert.match(await page.textContent(COMPARACAO), /Nada foi salvo/, "2º conflito detectado: comparação de novo");
+  let a = await reg(page, id); assert.deepEqual([a.observacoes, a.servico], ["Salvo pela outra aba", "Serviço da outra aba"], "nada gravado no 2º conflito");
+  // agora sem mudanças no meio: confirmação explícita grava o rascunho com a versão mais recente
+  await page.click(`${COMPARACAO} [data-ok]`); await page.waitForFunction(() => !document.querySelector(".modal"), null, { timeout: 10000 });
+  await page.waitForFunction((t) => document.querySelector("#vista")?.textContent.includes(t.slice(0, 40)), rascunho, { timeout: 10000 });
+  a = await reg(page, id);
+  assert.equal(a.observacoes, rascunho, "rascunho gravado depois da confirmação"); assert.equal(a.servico, "Serviço da outra aba", "o outro campo alterado pela outra aba não foi sobrescrito"); assert.equal(a.status_atendimento, "Realizado");
+  const aud = await audObs(page, id);
+  assert.deepEqual(aud.map((x) => [x.anterior, x.novo]), [["Original", "Salvo pela outra aba"], ["Salvo pela outra aba", rascunho]], "a substituição partiu do valor mais recente");
+  assert.deepEqual(erros, []);
+  await ctx.close();
+});
+
+T("conflito: desistir (Escape na comparação e Cancelar no editor) não grava nada; atendimento que deixou de estar realizado mostra o texto para cópia", async () => {
+  const { ctx, page } = await aparelho();
+  const id = await criar(page, { hora: "13:00", situacao: "Realizado", antigas: "Original" });
+  const B = await ctx.newPage(); await abrir(B, srv.url); await entrar(B);
+  await detalhe(page, id); await page.click("#vista [data-obs]"); await (await modalObs(page)).fill("Vou desistir");
+  await B.evaluate(async (id) => { const Ag = await import("./js/data/agenda.js"), a = await Ag.obter(id); await Ag.salvar({ ...a, valor_centavos: 9900 }); }, id);
+  await page.click(".modal [data-ok]"); await page.waitForSelector(COMPARACAO);
+  await page.keyboard.press("Escape"); const campo = await modalObs(page); assert.equal(await campo.inputValue(), "Vou desistir", "Escape na comparação volta ao editor, sem gravar");
+  await page.click(".modal [data-no]"); await page.waitForFunction(() => !document.querySelector(".modal"));
+  let a = await reg(page, id); assert.deepEqual([a.observacoes, a.valor_centavos], ["Original", 9900]); assert.deepEqual(await audObs(page, id), [], "nenhuma gravação nem auditoria de observações");
+  // a outra aba tira o atendimento de Realizado: salvar é recusado e o texto aparece para cópia (não se perde)
+  await detalhe(page, id); await page.click("#vista [data-obs]"); await (await modalObs(page)).fill("Texto que não pode sumir");
+  await B.evaluate(async (id) => (await import("./js/data/agenda.js")).mudarStatus(id, "Cancelado"), id);
+  await page.click(".modal [data-ok]");
+  await page.waitForSelector('.modal:has(h2:text-is("Observações não salvas")) textarea[readonly]', { timeout: 10000 });
+  assert.equal(await page.$eval('.modal:has(h2:text-is("Observações não salvas")) textarea[readonly]', (t) => t.value), "Texto que não pode sumir");
+  assert.equal(await page.$('.modal:has(h2:text-is("Observações não salvas")) [data-no]'), null, "só o botão Fechar");
+  await page.click(".modal [data-ok]"); await page.waitForFunction(() => !document.querySelector(".modal"));
+  a = await reg(page, id); assert.deepEqual([a.observacoes, a.status_atendimento], ["Original", "Cancelado"]);
   await ctx.close();
 });
