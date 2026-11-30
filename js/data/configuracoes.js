@@ -59,6 +59,12 @@ export function conferirGravacao(chave, valor) {
   if (!valorValido(chave, valor)) throw new Error("Valor de configuração inválido: nada foi salvo.");
 }
 
+/** Exportação (backup, cópias, checksum do estado): linhas da store → as que podem sair do aparelho. Configuração
+ *  conhecida com valor inválido NÃO é exportada (nem chega a outro aparelho ou a uma versão antiga); válidas e
+ *  desconhecidas saem como antes. As técnicas são retiradas antes, por backup.js › LOCAIS. */
+export function paraExportar(linhas) {
+  return (Array.isArray(linhas) ? linhas : []).filter((l) => l && typeof l === "object" && (!Object.prototype.hasOwnProperty.call(CATALOGO, l.chave) || valorValido(l.chave, l.valor)));
+}
 /** Restauração: separa o que pode ser gravado do que é ignorado. Chave do catálogo com valor inválido → ignorada
  *  (fica o valor atual do aparelho ou o padrão); chave técnica ("local") → nunca vem do backup; chave desconhecida →
  *  preservada como antes (compatibilidade), mas nunca consumida pelo app. */
