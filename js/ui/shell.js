@@ -62,6 +62,16 @@ export async function montar(rota) {
   window.__comandos = [...permitidos().map(([k, , r]) => ({ rotulo: "Abrir " + r, url: `#/${k}`, k: r })), ...rapidas.map((r) => ({ rotulo: r[2], url: `#/${r[0]}`, k: r[2] })), { rotulo: "Ocultar/mostrar valores", acao: "privacidade", k: "privacidade ocultar" }];
   ligar();
 }
+// 11.5 (C3): foco. Visível = ocupa espaço na tela (a busca do topo some em telas estreitas).
+const FOCAVEIS = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const visivel = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+/** "Pular para o conteúdo": primeiro elemento focável de #vista; sem nenhum, a própria #vista (tabindex=-1). */
+export function focarConteudo() {
+  const v = document.getElementById("vista"); if (!v) return;
+  const alvo = [...v.querySelectorAll(FOCAVEIS)].find(visivel);
+  if (alvo) alvo.focus(); else { v.setAttribute("tabindex", "-1"); v.focus(); }
+}
+function focoDepoisDaPaleta() { const b = document.getElementById("busca-global"); if (visivel(b)) b.focus(); else focarConteudo(); }
 function ligar() {
   const $ = (s) => document.querySelector(s), root = document.documentElement;
   const mq = matchMedia("(min-width: 1100px)"); if (localStorage.getItem("sb") === "min" && mq.matches) root.classList.add("sb-min"); else root.classList.remove("sb-min");
@@ -82,12 +92,17 @@ function ligar() {
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const filtrar = async () => { const q = norm(ent.value.trim()); itens = window.__comandos.filter((c) => !q || q.split(" ").every((p) => norm(c.rotulo + " " + c.k).includes(p))).slice(0, 7); sel = 0; pintar();
     if (q.length >= 2) { const { buscaGlobal } = await import("./views.js"); const r = await buscaGlobal(ent.value.trim()); if (norm(ent.value.trim()) === q) { itens = itens.concat(r); pintar(); } } };
-  const abrir = () => { pal.hidden = false; ent.value = ""; filtrar(); ent.focus(); }, fechar = () => (pal.hidden = true);
+  // 11.5 (C3): a paleta abre por clique, Enter, digitação ou Ctrl+K — não só porque a busca recebeu foco (o Tab passa
+  // pela busca e segue para o conteúdo). Ao fechar, o foco volta para a busca (ou, se ela não estiver visível, para o conteúdo).
+  const abrir = () => { pal.hidden = false; ent.value = ""; filtrar(); ent.focus(); }, fechar = () => { const estava = !pal.hidden; pal.hidden = true; if (estava) focoDepoisDaPaleta(); };
+  window.__abrirPaleta = abrir;
   const exec = (i) => { if (!i) return; fechar(); if (i.acao === "privacidade") window.alternarPrivacidade(); else location.hash = i.url; };
   ent.oninput = filtrar; ent.onkeydown = (e) => { if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, itens.length - 1); pintar(); } else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); pintar(); } else if (e.key === "Enter") { e.preventDefault(); exec(itens[sel]); } };
   lista.onclick = (e) => { const li = e.target.closest("li[data-n]"); if (li) exec(itens[+li.dataset.n]); }; pal.onclick = (e) => { if (e.target === pal) fechar(); };
-  $("#busca-form").onsubmit = (e) => { e.preventDefault(); abrir(); ent.value = $("#busca-global").value; filtrar(); }; $("#busca-global").onfocus = (e) => { e.target.blur(); abrir(); };
-  if (!window.__teclas) { window.__teclas = true; document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); const p = document.querySelector("#paleta"); if (p) (p.hidden ? document.querySelector("#busca-global").focus() : (p.hidden = true)); } else if (e.key === "Escape") { document.querySelectorAll(".sheet,.palette").forEach((x) => (x.hidden = true)); } }); }
+  $("#busca-form").onsubmit = (e) => { e.preventDefault(); abrir(); ent.value = $("#busca-global").value; filtrar(); }; const bg = $("#busca-global");
+  bg.onclick = () => abrir(); bg.oninput = () => { const v = bg.value; abrir(); ent.value = v; filtrar(); }; // Enter: busca-form.onsubmit
+  $(".skip-link").onclick = (e) => { e.preventDefault(); focarConteudo(); }; // 11.5 (C3): o link não muda a rota (hash), leva o foco ao conteúdo
+  if (!window.__teclas) { window.__teclas = true; document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); const p = document.querySelector("#paleta"); if (p) { if (p.hidden) window.__abrirPaleta && window.__abrirPaleta(); else { p.hidden = true; focoDepoisDaPaleta(); } } } else if (e.key === "Escape") { const p = document.querySelector("#paleta"), aberta = p && !p.hidden; document.querySelectorAll(".sheet,.palette").forEach((x) => (x.hidden = true)); if (aberta) focoDepoisDaPaleta(); } }); }
 }
 export function rede() {
   const p = document.querySelector("#net-pill"), t = document.querySelector("#net-texto"), b = document.querySelector("#offline-banner"), on = navigator.onLine;

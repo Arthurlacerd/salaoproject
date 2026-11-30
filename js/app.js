@@ -1,4 +1,4 @@
-import { abrir, config, sessao, agora, migracoesPendentes, executarMigracoes } from "./data/database.js";
+import { abrir, config, sessao, agora, migracoesPendentes, executarMigracoes, quandoSessaoEncerrar, MSG_SESSAO_ENCERRADA } from "./data/database.js";
 import * as Man from "./data/manutencao.js";
 import { pode } from "./data/permissoes.js";
 import * as Usr from "./data/usuarios.js";
@@ -47,6 +47,8 @@ function configuracaoInicial() {
 }
 function login() { // D1: o aparelho tem usuários, então não há restauração sem login (nem link para ela)
   const el = tela("Entrar", `<form id="f" class="form-grid"><label class="field field-full">Usuário<input name="usuario" required autocapitalize="none" autocomplete="username"></label><label class="field field-full">Senha<input type="password" name="senha" required autocomplete="current-password"></label><div class="form-actions field-full"><button class="button" type="submit">Entrar</button></div></form>${Rst.indicioDesfazer() ? `<p class="muted"><a class="text-link" href="#/desfazer">Desfazer a última restauração</a></p>` : ""}`);
+  let aviso = null; try { aviso = sessionStorage.getItem("salao_aviso_sessao"); sessionStorage.removeItem("salao_aviso_sessao"); } catch (_) {} // 11.5 (C2)
+  if (aviso) el.querySelector("h1").insertAdjacentElement("afterend", Object.assign(document.createElement("div"), { className: "alert aviso", role: "alert", textContent: aviso }));
   emAndamento(el.querySelector("#f"), el, async (d, etapa) => { etapa("Entrando…"); await Usr.entrar(d.usuario, d.senha); await iniciarSessao({ etapa }); });
 }
 async function restaurarPublico() { // sem login: SOMENTE em aparelho sem nenhum usuário (primeiro acesso / dados perdidos)
@@ -63,7 +65,16 @@ function desfazerPublico() { // sem login: só devolve o estado anterior; não m
 }
 function parse() { const h = location.hash.replace(/^#\/?/, ""), [caminho, qs] = h.split("?"); return [caminho.replace(/\/$/, ""), new URLSearchParams(qs || "")]; }
 let atual = 0;
+/** 11.5 (C2): o usuário foi desativado ou alterado (outra aba): sai, avisa e volta ao login. A mensagem sobrevive ao recarregamento. */
+function encerrarSessao() {
+  Usr.sair(); try { sessionStorage.setItem("salao_aviso_sessao", MSG_SESSAO_ENCERRADA); } catch (_) {}
+  history.replaceState(null, "", "#/entrar"); location.reload(); // sem hashchange: o login é desenhado uma vez, já recarregado
+}
+quandoSessaoEncerrar(encerrarSessao);
 async function rotear() {
+  if (atualizacaoPendente) return recarregarNovaVersao(); // 11.5 (C1): navegação/salvamento com nova versão à espera
+  formularioSujo = false; // tela nova: nada digitado ainda
+  if (sessao.usuario && !(await Usr.sessaoAindaValida())) return encerrarSessao();
   if (!sessao.usuario) { const [c] = parse(); if (c === "restaurar") return restaurarPublico(); if (c === "desfazer") return desfazerPublico(); return (await Usr.existeAlgum()) ? login() : configuracaoInicial(); }
   let [caminho, q] = parse(); if (!caminho || caminho === "entrar" || caminho === "restaurar") { location.hash = "#/hoje"; return; }
   const base = caminho.split("/")[0], p = PERM[base];
@@ -113,8 +124,29 @@ function registrarSW() {
   // recarrega UMA vez quando a nova versão assume; a trava na sessão impede loop de recarga entre aberturas
   let rec = false; const tinha = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!(tinha || window.__atualizacaoPedida) || rec) return; // 11.2: também na 1ª sessão, se a atualização foi pedida
-    rec = true; let ult = 0; try { ult = +sessionStorage.getItem("salao_recarga_sw") || 0; sessionStorage.setItem("salao_recarga_sw", String(Date.now())); } catch (_) {}
+    rec = true;
+    if (formularioSujo) { atualizacaoPendente = true; avisoAtualizacaoPendente(); return; } // 11.5 (C1): não perde o que foi digitado
+    let ult = 0; try { ult = +sessionStorage.getItem("salao_recarga_sw") || 0; sessionStorage.setItem("salao_recarga_sw", String(Date.now())); } catch (_) {}
     if (Date.now() - ult > 10000) location.reload(); });
+}
+// 11.5 (C1): formulário com alteração não salva × nova versão assumindo. Sem alteração: recarrega como antes. Com
+// alteração: avisa e espera a decisão. Pendente, a próxima navegação ou salvamento recarrega para a nova versão (o app
+// antigo não continua desenhando telas). Busca e modais não contam como alteração.
+const FORMS_PROTEGIDOS = "#f-cli, #f-at, #f-pg, #f-desp, #f-srv, #f-usr, #f-ms, #f-cfg, #f-imp";
+let formularioSujo = false, atualizacaoPendente = false;
+const marcarSujo = (e) => { if (e.target instanceof Element && e.target.closest(FORMS_PROTEGIDOS) && !e.target.closest(".modal")) formularioSujo = true; };
+addEventListener("input", marcarSujo, true); addEventListener("change", marcarSujo, true);
+function recarregarNovaVersao() { try { sessionStorage.setItem("salao_recarga_sw", String(Date.now())); } catch (_) {} location.reload(); }
+// Salvar com a atualização pendente: todo formulário protegido, ao gravar com sucesso, navega, redesenha a tela (rotear)
+// ou recarrega a página; o rotear() acima recarrega para a nova versão. Se a gravação falha, nada muda e o texto fica.
+function avisoAtualizacaoPendente() {
+  const a = document.getElementById("alertas"); if (!a || a.querySelector("[data-atualizacao-pendente]")) return;
+  const d = document.createElement("div"); d.className = "alert aviso"; d.dataset.atualizacaoPendente = "1"; d.setAttribute("role", "alert");
+  d.textContent = "Há alterações não salvas. A atualização está aguardando sua decisão. ";
+  const bt = (txt, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = txt; b.addEventListener("click", fn); d.appendChild(b); d.append(" "); };
+  bt("Descartar e atualizar", "button", () => { formularioSujo = false; recarregarNovaVersao(); });
+  bt("Continuar editando", "button button-light", () => d.remove()); // continua pendente: a próxima navegação ou salvamento atualiza
+  a.appendChild(d);
 }
 /** Tela de emergência quando o banco não abre por versão incompatível (ex.: versão antiga fixada). Não usa o IndexedDB. */
 function telaRecuperacaoVersao(e) {

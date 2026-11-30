@@ -1,4 +1,4 @@
-import { transacao, ler, agora, norm, auditar, VERSAO_APP, VERSAO_BANCO, VERSAO_SCHEMA, INFO, TABELAS, config } from "./database.js";
+import { transacao, ler, contar, agora, norm, auditar, VERSAO_APP, VERSAO_BANCO, VERSAO_SCHEMA, INFO, TABELAS, config } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { FORMATO, VERSAO_FORMATO, canonico, sha256 } from "./formatos_backup.js";
 import { analisarTexto, analisarDoc, AVISO_INCONSISTENTE, LIMITE_BYTES } from "./validacao_backup.js";
@@ -132,13 +132,25 @@ export async function analisarCSV(texto) {
   });
   return r;
 }
+/** 11.5 (B3): os telefones são conferidos de novo DENTRO da transação de gravação (entre a prévia e a confirmação outra
+ *  aba pode ter cadastrado a mesma cliente). Linha com telefone já cadastrado, repetido no lote, vazio ou com menos de
+ *  8 dígitos é ignorada com o motivo, e as demais seguem. Retorna { importadas, ignoradas: [{ linha, nome, motivo }] }. */
 export async function importarClientes(validos) {
   exigir("clientes.gravar");
   for (const v of validos) if (v.data_nascimento != null && validarData(v.data_nascimento, "nascimento")) throw new Error(`Data de nascimento inválida na linha ${v.linha}: nada foi importado.`); // 11.4: confere de novo antes de gravar
-  return transacao(["clientes", "auditoria"], "readwrite", async (t) => { for (const v of validos) { const id = await t.clientes.adicionar({ ...v, preferencias: "", criado_em: agora(), atualizado_em: agora() }); await auditar(t, "criacao", "cliente", id, `Cliente importada de CSV: ${v.nome}`); } return validos.length; });
+  return transacao(["clientes", "auditoria"], "readwrite", async (t) => {
+    const existentes = new Set((await t.clientes.todos()).map((c) => dig(c.telefone))), lote = new Set(), ignoradas = []; let importadas = 0;
+    for (const v of validos) {
+      const d = dig(v.telefone), motivo = d.length < 8 ? "telefone ausente ou inválido" : existentes.has(d) ? "telefone já cadastrado" : lote.has(d) ? "telefone repetido no arquivo" : "";
+      if (motivo) { ignoradas.push({ linha: v.linha, nome: v.nome, motivo }); continue; }
+      lote.add(d);
+      const id = await t.clientes.adicionar({ ...v, preferencias: "", criado_em: agora(), atualizado_em: agora() }); await auditar(t, "criacao", "cliente", id, `Cliente importada de CSV: ${v.nome}`); importadas++;
+    }
+    return { importadas, ignoradas };
+  });
 }
 export async function diagnostico() {
-  const cont = {}; for (const t of TABELAS) cont[t] = (await ler(t)).length;
+  const cont = {}; for (const t of TABELAS) cont[t] = await contar(t); // 11.5 (D1): count(), sem ler a tabela inteira só para contar
   let uso = null, quota = null, persistente = null;
   try { const e = await navigator.storage.estimate(); uso = e.usage; quota = e.quota; persistente = await navigator.storage.persisted(); } catch (_) {}
   const sn = await snapshots(); return { cont, uso, quota, persistente, ultimoDownload: localStorage.getItem("salao_ultimo_download"), ultimoSnapshot: sn[0]?.criado_em || null, snapshots: sn };

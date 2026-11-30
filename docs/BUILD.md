@@ -78,6 +78,8 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/unit/build.test.js` | o build aprova o repositório e reprova 12 tipos de problema |
 | `tests/unit/valores.test.js` | 11.3.1: valores com ponto de milhar ("1.500" = R$ 1.500,00), formatos antigos iguais, inválidos recusados, valor pré-preenchido volta igual; todos os formulários de valor usam `parseMoeda` |
 | `tests/unit/tamanho_backup.test.js` | 11.3.1: limite de 30 MB sem mudança; sem alerta abaixo de 24 MB, alerta em 24 MB, forte a partir de 27 MB, "ultrapassou o limite" a partir de 30 MB |
+| `tests/unit/escape.test.js` | 11.5 (A1): todo campo de registro gravado que entra no HTML de `views.js` passa por `esc()` (exceções justificadas; controle do detector) |
+| `tests/unit/concorrencia.test.js` | 11.5 (B1): versão de edição só dos campos gravados pela tela; pagamento/situação não mudam a versão; conflito e excluído |
 | `tests/unit/datas.test.js` | 11.3.1 (fuso de São Paulo): "Gerado em" na hora local; "próximo atendimento" de hoje não some depois das 21h |
 | `tests/unit/bytes.test.js` | 11.3.2: contagem de bytes UTF-8 igual à do `TextEncoder` (acentos, emoji, ideogramas, substitutos soltos, 3.000 textos aleatórios); cópia antiga sem `bytes` usa `tamanho`; retenção sem mudança (por `tamanho`); limite e formato sem mudança |
 | `tests/unit/validador_datas.test.js` | 11.4: regra única de datas (31/02, 31/04, 29/02, anos de 5–6 dígitos, "ontem", "1990/05/17", faixas), mesma resposta em São Paulo, Lisboa e Tóquio, equivalência com o esquema do backup da 11.3.2 |
@@ -101,12 +103,21 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/e2e/integridade.test.js` | 11.4: registros antigos inválidos → aviso fixo em Dados e Diagnóstico → revisão sem correção automática → correções com auditoria → backup restaurável; restrições; retenção real |
 | `tests/e2e/desempenho_equivalencia.test.js` | 11.4: `Ag.listar`, `Ag.obter`, `Ag.livres`, `Fin.pagamentosDe`, lista de clientes e contagens idênticos à 11.3.2 (oráculo), inclusive permissões |
 | `tests/e2e/retorno_correcoes.test.js` | 11.4: 11.3.2 com dados inválidos → atual → correções → retorno para 11.3.2: banco, registros corrigidos, cópias e backup legíveis |
+| `tests/e2e/escape_dados.test.js` | 11.5 (A1): dados legados com HTML em horário, situação, datas, perfil e ids: 11 telas, nenhuma execução |
+| `tests/e2e/concorrencia_edicao.test.js` | 11.5 (B1): duas abas reais — cliente, atendimento, despesa e serviço; excluído; repetir salvar; pagamento/situação não são conflito |
+| `tests/e2e/atomicidade_agendamento.test.js` | 11.5 (B2): cliente nova + agendamento numa transação — conflito, telefone, data, falha forçada: nenhuma cliente órfã |
+| `tests/e2e/importacao_csv.test.js` | 11.5 (B3): telefones conferidos na transação (existente, repetido, curto, vazio), corrida com outra aba pela tela |
+| `tests/e2e/sessao_ativa.test.js` | 11.5 (C2): usuário desativado/perfil alterado em outra aba — nada gravado, login com aviso; login, primeiro acesso e restauração normais |
+| `tests/e2e/atualizacao_formulario.test.js` | 11.5 (C1): atualização real do SW com formulário alterado — aviso, continuar, salvar/navegar recarrega, descartar, sem alteração recarrega |
+| `tests/e2e/teclado_foco.test.js` | 11.5 (C3): 1280/768/390 px — #vista em até 30 Tabs, atalho para o conteúdo, Ctrl+K e Escape, foco nunca no BODY |
+| `tests/e2e/diagnostico_contagem.test.js` | 11.5 (D1): contagens do diagnóstico = oráculo; nenhuma das 7 tabelas lida com `getAll()` só para contar |
+| `tests/e2e/retorno_11_4.test.js` | 11.5: 11.4.0 (c7d1a9b) → atual → retorno para 11.4.0 pela tela: banco, backup e cópia legíveis |
 
 ### Testes de integração
 
 Usam um servidor local que imita o GitHub Pages: o app fica em `/salaoproject/` e o servidor envia `Cache-Control: max-age=600`.
 Cada teste usa um **perfil de navegador novo e descartável**: nenhum dado real é lido ou alterado. Os testes de atualização e
-de compatibilidade extraem versões publicadas do histórico do git (10.1.0, 11.0.0, 11.1.0 e 11.2.0); sem o histórico completo
+de compatibilidade extraem versões publicadas do histórico do git (10.1.0 até a 11.4.0); sem o histórico completo
 eles aparecem como *ignorados*. Para trocar a referência da 11.1.0 ou da 11.2.0, defina `SALAO_REF_ANTERIOR` ou `SALAO_REF_11_2`.
 Se o Playwright não estiver disponível, esses testes aparecem como *ignorados*, e não como aprovados.
 
@@ -115,4 +126,12 @@ Capturas de tela e medidas ficam em `tests/e2e/saida/`, que não vai para o git.
 ### Integração contínua
 
 `.github/workflows/verificar.yml` roda o build em modo de verificação e os testes unitários em todo Pull Request e em todo
-push na `main`. Os testes de navegador rodam localmente antes de abrir o PR (veja `docs/PWA_UPDATE_PROCESS.md`).
+push na `main` (job `verificar`).
+
+Desde a 11.5, o job `navegador` instala `playwright@1.63.0` e o Chromium e roda, com `SALAO_EXIGIR_NAVEGADOR=1`, os testes
+de navegador de segurança de URL, datas, integridade, equivalência de desempenho, retorno 11.4 → 11.3.2, todos os testes da
+11.5 e o retorno curto 11.5 → 11.4.0 (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
+Playwright **falha** (`tests/e2e/_ambiente.js`) em vez de pular, e o job reprova se algum teste aparecer como pulado: o CI
+não dá falso verde. Em falha, `tests/e2e/saida` fica disponível como artefato. O job passa a ser obrigatório para o PR depois
+de 3 execuções estáveis. Os testes `atualizacao` e `compat_versoes` (longos) continuam obrigatórios no processo local antes
+de abrir o PR (veja `docs/PWA_UPDATE_PROCESS.md`). A nomenclatura das versões está em `docs/VERSIONAMENTO.md`.

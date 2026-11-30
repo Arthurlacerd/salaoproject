@@ -34,7 +34,17 @@ export function dadosForm(f) { return Object.fromEntries(new FormData(f).entries
 export function ligarForm(sel, fn, raiz = document) {
   const f = raiz.querySelector(sel); if (!f) return;
   f.addEventListener("submit", async (e) => { e.preventDefault(); const b = f.querySelector("[type=submit]"); if (b) b.disabled = true;
-    try { await fn(dadosForm(f), f); } catch (err) { toast(err.message || String(err), "erro"); window.scrollTo({ top: 0, behavior: "smooth" }); } finally { if (b) b.disabled = false; } });
+    try { await fn(dadosForm(f), f); } catch (err) { if (err && err.codigo === "CONFLITO_EDICAO") avisoConflito(err.message); else toast(err.message || String(err), "erro"); window.scrollTo({ top: 0, behavior: "smooth" }); } finally { if (b) b.disabled = false; } });
+}
+/** 11.5 (B1): o registro mudou em outra aba. Nada foi gravado; o formulário continua aberto com o que foi digitado.
+ *  "Recarregar dados" redesenha a tela atual com o registro como está agora (descarta o que foi digitado). */
+export function avisoConflito(msg) {
+  const a = document.getElementById("alertas"); if (!a) return;
+  for (const v of a.querySelectorAll(".alert[data-conflito]")) v.remove();
+  const d = document.createElement("div"); d.className = "alert erro"; d.dataset.conflito = "1"; d.textContent = msg + " ";
+  const b = document.createElement("button"); b.type = "button"; b.className = "button button-light"; b.textContent = "Recarregar dados";
+  b.addEventListener("click", (e) => { e.stopPropagation(); d.remove(); window.dispatchEvent(new HashChangeEvent("hashchange")); }); // o roteador redesenha a rota atual
+  d.appendChild(b); a.appendChild(d);
 }
 import { ic, tile } from "./icones.js";
 /** Modal do design system (substitui confirm/prompt nativos). Retorna Promise. */
