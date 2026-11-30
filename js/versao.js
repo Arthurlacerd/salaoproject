@@ -84,7 +84,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/manutencao.js": "a2615f4d0567f8d04be61aad2d96527498d1c63b49d3e49412cbec04c4bdd305",
     "js/data/migracoes.js": "6146ff3d650679d9616607357b834f7e066f7e1c9ba830c3ccf9440ac2c948f9",
     "js/data/permissoes.js": "28cd396691f1074b4268e93564a3f1f7c9e6ee7b4f5a2c34db561b44e9ef0668",
-    "js/data/restauracao.js": "627750aaf8a61fee27a532b14334e3ef6dc11e9962a3c0432e845029d0037c98",
+    "js/data/restauracao.js": "7a6432481fda3057d6a4562abae7b91bee331870f8fbc818fac55855037fbf10",
     "js/data/senha.js": "57436641910bf3f4f4570159d5018bbd45be9d817e5d1dcdd3860535946fcb7d",
     "js/data/servicos.js": "87af85a38515cc7c8579e29a39acf71edc5dfda6c77cb017f9613f18e0860748",
     "js/data/tamanho_backup.js": "49c8bad66a561453e89e6457e323bb70e230ca36a8488f39c1241cea27a69f94",

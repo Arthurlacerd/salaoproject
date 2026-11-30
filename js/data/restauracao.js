@@ -7,8 +7,11 @@
 //     próprio arquivo, antes de qualquer gravação;
 //  4. nem a restauração nem o desfazer deixam o aparelho sem um administrador que consiga entrar: sem ele, o app voltaria ao
 //     "primeiro acesso" e qualquer pessoa criaria um administrador com acesso aos dados e às cópias guardadas;
-//  5. uma cópia do estado atual ("cópia antes da restauração") é guardada de forma independente — exatamente como está,
-//     mesmo se inconsistente; se ela falhar, nada é alterado;
+//  5. uma cópia do estado atual ("cópia antes da restauração") é guardada de forma independente; se ela falhar, nada é
+//     alterado. A cópia segue a política de exportação do backup (Bkp.snapshot → montar → paraExportar): os registros vão
+//     como estão, mesmo se inconsistentes; configurações válidas e chaves desconhecidas são preservadas; desde a 11.5.1,
+//     configurações CONHECIDAS com valor inválido (inclusive o par de expediente incoerente) são filtradas e não vão para a
+//     cópia. O formato .salaobackup e o checksum da cópia não mudam;
 //  6. a substituição acontece numa ÚNICA transação do IndexedDB e os dados são conferidos DENTRO dela, antes do commit;
 //     qualquer falha aborta a transação e o estado anterior permanece;
 //  7. "Desfazer a última restauração" devolve o estado anterior pelo mesmo caminho atômico.
@@ -71,6 +74,7 @@ async function conferirProva(usuarios, prova) {
 }
 
 // ---------- cópia antes da restauração (independente; política de retenção da 11.2) ----------
+// O conteúdo é o do backup (montar): registros como estão; configurações conhecidas inválidas filtradas (11.5.1).
 async function guardarCopia(extra) {
   try { return await Bkp.snapshot("pre_importacao", extra); } catch (e) { throw new ErroRestauracao("COPIA_FALHOU", MENSAGENS.COPIA_FALHOU + tecnico(e)); }
 }
@@ -98,7 +102,8 @@ export async function encerrarDesfazerSemLogin() {
 
 // ---------- aplicação atômica ----------
 /** Substitui os dados numa ÚNICA transação e confere tudo antes do commit. config: "mesclar" (restaurar arquivo: as chaves
- *  do backup sobrescrevem; as demais do aparelho ficam) ou "substituir" (desfazer: volta exatamente às do estado anterior).
+ *  do backup sobrescrevem; as demais do aparelho ficam) ou "substituir" (desfazer: volta às configurações guardadas na cópia — que, desde a 11.5.1, não traz as conhecidas inválidas;
+ *  as ausentes valem o padrão).
  *  adminValido: regra do administrador que PRECISA existir nos usuários resultantes (substituídos ou mantidos).
  *  semUsuarios: a autorização foi "aparelho sem usuários" (sem login) — conferido de novo dentro da transação. */
 /** Pares (chave, valor) de configuração de um backup, sem as sensíveis e as técnicas deste aparelho. */
@@ -185,7 +190,9 @@ export async function avaliarDesfazer() {
   try { await prepararDesfazer(); return { ok: true }; }
   catch (e) { if (e instanceof ErroRestauracao) return { ok: false, codigo: e.codigo, mensagem: e.message }; throw e; }
 }
-/** Devolve o estado anterior à última restauração, COMO ESTAVA (mesmo se inconsistente). Não mostra nem baixa dados. */
+/** Devolve o estado anterior à última restauração como foi guardado na cópia: os registros como estavam (mesmo se
+ *  inconsistentes) e as configurações exportáveis — desde a 11.5.1 sem as configurações conhecidas inválidas, que a cópia
+ *  não guarda (valem o padrão). Não mostra nem baixa dados. */
 export async function desfazerUltimaRestauracao() {
   const { c, doc, admin } = await prepararDesfazer();
   const desfazivel = (await ler("usuarios")).some(adminUtilizavel); // o estado substituído também poderá ser recuperado?
