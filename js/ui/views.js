@@ -12,7 +12,7 @@ import { ler, config, configVerificada, definirConfig, agora, norm, transacao, a
 import { pode } from "../data/permissoes.js";
 import { ic, tile } from "./icones.js";
 import { acoesRapidas, qaHtml } from "./shell.js";
-import { pedir, avisoConflito } from "./util.js";
+import { pedir, comparar } from "./util.js";
 import * as Man from "../data/manutencao.js";
 import * as Diag from "../data/diagnostico.js";
 import * as Integ from "../data/integridade.js";
@@ -51,13 +51,41 @@ function ligarStatus(raiz, recarregar) {
     const aviso = st === "Realizado" && a && a.status_atendimento === "Realizado" ? await observacoesAposConcluir(a) : null; // 11.6: só depois de concluído e gravado
     await recarregar(); if (aviso) aviso(); }); // o redesenho descarta avisos de erro: o da gravação das observações vem depois
 }
-/** 11.6: depois de Concluir, oferece as observações do atendimento realizado. Cancelar, Escape ou fechar não grava nada e
- *  não desfaz a conclusão. Começa com o texto já gravado (complementar, nunca substituir sem querer). */
-async function observacoesAposConcluir(a) {
-  const texto = await pedir("Observações do atendimento", { tipo: "textarea", rotulo: "Observações", valor: a.observacoes || "", maxlength: Ag.LIMITE_OBSERVACOES, ok: "Salvar observações", icone: "info" });
-  if (texto === null) return null;
-  try { await Ag.registrarObservacoes(a.id, texto, { versaoLida: versaoDoRegistro("atendimentos", a) }); toast("Observações salvas."); return null; }
-  catch (err) { const msg = err && err.message ? err.message : String(err); return err && err.codigo === "CONFLITO_EDICAO" ? () => avisoConflito(msg) : () => toast(msg, "erro"); } // devolve o aviso para depois do redesenho
+/** 11.6: depois de Concluir, oferece as observações do atendimento realizado (cancelar não desfaz a conclusão). */
+const observacoesAposConcluir = (a) => editarObservacoes(a);
+/** 11.6 — editor das observações de um atendimento REALIZADO: usado depois de Concluir e pela ação da tela do atendimento.
+ *  A ÚNICA gravação é Ag.registrarObservacoes (validação, permissão, sessão, auditoria e versão conferida na transação).
+ *  Começa com o texto já gravado. Cancelar, Escape ou clicar fora: nada é gravado.
+ *  Conflito (o atendimento mudou em outra aba): nada é gravado e o rascunho é PRESERVADO. O registro atual é lido de novo
+ *  e o usuário compara as observações salvas agora com o seu texto e decide:
+ *   - "Voltar ao editor": o rascunho volta; a versão de referência continua a mesma, então salvar de novo mostra a
+ *     comparação outra vez (nunca grava por cima sem confirmação);
+ *   - "Substituir pelo meu texto": confirmação EXPLÍCITA; só então tenta de novo com a versão que acabou de ser mostrada —
+ *     se mudar de novo, o conflito é detectado de novo.
+ *  Devolve um aviso para mostrar depois do redesenho da tela (que descarta avisos de erro), ou null. */
+async function editarObservacoes(registro) {
+  const id = registro.id; let texto = typeof registro.observacoes === "string" ? registro.observacoes : "", nota = "";
+  for (;;) {
+    const r = await pedir("Observações do atendimento", { tipo: "textarea", rotulo: "Observações", valor: texto, corpo: nota, maxlength: Ag.LIMITE_OBSERVACOES, ok: "Salvar observações", icone: "info" });
+    if (r === null) return null; // desistiu: nada gravado
+    texto = r;
+    for (let alvo = registro; ;) {
+      try { await Ag.registrarObservacoes(id, texto, { versaoLida: versaoDoRegistro("atendimentos", alvo) }); toast("Observações salvas."); return null; }
+      catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        if (!err || err.codigo !== "CONFLITO_EDICAO") return () => toast(msg, "erro");
+        let agora = null; try { agora = await Ag.obter(id); } catch (_) {}
+        if (!agora || agora.status_atendimento !== "Realizado") { // não há mais o que gravar: mostra o rascunho para não perdê-lo
+          await comparar("Observações não salvas", { corpo: "Este atendimento foi excluído ou deixou de estar realizado em outra aba. Nada foi salvo. Seu texto está abaixo, para você copiar se precisar.", itens: [{ rotulo: "Seu texto (não salvo)", texto }], ok: "Fechar", cancelar: null });
+          return null;
+        }
+        const substituir = await comparar("Observações alteradas em outra aba", { corpo: "Este atendimento foi alterado em outra aba. Nada foi salvo. Compare as observações salvas agora com o seu texto.",
+          itens: [{ rotulo: "Observações salvas agora", texto: typeof agora.observacoes === "string" ? agora.observacoes : "" }, { rotulo: "Seu texto (ainda não salvo)", texto }], ok: "Substituir pelo meu texto", cancelar: "Voltar ao editor", perigo: true });
+        if (substituir) { alvo = agora; continue; } // confirmação explícita: nova tentativa com a versão mostrada
+        nota = "Seu texto foi preservado e ainda não foi salvo. Ao salvar, a comparação com as observações atuais aparece de novo."; break; // volta ao editor
+      }
+    }
+  }
 }
 export async function buscaGlobal(q) {
   const nq = norm(q), dq = q.replace(/\D/g, ""), r = [];
@@ -169,14 +197,19 @@ rota(/^atendimento\/novo$/, (_, q) => formAtendimento(null, q));
 rota(/^atendimento\/(\d+)\/editar$/, (m, q) => formAtendimento(+m[1], q));
 rota(/^atendimento\/(\d+)$/, async (m) => {
   const id = +m[1], a = await Ag.obter(id); if (!a) return { html: vazio("Atendimento não encontrado", "", "#/agenda", "Voltar à agenda") };
+  const podeObs = a.status_atendimento === "Realizado" && (pode("agenda.gravar") || pode("agenda.andamento")); // 11.6: mesma autorização de concluir
   const pgs = await Fin.pagamentosDe(id), aud = pode("config.gerir") ? (await ler("auditoria")).filter((x) => x.entidade === "atendimento" && x.entidade_id === id).slice(-8).reverse() : [];
   const html = cab("ATENDIMENTO", esc(a.cliente_nome), `${esc(a.servico)} · ${esc(dataBR(a.data))} ${esc(a.horario_agendado)}–${esc(a.fim)}`, `<button class="button button-light" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
-  `<div class="detail-grid"><section class="panel panel-pad"><div class="appt-list">${cartao(a)}</div><dl class="facts"><div><dt>Cliente</dt><dd><a class="text-link" href="#/cliente/${a.cliente_id}">${esc(a.cliente_nome)}</a> · ${esc(a.telefone)}</dd></div><div><dt>Forma de pagamento</dt><dd>${esc(a.forma_pagamento)}</dd></div><div><dt>Observações</dt><dd>${esc(a.observacoes) || "—"}</dd></div></dl></section>
+  `<div class="detail-grid"><section class="panel panel-pad"><div class="appt-list">${cartao(a)}</div><dl class="facts"><div><dt>Cliente</dt><dd><a class="text-link" href="#/cliente/${a.cliente_id}">${esc(a.cliente_nome)}</a> · ${esc(a.telefone)}</dd></div><div><dt>Forma de pagamento</dt><dd>${esc(a.forma_pagamento)}</dd></div><div><dt>Observações</dt><dd>${esc(a.observacoes) || "—"}${podeObs ? ` <button type="button" class="text-link" data-obs>${a.observacoes ? "Editar observações" : "Registrar observações"}</button>` : ""}</dd></div></dl></section>
   <section class="panel panel-pad money-box"><h2>Pagamento</h2><div class="money-line"><span>Valor</span><strong>${moeda(a.valor_centavos)}</strong></div><div class="money-line ok"><span>Recebido</span><strong>${moeda(a.valor_recebido_centavos)}</strong></div><div class="money-line warn"><span>Falta receber</span><strong>${moeda(a.saldo)}</strong></div><p>${badgeP(a.status_pagamento)}</p>
   ${pgs.length ? `<ul class="mini-list">${pgs.map((p) => `<li><div>${p.tipo === "estorno" ? "Estorno" : "Recebimento"} · ${esc(p.forma_pagamento)}<small>${esc(dataBR(p.data))}${p.observacao ? " · " + esc(p.observacao) : ""}</small></div><strong>${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</strong></li>`).join("")}</ul>` : ""}
   ${pode("pagamentos.gravar") ? `<a class="button" href="#/atendimento/${id}/pagamento">Registrar pagamento / estorno</a>` : ""}</section></div>
   ${aud.length ? `<section class="panel"><div class="panel-heading"><h2>Histórico de alterações</h2></div><ul class="audit-list">${aud.map((x) => `<li><time>${esc(x.quando)}</time><span class="audit-act">${esc(x.acao)}</span><span>${esc(x.resumo)} <em>${esc(x.usuario)}</em></span></li>`).join("")}</ul></section>` : ""}`;
-  return { html, depois: (el, rec) => ligarStatus(el, rec) };
+  return { html, depois: (el, rec) => { ligarStatus(el, rec);
+    const bo = el.querySelector("[data-obs]"); // 11.6: registrar/editar depois da conclusão, sem concluir de novo
+    if (bo) bo.onclick = async () => { bo.disabled = true; let r = null; try { r = await Ag.obter(id); } catch (_) {}
+      if (!r || r.status_atendimento !== "Realizado") { toast("Este atendimento não está mais realizado; as observações não podem ser editadas.", "erro"); await rec(); return; }
+      const aviso = await editarObservacoes(r); await rec(); if (aviso) aviso(); }; } };
 });
 rota(/^atendimento\/(\d+)\/pagamento$/, async (m) => {
   const id = +m[1], a = await Ag.obter(id); if (!a) return { html: vazio("Atendimento não encontrado") };
