@@ -63,6 +63,31 @@ T(`configuração inválida no banco → retorno ${VERSAO} → 11.5.0 pela tela:
   } finally { await x.fim(); }
 });
 
+T(`expediente incoerente (20:00–10:00, valores válidos isoladamente) no banco → retorno ${VERSAO} → 11.5.0 pela tela: normalizado antes, auditoria com os dois valores, tema preservado`, async () => {
+  const x = await instalar(), { page, srv } = x;
+  try {
+    // direto na store, numa transação (sem definirConfig): como um dado incoerente já existente no banco
+    await gravar(page, [["agenda_inicio", "20:00"], ["agenda_fim", "10:00"], ["tema", "escuro"]]);
+    const modal = await voltarPelaTela(page, srv, "11.5.0");
+    assert.match(modal, /configurações com valor inválido \(agenda_fim, agenda_inicio\) voltam ao valor padrão/, "a confirmação avisa as duas chaves do par");
+    assert.equal(await versao(page), "11.5.0", "a 11.5.0 foi ativada");
+    const r = await page.evaluate(async () => { const D = await import("./js/data/database.js");
+      return { cfg: Object.fromEntries((await D.ler("config")).map((l) => [l.chave, l.valor])),
+        aud: (await D.ler("auditoria")).filter((a) => a.acao === "correcao").map((a) => ({ entidade: a.entidade, campo: a.campo, anterior: a.valor_anterior, novo: a.valor_novo })) }; });
+    assert.deepEqual([r.cfg.agenda_inicio, r.cfg.agenda_fim, r.cfg.tema], ["08:00", "19:00", "escuro"], "IndexedDB: par normalizado; configuração válida intacta");
+    assert.deepEqual(r.aud.sort((a, b) => a.campo.localeCompare(b.campo)), [
+      { entidade: "configuracao", campo: "agenda_fim", anterior: "10:00", novo: "19:00" },
+      { entidade: "configuracao", campo: "agenda_inicio", anterior: "20:00", novo: "08:00" },
+    ], "exatamente duas correções, com os valores originais preservados; nenhuma correção desnecessária");
+    for (const rota of ["hoje", "agenda", "clientes", "config", "financeiro", "auditoria", "manutencao"]) {
+      await page.evaluate((h) => { location.hash = h; }, "#/" + rota); await page.waitForFunction((h) => location.hash === h && document.querySelector("#vista > *:not(.skeleton)"), "#/" + rota, { timeout: 30000 });
+      assert.ok(await page.waitForSelector("#vista h1", { timeout: 15000 }).catch(() => null), `11.5.0 #/${rota}: tela desenhada`);
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "dark", "tema escuro continua aplicado na 11.5.0");
+    assert.deepEqual(x.erros, [], "nenhum erro de JavaScript (atualização, retorno e 11.5.0)");
+  } finally { await x.fim(); }
+});
+
 T("service worker: pedido para fixar a 11.5.0 sem a conferência das configurações é recusado; pino antigo sem a marca não é servido", async () => {
   const x = await instalar(), { page, ctx } = x;
   try {
