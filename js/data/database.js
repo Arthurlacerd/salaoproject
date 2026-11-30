@@ -1,6 +1,6 @@
 // Camada de acesso ao IndexedDB. Nenhuma outra parte do app fala direto com o IndexedDB.
 import { abrirBanco, versaoNativa, versaoLogica, TABELAS_BASE, pendentes, migrarDados } from "./migracoes.js";
-import { PADROES, resolver, conferirGravacao } from "./configuracoes.js";
+import { PADROES, CATALOGO, resolver, conferirGravacao, valorValido } from "./configuracoes.js";
 export const NOME_BANCO = "salao_gestao";
 export const INFO = globalThis.SALAO_VERSAO || { sistema: "Salão.gestão", versao: "0.0.0", data: "", banco: 1, schema: 1, alteracoes: [], arquivos: [] }; // fonte única: js/versao.js
 export const VERSAO_APP = INFO.versao;
@@ -78,5 +78,28 @@ export const CONFIG_PADRAO = PADROES;
 export async function config() { return resolver(await ler("config")).config; }
 /** Igual a config(), com a lista das chaves cujo valor gravado foi recusado (Diagnóstico; nunca os valores). */
 export async function configVerificada() { return resolver(await ler("config")); }
+/** 11.5.1: torna DURÁVEL a normalização das configurações conhecidas inválidas (usado antes de um retorno de versão: as
+ *  versões anteriores leem a store crua). Numa transação: valor inválido → padrão (ou removido, nas técnicas sem padrão),
+ *  com uma auditoria por chave guardando o valor anterior (campo valor_anterior, que nenhuma tela de nenhuma versão exibe)
+ *  — nada some em silêncio. Depois confere de novo dentro da transação. Devolve as chaves normalizadas. */
+export async function normalizarConfiguracoes(motivo) {
+  return transacao(["config", "auditoria"], "readwrite", async (t) => {
+    const feitas = [];
+    for (const l of await t.config.todos()) {
+      if (!Object.prototype.hasOwnProperty.call(CATALOGO, l.chave) || valorValido(l.chave, l.valor)) continue;
+      const padrao = CATALOGO[l.chave].padrao;
+      if (padrao === undefined) await t.config.apagar(l.chave); else await t.config.salvar({ chave: l.chave, valor: padrao });
+      await auditar(t, "correcao", "configuracao", null, `Configuração inválida normalizada (${motivo}): ${l.chave}`, l.chave, typeof l.valor === "string" ? l.valor : JSON.stringify(l.valor) ?? String(l.valor), padrao ?? null);
+      feitas.push(l.chave);
+    }
+    const { invalidas } = resolver(await t.config.todos()); // inclui o par início/fim do expediente
+    if (invalidas.length) { // par incoerente: os dois campos válidos isoladamente, mas fim <= início
+      for (const k of invalidas) { const atual = await t.config.get(k); await t.config.salvar({ chave: k, valor: PADROES[k] });
+        await auditar(t, "correcao", "configuracao", null, `Configuração inválida normalizada (${motivo}): ${k}`, k, atual ? String(atual.valor) : null, PADROES[k]); feitas.push(k); }
+    }
+    if (resolver(await t.config.todos()).invalidas.length) throw new Error("Não foi possível normalizar as configurações; nada foi alterado.");
+    return [...new Set(feitas)].sort();
+  });
+}
 /** Gravação validada na camada de dados (não só na tela): chave do catálogo e valor válido, senão nada é gravado. */
 export async function definirConfig(chave, valor) { const v = String(valor); conferirGravacao(chave, v); return transacao(["config"], "readwrite", (t) => t.config.salvar({ chave, valor: v })); }

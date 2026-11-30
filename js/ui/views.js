@@ -8,7 +8,7 @@ import * as Bkp from "../data/backup.js";
 import * as Rst from "../data/restauracao.js";
 import { AVISO_INCONSISTENTE } from "../data/validacao_backup.js";
 import { avaliarTamanho, tamanhoCopia } from "../data/tamanho_backup.js";
-import { ler, config, definirConfig, agora, norm, transacao, auditar, sessao } from "../data/database.js";
+import { ler, config, configVerificada, definirConfig, agora, norm, transacao, auditar, sessao } from "../data/database.js";
 import { pode } from "../data/permissoes.js";
 import { ic, tile } from "./icones.js";
 import { acoesRapidas, qaHtml } from "./shell.js";
@@ -484,7 +484,8 @@ rota(/^manutencao$/, async () => {
       res.querySelector("#m-depois").onclick = () => (res.innerHTML = "");
       res.querySelector("#m-atualizar").onclick = (e2) => ocupado(e2.currentTarget, async () => { const ps = res.querySelector("#m-passos"); const log = [];
         await Man.aplicarAtualizacao((fase, b) => { if (fase === "backup") log.push(passo(false, "Criando backup automático…")); if (fase === "backup-ok") { log.length = 0; log.push(passo(true, "Backup automático criado"), passo(true, "Validado"), passo(true, `Dados preservados (${b.preservados.clientes} clientes, ${b.preservados.atendimentos} atendimentos)`), "<li><strong>Agora é seguro continuar.</strong></li>"); } if (fase === "baixando") log.push(passo(false, "Instalando a nova versão em segundo plano…")); if (fase === "ativando") log.push(passo(true, "Ativando — o aplicativo vai recarregar")); ps.innerHTML = log.join(""); }); }); });
-    el.querySelectorAll("[data-voltar]").forEach((b) => (b.onclick = () => ocupado(b, async () => { if (b.textContent.includes("mais recente")) { await Man.usarMaisRecente(); } else { if (!(await confirmar(`Voltar para a versão ${b.dataset.voltar}? Seus dados não serão alterados; um backup será criado antes.`, { perigo: false, titulo: "Voltar de versão" }))) return; await Man.voltarVersao(b.dataset.voltar); } toast("Versão trocada. Recarregando…"); setTimeout(() => location.reload(), 600); })));
+    el.querySelectorAll("[data-voltar]").forEach((b) => (b.onclick = () => ocupado(b, async () => { if (b.textContent.includes("mais recente")) { await Man.usarMaisRecente(); } else { const inval = (await configVerificada()).invalidas; // 11.5.1: o retorno normaliza antes as configurações inválidas
+        if (!(await confirmar(`Voltar para a versão ${b.dataset.voltar}? Seus dados não serão alterados; um backup será criado antes.${inval.length ? ` As configurações com valor inválido (${inval.join(", ")}) voltam ao valor padrão antes do retorno; o valor anterior fica registrado na auditoria.` : ""}`, { perigo: false, titulo: "Voltar de versão" }))) return; await Man.voltarVersao(b.dataset.voltar); } toast("Versão trocada. Recarregando…"); setTimeout(() => location.reload(), 600); })));
   } };
 });
 rota(/^sobre$/, async () => {

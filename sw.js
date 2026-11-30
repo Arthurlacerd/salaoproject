@@ -10,6 +10,10 @@
 // desafixada; (c) rota de emergência: abrir o app com ?recuperar=1 desafixa qualquer versão e abre a versão atual.
 // 11.3: (d) retorno só para versões >= VERSAO_MINIMA_RETORNO: as anteriores restauram backups sem login. Um pino abaixo
 // dela nunca é aceito nem servido (é desafixado); ?recuperar=1 continua igual.
+// 11.5.1: (e) versões anteriores a VERSAO_CONFIG_SEGURA leem as configurações sem validar. Só são fixadas se o pedido vier
+// do retorno que normalizou as configurações antes (configuracoesConferidas, enviado por manutencao.js › voltarVersao) — um
+// pedido vindo do código de uma versão antiga é recusado. Um pino dessas versões sem a marca dessa conferência (por exemplo,
+// feito por um service worker anterior) nunca é servido: é desafixado e a versão atual abre. Continua sem tocar no IndexedDB.
 importScripts("js/versao.js");
 const V = self.SALAO_VERSAO, PREFIXO = "salao-static-v", CACHE = PREFIXO + V.versao, META = "salao-meta";
 const ARQUIVOS = [...new Set(["index.html", "sw.js", ...V.arquivos])]; // sw.js entra no cache só para o backup da aplicação
@@ -17,6 +21,8 @@ const RAIZ = new URL("./", self.location).pathname; // pasta do app, ex.: /REPOS
 const vnum = (v) => v.split(".").map(Number);
 const maior = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 const VERSAO_MINIMA_RETORNO = "11.3.0"; // mesmo valor de js/data/manutencao.js (conferido em tests/unit/sw.test.js)
+const VERSAO_CONFIG_SEGURA = "11.5.1"; // mesmo valor de js/data/manutencao.js (conferido em tests/unit/sw.test.js)
+const exigeConferencia = (versao) => maior(versao, VERSAO_CONFIG_SEGURA) < 0;
 // cópia da resposta sem a marca de "redirecionada"
 const limpa = async (r) => new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers });
 // 11.2: resposta servida do cache com "Cache-Control: no-cache". Sem isso o cache de MEMÓRIA do navegador reaproveita, numa
@@ -100,12 +106,14 @@ function seguraParaRetorno(v) { return !!v && /^\d+\.\d+\.\d+$/.test(String(v.ve
 /** Compatível = mesma versão NATIVA do banco e schema lógico >= o desta versão (assim o retorno nunca faz o IndexedDB recusar
  *  a abertura) E versão segura para retorno. */
 function compativel(v) { return !!v && Number(v.banco) === Number(V.banco) && Number(v.schema || 0) >= Number(V.schema || 0) && seguraParaRetorno(v); }
-async function desafixar() { await (await caches.open(META)).delete("fixada"); memoFix = null; }
+async function desafixar() { const m = await caches.open(META); await m.delete("fixada"); await m.delete("fixada-conferida"); memoFix = null; }
+async function conferida(versao) { const r = await (await caches.open(META)).match("fixada-conferida"); return !!r && (await r.text()) === versao; }
 async function fixada() {
   if (memoFix !== undefined) return memoFix && memoFix.versao;
   const r = await (await caches.open(META)).match("fixada"), versao = r ? (await r.text()) || null : null;
   if (!versao || versao === V.versao) { if (versao) await desafixar(); memoFix = null; return null; }
   if (!compativel(await infoVersao(versao))) { await desafixar(); return null; } // incompatível ou ausente: nunca serve (evita app que não abre)
+  if (exigeConferencia(versao) && !(await conferida(versao))) { await desafixar(); return null; } // 11.5.1: pino sem a conferência das configurações
   memoFix = { versao }; return versao;
 }
 
@@ -129,7 +137,10 @@ self.addEventListener("message", (e) => {
       if (!compativel(v)) return resp({ ok: false, motivo: !seguraParaRetorno(v) && Number(v.banco) === Number(V.banco) && Number(v.schema || 0) >= Number(V.schema || 0)
         ? `A versão ${d.versao} é antiga demais para um retorno seguro (mínimo ${VERSAO_MINIMA_RETORNO}).`
         : `A versão ${d.versao} não é compatível com os dados atuais (banco v${v.banco}/dados v${v.schema}; atual v${V.banco}/v${V.schema}).` });
-      await (await caches.open(META)).put("fixada", new Response(d.versao)); memoFix = undefined; resp({ ok: true });
+      if (exigeConferencia(d.versao) && d.configuracoesConferidas !== true) return resp({ ok: false, motivo: `Para voltar para a versão ${d.versao}, use Manutenção na versão atual: as configurações precisam ser conferidas antes. Nada foi alterado.` });
+      const m = await caches.open(META); await m.put("fixada", new Response(d.versao));
+      if (exigeConferencia(d.versao)) await m.put("fixada-conferida", new Response(d.versao)); else await m.delete("fixada-conferida");
+      memoFix = undefined; resp({ ok: true });
     }
     else if (d && d.tipo === "desafixar") { await desafixar(); resp({ ok: true }); }
     else if (d && d.tipo === "estado") { const fix = await fixada(), r = await (await caches.open(META)).match("erro-instalacao"); resp({ versao: V.versao, banco: V.banco, schema: V.schema, fixada: fix, erroInstalacao: r ? await r.json() : null }); }

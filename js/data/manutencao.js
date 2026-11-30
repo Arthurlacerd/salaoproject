@@ -1,5 +1,5 @@
 // Central de manutenção: versões, backups de dados/aplicação/completo, atualização segura e retorno de versão.
-import { INFO, VERSAO_BANCO, VERSAO_SCHEMA, ler, agora, transacao, auditar, definirConfig, config } from "./database.js";
+import { INFO, VERSAO_BANCO, VERSAO_SCHEMA, ler, agora, transacao, auditar, definirConfig, config, normalizarConfiguracoes } from "./database.js";
 import * as Bkp from "./backup.js";
 import { criarZip } from "./zip.js";
 import { exigir } from "./permissoes.js";
@@ -82,6 +82,10 @@ export async function aplicarAtualizacao(aoProgresso = () => {}) {
 /** Versão mínima segura para o retorno: as anteriores (11.1, 11.2…) restauram backups sem login, falha corrigida na 11.3.
  *  O mesmo valor está em sw.js (o service worker também recusa); tests/unit/sw.test.js confere que os dois são iguais. */
 export const VERSAO_MINIMA_RETORNO = "11.3.0";
+/** 11.5.1: versões anteriores a esta leem as configurações sem validar (F1/F2). O retorno para elas só acontece depois de
+ *  normalizar as configurações inválidas (normalizarConfiguracoes); o service worker exige essa conferência para fixá-las.
+ *  O mesmo valor está em sw.js; tests/unit/sw.test.js confere que os dois são iguais. */
+export const VERSAO_CONFIG_SEGURA = "11.5.1";
 const FORMATO_VERSAO = /^\d+\.\d+\.\d+$/;
 /** Compatibilidade de uma versão guardada com os dados ATUAIS deste aparelho (função pura, testada).
  *  Só é compatível a versão com a MESMA versão nativa do banco (IndexedDB) e schema lógico >= o atual:
@@ -108,7 +112,8 @@ export async function podeVoltarPara(versao) {
 }
 export async function voltarVersao(versao) {
   exigir("dados.gerir"); const p = await podeVoltarPara(versao); if (!p.ok) throw new Error(p.motivo);
-  await prepararAtualizacao("pre_retorno_versao"); const r = await swMsg({ tipo: "fixar-versao", versao }); if (!r.ok) throw new Error(r.motivo || "Não foi possível fixar a versão."); return true;
+  await normalizarConfiguracoes(`retorno para a versão ${versao}`); // 11.5.1: a versão anterior lê a store crua — nenhuma configuração inválida pode ficar
+  await prepararAtualizacao("pre_retorno_versao"); const r = await swMsg({ tipo: "fixar-versao", versao, configuracoesConferidas: true }); if (!r.ok) throw new Error(r.motivo || "Não foi possível fixar a versão."); return true;
 }
 /** Saída de emergência: desafixa qualquer versão e abre a atual. Funciona mesmo se o banco não abrir (não usa o IndexedDB). */
 export async function recuperarVersaoAtual() {

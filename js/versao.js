@@ -14,7 +14,8 @@ globalThis.SALAO_VERSAO = {
   "alteracoes": [
     "Segurança: configurações vindas de um backup ou gravadas fora da tela nunca mais são executadas como código",
     "Estabilidade: uma configuração inválida (por exemplo, nome do salão vazio) não derruba mais o aplicativo; o valor padrão é usado",
-    "Backup: a prévia avisa quais configurações com valor inválido serão ignoradas; a data da última verificação de atualização não vai mais para o backup"
+    "Backup: configurações com valor inválido não saem do aparelho (backup, cópias) e são ignoradas na restauração, com aviso na prévia; a data da última verificação de atualização não vai mais para o backup",
+    "Retorno de versão: antes de voltar para uma versão anterior, configurações inválidas voltam ao padrão (o valor anterior fica na auditoria); o retorno para versões anteriores à 11.5.1 só é aceito por esse caminho"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -73,14 +74,14 @@ globalThis.SALAO_VERSAO = {
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
     "js/data/configuracoes.js": "2667bd7b8d77cb952ab043fe98565af1c7e31c8ca8510c2682abe93c83c31542",
-    "js/data/database.js": "d8630d5b061adf853d3565c8c222eb41bc85ea978f45cbdd5eda7754ed06c0d8",
+    "js/data/database.js": "dbb13a4f45c07d1afadefbd7bafb35f3e1fd7c2f2e61b5c297d8fb8c9b07d44b",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
     "js/data/esquema_backup.js": "41678e8da2420b21bcc2a521926cd40bb6a989672e6c407911913760e52e8f59",
     "js/data/financeiro.js": "b58e126492ce4687690e9e7d9051b36422823244e736df7b21a137009daa85e0",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
     "js/data/integridade.js": "babcaaf9122f5c5d7ab35a9f931d2126c0a88400cf6a661c8a0fa5fefa74f05d",
-    "js/data/manutencao.js": "1e7c4b873b946c3ac07768eb030cba419cf0a126f6e4f8ad70b3524af9b9164b",
+    "js/data/manutencao.js": "a2615f4d0567f8d04be61aad2d96527498d1c63b49d3e49412cbec04c4bdd305",
     "js/data/migracoes.js": "6146ff3d650679d9616607357b834f7e066f7e1c9ba830c3ccf9440ac2c948f9",
     "js/data/permissoes.js": "28cd396691f1074b4268e93564a3f1f7c9e6ee7b4f5a2c34db561b44e9ef0668",
     "js/data/restauracao.js": "a54ab7e3b3c2a1f7d4987d942321078da06b89a8f2d9ab2cea483352bec06add",
@@ -93,8 +94,8 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "2313ae637591d69c6d3a49a6a8e351e2cda51166fd96a8391fb9b0534da386f4",
-    "js/ui/views.js": "bdea9ebf26bddb4758fd2aa3a3a910e7fbde30ba57a0d499f68e63ec5fc9d947",
+    "js/ui/views.js": "546c38ad62ff2862b67db556e719cd1022cbbcad8352cac78fe3f5177a604a82",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
-    "sw.js": "2d100c1c1796ace31a65e3c74ee11b6d38a4c503c6f25ec5bb829e7365a20d15"
+    "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }
 };
