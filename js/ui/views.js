@@ -48,16 +48,16 @@ function ligarStatus(raiz, recarregar) {
   raiz.addEventListener("click", async (e) => { const b = e.target.closest("[data-status]"); if (!b) return; if (b.dataset.conf && !(await confirmar(b.dataset.conf))) return; const [id, st] = b.dataset.status.split(":"); b.disabled = true;
     let a; try { a = await Ag.mudarStatus(+id, st); } catch (err) { toast(err.message, "erro"); b.disabled = false; return; } // falhou: sem modal
     toast("Situação atualizada.");
-    if (st === "Realizado" && a && a.status_atendimento === "Realizado") await observacoesAposConcluir(a); // 11.6: só depois de concluído e gravado
-    await recarregar(); });
+    const aviso = st === "Realizado" && a && a.status_atendimento === "Realizado" ? await observacoesAposConcluir(a) : null; // 11.6: só depois de concluído e gravado
+    await recarregar(); if (aviso) aviso(); }); // o redesenho descarta avisos de erro: o da gravação das observações vem depois
 }
 /** 11.6: depois de Concluir, oferece as observações do atendimento realizado. Cancelar, Escape ou fechar não grava nada e
  *  não desfaz a conclusão. Começa com o texto já gravado (complementar, nunca substituir sem querer). */
 async function observacoesAposConcluir(a) {
   const texto = await pedir("Observações do atendimento", { tipo: "textarea", rotulo: "Observações", valor: a.observacoes || "", maxlength: Ag.LIMITE_OBSERVACOES, ok: "Salvar observações", icone: "info" });
-  if (texto === null) return;
-  try { await Ag.registrarObservacoes(a.id, texto, { versaoLida: versaoDoRegistro("atendimentos", a) }); toast("Observações salvas."); }
-  catch (err) { if (err && err.codigo === "CONFLITO_EDICAO") avisoConflito(err.message); else toast(err.message, "erro"); }
+  if (texto === null) return null;
+  try { await Ag.registrarObservacoes(a.id, texto, { versaoLida: versaoDoRegistro("atendimentos", a) }); toast("Observações salvas."); return null; }
+  catch (err) { const msg = err && err.message ? err.message : String(err); return err && err.codigo === "CONFLITO_EDICAO" ? () => avisoConflito(msg) : () => toast(msg, "erro"); } // devolve o aviso para depois do redesenho
 }
 export async function buscaGlobal(q) {
   const nq = norm(q), dq = q.replace(/\D/g, ""), r = [];
