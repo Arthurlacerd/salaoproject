@@ -62,7 +62,8 @@ const observacoesAposConcluir = (a) => editarObservacoes(a);
  *     comparação outra vez (nunca grava por cima sem confirmação);
  *   - "Substituir pelo meu texto": confirmação EXPLÍCITA; só então tenta de novo com a versão que acabou de ser mostrada —
  *     se mudar de novo, o conflito é detectado de novo.
- *  Devolve um aviso para mostrar depois do redesenho da tela (que descarta avisos de erro), ou null. */
+ *  Outra falha (ex.: deixou de estar realizado, excluído): nada é gravado e o texto é mostrado para cópia.
+ *  Devolve sempre null (mantido para o chamador mostrar avisos depois do redesenho, se um dia houver). */
 async function editarObservacoes(registro) {
   const id = registro.id; let texto = typeof registro.observacoes === "string" ? registro.observacoes : "", nota = "";
   for (;;) {
@@ -73,7 +74,10 @@ async function editarObservacoes(registro) {
       try { await Ag.registrarObservacoes(id, texto, { versaoLida: versaoDoRegistro("atendimentos", alvo) }); toast("Observações salvas."); return null; }
       catch (err) {
         const msg = err && err.message ? err.message : String(err);
-        if (!err || err.codigo !== "CONFLITO_EDICAO") return () => toast(msg, "erro");
+        if (!err || err.codigo !== "CONFLITO_EDICAO") { // outra falha (ex.: deixou de estar realizado): nada gravado, e o texto não se perde
+          await comparar("Observações não salvas", { corpo: `${msg} Seu texto está abaixo, para você copiar se precisar.`, itens: [{ rotulo: "Seu texto (não salvo)", texto }], ok: "Fechar", cancelar: null });
+          return null;
+        }
         let agora = null; try { agora = await Ag.obter(id); } catch (_) {}
         if (!agora || agora.status_atendimento !== "Realizado") { // não há mais o que gravar: mostra o rascunho para não perdê-lo
           await comparar("Observações não salvas", { corpo: "Este atendimento foi excluído ou deixou de estar realizado em outra aba. Nada foi salvo. Seu texto está abaixo, para você copiar se precisar.", itens: [{ rotulo: "Seu texto (não salvo)", texto }], ok: "Fechar", cancelar: null });
