@@ -113,7 +113,8 @@ export async function definirConfiguracoes(entradas) {
   for (const [chave, valor] of novos) conferirGravacao(chave, valor);
   return transacao(["config", "auditoria"], "readwrite", async (t) => {
     const atuais = Object.fromEntries((await t.config.todos()).map((l) => [l.chave, l.valor]));
-    const { invalidas } = resolver({ ...atuais, ...Object.fromEntries(novos) });
+    const conjunto = { ...atuais, ...Object.fromEntries(novos) };
+    const { invalidas } = resolver(Object.entries(conjunto).map(([chave, valor]) => ({ chave, valor })));
     if (invalidas.includes("agenda_inicio") || invalidas.includes("agenda_fim")) throw new Error("O fim do expediente deve ser depois do início; nada foi salvo.");
     for (const [chave, valor] of novos) await t.config.salvar({ chave, valor });
     await auditar(t, "edicao", "configuracao", null, "Configurações alteradas");
