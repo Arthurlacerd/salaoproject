@@ -7,15 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.5.1",
+  "versao": "11.6.0",
   "data": "2026-11-30",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Segurança: configurações vindas de um backup ou gravadas fora da tela nunca mais são executadas como código",
-    "Estabilidade: uma configuração inválida (por exemplo, nome do salão vazio) não derruba mais o aplicativo; o valor padrão é usado",
-    "Backup: configurações com valor inválido não saem do aparelho (backup, cópias) e são ignoradas na restauração, com aviso na prévia; a data da última verificação de atualização não vai mais para o backup",
-    "Retorno de versão: antes de voltar para uma versão anterior, configurações inválidas voltam ao padrão (o valor anterior fica na auditoria); o retorno para versões anteriores à 11.5.1 só é aceito por esse caminho"
+    "Atendimento: ao concluir, abre «Observações do atendimento» para registrar o que foi feito; cancelar não desfaz a conclusão; depois, «Registrar/Editar observações» na tela do atendimento",
+    "Agendamento: o formulário de novo agendamento, edição e remarcação não tem mais Observações, e editar ou remarcar não apaga as observações já registradas",
+    "Observações salvas com segurança: só o atendimento correspondente, com registro na auditoria; se outra aba alterou o atendimento, o texto digitado é preservado e só substitui com sua confirmação"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -69,7 +68,7 @@ globalThis.SALAO_VERSAO = {
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
     "js/app.js": "c6ff31b3df4f98da9f94edd4ecc1b27a0829ca1b8a438866f9150e14420f3e34",
     "js/charts.js": "8e51d9d70753157c1cf6e9b92d8598023d36fafa77f1ada699e06eb884867c1f",
-    "js/data/agenda.js": "0e78112678eda19afb27947377645ff9d3c33594e4ba66dfbf055f3e25463af2",
+    "js/data/agenda.js": "3fa4e7580c7a7fc350abee33026915f1647441e405ae8918fa253ab81921dfec",
     "js/data/backup.js": "d173dc459a22f02949da4fe3342d6a3484de39eaa4f517fd9de164f5f0b6e799",
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
@@ -93,8 +92,8 @@ globalThis.SALAO_VERSAO = {
     "js/data/zip.js": "46db4dd8cc3a7856c3d773c7957e0dca17a65940571438d89f95a6b550949ad3",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
-    "js/ui/util.js": "2313ae637591d69c6d3a49a6a8e351e2cda51166fd96a8391fb9b0534da386f4",
-    "js/ui/views.js": "6aa50eac5f6d5190d26b0fe2f7d011d18c98c440f523ba73268f9bd326eae40c",
+    "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
+    "js/ui/views.js": "dcf0b86c11b39736e2d8147530e63816f3423df451b9cd3e427229a79b97a42a",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

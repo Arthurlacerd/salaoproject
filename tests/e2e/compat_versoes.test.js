@@ -5,7 +5,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { semNavegador, versaoAtual, versaoGit, refExiste, servidor, navegador, abrir, configurarAdmin, semear, limpar, entrarUI, VERSAO } from "./_ambiente.js";
 
-const VERSOES = [["10.1.0", "f07d811c1d2e25bb7af057e1d8f54a93a31cadf4"], ["11.0.0", "a3b731e2beb7efb357c468e988fbda4d2df4ac1a"], ["11.1.0", "b8061f2adda083ff76476e10196960105a4b6813"], ["11.2.0", "20218e20e782e241ad96b7912cccf0ef6b831bc8"], ["11.3.0", "1e7acea9166443238cfe6ddb31108c3661dcd35b"], ["11.3.1", "f6fc328f7110ad23c450bff1270e7298bd3f3f5d"], ["11.3.2", "b67c23d8bff9a68f48270280525a6cdf69fb7f74"], ["11.4.0", "c7d1a9b80cc677a21e3ca6eb3ab0b8ec5a6552bb"], ["11.5.0", "50390d137146658858353b6d0a282241e246455d"]]; // 11.5: também a 11.4.0; 11.5.1: também a 11.5.0
+const VERSOES = [["10.1.0", "f07d811c1d2e25bb7af057e1d8f54a93a31cadf4"], ["11.0.0", "a3b731e2beb7efb357c468e988fbda4d2df4ac1a"], ["11.1.0", "b8061f2adda083ff76476e10196960105a4b6813"], ["11.2.0", "20218e20e782e241ad96b7912cccf0ef6b831bc8"], ["11.3.0", "1e7acea9166443238cfe6ddb31108c3661dcd35b"], ["11.3.1", "f6fc328f7110ad23c450bff1270e7298bd3f3f5d"], ["11.3.2", "b67c23d8bff9a68f48270280525a6cdf69fb7f74"], ["11.4.0", "c7d1a9b80cc677a21e3ca6eb3ab0b8ec5a6552bb"], ["11.5.0", "50390d137146658858353b6d0a282241e246455d"], ["11.5.1", "5db021b0a8a5331ec90a4763c49f3b113c2a7eb2"]]; // 11.5: também a 11.4.0; 11.5.1: também a 11.5.0; 11.6.0: também a 11.5.1
 const ADMIN = { usuario: "admin", senha: "senha-de-teste-123" };
 let nav, dAtual, srvAtual;
 before(async () => { if (semNavegador) return; nav = await navegador(); dAtual = versaoAtual(); srvAtual = await servidor(dAtual); });

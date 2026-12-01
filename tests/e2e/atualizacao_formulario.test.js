@@ -66,9 +66,9 @@ T("C1: novo cliente alterado → aviso, texto mantido; Continuar editando; salva
 T("C1: novo agendamento alterado → aviso; Descartar e atualizar recarrega na hora", async () => {
   const x = await aparelho();
   try {
-    await x.ir("#/atendimento/novo", "#f-at"); await x.p.fill("#f-at [name=observacoes]", "Observação não salva");
+    await x.ir("#/atendimento/novo", "#f-at"); await x.p.fill("#f-at [name=servico]", "Serviço não salvo"); // 11.6: Observações saiu do formulário
     await x.marcar(); await x.novaVersaoAssume();
-    await esperaAvisoSemRecarga(x, "#f-at [name=observacoes]", "Observação não salva");
+    await esperaAvisoSemRecarga(x, "#f-at [name=servico]", "Serviço não salvo");
     await x.p.click("#alertas [data-atualizacao-pendente] button:has-text('Descartar e atualizar')"); await esperaNovaVersao(x);
   } finally { await x.fechar(); }
 });

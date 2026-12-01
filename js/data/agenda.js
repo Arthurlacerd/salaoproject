@@ -73,15 +73,37 @@ export async function salvar(d, recebidoInicial = 0, { versaoLida = null, novaCl
     if (!LIBERA.includes(st)) { const c = conflito(todos, d.data, d.horario_agendado, dur, d.id);
       if (c) { const cl = await t.clientes.get(c.cliente_id); throw new Error(`Conflito de horário: ${cl?.nome || "outra cliente"} já ocupa ${c.horario_agendado}–${fim(c)}. Atendimentos podem encostar, mas não se sobrepor.`); } }
     const sv = (await t.servicos.todos()).find((s) => s.nome.toLowerCase() === d.servico.trim().toLowerCase());
-    const reg = { cliente_id: d.cliente_id, data: d.data, horario_agendado: d.horario_agendado, duracao_min: dur, servico: d.servico.trim(), servico_id: sv?.id ?? null, valor_centavos: d.valor_centavos, forma_pagamento: d.forma_pagamento, observacoes: (d.observacoes || "").slice(0, 2000), atualizado_em: agora() };
+    const reg = { cliente_id: d.cliente_id, data: d.data, horario_agendado: d.horario_agendado, duracao_min: dur, servico: d.servico.trim(), servico_id: sv?.id ?? null, valor_centavos: d.valor_centavos, forma_pagamento: d.forma_pagamento, atualizado_em: agora() }; // 11.6: observações NÃO vêm do formulário de agendamento (ver registrarObservacoes)
     if (atual) {
       if (reg.valor_centavos < (atual.valor_recebido_centavos || 0)) throw new Error("O valor não pode ser menor que o já recebido. Registre um estorno antes, se for o caso.");
-      await t.atendimentos.salvar({ ...atual, ...reg }); await recalcular(t, atual.id);
+      await t.atendimentos.salvar({ ...atual, ...reg }); await recalcular(t, atual.id); // 11.6: edição/remarcação preserva atual.observacoes
       await auditar(t, "edicao", "atendimento", atual.id, `Atendimento editado: ${reg.servico} em ${reg.data} ${reg.horario_agendado}`); return atual.id;
     }
-    const id = await t.atendimentos.adicionar({ ...reg, status_atendimento: "Agendado", status_pagamento: "Pendente", valor_recebido_centavos: 0, criado_em: agora() });
+    const id = await t.atendimentos.adicionar({ ...reg, observacoes: "", status_atendimento: "Agendado", status_pagamento: "Pendente", valor_recebido_centavos: 0, criado_em: agora() });
     await auditar(t, "criacao", "atendimento", id, `Agendamento criado: ${reg.servico} em ${reg.data} às ${reg.horario_agendado}`);
     if (recebidoInicial > 0) await registrar(t, id, "recebimento", Math.min(recebidoInicial, reg.valor_centavos), reg.forma_pagamento === "A combinar" ? "Outro" : reg.forma_pagamento, hoje(), "Registrado ao agendar");
+    return id;
+  });
+}
+/** 11.6 — observações do atendimento REALIZADO (registradas depois de Concluir). Grava SOMENTE "observacoes" numa
+ *  transação, com auditoria na mesma transação. Mesma autorização de concluir (agenda.gravar ou agenda.andamento; sem
+ *  permissão nova). versaoLida (obrigatória) = versão do registro devolvido por mudarStatus(); se o atendimento mudou
+ *  depois (outra aba), CONFLITO_EDICAO e nada é gravado. Texto idêntico ao gravado: nada muda e não há auditoria. */
+export const LIMITE_OBSERVACOES = 2000;
+export async function registrarObservacoes(id, texto, { versaoLida } = {}) {
+  if (!pode("agenda.gravar") && !pode("agenda.andamento")) throw new Error("Seu perfil não tem permissão para esta ação.");
+  if (!Number.isInteger(id) || id <= 0) throw new Error("Atendimento inválido.");
+  if (typeof texto !== "string") throw new Error("Observações inválidas.");
+  if (texto.length > LIMITE_OBSERVACOES) throw new Error(`As observações podem ter até ${LIMITE_OBSERVACOES} caracteres. Nada foi salvo.`);
+  if (typeof versaoLida !== "string" || !versaoLida) throw new Error("Abra o atendimento de novo para registrar as observações. Nada foi salvo.");
+  return transacao(["atendimentos", "auditoria"], "readwrite", async (t) => {
+    const a = await t.atendimentos.get(id); if (!a) throw new Error("Atendimento não encontrado.");
+    conferirVersao("atendimentos", a, versaoLida); // alterado em outra aba? nada é gravado
+    if (a.status_atendimento !== "Realizado") throw new Error("Observações só podem ser registradas em atendimento realizado. Nada foi salvo.");
+    const anterior = typeof a.observacoes === "string" ? a.observacoes : "";
+    if (anterior === texto) return id; // sem mudança: sem gravação nem auditoria
+    await t.atendimentos.salvar({ ...a, observacoes: texto });
+    await auditar(t, "edicao", "atendimento", id, "Observações do atendimento registradas", "observacoes", anterior, texto);
     return id;
   });
 }

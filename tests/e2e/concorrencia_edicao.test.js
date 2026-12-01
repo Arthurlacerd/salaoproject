@@ -59,13 +59,13 @@ T("B1: cliente — a outra aba gravou pela tela; a aba atrasada não sobrescreve
 
 T("B1: atendimento, despesa e serviço — conflito detectado, nada sobrescrito; depois de recarregar grava", async () => {
   const { ctx, A, B, ids } = await duasAbas();
-  // atendimento
+  // atendimento (11.6: o campo Observações saiu do formulário de agendamento — o mesmo cenário usa o campo Serviço)
   await ir(A, `#/atendimento/${ids.aid}/editar`);
-  await B.evaluate(async (id) => { const Ag = await import("./js/data/agenda.js"), a = await Ag.obter(id); await Ag.salvar({ ...a, observacoes: "B mudou" }); }, ids.aid);
-  await A.fill("#f-at [name=observacoes]", "A digitou");
-  await salvarComConflito(A, "#f-at", "observacoes", "A digitou", "atendimentos", ids.aid, { observacoes: "B mudou" });
-  await recarregarESalvar(A, "#f-at", "observacoes", "A gravou", `^#/atendimento/${ids.aid}$`);
-  assert.equal((await registro(A, "atendimentos", ids.aid)).observacoes, "A gravou");
+  await B.evaluate(async (id) => { const Ag = await import("./js/data/agenda.js"), a = await Ag.obter(id); await Ag.salvar({ ...a, servico: "Serviço B mudou" }); }, ids.aid);
+  await A.fill("#f-at [name=servico]", "Serviço A digitou");
+  await salvarComConflito(A, "#f-at", "servico", "Serviço A digitou", "atendimentos", ids.aid, { servico: "Serviço B mudou" });
+  await recarregarESalvar(A, "#f-at", "servico", "Serviço A gravou", `^#/atendimento/${ids.aid}$`);
+  assert.equal((await registro(A, "atendimentos", ids.aid)).servico, "Serviço A gravou");
   // despesa
   await ir(A, `#/despesas?editar=${ids.did}`);
   await B.evaluate(async (id) => { const F = await import("./js/data/financeiro.js"), d = (await F.listarDespesas()).find((x) => x.id === id); await F.salvarDespesa({ ...d, valor_centavos: 7777 }); }, ids.did);
@@ -106,10 +106,10 @@ T("B1: salvar de novo na mesma aba, pagamento e mudança de situação NÃO são
   // a aba B recebe pagamento e muda a situação do atendimento que a A está editando
   await ir(A, `#/atendimento/${ids.aid}/editar`);
   await B.evaluate(async (id) => { const F = await import("./js/data/financeiro.js"), Ag = await import("./js/data/agenda.js"); await F.registrarPagamento(id, "recebimento", 1000, "Pix", "2026-11-20"); await Ag.mudarStatus(id, "Confirmado"); }, ids.aid);
-  await A.fill("#f-at [name=observacoes]", "Editada com pagamento no meio"); await A.click("#f-at button[type=submit]");
+  await A.fill("#f-at [name=servico]", "Editada com pagamento no meio"); await A.click("#f-at button[type=submit]"); // 11.6: Serviço no lugar de Observações
   await A.waitForFunction((a) => location.hash === `#/atendimento/${a}`, ids.aid, { timeout: 10000 });
   const at = await registro(A, "atendimentos", ids.aid);
-  assert.equal(at.observacoes, "Editada com pagamento no meio"); assert.equal(at.status_atendimento, "Confirmado"); assert.equal(at.valor_recebido_centavos, 6000, "pagamento da outra aba preservado");
+  assert.equal(at.servico, "Editada com pagamento no meio"); assert.equal(at.status_atendimento, "Confirmado"); assert.equal(at.valor_recebido_centavos, 6000, "pagamento da outra aba preservado");
   // telefone duplicado: "Salvar mesmo assim" grava com a mesma versão lida (sem falso conflito)
   const outra = await A.evaluate(async () => (await import("./js/data/clientes.js")).salvar({ nome: "Outra Cliente", telefone: "(11) 97777-1111" }));
   await ir(A, `#/cliente/${outra}/editar`); await A.fill("#f-cli [name=telefone]", "(11) 98888-7777"); await A.click("#f-cli button[type=submit]");
