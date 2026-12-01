@@ -11,13 +11,15 @@
 | 1. Branch | `git checkout main && git pull && git checkout -b versao-X.Y.Z` | nunca trabalhe direto na `main` |
 | 2. Versão | em `js/versao.js`, atualize `versao`, `data` e `alteracoes`; crie `docs/CHANGELOG_X_Y.md` | **todo** código alterado exige versão nova |
 | 3. Build | `python3 tools/construir_pwa.py` | sai com código 0 |
-| 4. Testes | `npm test` (build + unitários + navegador) | 0 falhas |
+| 4. Testes | `npm test` (build + unitários + todos os testes de navegador) | 0 falhas e nenhum teste pulado |
 | 5. Validação | `python3 tools/construir_pwa.py --verificar --relatorio /tmp/relatorio.md` | relatório "APROVADO" |
 | 6. Relatório | cole o relatório e o resultado dos testes na descrição do PR | — |
 | 7. Pull Request | `main` ← `versao-X.Y.Z` | o workflow **Verificar PWA** fica verde |
 | 8. Revisão | revise o diff e, se possível, teste num celular Android pelo endereço local | — |
 | 9. Merge | **um único** merge na `main` | um deploy só |
 | 10. Pages | o GitHub Pages publica em ~1 minuto | no celular: Configurações › Sistema › Diagnóstico › Atualização |
+
+O workflow do PR executa a mesma suíte de integração completa com Chromium, `fetch-depth: 0` e `SALAO_EXIGIR_NAVEGADOR=1`; atualização e compatibilidade histórica também são verificadas no CI.
 
 Sempre faça o merge de uma vez só (merge commit ou squash). Nunca envie arquivos um por um na `main`.
 

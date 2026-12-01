@@ -2,6 +2,7 @@ import { transacao, ler, agora, auditar, hoje, sessao, lerPorIndice, chaveSimple
 import { exigir } from "./permissoes.js";
 import { validarData, dataValida } from "./datas.js";
 import { conferirVersao } from "./concorrencia.js";
+import { agruparFinanceiro } from "./financeiro_analise.js";
 export const FORMAS_DESP = ["Dinheiro", "Pix", "Débito", "Crédito", "Transferência", "Boleto", "Não informado"];
 export const CATEGORIAS_DESP = ["Produtos e materiais", "Aluguel", "Água e energia", "Internet e telefone", "Manutenção", "Marketing", "Taxas e tarifas", "Equipamentos", "Outras despesas"];
 export function statusPagamento(total, recebido, estorno, atual) {
@@ -82,4 +83,16 @@ export async function resumo(de, ate) {
   const pend = ats.filter((a) => ["Realizado", "A classificar"].includes(a.status_atendimento) && ["Pendente", "Parcial"].includes(a.status_pagamento) && a.valor_centavos > (a.valor_recebido_centavos || 0));
   return { recebido, despesas, lucro: recebido - despesas, atendimentos: periodo.length, realizados: feitos.length, cancelados: periodo.filter((a) => a.status_atendimento === "Cancelado").length, faltas: periodo.filter((a) => a.status_atendimento === "Falta").length,
     ticket: feitos.length ? Math.round(feitos.reduce((s, a) => s + a.valor_centavos, 0) / feitos.length) : 0, pendentes: pend.length, aReceber: pend.reduce((s, a) => s + a.valor_centavos - (a.valor_recebido_centavos || 0), 0), porDia, porForma, pagamentos: pp };
+}
+
+/** 11.7.0: análise agregada sem criar ou alterar stores. A comparação usa a mesma leitura dos três conjuntos. */
+export async function analise(de, ate, agrupamento = "dia", comparacao = null) {
+  exigir("financeiro.ler");
+  const [atendimentos, pagamentos, despesas] = await Promise.all([ler("atendimentos"), ler("pagamentos"), ler("despesas")]);
+  const dados = { de, ate, agrupamento, atendimentos, pagamentos, despesas };
+  const atual = agruparFinanceiro(dados);
+  const anterior = comparacao && comparacao.de && comparacao.ate
+    ? agruparFinanceiro({ ...dados, de: comparacao.de, ate: comparacao.ate })
+    : null;
+  return { ...atual, comparativo: anterior };
 }

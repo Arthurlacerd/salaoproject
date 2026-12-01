@@ -97,11 +97,44 @@
       if (i % step === 0) { var t = el("text", { x: p[0], y: s.h - 8, "text-anchor": "middle" }, s.svg); t.textContent = d.labels[i]; }
     });
   }
-  var KINDS = { bar: bar, hbar: hbar, donut: donut, line: line };
+  function grouped(host, d) {
+    var series = Array.isArray(d.series) ? d.series.filter(function (x) { return x && Array.isArray(x.values); }) : [];
+    if (!series.length || !Array.isArray(d.labels) || !d.labels.length) return;
+    var all = [];
+    series.forEach(function (s) { s.values.forEach(function (v) { all.push(Number.isFinite(v) ? v : 0); }); });
+    var minRaw = Math.min.apply(null, all.concat([0])), maxRaw = Math.max.apply(null, all.concat([0]));
+    var scale = niceMax(Math.max(Math.abs(minRaw), Math.abs(maxRaw)));
+    if (!Number.isFinite(scale) || scale <= 0) scale = 1;
+    var min = minRaw < 0 ? -scale : 0, max = maxRaw > 0 ? scale : (minRaw < 0 ? scale : 1);
+    var s = skeleton(host), L = 62, T = 14, B = 34, R = 10, bw = s.w - L - R, bh = s.h - T - B;
+    function y(v) { return T + (max - v) / (max - min) * bh; }
+    for (var tick = 0; tick <= 4; tick++) {
+      var value = min + (max - min) * tick / 4, yy = y(value);
+      el("line", { x1: L, x2: L + bw, y1: yy, y2: yy, "class": "grid" }, s.svg);
+      var label = el("text", { x: L - 7, y: yy + 4, "text-anchor": "end" }, s.svg); label.textContent = short(value, d.money);
+    }
+    var zeroY = y(0), n = d.labels.length, slot = bw / n, groupW = Math.min(slot * 0.82, 66);
+    var barW = Math.max(1, Math.min(22, groupW / series.length)), step = thin(n, bw);
+    series.forEach(function (serie, si) {
+      serie.values.forEach(function (raw, i) {
+        var value = Number.isFinite(raw) ? raw : 0;
+        var yValue = y(value), x = L + slot * i + (slot - groupW) / 2 + si * barW;
+        var rect = el("rect", { x: x, y: Math.min(zeroY, yValue), width: Math.max(1, barW - 2), height: Math.max(Math.abs(zeroY - yValue), value ? 2 : 0), rx: 3, fill: serie.color || PAL[si % PAL.length], "aria-label": serie.label + " · " + d.labels[i] + ": " + fmt(value, d.money) }, s.svg);
+        bindTip(rect, serie.label + " · " + d.labels[i] + ": " + fmt(value, d.money));
+      });
+    });
+    if (min < 0) el("line", { x1: L, x2: L + bw, y1: zeroY, y2: zeroY, stroke: "currentColor", "stroke-width": 1.5, "class": "zero-axis" }, s.svg);
+    d.labels.forEach(function (label, i) {
+      if (i % step === 0) { var t = el("text", { x: L + slot * i + slot / 2, y: s.h - 8, "text-anchor": "middle" }, s.svg); t.textContent = label; }
+    });
+  }
+  var KINDS = { bar: bar, hbar: hbar, donut: donut, line: line, grouped: grouped };
   function draw() {
     Array.prototype.forEach.call(document.querySelectorAll(".chart[data-chart]"), function (host) {
       var d; try { d = JSON.parse(host.getAttribute("data-chart")); } catch (e) { return; }
-      if (!d || !d.values || !d.values.length) return;
+      if (!d) return;
+      if (d.kind === "grouped") { if (!d.series || !d.series.some(function (s) { return s.values && s.values.length; })) return; }
+      else if (!d.values || !d.values.length) return;
       (KINDS[d.kind] || bar)(host, d);
     });
   }
