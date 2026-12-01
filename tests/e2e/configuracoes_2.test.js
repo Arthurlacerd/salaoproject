@@ -77,13 +77,42 @@ T("definirConfiguracoes valida o lote antes de gravar e registra config + audito
     assert.equal(ok.cfg.nome_sistema, "Atomic Studio"); assert.equal(ok.cfg.cor_principal, "#654321");
 
     const cruzado = await page.evaluate(async () => {
-      const D = await import("./js/data/database.js"), antes = await D.config(), audAntes = (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length;
+      const D = await import("./js/data/database.js");
+      await D.definirConfiguracoes({ agenda_inicio: "20:00", agenda_fim: "22:00" });
+      await D.definirConfiguracoes({ agenda_inicio: "21:00" }); // edição parcial usa o fim atual (22:00), não o padrão (19:00)
+      const valido = await D.config();
+      const audAntes = (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length;
       let erro = "";
-      try { await D.definirConfiguracoes({ agenda_inicio: "20:00", agenda_fim: "10:00" }); } catch (e) { erro = e.message; }
-      return { antes, depois: await D.config(), audAntes, audDepois: (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length, erro };
+      try { await D.definirConfiguracoes({ agenda_inicio: "23:00" }); } catch (e) { erro = e.message; }
+      return { valido, depois: await D.config(), audAntes, audDepois: (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length, erro };
     });
+    assert.equal(cruzado.valido.agenda_inicio, "21:00");
     assert.match(cruzado.erro, /fim do expediente/i);
-    assert.deepEqual(cruzado.depois, cruzado.antes, "par incoerente não grava nenhum dos horários");
-    assert.equal(cruzado.audDepois, cruzado.audAntes, "par incoerente não gera auditoria");
+    assert.deepEqual(cruzado.depois, cruzado.valido, "início incompatível com o fim já salvo não é gravado");
+    assert.equal(cruzado.audDepois, cruzado.audAntes, "expediente incoerente não gera auditoria");
+  } finally { await ctx.close(); }
+});
+
+T("backup pré-atualização desativado exige confirmação antes de pular a cópia", async () => {
+  const { ctx, page } = await aparelho();
+  try {
+    const r = await page.evaluate(async () => {
+      const D = await import("./js/data/database.js"), M = await import("./js/data/manutencao.js");
+      await D.definirConfig("backup_antes_atualizar", "0");
+      let bloqueio = "";
+      try { await M.aplicarAtualizacao(() => {}); } catch (e) { bloqueio = e.message; }
+      const original = navigator.serviceWorker.getRegistration;
+      let pedido = null, resultado = null;
+      Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: async () => ({ waiting: { postMessage: (m) => { pedido = m; } } }) });
+      try { resultado = await M.aplicarAtualizacao(() => {}, { confirmarSemBackup: true }); }
+      finally {
+        Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: original });
+        await D.definirConfig("backup_antes_atualizar", "1");
+      }
+      return { bloqueio, ignorado: resultado?.ignorado, pedido };
+    });
+    assert.match(r.bloqueio, /confirmação explícita/i);
+    assert.equal(r.ignorado, true);
+    assert.equal(r.pedido, "pular-espera");
   } finally { await ctx.close(); }
 });
