@@ -86,7 +86,7 @@ test("intervalo anterior tem a mesma duração e termina no dia anterior", () =>
 test("datas, ordem de período e agrupamento inválidos são recusados", () => {
   assert.throws(() => agruparFinanceiro({ de: "2026-02-30", ate: "2026-03-01" }), /período válido/);
   assert.throws(() => agruparFinanceiro({ de: "2026-03-02", ate: "2026-03-01" }), /período válido/);
-  assert.throws(() => agruparFinanceiro({ de, ate, agrupamento: "ano" }), /Agrupamento inválido/);
+  assert.throws(() => agruparFinanceiro({ de, ate, agrupamento: "ano" }), /Agrupamento financeiro inválido/);
   assert.throws(() => intervaloAnterior("2026-02-30", "2026-03-01"), /período válido/);
 });
 test("entradas originais não são modificadas", () => {
