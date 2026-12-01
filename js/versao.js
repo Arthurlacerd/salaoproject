@@ -1,6 +1,11 @@
 /* FONTE ÚNICA DA VERSÃO do Salão.gestão.
  * Script clássico (não módulo) para poder ser lido pela página (index.html), pelos módulos
- * (globalThis.SALAO_VERSAO = {
+ * (globalThis.SALAO_VERSAO) e pelo service worker (importScripts).
+ * Edite SOMENTE "versao", "data" e "alteracoes" à mão. "arquivos" (lista de cache) e "integridade"
+ * (SHA-256 de cada arquivo, conferido pelo service worker) são GERADOS por `python3 tools/construir_pwa.py`
+ * e conferidos por `python3 tools/construir_pwa.py --verificar` e pelos testes. Não edite essas duas chaves.
+ * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
+globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
   "versao": "11.9.0",
   "data": "2026-12-01",
