@@ -136,10 +136,10 @@ Capturas de tela e medidas ficam em `tests/e2e/saida/`, que não vai para o git.
 `.github/workflows/verificar.yml` roda o build em modo de verificação e os testes unitários em todo Pull Request e em todo
 push na `main` (job `verificar`).
 
-Desde a 11.5, o job `navegador` instala `playwright@1.63.0` e o Chromium e roda, com `SALAO_EXIGIR_NAVEGADOR=1`, os testes
-de navegador de segurança de URL, datas, integridade, equivalência de desempenho, retorno 11.4 → 11.3.2, todos os testes da
-11.5 e o retorno curto 11.5 → 11.4.0, a integridade das configurações, o expediente e o retorno seguro (11.5.1), as observações do atendimento (11.6.0), o Financeiro analítico (11.7.0) (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
-Playwright **falha** (`tests/e2e/_ambiente.js`) em vez de pular, e o job reprova se algum teste aparecer como pulado: o CI
-não dá falso verde. Em falha, `tests/e2e/saida` fica disponível como artefato. O job passa a ser obrigatório para o PR depois
-de 3 execuções estáveis. Os testes `atualizacao` e `compat_versoes` (longos) continuam obrigatórios no processo local antes
-de abrir o PR (veja `docs/PWA_UPDATE_PROCESS.md`). A nomenclatura das versões está em `docs/VERSIONAMENTO.md`.
+O job `navegador` instala `playwright@1.63.0` e o Chromium e executa **todos** os arquivos `tests/e2e/*.test.js`, em
+série, com `SALAO_EXIGIR_NAVEGADOR=1` e `fetch-depth: 0`. Isso inclui atualização real entre versões publicadas, retorno
+seguro, compatibilidade de backups históricos, segurança de URL, datas, integridade, concorrência, restauração, responsividade,
+observações (11.6.0) e o Financeiro analítico (11.7.0). O limite do job é 60 minutos para acomodar os testes históricos.
+A falta do Playwright **falha** (`tests/e2e/_ambiente.js`) em vez de pular, e o job reprova se algum teste aparecer como
+pulando: o CI não dá falso verde. Em falha, `tests/e2e/saida` fica disponível como artefato. O job passa a ser obrigatório
+para o PR depois de 3 execuções estáveis. A nomenclatura das versões está em `docs/VERSIONAMENTO.md`.
