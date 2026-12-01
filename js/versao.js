@@ -7,14 +7,15 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.7.0",
-  "data": "2026-11-30",
+  "versao": "11.8.0",
+  "data": "2026-12-01",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Financeiro analítico: recebimentos brutos, estornos, recebido líquido, despesas, resultado gerencial de caixa, ticket médio e pendências",
-    "Gráficos: evolução dos recebimentos, recebido líquido × despesas × resultado, formas de pagamento, despesas por categoria e frequência semanal de atendimentos",
-    "Comparativos com o período anterior, filtros diários, semanais, mensais, anuais e intervalo personalizado; banco e backups preservados"
+    "Agenda em duas abas: Agendamentos (compromissos, pendências e histórico de cancelados e faltas) e Atendimentos (em andamento e realizados, com filtros)",
+    "Ao iniciar, o mesmo agendamento passa para Atendimentos, com o mesmo histórico",
+    "Registrar atendimento já concluído (encaixe): sem criar agendamento, com o horário real e só os pagamentos recebidos",
+    "Agendamentos passados sem conclusão aparecem como pendências para você decidir; nada é marcado como realizado sozinho"
   ],
   "arquivos": [
     "css/ds11.css",

@@ -20,7 +20,9 @@ const PARTIDAS = [["11.1.0", process.env.SALAO_REF_ANTERIOR || "b8061f2adda083ff
   ["11.3.2", process.env.SALAO_REF_11_3_2 || "b67c23d8bff9a68f48270280525a6cdf69fb7f74"], // 11.4: também 11.3.2 → atual e o retorno atual → 11.3.2
   ["11.4.0", process.env.SALAO_REF_11_4_0 || "c7d1a9b80cc677a21e3ca6eb3ab0b8ec5a6552bb"], // 11.5: também 11.4.0 (produção, c7d1a9b) → atual e o retorno atual → 11.4.0
   ["11.5.0", process.env.SALAO_REF_11_5_0 || "50390d137146658858353b6d0a282241e246455d"], // 11.5.1: também 11.5.0 → atual e o retorno atual → 11.5.0
-  ["11.5.1", process.env.SALAO_REF_11_5_1 || "5db021b0a8a5331ec90a4763c49f3b113c2a7eb2"]]; // 11.6.0: também 11.5.1 (produção) → atual e o retorno atual → 11.5.1
+  ["11.5.1", process.env.SALAO_REF_11_5_1 || "5db021b0a8a5331ec90a4763c49f3b113c2a7eb2"], // 11.6.0: também 11.5.1 (produção) → atual e o retorno atual → 11.5.1
+  ["11.6.0", process.env.SALAO_REF_11_6_0 || "1e60f9bccd88149ad2416a615e7e23b9d625c172"],
+  ["11.7.0", process.env.SALAO_REF_11_7_0 || "afa1b5ce4f07e4d768075f6acc5db7963fd3092d"]]; // 11.8.0: também 11.6.0 e 11.7.0 (produção) → atual e o retorno atual
 const CACHE = (v) => "salao-static-v" + v;
 const cmpV = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 const DADOS_PRESERVADOS = ["clientes", "atendimentos", "pagamentos", "despesas", "usuarios", "servicos", "cliente", "atendimento", "schema", "migracoes"];
