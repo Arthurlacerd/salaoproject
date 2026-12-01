@@ -4,6 +4,7 @@ import { recalcular, registrar } from "./financeiro.js";
 import { validarData } from "./datas.js";
 import { conferirVersao } from "./concorrencia.js";
 import { validar as validarCliente, gravarNaTransacao as gravarCliente } from "./clientes.js";
+import { ehEncaixe, MARCADOR_ENCAIXE, chaveOrdem } from "./agenda_abas.js";
 export const STATUS = ["Agendado", "Confirmado", "Em atendimento", "Realizado", "Cancelado", "Falta", "A classificar"];
 export const FLUXO = { Agendado: "Confirmado", Confirmado: "Em atendimento", "Em atendimento": "Realizado" };
 const LIBERA = ["Cancelado", "Falta"];
@@ -13,11 +14,11 @@ export const hhmm = (m) => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":
 export const fim = (a) => hhmm(min(a.horario_agendado) + (a.duracao_min || 60));
 export function conflito(lista, data, inicio, dur, ignorar = null) {
   const i = min(inicio), f = i + (dur || 60);
-  return lista.find((a) => a.id !== ignorar && a.data === data && !LIBERA.includes(a.status_atendimento) && i < min(a.horario_agendado) + (a.duracao_min || 60) && min(a.horario_agendado) < f) || null;
+  return lista.find((a) => a.id !== ignorar && !ehEncaixe(a) /* 11.8: encaixe não ocupa horário planejado */ && a.data === data && !LIBERA.includes(a.status_atendimento) && i < min(a.horario_agendado) + (a.duracao_min || 60) && min(a.horario_agendado) < f) || null;
 }
 export async function checarConflito(data, inicio, dur, ignorar) { return conflito(await ler("atendimentos"), data, inicio, dur, ignorar); }
 /** Campos derivados que as telas usam (iguais para listar e obter). c = a cliente do atendimento (ou undefined). */
-const derivar = (a, c) => ({ ...a, cliente_nome: c?.nome || "(cliente removida)", telefone: c?.telefone || "", fim: fim(a), saldo: Math.max(0, a.valor_centavos - (a.valor_recebido_centavos || 0)) });
+const derivar = (a, c) => ({ ...a, cliente_nome: c?.nome || "(cliente removida)", telefone: c?.telefone || "", fim: ehEncaixe(a) ? a.fim_real || "" : fim(a) /* 11.8: encaixe nunca usa o marcador */, saldo: Math.max(0, a.valor_centavos - (a.valor_recebido_centavos || 0)) });
 /** 11.4: com período, lê só esse intervalo pelo índice "data" (que já existe). O mesmo filtro de antes é aplicado
  *  em seguida, então o resultado é idêntico ao da leitura completa. */
 async function atendimentosDoPeriodo(de, ate) {
@@ -31,7 +32,7 @@ export async function listar({ de, ate, status } = {}) {
   const [ats, cs] = await Promise.all([atendimentosDoPeriodo(de, ate), ler("clientes")]); const nomes = new Map(cs.map((c) => [c.id, c]));
   return ats.filter((a) => (!de || a.data >= de) && (!ate || a.data <= ate) && (!status || a.status_atendimento === status))
     .map((a) => derivar(a, nomes.get(a.cliente_id)))
-    .sort((x, y) => (x.data + x.horario_agendado).localeCompare(y.data + y.horario_agendado));
+    .sort((x, y) => chaveOrdem(x).localeCompare(chaveOrdem(y))); // 11.8: encaixe ordenado pelo início real
 }
 /** 11.4: busca direta pelo id (antes: listava todos para achar um). Mesmos campos derivados e mesma permissão. */
 export async function obter(id) {
@@ -41,7 +42,7 @@ export async function obter(id) {
 }
 export async function livres(data, ini = "08:00", fimExp = "19:00") {
   const doDia = typeof data === "string" ? await lerPorIndice("atendimentos", "data", data) : await ler("atendimentos"); // 11.4: índice "data"
-  const dia = doDia.filter((a) => a.data === data && !LIBERA.includes(a.status_atendimento)).sort((a, b) => a.horario_agendado.localeCompare(b.horario_agendado));
+  const dia = doDia.filter((a) => a.data === data && !ehEncaixe(a) /* 11.8 */ && !LIBERA.includes(a.status_atendimento)).sort((a, b) => a.horario_agendado.localeCompare(b.horario_agendado));
   const r = []; let cur = min(ini); const f = min(fimExp);
   for (const a of dia) { const s = min(a.horario_agendado), e = s + (a.duracao_min || 60); if (s - cur >= 30) r.push([hhmm(cur), hhmm(s)]); cur = Math.max(cur, e); }
   if (f - cur >= 30) r.push([hhmm(cur), hhmm(f)]); return r;
@@ -68,6 +69,7 @@ export async function salvar(d, recebidoInicial = 0, { versaoLida = null, novaCl
     const todos = await t.atendimentos.todos();
     const atual = d.id ? await t.atendimentos.get(d.id) : null;
     if (d.id) conferirVersao("atendimentos", atual, versaoLida); // 11.5 (B1)
+    if (ehEncaixe(atual)) throw new Error("Este atendimento é um encaixe: não é remarcado. Use «Editar dados do atendimento». Nada foi salvo."); // 11.8
     if (!atual || atual.data !== d.data) { const ef = validarData(d.data, "operacao"); if (ef) throw new Error(ef); } // faixa só quando a data é informada/alterada
     const st = atual ? atual.status_atendimento : "Agendado";
     if (!LIBERA.includes(st)) { const c = conflito(todos, d.data, d.horario_agendado, dur, d.id);
@@ -79,10 +81,80 @@ export async function salvar(d, recebidoInicial = 0, { versaoLida = null, novaCl
       await t.atendimentos.salvar({ ...atual, ...reg }); await recalcular(t, atual.id); // 11.6: edição/remarcação preserva atual.observacoes
       await auditar(t, "edicao", "atendimento", atual.id, `Atendimento editado: ${reg.servico} em ${reg.data} ${reg.horario_agendado}`); return atual.id;
     }
-    const id = await t.atendimentos.adicionar({ ...reg, observacoes: "", status_atendimento: "Agendado", status_pagamento: "Pendente", valor_recebido_centavos: 0, criado_em: agora() });
+    const id = await t.atendimentos.adicionar({ ...reg, observacoes: "", origem: "agendamento", status_atendimento: "Agendado", status_pagamento: "Pendente", valor_recebido_centavos: 0, criado_em: agora() });
     await auditar(t, "criacao", "atendimento", id, `Agendamento criado: ${reg.servico} em ${reg.data} às ${reg.horario_agendado}`);
     if (recebidoInicial > 0) await registrar(t, id, "recebimento", Math.min(recebidoInicial, reg.valor_centavos), reg.forma_pagamento === "A combinar" ? "Outro" : reg.forma_pagamento, hoje(), "Registrado ao agendar");
     return id;
+  });
+}
+// ---------- 11.8 — encaixe: atendimento sem agendamento, registrado já concluído ----------
+const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const FORMAS_RECEBIMENTO = ["Pix", "Dinheiro", "Débito", "Crédito", "Transferência", "Outro"];
+/** Validação comum (criar e editar). Horários reais são opcionais; se os dois vierem, o término é depois do início. A data
+ *  é a do serviço (já aconteceu): não pode ser futura. */
+function validarEncaixe(d, { clienteNova = false } = {}) {
+  if (!d.cliente_id && !clienteNova) return "Selecione uma cliente cadastrada ou cadastre uma nova.";
+  const ed = validarData(d.data, "operacao", { comFaixa: false }); if (ed) return ed;
+  if (d.data > hoje()) return "O encaixe registra um serviço que já aconteceu: a data não pode ser futura.";
+  if ((d.servico || "").trim().length < 2) return "Informe o serviço realizado.";
+  if (!(Number.isInteger(d.valor_centavos) && d.valor_centavos >= 0)) return "Informe um valor válido.";
+  for (const k of ["inicio_real", "fim_real"]) if (d[k] && !HORA.test(d[k])) return "Informe horários válidos (00:00–23:59).";
+  if (d.fim_real && !d.inicio_real) return "Informe o horário de início junto com o de término.";
+  if (d.inicio_real && d.fim_real && d.fim_real <= d.inicio_real) return "O término precisa ser depois do início.";
+  return null;
+}
+const duracaoReal = (i, f) => (i && f ? min(f) - min(i) : null);
+/** Registra um ENCAIXE já concluído numa única transação: cliente nova (se houver), o atendimento — que já nasce
+ *  "Realizado", origem "encaixe", horario_agendado = marcador técnico, horários reais em inicio_real/fim_real — e SOMENTE
+ *  os pagamentos informados (pelo módulo financeiro, com as regras de sempre). Nenhum agendamento é criado; nenhum
+ *  recebimento é inventado. pagamentos: [{ valor_centavos, forma, data }]. Devolve o id. */
+export async function registrarEncaixe(d, { novaCliente = null, pagamentos = [] } = {}) {
+  exigir("agenda.gravar");
+  if (!Array.isArray(pagamentos)) throw new Error("Pagamentos inválidos.");
+  if (pagamentos.length) exigir("pagamentos.gravar");
+  if (novaCliente) { exigir("clientes.gravar"); const ec = validarCliente(novaCliente); if (ec) throw new Error(ec); }
+  const erro = validarEncaixe(d, { clienteNova: !!novaCliente }); if (erro) throw new Error(erro);
+  for (const p of pagamentos) {
+    if (!p || !(Number.isInteger(p.valor_centavos) && p.valor_centavos > 0)) throw new Error("Cada pagamento precisa de um valor maior que zero.");
+    if (!FORMAS_RECEBIMENTO.includes(p.forma)) throw new Error("Selecione a forma de cada pagamento.");
+    if (p.data && p.data > hoje()) throw new Error("O encaixe registra só pagamentos já recebidos: a data do recebimento não pode ser futura.");
+  }
+  if (pagamentos.reduce((s, p) => s + p.valor_centavos, 0) > d.valor_centavos) throw new Error("Os pagamentos somam mais que o valor do serviço.");
+  return transacao(["atendimentos", "pagamentos", "servicos", "clientes", "auditoria"], "readwrite", async (t) => {
+    const ef = validarData(d.data, "operacao"); if (ef) throw new Error(ef);
+    const cliente_id = novaCliente ? await gravarCliente(t, novaCliente) : d.cliente_id;
+    if (!novaCliente && !(await t.clientes.get(cliente_id))) throw new Error("Cliente não encontrada.");
+    const sv = (await t.servicos.todos()).find((s) => s.nome.toLowerCase() === d.servico.trim().toLowerCase());
+    const inicio_real = d.inicio_real || null, fim_real = d.fim_real || null, primeira = pagamentos[0];
+    const formaRegistro = primeira ? (FORMAS.includes(primeira.forma) ? primeira.forma : "A combinar") : "A combinar";
+    const id = await t.atendimentos.adicionar({ cliente_id, data: d.data, horario_agendado: MARCADOR_ENCAIXE, duracao_min: duracaoReal(inicio_real, fim_real) || sv?.duracao_min || 60,
+      servico: d.servico.trim(), servico_id: sv?.id ?? null, valor_centavos: d.valor_centavos, forma_pagamento: formaRegistro, observacoes: "", origem: "encaixe", inicio_real, fim_real,
+      status_atendimento: "Realizado", status_pagamento: "Pendente", valor_recebido_centavos: 0, criado_em: agora(), atualizado_em: agora() });
+    await auditar(t, "criacao", "atendimento", id, `Atendimento registrado (encaixe, já concluído): ${d.servico.trim()} em ${d.data}${inicio_real ? ` ${inicio_real}${fim_real ? "–" + fim_real : ""}` : ""}`);
+    for (const p of pagamentos) await registrar(t, id, "recebimento", p.valor_centavos, p.forma, p.data || d.data, "Registrado com o encaixe");
+    await recalcular(t, id);
+    return id;
+  });
+}
+/** Edita os dados de um ENCAIXE (cliente, serviço, valor, data e horários reais), com a versão lida conferida na
+ *  transação. Não mexe em situação, origem, marcador, observações nem pagamentos (pagamentos: tela de pagamento). */
+export async function editarEncaixe(d, { versaoLida = null } = {}) {
+  exigir("agenda.gravar");
+  const erro = validarEncaixe(d); if (erro) throw new Error(erro);
+  return transacao(["atendimentos", "pagamentos", "servicos", "clientes", "auditoria"], "readwrite", async (t) => {
+    const atual = await t.atendimentos.get(d.id); conferirVersao("atendimentos", atual, versaoLida);
+    if (!atual) throw new Error("Atendimento não encontrado.");
+    if (!ehEncaixe(atual)) throw new Error("Este atendimento veio de um agendamento: use «Editar / remarcar». Nada foi salvo.");
+    if (atual.data !== d.data) { const ef = validarData(d.data, "operacao"); if (ef) throw new Error(ef); }
+    if (!(await t.clientes.get(d.cliente_id))) throw new Error("Cliente não encontrada.");
+    if (d.valor_centavos < (atual.valor_recebido_centavos || 0)) throw new Error("O valor não pode ser menor que o já recebido. Registre um estorno antes, se for o caso.");
+    const sv = (await t.servicos.todos()).find((s) => s.nome.toLowerCase() === d.servico.trim().toLowerCase());
+    const inicio_real = d.inicio_real || null, fim_real = d.fim_real || null;
+    await t.atendimentos.salvar({ ...atual, cliente_id: d.cliente_id, data: d.data, servico: d.servico.trim(), servico_id: sv?.id ?? null, valor_centavos: d.valor_centavos,
+      inicio_real, fim_real, duracao_min: duracaoReal(inicio_real, fim_real) || atual.duracao_min || 60, atualizado_em: agora() });
+    await recalcular(t, atual.id);
+    await auditar(t, "edicao", "atendimento", atual.id, `Encaixe editado: ${d.servico.trim()} em ${d.data}`);
+    return atual.id;
   });
 }
 /** 11.6 — observações do atendimento REALIZADO (registradas depois de Concluir). Grava SOMENTE "observacoes" numa

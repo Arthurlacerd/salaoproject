@@ -7,14 +7,15 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.7.0",
-  "data": "2026-11-30",
+  "versao": "11.8.0",
+  "data": "2026-12-01",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Financeiro analítico: recebimentos brutos, estornos, recebido líquido, despesas, resultado gerencial de caixa, ticket médio e pendências",
-    "Gráficos: evolução dos recebimentos, recebido líquido × despesas × resultado, formas de pagamento, despesas por categoria e frequência semanal de atendimentos",
-    "Comparativos com o período anterior, filtros diários, semanais, mensais, anuais e intervalo personalizado; banco e backups preservados"
+    "Agenda em duas abas: Agendamentos (compromissos, pendências e histórico de cancelados e faltas) e Atendimentos (em andamento e realizados, com filtros)",
+    "Ao iniciar, o mesmo agendamento passa para Atendimentos, com o mesmo histórico",
+    "Registrar atendimento já concluído (encaixe): sem criar agendamento, com o horário real e só os pagamentos recebidos",
+    "Agendamentos passados sem conclusão aparecem como pendências para você decidir; nada é marcado como realizado sozinho"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -28,6 +29,7 @@ globalThis.SALAO_VERSAO = {
     "js/app.js",
     "js/charts.js",
     "js/data/agenda.js",
+    "js/data/agenda_abas.js",
     "js/data/backup.js",
     "js/data/clientes.js",
     "js/data/concorrencia.js",
@@ -67,17 +69,18 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "c6ff31b3df4f98da9f94edd4ecc1b27a0829ca1b8a438866f9150e14420f3e34",
+    "js/app.js": "62400269aad01f6b27e0f07d984c28030ed2856268fb944d4d6d64f152f150f9",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
-    "js/data/agenda.js": "3fa4e7580c7a7fc350abee33026915f1647441e405ae8918fa253ab81921dfec",
+    "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
+    "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
     "js/data/backup.js": "d173dc459a22f02949da4fe3342d6a3484de39eaa4f517fd9de164f5f0b6e799",
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
-    "js/data/concorrencia.js": "761e5ced8ea3a5f209865e95efd05ca8fa84e58321c0ee15f3819f7f6bf75a97",
+    "js/data/concorrencia.js": "bf22854025cc9b701b515cd49e16354575a2ae5d9c163c635837fc9501d5a7d0",
     "js/data/configuracoes.js": "547a2441b1dac2f3f4250f6b620444a215821a426fb63018fe04befccf958d10",
     "js/data/database.js": "4e34cebe096aa97b227181d059371eea540ceefa7693daa07fbe6d1770071704",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
-    "js/data/esquema_backup.js": "41678e8da2420b21bcc2a521926cd40bb6a989672e6c407911913760e52e8f59",
+    "js/data/esquema_backup.js": "a2e67e1be220d2d8923bc4f2c843c3370edc52779af9da3ac551f3ed23bd888f",
     "js/data/financeiro.js": "4419723e37edf6300a8f8833257b8638c9beb20151636d41a63797fd647bf9cb",
     "js/data/financeiro_analise.js": "18e51de50ae704fd732419761c57f4815bb6d489dc397902de0204efca940b08",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
@@ -95,7 +98,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "15bf41fe7d310f2d8460a6e670630bb6513be78ee10d9e8ed6f2d609187337ba",
+    "js/ui/views.js": "eb56f4357ae43cbd5fba6d6cd5484afdb36b71032f2a7f3d00c92ff6f611ad59",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

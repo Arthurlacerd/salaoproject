@@ -2,6 +2,8 @@ import { esc, moeda, reais, parseMoeda, dataBR, diaSemana, hojeISO, somarDias, i
 import * as Cli from "../data/clientes.js";
 import * as Srv from "../data/servicos.js";
 import * as Ag from "../data/agenda.js";
+import { ehEncaixe, origemDe, horarioTexto, classificar, filtrarAtendimentos, ORIGENS } from "../data/agenda_abas.js"; // 11.8
+import { STATUS_PAGAMENTO } from "../data/esquema_backup.js";
 import * as Fin from "../data/financeiro.js";
 import * as Usr from "../data/usuarios.js";
 import * as Bkp from "../data/backup.js";
@@ -23,6 +25,9 @@ import { conferirGravacao } from "../data/configuracoes.js";
 
 // 11.4: limites dos campos de data (faixa de negócio de datas.js). Um valor já gravado, válido e fora da faixa amplia os
 // limites para não bloquear a edição dos outros campos (a faixa só vale para datas informadas ou alteradas).
+/** Faixa de datas que termina hoje (fato já ocorrido: serviço e recebimento do encaixe). Um único "max" — o HTML ignora o
+ *  segundo atributo repetido. */
+const limitesAteHoje = (tipo, atual) => { let { min } = faixa(tipo); if (dataValida(atual) && atual < min) min = atual; return `min="${min}" max="${hojeISO()}"`; };
 const limitesData = (tipo, atual) => { let { min, max } = faixa(tipo); if (dataValida(atual)) { if (atual < min) min = atual; if (atual > max) max = atual; } return `min="${min}" max="${max}"`; };
 // 11.4: aviso no formulário de edição quando a data gravada é inválida (o navegador mostra o campo vazio ou fora da faixa).
 const avisoDataGravada = (atual, nome = "data") => (atual != null && atual !== "" && !dataValida(atual) ? `<div class="alert aviso field-full" data-data-invalida="1">A ${nome} gravada neste registro é inválida (${esc(atual)}). Escolha uma ${nome} válida antes de salvar.</div>` : "");
@@ -37,10 +42,11 @@ function cartao(a, volta = "") {
   const op = [];
   if (pode("agenda.gravar") || pode("agenda.andamento")) { const p = Ag.FLUXO[a.status_atendimento]; if (p && (pode("agenda.gravar") || ["Em atendimento", "Realizado"].includes(p))) op.push(`<button class="act-btn act-primary" data-status="${a.id}:${p}">${PROX[a.status_atendimento]}</button>`); }
   if (pode("agenda.gravar") && !["Cancelado", "Falta", "Realizado"].includes(a.status_atendimento)) op.push(`<button class="act-btn" data-status="${a.id}:Falta">Falta</button><button class="act-btn act-danger" data-status="${a.id}:Cancelado" data-conf="Cancelar este atendimento?">Cancelar</button>`);
-  if (pode("agenda.gravar")) op.push(`<a class="act-btn" href="#/atendimento/${a.id}/editar">Editar / remarcar</a>`);
+  if (pode("agenda.gravar") && classificar(a, hojeISO()) === "pendencia") op.push(`<button class="act-btn" data-status="${a.id}:Realizado" data-conf="Registrar como realizado o atendimento de ${esc(dataBR(a.data))}? Ele não foi concluído no sistema na data.">Foi realizado</button>`); // 11.8: decisão explícita, nunca automática
+  if (pode("agenda.gravar")) op.push(ehEncaixe(a) ? `<a class="act-btn" href="#/atendimento/${a.id}/encaixe">Editar dados</a>` : `<a class="act-btn" href="#/atendimento/${a.id}/editar">Editar / remarcar</a>`);
   if (pode("pagamentos.gravar") && a.saldo > 0 && !["Cancelado", "Falta"].includes(a.status_atendimento)) op.push(`<a class="act-btn" href="#/atendimento/${a.id}/pagamento">Pagamento</a>`);
-  return `<article class="appt appt-${slug(a.status_atendimento)}"><div class="appt-time"><strong>${esc(a.horario_agendado)}</strong><span>até ${esc(a.fim)}</span><small>${a.duracao_min || 60} min</small></div>
-  <div class="appt-main"><a class="appt-client" href="#/atendimento/${a.id}">${esc(a.cliente_nome)}</a><span class="appt-service">${esc(a.servico)}${volta === "data" ? " · " + esc(dataBR(a.data)) : ""}</span><div class="appt-badges">${badgeA(a.status_atendimento)} ${badgeP(a.status_pagamento)}</div></div>
+  return `<article class="appt appt-${slug(a.status_atendimento)}"><div class="appt-time">${ehEncaixe(a) /* 11.8: horário real; nunca o marcador */ ? `<strong>${esc(a.inicio_real || "—")}</strong><span>${a.fim_real ? `até ${esc(a.fim_real)}` : a.inicio_real ? "" : "horário não informado"}</span><small>Encaixe</small>` : `<strong>${esc(a.horario_agendado)}</strong><span>até ${esc(a.fim)}</span><small>${a.duracao_min || 60} min</small>`}</div>
+  <div class="appt-main"><a class="appt-client" href="#/atendimento/${a.id}">${esc(a.cliente_nome)}</a><span class="appt-service">${esc(a.servico)}${volta === "data" ? " · " + esc(dataBR(a.data)) : ""}</span><div class="appt-badges">${badgeA(a.status_atendimento)} ${badgeP(a.status_pagamento)}${ehEncaixe(a) ? ' <span class="badge">Encaixe</span>' : ""}</div></div>
   <div class="appt-money"><strong>${moeda(a.valor_centavos)}</strong>${a.saldo > 0 && a.status_pagamento !== "Cancelado" ? `<small>A receber ${moeda(a.saldo)}</small>` : ""}</div>
   <div class="appt-actions">${op.join("")}</div></article>`;
 }
@@ -95,7 +101,7 @@ export async function buscaGlobal(q) {
   const nq = norm(q), dq = q.replace(/\D/g, ""), r = [];
   if (pode("clientes.ler")) for (const c of await ler("clientes")) if (norm(c.nome).includes(nq) || (dq.length >= 3 && c.telefone.replace(/\D/g, "").includes(dq))) r.push({ rotulo: c.nome, detalhe: "Cliente · " + c.telefone, url: `#/cliente/${c.id}` });
   if (pode("servicos.ler")) for (const s of await ler("servicos")) if (norm(s.nome).includes(nq)) r.push({ rotulo: s.nome, detalhe: "Serviço", url: "#/servicos" });
-  if (pode("agenda.ler")) { const cs = new Map((await ler("clientes")).map((c) => [c.id, c.nome])); for (const a of (await ler("atendimentos")).slice().reverse()) if (norm(a.servico).includes(nq) || norm(cs.get(a.cliente_id) || "").includes(nq)) { r.push({ rotulo: `${cs.get(a.cliente_id)} — ${a.servico}`, detalhe: `Atendimento · ${dataBR(a.data)} ${a.horario_agendado}`, url: `#/atendimento/${a.id}` }); if (r.length > 12) break; } }
+  if (pode("agenda.ler")) { const cs = new Map((await ler("clientes")).map((c) => [c.id, c.nome])); for (const a of (await ler("atendimentos")).slice().reverse()) if (norm(a.servico).includes(nq) || norm(cs.get(a.cliente_id) || "").includes(nq)) { r.push({ rotulo: `${cs.get(a.cliente_id)} — ${a.servico}`, detalhe: `Atendimento · ${dataBR(a.data)} ${horarioTexto(a)}`, url: `#/atendimento/${a.id}` }); if (r.length > 12) break; } }
   if (pode("despesas.gravar")) for (const d of await ler("despesas")) if (norm(d.descricao).includes(nq)) r.push({ rotulo: d.descricao, detalhe: "Despesa · " + reais(d.valor_centavos), url: "#/despesas" });
   return r.slice(0, 10);
 }
@@ -144,24 +150,97 @@ rota(/^(painel|)$/, async (_, q) => {
 });
 // ============================ AGENDA ============================
 rota(/^agenda$/, async (_, q) => {
-  const { data: sel, modo, situacao: st } = lerParametros(q, { data: PARAM.data(hojeISO), modo: PARAM.enumerado(["dia", "semana", "lista"], "dia"), situacao: PARAM.enumerado(Ag.STATUS, "") }); // 11.4: validados
+  const { data: sel, modo, situacao: st } = lerParametros(q, { data: PARAM.data(hojeISO), modo: PARAM.enumerado(["dia", "semana", "lista"], "dia"), situacao: PARAM.enumerado(SITUACOES_AGENDAMENTO.map(([k]) => k), "") }); // 11.4: validados; 11.8: só situações de agendamento
   let de = sel, ate = sel, ant, prox;
   if (modo === "semana") { const dt = new Date(sel + "T12:00:00"); de = somarDias(sel, -((dt.getDay() + 6) % 7)); ate = somarDias(de, 6); ant = somarDias(sel, -7); prox = somarDias(sel, 7); }
   else if (modo === "lista") { ate = somarDias(sel, 60); ant = somarDias(sel, -60); prox = somarDias(sel, 60); } else { ant = somarDias(sel, -1); prox = somarDias(sel, 1); }
-  const lista = await Ag.listar({ de, ate, status: st }), L = (m) => `#/agenda?modo=${esc(m)}&data=${esc(sel)}`;
+  // 11.8: aba Agendamentos — só agendamentos (nunca encaixe); em atendimento e realizados ficam na aba Atendimentos.
+  // Sem filtro: compromissos (aguardando, confirmados e "A classificar"); Cancelado/Falta: histórico consultável.
+  const hoje = hojeISO(), lista = (await Ag.listar({ de, ate })).filter((a) => !ehEncaixe(a) && (st ? a.status_atendimento === st : ["Agendado", "Confirmado", "A classificar"].includes(a.status_atendimento))), L = (m) => `#/agenda?modo=${esc(m)}&data=${esc(sel)}`;
+  const pendencias = (await Ag.listar()).filter((a) => classificar(a, hoje) === "pendencia"); // nunca somem nem viram realizado sozinhas
   let corpo;
   if (modo === "semana") { const dias = [...Array(7)].map((_, k) => somarDias(de, k));
-    corpo = `<div class="week-grid">${dias.map((d) => { const l = lista.filter((a) => a.data === d); return `<section class="panel week-col${d === hojeISO() ? " is-today" : ""}"><header><a href="#/agenda?modo=dia&data=${esc(d)}"><span class="eyebrow">${diaSemana(d)}</span><strong>${dataBR(d).slice(0, 5)}</strong></a><span class="calendar-count">${l.length}</span></header>${l.map((a) => `<a class="week-appt" href="#/atendimento/${a.id}"><strong>${esc(a.horario_agendado)}–${esc(a.fim)}</strong>${esc(a.cliente_nome)}<small>${esc(a.servico)}</small>${badgeA(a.status_atendimento)}</a>`).join("") || `<a class="week-empty" href="#/atendimento/novo?data=${esc(d)}">${ic("plus", 18)} livre</a>`}</section>`; }).join("")}</div>`; }
-  else corpo = lista.length ? `<section class="panel"><div class="appt-list" id="lista-ag">${lista.map((a) => cartao(a, modo === "lista" ? "data" : "")).join("")}</div></section>` : `<section class="panel">${vazio("Nenhum atendimento neste período", "", "#/atendimento/novo?data=" + esc(sel), `${ic("plus", 18)} Adicionar agendamento`)}</section>`;
+    corpo = `<div class="week-grid">${dias.map((d) => { const l = lista.filter((a) => a.data === d); return `<section class="panel week-col${d === hojeISO() ? " is-today" : ""}"><header><a href="#/agenda?modo=dia&data=${esc(d)}"><span class="eyebrow">${diaSemana(d)}</span><strong>${dataBR(d).slice(0, 5)}</strong></a><span class="calendar-count">${l.length}</span></header>${l.map((a) => `<a class="week-appt" href="#/atendimento/${a.id}"><strong>${esc(horarioTexto(a, a.fim))}</strong>${esc(a.cliente_nome)}<small>${esc(a.servico)}</small>${badgeA(a.status_atendimento)}</a>`).join("") || `<a class="week-empty" href="#/atendimento/novo?data=${esc(d)}">${ic("plus", 18)} livre</a>`}</section>`; }).join("")}</div>`; }
+  else corpo = lista.length ? `<section class="panel"><div class="appt-list" id="lista-ag">${lista.map((a) => cartao(a, modo === "lista" ? "data" : "")).join("")}</div></section>` : `<section class="panel">${vazio(st ? "Nenhum registro com esta situação neste período" : "Nenhum agendamento neste período", "", "#/atendimento/novo?data=" + esc(sel), `${ic("plus", 18)} Adicionar agendamento`)}</section>`;
   const cfg = await config(), livres = modo === "dia" ? await Ag.livres(sel, cfg.agenda_inicio, cfg.agenda_fim) : [];
+  const blocoPend = pendencias.length ? `<section class="panel" data-pendencias><div class="panel-heading"><h2>Pendências — agendamentos passados sem conclusão</h2><span class="muted">${pendencias.length}</span></div><p class="muted">Nada é marcado como realizado automaticamente. Para cada um, decida: foi realizado, falta, cancelamento ou remarcar.</p><div class="appt-list">${pendencias.map((a) => cartao(a, "data")).join("")}</div></section>` : "";
   const html = cab("ORGANIZAÇÃO DOS HORÁRIOS", "Agenda", esc(`${diaSemana(sel)}, ${dataBR(sel)}`), pode("agenda.gravar") ? `<a class="button" href="#/atendimento/novo?data=${esc(sel)}">${ic("plus", 18)} Novo agendamento</a>` : "") +
+    abasAgenda("agendamentos") + blocoPend +
     `<div class="agenda-bar panel"><div class="agenda-date-nav"><a class="button button-light" href="#/agenda?modo=${esc(modo)}&data=${esc(ant)}" aria-label="Anterior">←</a><input type="date" id="agenda-data" value="${esc(sel)}" aria-label="Data"><a class="button button-light" href="#/agenda?modo=${esc(modo)}&data=${esc(prox)}" aria-label="Próximo">${ic("right", 16)}</a><a class="text-link" href="#/agenda?modo=${esc(modo)}">Hoje</a></div>
     <div class="segmented">${[["dia", "Dia"], ["semana", "Semana"], ["lista", "Lista"]].map(([k, n]) => `<a class="${modo === k ? "active" : ""}" href="${L(k)}">${n}</a>`).join("")}</div>
-    <select id="agenda-sit" aria-label="Situação"><option value="">Todas as situações</option>${opts(Ag.STATUS, st)}</select></div>
-    <p class="agenda-summary muted">${lista.length} atendimento(s) · ${lista.filter((a) => a.status_atendimento === "Realizado").length} realizado(s) · ${lista.filter((a) => a.status_atendimento === "Cancelado").length} cancelado(s)</p>` +
+    <select id="agenda-sit" aria-label="Situação">${opts(SITUACOES_AGENDAMENTO, st)}</select></div>
+    <p class="agenda-summary muted">${st ? `${lista.length} registro(s) · ${esc(st)}` : `${lista.length} agendamento(s) · ${lista.filter((a) => a.status_atendimento === "Agendado").length} aguardando confirmação · ${lista.filter((a) => a.status_atendimento === "Confirmado").length} confirmado(s)`}</p>` +
     (livres.length ? `<div class="free-slots"><span class="muted">Horários livres:</span>${livres.map((l) => `<a class="chip" href="#/atendimento/novo?data=${esc(sel)}&inicio=${esc(l[0])}">${l[0]}–${l[1]}</a>`).join("")}</div>` : "") + corpo;
   return { html, depois: (el, rec) => { ligarStatus(el, rec); el.querySelector("#agenda-data").onchange = (e) => (location.hash = `#/agenda?modo=${modo}&data=${e.target.value}`); el.querySelector("#agenda-sit").onchange = (e) => (location.hash = `#/agenda?modo=${modo}&data=${sel}&situacao=${encodeURIComponent(e.target.value)}`); } };
 });
+/** 11.8: as duas abas da agenda (mesmo padrão visual de segmentos já usado na agenda). */
+const SITUACOES_AGENDAMENTO = [["", "Compromissos (aguardando e confirmados)"], ["Agendado", "Aguardando confirmação"], ["Confirmado", "Confirmados"], ["Cancelado", "Histórico: cancelados"], ["Falta", "Histórico: faltas"]];
+const abasAgenda = (ativa) => `<nav class="segmented" aria-label="Agenda" data-abas-agenda>${[["agendamentos", "#/agenda", "Agendamentos"], ["atendimentos", "#/atendimentos", "Atendimentos"]].map(([k, h, n]) => `<a class="${ativa === k ? "active" : ""}" href="${h}"${ativa === k ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
+// ============================ ATENDIMENTOS (11.8) ============================
+rota(/^atendimentos$/, async (_, q) => {
+  const hoje = hojeISO(), P = lerParametros(q, { situacao: PARAM.enumerado(["andamento", "realizados"], ""), de: PARAM.data(() => somarDias(hoje, -30)), ate: PARAM.data(() => hoje), cliente: PARAM.id(),
+    servico: PARAM.texto(60), origem: PARAM.enumerado(ORIGENS, ""), pagamento: PARAM.enumerado(STATUS_PAGAMENTO, "") });
+  const [todos, cs] = [await Ag.listar(), pode("clientes.ler") ? await Cli.listarNomes() : []];
+  const filtrados = filtrarAtendimentos(todos, { hoje, ...P }), andamento = filtrados.filter((a) => classificar(a, hoje) === "andamento"), realizados = filtrados.filter((a) => classificar(a, hoje) === "realizado");
+  const filtro = `<form class="panel filter-panel" id="f-filtro-at"><div class="form-grid form-grid-3">
+    <label class="field">Situação<select name="situacao">${opts([["", "Em andamento e realizados"], ["andamento", "Em andamento"], ["realizados", "Realizados"]], P.situacao)}</select></label>
+    <label class="field">De<input type="date" name="de" value="${esc(P.de)}"></label><label class="field">Até<input type="date" name="ate" value="${esc(P.ate)}"></label>
+    <label class="field">Cliente<select name="cliente"><option value="">Todas</option>${cs.map((c) => `<option value="${c.id}" ${P.cliente === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select></label>
+    <label class="field">Serviço<input name="servico" maxlength="60" value="${esc(P.servico)}"></label>
+    <label class="field">Origem<select name="origem">${opts([["", "Todas"], ["agendamento", "Agendamento"], ["encaixe", "Encaixe"]], P.origem)}</select></label>
+    <label class="field">Pagamento<select name="pagamento"><option value="">Todas</option>${opts(STATUS_PAGAMENTO, P.pagamento)}</select></label></div>
+    <div class="form-actions"><button class="button button-light" type="submit">Filtrar</button><a class="text-link" href="#/atendimentos">Limpar filtros</a></div></form>`;
+  const secao = (titulo, l, vazioTxt, attr) => `<section class="panel" ${attr}><div class="panel-heading"><h2>${titulo}</h2><span class="muted">${l.length}</span></div>${l.length ? `<div class="appt-list">${l.map((a) => cartao(a, "data")).join("")}</div>` : `<p class="muted">${vazioTxt}</p>`}</section>`;
+  const html = cab("O QUE FOI FEITO", "Atendimentos", "Em andamento e realizados — inclusive encaixes.", pode("agenda.gravar") ? `<a class="button" href="#/atendimento/encaixe">${ic("plus", 18)} Registrar atendimento já concluído</a>` : "") +
+    abasAgenda("atendimentos") + filtro +
+    (P.situacao === "realizados" ? "" : secao("Em andamento", andamento, "Nenhum atendimento em andamento.", "data-andamento")) +
+    (P.situacao === "andamento" ? "" : secao(`Realizados · ${esc(dataBR(P.de))} a ${esc(dataBR(P.ate))}`, realizados, "Nenhum atendimento realizado com estes filtros.", "data-realizados"));
+  return { html, depois: (el, rec) => { ligarStatus(el, rec);
+    el.querySelector("#f-filtro-at").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), p = new URLSearchParams();
+      for (const [k, v] of f.entries()) if (String(v).trim()) p.set(k, String(v).trim()); location.hash = "#/atendimentos" + (p.toString() ? "?" + p : ""); }; } };
+});
+// ============================ ENCAIXE (11.8) ============================
+/** Atendimento sem agendamento, registrado já concluído: nasce Realizado, origem encaixe, horários reais próprios e só os
+ *  pagamentos informados. Nenhum agendamento é criado. Em edição: dados do serviço (pagamentos: tela de pagamento). */
+async function formEncaixe(id) {
+  if (!pode("agenda.gravar")) return { redirecionar: "#/atendimentos" };
+  const [cs, ss] = [await Cli.listarNomes(), await Srv.listar({ apenasAtivos: true })], hoje = hojeISO();
+  const a = id ? await Ag.obter(id) : null; if (id && (!a || !ehEncaixe(a))) return { html: vazio("Encaixe não encontrado", "", "#/atendimentos", "Voltar") };
+  const vLida = a ? versaoDoRegistro("atendimentos", a) : null, v = a || { cliente_id: "", data: hoje, servico: "", valor_centavos: 0, inicio_real: "", fim_real: "" };
+  const formasPg = (sel = "") => opts([["", "Selecione"], ...Ag.FORMAS_RECEBIMENTO.map((f) => [f, f])], sel);
+  const linhaPg = () => `<div class="form-grid form-grid-3" data-pg><label class="field">Forma<select name="pg_forma">${formasPg()}</select></label><label class="field">Valor recebido (R$)<input name="pg_valor" inputmode="decimal" placeholder="0,00"></label><label class="field">Data do recebimento<input type="date" name="pg_data" value="${esc(v.data)}" ${limitesAteHoje("operacao")}></label></div>`;
+  const html = cab("ATENDIMENTO SEM AGENDAMENTO", id ? "Editar dados do encaixe" : "Registrar atendimento já concluído", "O registro já nasce realizado. Nenhum agendamento é criado.", `<button class="button button-light" type="button" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
+  `<form class="panel form-panel" id="f-enc"><h2 class="form-section-title">Cliente</h2><div class="form-grid"><label class="field field-full">Cliente cadastrada<select name="cliente_id" id="cliente-existente"><option value="">Selecione uma cliente</option>${cs.map((c) => `<option value="${c.id}" ${v.cliente_id == c.id ? "selected" : ""}>${esc(c.nome)} — ${esc(c.telefone)}</option>`).join("")}</select></label>
+   ${id ? "" : `<div class="field field-full"><button class="button button-light" type="button" id="toggle-nova">${ic("plus", 18)} Cadastrar nova cliente aqui</button></div><div class="form-grid field-full" id="nova-fields" hidden><label class="field">Nome<input name="novo_nome" maxlength="120"></label><label class="field">Telefone<input name="novo_tel" type="tel" maxlength="30"></label></div>`}</div>
+   <h2 class="form-section-title">Serviço realizado</h2><div class="form-grid"><label class="field field-full">Serviço<input name="servico" id="servico" list="lista-servicos" required maxlength="120" autocomplete="off" value="${esc(v.servico)}"><datalist id="lista-servicos">${ss.map((s) => `<option value="${esc(s.nome)}" data-p="${(s.preco_centavos / 100).toFixed(2).replace(".", ",")}"></option>`).join("")}</datalist></label>
+   <label class="field">Valor do serviço (R$)<input name="valor" id="valor" required inputmode="decimal" placeholder="0,00" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label></div>
+   <h2 class="form-section-title">Quando aconteceu</h2><div class="form-grid form-grid-3"><label class="field">Data do serviço<input type="date" name="data" id="data" required value="${esc(v.data)}" ${limitesAteHoje("operacao", id ? a.data : null)}></label>
+   <label class="field">Início real (opcional)<input type="time" name="inicio_real" value="${esc(v.inicio_real || "")}"></label><label class="field">Término real (opcional)<input type="time" name="fim_real" value="${esc(v.fim_real || "")}"></label></div>
+   ${id ? `<p class="muted">Pagamentos e estornos deste atendimento: <a class="text-link" href="#/atendimento/${a.id}/pagamento">tela de pagamento</a>.</p>` : `<h2 class="form-section-title">Pagamentos recebidos</h2><p class="muted">Informe só o que foi efetivamente recebido. O que faltar fica como saldo a receber.</p><div id="pagamentos">${linhaPg()}</div><div class="form-actions"><button class="button button-light" type="button" id="mais-pg">${ic("plus", 18)} Outro pagamento</button></div>`}
+   <div class="form-actions"><button class="button" type="submit">${id ? "Salvar alterações" : "Registrar atendimento concluído"}</button><a class="button button-light" href="#/atendimentos">Cancelar</a></div></form>`;
+  return { html, depois: (el) => {
+    const $ = (s) => el.querySelector(s);
+    $("#servico").onchange = () => { const o = [...el.querySelectorAll("#lista-servicos option")].find((x) => x.value.toLowerCase() === $("#servico").value.trim().toLowerCase()); if (o && !$("#valor").value) $("#valor").value = o.dataset.p; };
+    const tg = $("#toggle-nova"); if (tg) tg.onclick = () => { const a2 = $("#nova-fields").hidden; $("#nova-fields").hidden = !a2; $("#cliente-existente").disabled = a2; tg.innerHTML = a2 ? `${ic("x", 18)} Usar cliente já cadastrada` : `${ic("plus", 18)} Cadastrar nova cliente aqui`; };
+    const mais = $("#mais-pg"); if (mais) mais.onclick = () => $("#pagamentos").insertAdjacentHTML("beforeend", linhaPg());
+    ligarForm("#f-enc", async (d, f) => {
+      const valor = parseMoeda(d.valor); if (Number.isNaN(valor)) throw new Error("Informe um valor válido, ex.: 90,00.");
+      const base = { cliente_id: +d.cliente_id || 0, data: d.data, servico: d.servico, valor_centavos: valor, inicio_real: d.inicio_real || "", fim_real: d.fim_real || "" };
+      if (id) { await Ag.editarEncaixe({ id, ...base }, { versaoLida: vLida }); toast("Encaixe atualizado."); location.hash = `#/atendimento/${id}`; return; }
+      const nova = $("#nova-fields") && !$("#nova-fields").hidden ? { nome: d.novo_nome, telefone: d.novo_tel } : null;
+      const pagamentos = [];
+      for (const l of f.querySelectorAll("[data-pg]")) { const forma = l.querySelector("[name=pg_forma]").value, txt = l.querySelector("[name=pg_valor]").value.trim(), dt = l.querySelector("[name=pg_data]").value;
+        if (!forma && !txt) continue; const vp = parseMoeda(txt); if (Number.isNaN(vp) || vp <= 0) throw new Error("Informe o valor de cada pagamento recebido."); if (!forma) throw new Error("Selecione a forma de cada pagamento.");
+        pagamentos.push({ valor_centavos: vp, forma, data: dt || d.data }); }
+      const novoId = await Ag.registrarEncaixe(base, { novaCliente: nova, pagamentos });
+      toast("Atendimento registrado como realizado.");
+      const r = await Ag.obter(novoId); if (r) await editarObservacoes(r); // observações depois, como ao concluir
+      location.hash = `#/atendimento/${novoId}`; return novoId;
+    }, el);
+  } };
+}
+rota(/^atendimento\/encaixe$/, () => formEncaixe(null));
+rota(/^atendimento\/(\d+)\/encaixe$/, (m) => formEncaixe(+m[1]));
 // ============================ ATENDIMENTO ============================
 async function formAtendimento(id, q) {
   const [cs, ss, cfg] = [(await Cli.listarNomes()), await Srv.listar({ apenasAtivos: true }), await config()]; // 11.4: só as clientes (mesma ordem)
@@ -203,8 +282,8 @@ rota(/^atendimento\/(\d+)$/, async (m) => {
   const id = +m[1], a = await Ag.obter(id); if (!a) return { html: vazio("Atendimento não encontrado", "", "#/agenda", "Voltar à agenda") };
   const podeObs = a.status_atendimento === "Realizado" && (pode("agenda.gravar") || pode("agenda.andamento")); // 11.6: mesma autorização de concluir
   const pgs = await Fin.pagamentosDe(id), aud = pode("config.gerir") ? (await ler("auditoria")).filter((x) => x.entidade === "atendimento" && x.entidade_id === id).slice(-8).reverse() : [];
-  const html = cab("ATENDIMENTO", esc(a.cliente_nome), `${esc(a.servico)} · ${esc(dataBR(a.data))} ${esc(a.horario_agendado)}–${esc(a.fim)}`, `<button class="button button-light" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
-  `<div class="detail-grid"><section class="panel panel-pad"><div class="appt-list">${cartao(a)}</div><dl class="facts"><div><dt>Cliente</dt><dd><a class="text-link" href="#/cliente/${a.cliente_id}">${esc(a.cliente_nome)}</a> · ${esc(a.telefone)}</dd></div><div><dt>Forma de pagamento</dt><dd>${esc(a.forma_pagamento)}</dd></div><div><dt>Observações</dt><dd>${esc(a.observacoes) || "—"}${podeObs ? ` <button type="button" class="text-link" data-obs>${a.observacoes ? "Editar observações" : "Registrar observações"}</button>` : ""}</dd></div></dl></section>
+  const html = cab("ATENDIMENTO", esc(a.cliente_nome), `${esc(a.servico)} · ${esc(dataBR(a.data))} ${esc(horarioTexto(a, a.fim))}`, `<button class="button button-light" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
+  `<div class="detail-grid"><section class="panel panel-pad"><div class="appt-list">${cartao(a)}</div><dl class="facts"><div><dt>Cliente</dt><dd><a class="text-link" href="#/cliente/${a.cliente_id}">${esc(a.cliente_nome)}</a> · ${esc(a.telefone)}</dd></div><div><dt>Origem</dt><dd>${ehEncaixe(a) ? `Encaixe (atendimento sem agendamento)${a.inicio_real ? ` · horário real ${esc(horarioTexto(a))}` : ""}` : "Agendamento"}</dd></div><div><dt>Forma de pagamento</dt><dd>${esc(a.forma_pagamento)}</dd></div><div><dt>Observações</dt><dd>${esc(a.observacoes) || "—"}${podeObs ? ` <button type="button" class="text-link" data-obs>${a.observacoes ? "Editar observações" : "Registrar observações"}</button>` : ""}</dd></div></dl></section>
   <section class="panel panel-pad money-box"><h2>Pagamento</h2><div class="money-line"><span>Valor</span><strong>${moeda(a.valor_centavos)}</strong></div><div class="money-line ok"><span>Recebido</span><strong>${moeda(a.valor_recebido_centavos)}</strong></div><div class="money-line warn"><span>Falta receber</span><strong>${moeda(a.saldo)}</strong></div><p>${badgeP(a.status_pagamento)}</p>
   ${pgs.length ? `<ul class="mini-list">${pgs.map((p) => `<li><div>${p.tipo === "estorno" ? "Estorno" : "Recebimento"} · ${esc(p.forma_pagamento)}<small>${esc(dataBR(p.data))}${p.observacao ? " · " + esc(p.observacao) : ""}</small></div><strong>${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</strong></li>`).join("")}</ul>` : ""}
   ${pode("pagamentos.gravar") ? `<a class="button" href="#/atendimento/${id}/pagamento">Registrar pagamento / estorno</a>` : ""}</section></div>
@@ -245,7 +324,7 @@ rota(/^cliente\/(\d+)$/, async (m) => {
   const html = cab("CLIENTE", esc(c.nome), `${esc(c.telefone)}${c.data_nascimento ? " · aniversário " + esc(dataBR(c.data_nascimento).slice(0, 5)) : ""}`, `${pode("agenda.gravar") ? `<a class="button" href="#/atendimento/novo?cliente=${id}">${ic("plus", 18)} Agendar</a>` : ""}${pode("clientes.gravar") ? `<a class="button button-light" href="#/cliente/${id}/editar">Editar</a>` : ""}`) +
   `<div class="kpi-grid kpi-grid-sm"><div class="kpi"><span class="stat-label">Visitas</span><strong>${c.visitas}</strong></div><div class="kpi"><span class="stat-label">Total recebido</span><strong>${moeda(c.gasto)}</strong></div><div class="kpi"><span class="stat-label">Ticket médio</span><strong>${moeda(c.ticket_medio)}</strong></div><div class="kpi"><span class="stat-label">Última visita</span><strong class="kpi-text">${c.ultima_visita ? esc(dataBR(c.ultima_visita)) : "—"}</strong></div></div>
   <p>${c.tags.map((t) => `<span class="tag tag-${slug(t)}">${t}</span>`).join("")}</p>${c.observacoes || c.preferencias ? `<section class="panel panel-pad"><h2>Observações</h2><p class="notes-text">${esc(c.observacoes)}</p><p class="muted">${esc(c.preferencias)}</p></section>` : ""}
-  <section class="panel"><div class="panel-heading"><h2>Histórico</h2></div>${c.atendimentos.length ? `<ul class="mini-list">${c.atendimentos.map((a) => `<li><div><a class="text-link" href="#/atendimento/${a.id}">${esc(a.servico)}</a><small>${esc(dataBR(a.data))} ${esc(a.horario_agendado)} · ${esc(a.status_atendimento)}</small></div><strong>${moeda(a.valor_centavos)}</strong></li>`).join("")}</ul>` : vazio("Sem atendimentos ainda")}</section>
+  <section class="panel"><div class="panel-heading"><h2>Histórico</h2></div>${c.atendimentos.length ? `<ul class="mini-list">${c.atendimentos.map((a) => `<li><div><a class="text-link" href="#/atendimento/${a.id}">${esc(a.servico)}</a><small>${esc(dataBR(a.data))} ${esc(horarioTexto(a))} · ${esc(a.status_atendimento)}${ehEncaixe(a) ? " · encaixe" : ""}</small></div><strong>${moeda(a.valor_centavos)}</strong></li>`).join("")}</ul>` : vazio("Sem atendimentos ainda")}</section>
   ${pode("clientes.gravar") ? `<p><button class="button button-light act-danger" id="excluir-cli">Excluir cliente</button></p>` : ""}`;
   return { html, depois: (el) => { const b = el.querySelector("#excluir-cli"); if (b) b.onclick = async () => { if (!(await confirmar(`Excluir ${c.nome}? Esta ação não pode ser desfeita.`))) return; try { await Cli.excluir(id); toast("Cliente excluída."); location.hash = "#/clientes"; } catch (e) { toast(e.message, "erro"); } }; } };
 });

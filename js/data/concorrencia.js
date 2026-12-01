@@ -7,7 +7,7 @@ import { canonico } from "./formatos_backup.js";
 
 export const CAMPOS_EDICAO = {
   clientes: ["nome", "telefone", "data_nascimento", "observacoes", "preferencias"],
-  atendimentos: ["cliente_id", "data", "horario_agendado", "duracao_min", "servico", "servico_id", "valor_centavos", "forma_pagamento", "observacoes"],
+  atendimentos: ["cliente_id", "data", "horario_agendado", "duracao_min", "servico", "servico_id", "valor_centavos", "forma_pagamento", "observacoes", "inicio_real", "fim_real"], // 11.8: horários reais do encaixe
   despesas: ["descricao", "categoria", "data", "valor_centavos", "forma_pagamento", "observacoes"],
   servicos: ["nome", "categoria", "descricao", "duracao_min", "preco_centavos", "ativo"],
 };
