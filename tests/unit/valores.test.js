@@ -30,5 +30,6 @@ test("o valor que os formulários já trazem preenchido (\"1500,00\") volta exat
 test("todos os formulários de valor usam parseMoeda: atendimento (valor e já recebido), recebimento/estorno, serviço e despesa", () => {
   const v = readFileSync(arq("js/ui/views.js"), "utf8");
   for (const campo of ["parseMoeda(d.valor)", "parseMoeda(d.valor_recebido)", 'parseMoeda(d.preco || "0")', "parseMoeda(f.valor)"]) assert.ok(v.includes(campo), campo);
-  assert.equal((v.match(/parseMoeda\(d\.valor\)/g) || []).length, 2, "atendimento e recebimento/estorno");
+  assert.equal((v.match(/parseMoeda\(d\.valor\)/g) || []).length, 3, "atendimento, recebimento/estorno e encaixe (11.8)");
+  assert.ok(v.includes("parseMoeda(txt)"), "pagamentos recebidos do encaixe (11.8)");
 });
