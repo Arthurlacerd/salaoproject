@@ -45,6 +45,13 @@ test("gráficos renderizam SVGs e expõem evolução, comparação, categorias, 
   const titulos = await page.$$eval(".chart-card h2", (l) => l.map((x) => x.textContent));
   for (const titulo of ["Recebido líquido × despesas × resultado", "Evolução dos recebimentos brutos", "Recebimentos por forma de pagamento", "Despesas por categoria", "Frequência de atendimentos por dia da semana"]) assert.ok(titulos.includes(titulo), titulo);
 });
+test("comparativo não mostra percentual quando a base anterior e o período atual são zero", { skip: semNavegador }, async () => {
+  await abrirFinanceiro("?p=personalizado&de=2026-10-01&ate=2026-10-07&g=dia");
+  const comparacoes = await page.$eval(".finance-compare small", (itens) => itens.map((x) => x.textContent));
+  assert.equal(comparacoes.length, 3);
+  assert.ok(comparacoes.every((texto) => texto.includes("sem base anterior")), comparacoes.join(" | "));
+  assert.ok(comparacoes.every((texto) => !texto.includes("%")), comparacoes.join(" | "));
+});
 test("filtros de agrupamento, período anual e intervalo personalizado preservam a tela", { skip: semNavegador }, async () => {
   await abrirFinanceiro("?p=ano&g=mes");
   assert.match(await page.locator(".finance-group a.active").getAttribute("href"), /g=mes/);
