@@ -111,6 +111,8 @@ export async function definirConfiguracoes(entradas) {
   const novos = Object.entries(entradas).map(([chave, valor]) => [chave, String(valor ?? "")]);
   if (!novos.length) throw new Error("Nenhuma configuração foi informada.");
   for (const [chave, valor] of novos) conferirGravacao(chave, valor);
+  const { invalidas } = resolver(Object.fromEntries(novos));
+  if (invalidas.length) throw new Error("O fim do expediente deve ser depois do início; nada foi salvo.");
   return transacao(["config", "auditoria"], "readwrite", async (t) => {
     for (const [chave, valor] of novos) await t.config.salvar({ chave, valor });
     await auditar(t, "edicao", "configuracao", null, "Configurações alteradas");

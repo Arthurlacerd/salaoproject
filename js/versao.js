@@ -76,7 +76,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "bf22854025cc9b701b515cd49e16354575a2ae5d9c163c635837fc9501d5a7d0",
     "js/data/configuracoes.js": "547a2441b1dac2f3f4250f6b620444a215821a426fb63018fe04befccf958d10",
-    "js/data/database.js": "71dcc2b54c6f83e32fb7d75e4d2e0dd73c57a5305f634834d9798f54ad9392bd",
+    "js/data/database.js": "7daffaeb88169865d593e80eea6e7dad7c9e815c42d69fb7513e54c1bc93c784",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
     "js/data/esquema_backup.js": "a2e67e1be220d2d8923bc4f2c843c3370edc52779af9da3ac551f3ed23bd888f",

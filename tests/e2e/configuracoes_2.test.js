@@ -75,5 +75,15 @@ T("definirConfiguracoes valida o lote antes de gravar e registra config + audito
     assert.deepEqual(ok.salvas, ["nome_sistema","cor_principal"]);
     assert.equal(ok.depois, ok.antes + 1, "uma auditoria para o lote inteiro");
     assert.equal(ok.cfg.nome_sistema, "Atomic Studio"); assert.equal(ok.cfg.cor_principal, "#654321");
+
+    const cruzado = await page.evaluate(async () => {
+      const D = await import("./js/data/database.js"), antes = await D.config(), audAntes = (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length;
+      let erro = "";
+      try { await D.definirConfiguracoes({ agenda_inicio: "20:00", agenda_fim: "10:00" }); } catch (e) { erro = e.message; }
+      return { antes, depois: await D.config(), audAntes, audDepois: (await D.ler("auditoria")).filter((x) => x.resumo === "Configurações alteradas").length, erro };
+    });
+    assert.match(cruzado.erro, /fim do expediente/i);
+    assert.deepEqual(cruzado.depois, cruzado.antes, "par incoerente não grava nenhum dos horários");
+    assert.equal(cruzado.audDepois, cruzado.audAntes, "par incoerente não gera auditoria");
   } finally { await ctx.close(); }
 });
