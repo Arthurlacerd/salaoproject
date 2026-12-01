@@ -116,3 +116,113 @@ T("backup pré-atualização desativado exige confirmação antes de pular a có
     assert.equal(r.pedido, "pular-espera");
   } finally { await ctx.close(); }
 });
+
+// ---------- Manutenção → Verificar atualização → Atualizar agora (fluxo real da tela) ----------
+// Sem atualização real: a versão publicada (fetch de js/versao.js?v=…) e o registro do service worker são substituídos por
+// mocks controlados; o "pular-espera" vai para um worker falso. Tudo é restaurado no finally, inclusive em caso de falha.
+async function instalarMocksAtualizacao(page) {
+  await page.evaluate(() => {
+    window.__mocksAtualizacao = { fetch: window.fetch, getRegistration: navigator.serviceWorker.getRegistration };
+    window.__pedidosSW = []; window.__modalVisto = 0;
+    window.fetch = (u, o) => String(u).includes("js/versao.js?v=")
+      ? Promise.resolve(new Response('window.SALAO_VERSAO = {"versao":"99.0.0","data":"2026-12-01","banco":1,"schema":2,"alteracoes":["Versão de teste"]};'))
+      : window.__mocksAtualizacao.fetch.call(window, u, o);
+    Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: async () => ({ waiting: { postMessage: (m) => window.__pedidosSW.push(m) } }) });
+    new MutationObserver(() => { if (document.querySelector(".modal")) window.__modalVisto++; }).observe(document.body, { childList: true });
+  });
+}
+async function restaurarMocksAtualizacao(page) {
+  await page.evaluate(async () => {
+    const m = window.__mocksAtualizacao;
+    if (m) { window.fetch = m.fetch; Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: m.getRegistration }); delete window.__mocksAtualizacao; }
+    window.__atualizacaoPedida = false;
+    const D = await import("./js/data/database.js"); await D.definirConfig("backup_antes_atualizar", "1");
+  }).catch(() => {});
+}
+const copias = (page) => page.evaluate(async () => (await (await import("./js/data/backup.js")).snapshots()).map((s) => s.motivo));
+async function abrirAtualizacao(page, backup) {
+  await page.evaluate(async (v) => (await import("./js/data/database.js")).definirConfig("backup_antes_atualizar", v), backup);
+  await instalarMocksAtualizacao(page);
+  await page.goto(page.url().split("#")[0] + "#/manutencao"); await page.waitForSelector("#m-ver");
+  await page.click("#m-ver"); await page.waitForSelector("#m-atualizar");
+  return page.textContent("#m-aviso-backup");
+}
+
+T("Manutenção: com backup ativado, Atualizar agora cria e valida o backup sem confirmação adicional", async () => {
+  const { ctx, page, erros } = await aparelho();
+  try {
+    const antes = await copias(page);
+    assert.match(await abrirAtualizacao(page, "1"), /será criado e validado um backup/);
+    await page.click("#m-atualizar"); await page.waitForSelector("#m-passos :text('Ativando')");
+    const passos = await page.textContent("#m-passos");
+    assert.match(passos, /Backup automático criado/); assert.match(passos, /Validado/); assert.match(passos, /Agora é seguro continuar/);
+    assert.doesNotMatch(passos, /sem backup/i);
+    assert.deepEqual(await page.evaluate(() => [window.__modalVisto, window.__pedidosSW]), [0, ["pular-espera"]], "nenhuma confirmação extra; a atualização foi pedida");
+    const depois = await copias(page);
+    assert.equal(depois.length, antes.length + 1); assert.ok(depois.includes("pre_atualizacao"), "cópia pré-atualização criada");
+    assert.deepEqual(erros, []);
+  } finally { await restaurarMocksAtualizacao(page); await ctx.close(); }
+});
+
+T("Manutenção: com backup desativado, cancelar a confirmação não inicia a atualização nem cria backup", async () => {
+  const { ctx, page, erros } = await aparelho();
+  try {
+    const antes = await copias(page);
+    const aviso = await abrirAtualizacao(page, "0");
+    assert.match(aviso, /desativado/); assert.match(aviso, /nenhuma cópia automática será criada/); assert.doesNotMatch(aviso, /será criado e validado/);
+    await page.click("#m-atualizar");
+    const modal = await page.waitForSelector('.modal:has(h2:text-is("Atualizar sem backup"))');
+    assert.match(await modal.textContent(), /Nenhuma cópia automática/);
+    await page.click(".modal [data-no]"); await page.waitForSelector("#m-passos :text('Atualização não iniciada')");
+    assert.deepEqual(await page.evaluate(() => [window.__pedidosSW, !!window.__atualizacaoPedida]), [[], false], "nada foi pedido ao service worker");
+    assert.deepEqual(await copias(page), antes, "nenhum backup criado");
+    assert.equal(await page.isEnabled("#m-atualizar"), true, "o botão volta a ficar disponível");
+    assert.deepEqual(erros, []);
+  } finally { await restaurarMocksAtualizacao(page); await ctx.close(); }
+});
+
+T("Manutenção: com backup desativado e confirmação, a atualização segue sem cópia (backup-pulado) e sem mensagens de backup validado", async () => {
+  const { ctx, page, erros } = await aparelho();
+  try {
+    const antes = await copias(page);
+    await abrirAtualizacao(page, "0");
+    await page.click("#m-atualizar"); await page.waitForSelector('.modal:has(h2:text-is("Atualizar sem backup"))');
+    await page.click(".modal [data-ok]"); await page.waitForSelector("#m-passos :text('Ativando')");
+    const passos = await page.textContent("#m-passos");
+    assert.match(passos, /Prosseguindo sem backup/); assert.match(passos, /nenhuma cópia automática foi criada/);
+    assert.doesNotMatch(passos, /Backup automático criado|Validado|Agora é seguro continuar/);
+    assert.equal(await page.$("#m-res .alert.erro"), null, "sem erro: a camada de dados recebeu confirmarSemBackup: true");
+    assert.deepEqual(await page.evaluate(() => window.__pedidosSW), ["pular-espera"]);
+    assert.deepEqual(await copias(page), antes, "nenhuma cópia automática");
+    assert.deepEqual(erros, []);
+  } finally { await restaurarMocksAtualizacao(page); await ctx.close(); }
+});
+
+T("proteções mantidas: sem confirmação a camada de dados recusa; o retorno de versão cria backup mesmo com a opção desativada", async () => {
+  const { ctx, page } = await aparelho();
+  try {
+    const r = await page.evaluate(async () => {
+      const D = await import("./js/data/database.js"), M = await import("./js/data/manutencao.js"), B = await import("./js/data/backup.js");
+      const original = navigator.serviceWorker.getRegistration, cache = "salao-static-v11.8.0", fases = [], msgs = [];
+      await D.definirConfig("backup_antes_atualizar", "0");
+      try {
+        let bloqueio = ""; try { await M.aplicarAtualizacao((f) => fases.push(f)); } catch (e) { bloqueio = e.message; }
+        let bloqueioFalse = ""; try { await M.aplicarAtualizacao((f) => fases.push(f), { confirmarSemBackup: false }); } catch (e) { bloqueioFalse = e.message; }
+        // retorno: versão guardada compatível (cache falso) e service worker falso que aceita fixar
+        await (await caches.open(cache)).put("js/versao.js", new Response('window.SALAO_VERSAO = {"versao":"11.8.0","data":"2026-12-01","banco":1,"schema":2,"alteracoes":[]};'));
+        Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: async () => ({ active: { postMessage: (m, [porta]) => { msgs.push(m); porta.postMessage({ ok: true }); } } }) });
+        const antes = (await B.snapshots()).length;
+        const voltou = await M.voltarVersao("11.8.0");
+        const depois = await B.snapshots();
+        return { bloqueio, bloqueioFalse, fases, voltou, novas: depois.length - antes, motivo: depois[0]?.motivo, msgs: msgs.map((m) => m.tipo) };
+      } finally {
+        Object.defineProperty(navigator.serviceWorker, "getRegistration", { configurable: true, value: original });
+        await caches.delete(cache); await D.definirConfig("backup_antes_atualizar", "1");
+      }
+    });
+    assert.match(r.bloqueio, /confirmação explícita/i); assert.match(r.bloqueioFalse, /confirmação explícita/i);
+    assert.deepEqual(r.fases, [], "recusada antes de qualquer etapa");
+    assert.equal(r.voltou, true); assert.equal(r.novas, 1, "retorno cria backup obrigatório"); assert.equal(r.motivo, "pre_retorno_versao");
+    assert.deepEqual(r.msgs, ["fixar-versao"]);
+  } finally { await ctx.close(); }
+});

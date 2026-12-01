@@ -15,7 +15,7 @@ Transformar a tela Configurações em uma central organizada, usando somente par
 3. **Segurança e acesso:** bloqueio por inatividade e atalho para gerenciar usuários/permissões.
 4. **Dados e backups:** backup automático diário e backup validado antes de atualizar.
 5. **Gravação atômica:** todo o formulário é validado antes da escrita; configurações e uma única entrada de auditoria são gravadas na mesma transação. Uma falha não deixa parte dos campos salva.
-6. **Atualização sem backup:** se a opção estiver desativada, a ação de atualizar exige confirmação explícita e informa que nenhuma cópia automática será criada. Retorno de versão continua exigindo backup.
+6. **Atualização sem backup:** se a opção estiver desativada, a ação de atualizar exige confirmação explícita e informa que nenhuma cópia automática será criada — tanto no aviso de nova versão quanto em Manutenção → Verificar atualização → Atualizar agora (o texto da tela acompanha a configuração; cancelar não inicia nada; confirmando, o progresso informa que segue sem cópia). Retorno de versão continua exigindo backup.
 
 ## Compatibilidade e integridade
 
