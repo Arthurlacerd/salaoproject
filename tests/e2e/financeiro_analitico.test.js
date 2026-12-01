@@ -47,8 +47,13 @@ test("gráficos renderizam SVGs e expõem evolução, comparação, categorias, 
 });
 test("comparativo não mostra percentual quando a base anterior e o período atual são zero", { skip: semNavegador }, async () => {
   await abrirFinanceiro("?p=personalizado&de=2026-10-01&ate=2026-10-07&g=dia");
+  // .finance-kpis também existe na tela de novembro do teste anterior: espera o período pedido estar desenhado
+  await page.waitForFunction(() => document.querySelector(".page-heading")?.textContent.includes("01/10/2026 a 07/10/2026"));
+  const atuais = (await page.locator(".finance-compare strong").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim());
+  assert.deepEqual(atuais, ["R$ 0,00", "R$ 0,00", "R$ 0,00"], "período atual zerado nos três cards");
   const comparacoes = await page.locator(".finance-compare small").allTextContents();
   assert.equal(comparacoes.length, 3);
+  assert.ok(comparacoes.every((texto) => texto.replace(/\s+/g, " ").startsWith("Anterior: R$ 0,00")), comparacoes.join(" | "));
   assert.ok(comparacoes.every((texto) => texto.includes("sem base anterior")), comparacoes.join(" | "));
   assert.ok(comparacoes.every((texto) => !texto.includes("%")), comparacoes.join(" | "));
 });
