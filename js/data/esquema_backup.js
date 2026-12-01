@@ -32,6 +32,7 @@ const textoOuNulo = (v) => v === null || typeof v === "string";
 const data = dataValida;
 const dataOuNulo = (v) => v === null || data(v);
 const hora = (v) => typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const horaOuNulo = (v) => v === null || hora(v); // 11.8: horários reais do encaixe
 const centavos = (v) => Number.isSafeInteger(v) && v >= 0;
 const centavosPositivos = (v) => Number.isSafeInteger(v) && v > 0;
 const inteiroPositivo = (v) => Number.isSafeInteger(v) && v > 0;
@@ -49,7 +50,8 @@ export const ESQUEMA = {
     opcionais: { categoria: texto, descricao: texto, criado_em: texto } },
   atendimentos: { chave: "id", obrigatorios: { id, cliente_id: id, data, horario_agendado: hora, servico: preenchido, valor_centavos: centavos,
     valor_recebido_centavos: centavos, forma_pagamento: em(FORMAS), status_atendimento: em(STATUS), status_pagamento: em(STATUS_PAGAMENTO) },
-    opcionais: { duracao_min: inteiroPositivo, servico_id: idOuNulo, observacoes: texto, criado_em: texto, atualizado_em: texto } },
+    opcionais: { duracao_min: inteiroPositivo, servico_id: idOuNulo, observacoes: texto, criado_em: texto, atualizado_em: texto,
+      origem: em(["agendamento", "encaixe"]), inicio_real: horaOuNulo, fim_real: horaOuNulo } }, // 11.8: opcionais (versões anteriores mantêm como extras)
   pagamentos: { chave: "id", obrigatorios: { id, atendimento_id: id, tipo: em(["recebimento", "estorno"]), valor_centavos: centavosPositivos, forma_pagamento: preenchido, data },
     opcionais: { observacao: texto, criado_em: texto } },
   despesas: { chave: "id", obrigatorios: { id, descricao: preenchido, categoria: em(CATEGORIAS_DESP), data, valor_centavos: centavosPositivos, forma_pagamento: em(FORMAS_DESP) },
