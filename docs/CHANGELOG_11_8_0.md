@@ -29,7 +29,7 @@ Separar a gestão dos compromissos futuros do registro dos serviços efetivament
    **mesmo registro**; concluir o mantém no histórico como realizado.
 4. **Registrar atendimento já concluído (encaixe)** — `#/atendimento/encaixe`, a partir da aba Atendimentos:
    - cliente cadastrada ou nova; serviço; data do serviço (não pode ser futura); horário real de início e término
-     (opcionais); valor; **somente os pagamentos efetivamente recebidos** (forma, valor e data, uma ou mais linhas);
+     (opcionais); valor; **somente os pagamentos efetivamente recebidos** (forma, valor e data — que não pode ser futura —, uma ou mais linhas);
      o restante fica como saldo a receber;
    - nasce **Realizado**, com `origem: "encaixe"`; **não passa** por Agendado, Confirmado ou Em atendimento e **não cria
      agendamento**; depois de salvar, as observações são oferecidas como ao concluir;

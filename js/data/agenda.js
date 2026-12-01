@@ -117,6 +117,7 @@ export async function registrarEncaixe(d, { novaCliente = null, pagamentos = [] 
   for (const p of pagamentos) {
     if (!p || !(Number.isInteger(p.valor_centavos) && p.valor_centavos > 0)) throw new Error("Cada pagamento precisa de um valor maior que zero.");
     if (!FORMAS_RECEBIMENTO.includes(p.forma)) throw new Error("Selecione a forma de cada pagamento.");
+    if (p.data && p.data > hoje()) throw new Error("O encaixe registra só pagamentos já recebidos: a data do recebimento não pode ser futura.");
   }
   if (pagamentos.reduce((s, p) => s + p.valor_centavos, 0) > d.valor_centavos) throw new Error("Os pagamentos somam mais que o valor do serviço.");
   return transacao(["atendimentos", "pagamentos", "servicos", "clientes", "auditoria"], "readwrite", async (t) => {

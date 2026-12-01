@@ -32,6 +32,9 @@ async function ir(page, h, sel = "#vista h1") { await page.evaluate((x) => { loc
 /** Encaixe pela TELA. pagamentos: [[forma, "valor"]]. Responde o modal de observações com `obs` (null = cancelar). */
 async function encaixePelaTela(page, { nova = null, servico = "Escova", valor = "80,00", data, inicio = "", fim = "", pagamentos = [], obs = null }) {
   await ir(page, "#/atendimento/encaixe", "#f-enc");
+  const maxes = await page.$$eval("#f-enc #data, #f-enc [name=pg_data]", (l) => l.map((i) => [i.getAttribute("max"), i.outerHTML.split(" max=").length - 1]));
+  const hojeTela = await page.evaluate(async () => (await import("./js/ui/util.js")).hojeISO());
+  assert.deepEqual(maxes, [[hojeTela, 1], [hojeTela, 1]], "serviço e recebimento do encaixe: um único max, igual a hoje");
   if (nova) { await page.click("#toggle-nova"); await page.fill("#f-enc [name=novo_nome]", nova[0]); await page.fill("#f-enc [name=novo_tel]", nova[1]); }
   else await page.selectOption("#f-enc [name=cliente_id]", { index: 1 });
   await page.fill("#f-enc #servico", servico); await page.fill("#f-enc #valor", valor); if (data) await page.fill("#f-enc #data", data);
@@ -143,10 +146,12 @@ T("encaixe sem pagamento não cria recebimento; regras: data futura, término an
     return { futuro: await tenta(() => Ag.registrarEncaixe({ cliente_id: cid, data: futuro, servico: "X1", valor_centavos: 100 })),
       invertido: await tenta(() => Ag.registrarEncaixe({ cliente_id: cid, data: a.data, servico: "X1", valor_centavos: 100, inicio_real: "15:00", fim_real: "14:00" })),
       pagaMais: await tenta(() => Ag.registrarEncaixe({ cliente_id: cid, data: a.data, servico: "X1", valor_centavos: 100 }, { pagamentos: [{ valor_centavos: 200, forma: "Pix" }] })),
+      pgFuturo: await tenta(() => Ag.registrarEncaixe({ cliente_id: cid, data: a.data, servico: "X1", valor_centavos: 100 }, { pagamentos: [{ valor_centavos: 50, forma: "Pix", data: futuro }] })),
       remarcar: await tenta(() => Ag.salvar({ ...a, horario_agendado: "10:00" }, 0, { versaoLida: v })),
       edita: await tenta(() => Ag.editarEncaixe({ id, cliente_id: a.cliente_id, data: a.data, servico: "Manicure e pedicure", valor_centavos: 6000, inicio_real: "08:00", fim_real: "09:00" }, { versaoLida: v })),
       conflito: await tenta(() => Ag.editarEncaixe({ id, cliente_id: a.cliente_id, data: a.data, servico: "Por cima", valor_centavos: 6000 }, { versaoLida: v })) }; }, { id, futuro: dia(hoje, 1) });
   assert.match(e.futuro, /não pode ser futura/); assert.match(e.invertido, /término precisa ser depois/); assert.match(e.pagaMais, /somam mais que o valor/);
+  assert.match(e.pgFuturo, /data do recebimento não pode ser futura/);
   assert.match(e.remarcar, /é um encaixe: não é remarcado/); assert.equal(e.edita, "gravou"); assert.equal(e.conflito, "CONFLITO_EDICAO");
   r = await reg(page, id);
   assert.deepEqual([r.servico, r.valor_centavos, r.inicio_real, r.fim_real, r.horario_agendado, r.origem, r.status_atendimento], ["Manicure e pedicure", 6000, "08:00", "09:00", "00:00", "encaixe", "Realizado"], "edição não toca no marcador");
