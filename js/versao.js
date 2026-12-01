@@ -68,7 +68,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "c6ff31b3df4f98da9f94edd4ecc1b27a0829ca1b8a438866f9150e14420f3e34",
+    "js/app.js": "62400269aad01f6b27e0f07d984c28030ed2856268fb944d4d6d64f152f150f9",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "40bebf73155e02192209b214eacb3ff6ade7cb89d06b88b1d665215c06d8a537",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -97,7 +97,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "15bf41fe7d310f2d8460a6e670630bb6513be78ee10d9e8ed6f2d609187337ba",
+    "js/ui/views.js": "6e39c6f196851ef37e0cac2fe8ef222ec69030317e4bd496dd03a4ec690aba14",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

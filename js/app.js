@@ -12,7 +12,7 @@ import * as Rst from "./data/restauracao.js";
 import { marcarInstalacao } from "./data/diagnostico.js";
 
 const raiz = () => document.body;
-const PERM = { painel: "financeiro.ler", agenda: "agenda.ler", atendimento: "agenda.ler", clientes: "clientes.ler", cliente: "clientes.ler", servicos: "servicos.ler", servico: "servicos.gravar", financeiro: "financeiro.ler", despesas: "despesas.gravar", dados: "dados.gerir", privacidade: "dados.gerir", usuarios: "usuarios.gerir", config: "config.gerir", manutencao: "dados.gerir", desfazer: "dados.gerir", auditoria: "config.gerir", integridade: "dados.gerir" };
+const PERM = { painel: "financeiro.ler", agenda: "agenda.ler", atendimento: "agenda.ler", atendimentos: "agenda.ler", clientes: "clientes.ler", cliente: "clientes.ler", servicos: "servicos.ler", servico: "servicos.gravar", financeiro: "financeiro.ler", despesas: "despesas.gravar", dados: "dados.gerir", privacidade: "dados.gerir", usuarios: "usuarios.gerir", config: "config.gerir", manutencao: "dados.gerir", desfazer: "dados.gerir", auditoria: "config.gerir", integridade: "dados.gerir" };
 let relogio = null;
 
 function tela(titulo, corpo) {
@@ -81,7 +81,7 @@ async function rotear() {
   const eu = ++atual;
   if (p && !pode(p)) { location.hash = "#/hoje"; return; }
   let ent = null; for (const [re, fn] of ROTAS) { const m = caminho.match(re); if (m) { ent = [m, fn]; break; } }
-  await montar(base === "" ? "hoje" : base === "atendimento" || base === "cliente" || base === "servico" ? { atendimento: "agenda", cliente: "clientes", servico: "servicos" }[base] : base);
+  await montar(base === "" ? "hoje" : base === "atendimento" || base === "atendimentos" || base === "cliente" || base === "servico" ? { atendimento: "agenda", atendimentos: "agenda", cliente: "clientes", servico: "servicos" }[base] : base);
   const vista = document.getElementById("vista"), rec = () => rotear(); vista.innerHTML = esqueleto();
   try { const r = ent ? await ent[1](ent[0], q) : { html: `<div class="empty-state"><h3>Página não encontrada</h3><a class="button" href="#/hoje">Ir para Hoje</a></div>` };
     if (eu !== atual) return; if (r.redirecionar) { location.hash = r.redirecionar; return; }
@@ -132,7 +132,7 @@ function registrarSW() {
 // 11.5 (C1): formulário com alteração não salva × nova versão assumindo. Sem alteração: recarrega como antes. Com
 // alteração: avisa e espera a decisão. Pendente, a próxima navegação ou salvamento recarrega para a nova versão (o app
 // antigo não continua desenhando telas). Busca e modais não contam como alteração.
-const FORMS_PROTEGIDOS = "#f-cli, #f-at, #f-pg, #f-desp, #f-srv, #f-usr, #f-ms, #f-cfg, #f-imp";
+const FORMS_PROTEGIDOS = "#f-cli, #f-at, #f-enc, #f-pg, #f-desp, #f-srv, #f-usr, #f-ms, #f-cfg, #f-imp"; // 11.8: #f-enc (encaixe)
 let formularioSujo = false, atualizacaoPendente = false;
 const marcarSujo = (e) => { if (e.target instanceof Element && e.target.closest(FORMS_PROTEGIDOS) && !e.target.closest(".modal")) formularioSujo = true; };
 addEventListener("input", marcarSujo, true); addEventListener("change", marcarSujo, true);
