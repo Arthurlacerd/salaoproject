@@ -7,15 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.8.0",
+  "versao": "11.9.0",
   "data": "2026-12-01",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Agenda em duas abas: Agendamentos (compromissos, pendências e histórico de cancelados e faltas) e Atendimentos (em andamento e realizados, com filtros)",
-    "Ao iniciar, o mesmo agendamento passa para Atendimentos, com o mesmo histórico",
-    "Registrar atendimento já concluído (encaixe): sem criar agendamento, com o horário real e só os pagamentos recebidos",
-    "Agendamentos passados sem conclusão aparecem como pendências para você decidir; nada é marcado como realizado sozinho"
+    "Configurações 2.0 organizadas em Personalização, Agenda e funcionamento, Segurança e acesso, e Dados e backups",
+    "Exposição das cores principal e de fundo e dos controles de backup diário e antes de atualizar",
+    "Gravação do conjunto de configurações em uma única transação com auditoria; confirmação explícita ao atualizar sem backup"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -69,7 +68,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "62400269aad01f6b27e0f07d984c28030ed2856268fb944d4d6d64f152f150f9",
+    "js/app.js": "a4dc7e3fccb456e9400527510423083ac22d635aa0123fe07de6f31efff31bef",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -77,7 +76,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
     "js/data/concorrencia.js": "bf22854025cc9b701b515cd49e16354575a2ae5d9c163c635837fc9501d5a7d0",
     "js/data/configuracoes.js": "547a2441b1dac2f3f4250f6b620444a215821a426fb63018fe04befccf958d10",
-    "js/data/database.js": "4e34cebe096aa97b227181d059371eea540ceefa7693daa07fbe6d1770071704",
+    "js/data/database.js": "111a8cafbb8f3ee02b207208c8eda1fc9989973eae05cc8deb7a822e05002925",
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
     "js/data/esquema_backup.js": "a2e67e1be220d2d8923bc4f2c843c3370edc52779af9da3ac551f3ed23bd888f",
@@ -85,7 +84,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/financeiro_analise.js": "18e51de50ae704fd732419761c57f4815bb6d489dc397902de0204efca940b08",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
     "js/data/integridade.js": "babcaaf9122f5c5d7ab35a9f931d2126c0a88400cf6a661c8a0fa5fefa74f05d",
-    "js/data/manutencao.js": "a2615f4d0567f8d04be61aad2d96527498d1c63b49d3e49412cbec04c4bdd305",
+    "js/data/manutencao.js": "c9a5085be7edc89c1bfc6a94c6cc98dc26593b363b235a5474ba8673e1222f1a",
     "js/data/migracoes.js": "6146ff3d650679d9616607357b834f7e066f7e1c9ba830c3ccf9440ac2c948f9",
     "js/data/permissoes.js": "28cd396691f1074b4268e93564a3f1f7c9e6ee7b4f5a2c34db561b44e9ef0668",
     "js/data/restauracao.js": "7a6432481fda3057d6a4562abae7b91bee331870f8fbc818fac55855037fbf10",
@@ -98,7 +97,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "eb56f4357ae43cbd5fba6d6cd5484afdb36b71032f2a7f3d00c92ff6f611ad59",
+    "js/ui/views.js": "acc665b7c50ac737c84b609225b645f3a397f98aa79b2921a2e68b452682d290",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

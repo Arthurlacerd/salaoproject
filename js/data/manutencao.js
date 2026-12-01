@@ -70,12 +70,21 @@ export async function prepararAtualizacao(motivo = "pre_atualizacao") {
   if (JSON.stringify(antes) !== JSON.stringify(depois)) throw new Error("Os dados mudaram durante o backup. Tente de novo.");
   return { criado: true, validado: true, preservados: antes, backup: { id: reg.id, criado_em: reg.criado_em, tamanho: reg.tamanho } };
 }
-export async function aplicarAtualizacao(aoProgresso = () => {}) {
-  exigir("dados.gerir"); aoProgresso("backup"); const b = await prepararAtualizacao(); aoProgresso("backup-ok", b);
+export async function aplicarAtualizacao(aoProgresso = () => {}, { confirmarSemBackup = false } = {}) {
+  exigir("dados.gerir");
+  const c = await config();
+  let b;
+  if (c.backup_antes_atualizar === "1") {
+    aoProgresso("backup"); b = await prepararAtualizacao(); aoProgresso("backup-ok", b);
+  } else {
+    if (!confirmarSemBackup) throw new Error("Backup antes de atualizar está desativado. É necessária confirmação explícita para continuar sem essa cópia.");
+    b = { criado: false, validado: false, ignorado: true };
+    aoProgresso("backup-pulado", b);
+  }
   const reg = await navigator.serviceWorker.getRegistration(); if (!reg) throw new Error("Service worker não registrado.");
   aoProgresso("baixando"); if (!reg.waiting) { await reg.update(); await new Promise((ok, erro) => { const lim = setTimeout(() => erro(new Error("A nova versão não terminou de instalar. Seus dados e a versão atual continuam intactos.")), 90000);
     const ver = () => { if (reg.waiting) { clearTimeout(lim); ok(); } }; ver(); const w = reg.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "redundant") { clearTimeout(lim); erro(new Error("A nova versão falhou na validação e não foi instalada. A versão atual continua funcionando e seus dados estão intactos.")); } ver(); }); reg.addEventListener("updatefound", () => { const x = reg.installing; x && x.addEventListener("statechange", () => { if (x.state === "redundant") { clearTimeout(lim); erro(new Error("A nova versão falhou na validação e não foi instalada. A versão atual continua funcionando e seus dados estão intactos.")); } ver(); }); }); const t = setInterval(() => { if (reg.waiting) clearInterval(t); ver(); }, 500); }); }
-  aoProgresso("ativando"); window.__atualizacaoPedida = true; reg.waiting.postMessage("pular-espera"); return b; // app.js recarrega quando o novo SW assume
+  aoProgresso("ativando"); window.__atualizacaoPedida = true; reg.waiting.postMessage("pular-espera"); return b;
 }
 
 // ---------- retorno de versão (não destrutivo) ----------

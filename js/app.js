@@ -110,9 +110,20 @@ function mostrarAvisoAtualizacao() {
   const b = document.getElementById("update-banner"); if (!b || !window.__swAguardando) return;
   b.hidden = false; const bt = document.getElementById("botao-atualizar");
   if (!pode("dados.gerir")) { bt.hidden = true; b.firstChild.textContent = "Nova versão disponível. Peça ao administrador para atualizar. "; return; }
-  bt.onclick = async () => { bt.disabled = true; bt.textContent = "Criando backup…";
-    try { await Man.aplicarAtualizacao((f) => { if (f === "backup-ok") bt.textContent = "Backup validado — atualizando…"; }); }
-    catch (e) { toast("Atualização cancelada: " + e.message + " Seus dados e a versão atual continuam intactos.", "erro"); bt.disabled = false; bt.textContent = "Atualizar agora"; } };
+  bt.onclick = async () => {
+    bt.disabled = true;
+    try {
+      const cfg = await config(), semBackup = cfg.backup_antes_atualizar !== "1";
+      if (semBackup && !window.confirm("O backup antes de atualizar está desativado. Nenhuma cópia automática será criada agora. Você confirma que deseja continuar sem essa proteção?")) {
+        bt.disabled = false; bt.textContent = "Atualizar agora"; return;
+      }
+      bt.textContent = semBackup ? "Atualizando sem backup…" : "Criando backup…";
+      await Man.aplicarAtualizacao((f) => {
+        if (f === "backup-ok") bt.textContent = "Backup validado — atualizando…";
+        if (f === "backup-pulado") bt.textContent = "Sem backup — atualizando…";
+      }, { confirmarSemBackup: semBackup });
+    } catch (e) { toast("Atualização cancelada: " + e.message + " Seus dados e a versão atual continuam intactos.", "erro"); bt.disabled = false; bt.textContent = "Atualizar agora"; }
+  };
 }
 function registrarSW() {
   if (!("serviceWorker" in navigator)) return;
