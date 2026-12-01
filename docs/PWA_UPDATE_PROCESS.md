@@ -17,7 +17,9 @@
 | 7. Pull Request | `main` ← `versao-X.Y.Z` | o workflow **Verificar PWA** fica verde |
 | 8. Revisão | revise o diff e, se possível, teste num celular Android pelo endereço local | — |
 | 9. Merge | **um único** merge na `main` | um deploy só |
-| 10. Pages | o GitHub Pages publica em ~1 minuto | no celular: Configurações › Sistema › Diagnóstico › Atualização |\n\nO workflow do PR executa a mesma suíte de integração completa com Chromium, `fetch-depth: 0` e `SALAO_EXIGIR_NAVEGADOR=1`; atualização e compatibilidade histórica também são verificadas no CI.
+| 10. Pages | o GitHub Pages publica em ~1 minuto | no celular: Configurações › Sistema › Diagnóstico › Atualização |
+
+O workflow do PR executa a mesma suíte de integração completa com Chromium, `fetch-depth: 0` e `SALAO_EXIGIR_NAVEGADOR=1`; atualização e compatibilidade histórica também são verificadas no CI.
 
 Sempre faça o merge de uma vez só (merge commit ou squash). Nunca envie arquivos um por um na `main`.
 

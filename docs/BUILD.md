@@ -125,9 +125,10 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 
 Usam um servidor local que imita o GitHub Pages: o app fica em `/salaoproject/` e o servidor envia `Cache-Control: max-age=600`.
 Cada teste usa um **perfil de navegador novo e descartável**: nenhum dado real é lido ou alterado. Os testes de atualização e
-de compatibilidade extraem versões publicadas do histórico do git (10.1.0 até a 11.5.1); sem o histórico completo
-eles aparecem como *ignorados*. Para trocar a referência da 11.1.0 ou da 11.2.0, defina `SALAO_REF_ANTERIOR` ou `SALAO_REF_11_2`.
-Se o Playwright não estiver disponível, esses testes aparecem como *ignorados*, e não como aprovados.
+de compatibilidade extraem versões publicadas do histórico do git (10.1.0 até a 11.5.1); precisam do histórico completo
+(`fetch-depth: 0`). Para trocar a referência da 11.1.0 ou da 11.2.0, defina `SALAO_REF_ANTERIOR` ou `SALAO_REF_11_2`.
+No CI, `SALAO_EXIGIR_NAVEGADOR=1` e a verificação de zero skips impedem que a ausência do Playwright ou de uma referência
+histórica seja apresentada como aprovação.
 
 Capturas de tela e medidas ficam em `tests/e2e/saida/`, que não vai para o git.
 

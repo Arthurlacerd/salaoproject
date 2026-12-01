@@ -19,8 +19,8 @@ jobs:
         run: python3 tools/construir_pwa.py --verificar
       - name: Testes unitários
         run: node --test "tests/unit/*.test.js"
-  # 11.5 (E1): testes de navegador (Chromium) no CI. SALAO_EXIGIR_NAVEGADOR=1 faz a falta do Playwright FALHAR (sem
-  # falso verde: nenhum teste pode ser pulado). atualizacao e compat_versoes continuam obrigatórios no processo local.
+  # Testes de navegador (Chromium): histórico completo do git para cobrir atualização/retorno e backups de versões antigas.
+  # SALAO_EXIGIR_NAVEGADOR=1 faz a falta do Playwright FALHAR; nenhum teste pode ser pulado.
   navegador:
     runs-on: ubuntu-latest
     timeout-minutes: 60
