@@ -30,7 +30,7 @@ const restaurar = (page, texto, prova) => naPagina(page, async ([texto, prova]) 
 }, [texto, prova]);
 const analisar = (page, texto) => naPagina(page, async (t) => { const r = await (await import("./js/data/restauracao.js")).analisarTexto(t); return { ok: r.ok, codigos: r.codigos, erros: r.erros }; }, texto);
 const entrar = (page, c) => naPagina(page, async (c) => { try { await (await import("./js/data/usuarios.js")).entrar(c.usuario, c.senha); return true; } catch (_) { return false; } }, c);
-const sair = async (page) => { await naPagina(page, async () => (await import("./js/data/usuarios.js")).sair()); await page.reload(); };
+const sair = async (page) => { await naPagina(page, async () => (await import("./js/data/usuarios.js")).sair()); await page.reload(); await page.waitForSelector('form#f input[name="senha"]', { timeout: 30000 }); };
 const tabelas = (page) => naPagina(page, async () => (await (await import("./js/data/backup.js")).montar()).tabelas);
 const desfazer = (page) => naPagina(page, async () => { try { await (await import("./js/data/restauracao.js")).desfazerUltimaRestauracao(); return "desfez"; } catch (e) { return e.codigo; } });
 /** Troca o id da 1ª cliente (e as referências a ela) — limite de ids (M2). Roda no Node, sobre as tabelas do backup. */
@@ -218,6 +218,11 @@ T("DESFAZER sem login logo após a restauração devolve o estado anterior; depo
   // nova restauração; a dona entra (pela tela) e sai: o desfazer sem login deixa de valer
   assert.equal((await restaurar(page, X, DONA)).ok, true); await page.reload();
   await entrarUI(page, DONA.usuario, DONA.senha); await sair(page);
+  const estadoAposLogout = await naPagina(page, async () => {
+    const R = await import("./js/data/restauracao.js"), copia = await R.ultimaCopiaPreRestauracao(), avaliacao = await R.avaliarDesfazer();
+    return { indicio: R.indicioDesfazer(), estadoApos: !!copia?.estado_apos, codigo: avaliacao.codigo || null, temCopia: !!copia };
+  });
+  assert.deepEqual(estadoAposLogout, { indicio: false, estadoApos: false, codigo: "DESFAZER_BLOQUEADO", temCopia: true }, "depois do login e logout, a cópia permanece, mas o desfazer sem login precisa estar bloqueado");
   await page.goto(srv.url + "#/desfazer"); await page.waitForSelector('[data-desfazer="bloqueado"]');
   assert.equal(await naPagina(page, async () => { try { await (await import("./js/data/restauracao.js")).desfazerUltimaRestauracao(); return "desfez"; } catch (e) { return e.codigo; } }), "DESFAZER_BLOQUEADO");
   await entrarUI(page, DONA.usuario, DONA.senha); await page.goto(srv.url + "#/desfazer"); await page.waitForSelector("#f-desfazer"); // com login: permitido
