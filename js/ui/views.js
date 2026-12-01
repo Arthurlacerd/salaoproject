@@ -10,7 +10,7 @@ import * as Bkp from "../data/backup.js";
 import * as Rst from "../data/restauracao.js";
 import { AVISO_INCONSISTENTE } from "../data/validacao_backup.js";
 import { avaliarTamanho, tamanhoCopia } from "../data/tamanho_backup.js";
-import { ler, config, configVerificada, definirConfig, agora, norm, transacao, auditar, sessao } from "../data/database.js";
+import { ler, config, configVerificada, definirConfig, definirConfiguracoes, agora, norm, transacao, auditar, sessao } from "../data/database.js";
 import { pode } from "../data/permissoes.js";
 import { ic, tile } from "./icones.js";
 import { acoesRapidas, qaHtml } from "./shell.js";
@@ -21,7 +21,6 @@ import * as Integ from "../data/integridade.js";
 import { INFO } from "../data/database.js";
 import { dataValida, faixa } from "../data/datas.js";
 import { versaoDoRegistro } from "../data/concorrencia.js";
-import { conferirGravacao } from "../data/configuracoes.js";
 
 // 11.4: limites dos campos de data (faixa de negócio de datas.js). Um valor já gravado, válido e fora da faixa amplia os
 // limites para não bloquear a edição dos outros campos (a faixa só vale para datas informadas ou alteradas).
@@ -543,13 +542,54 @@ rota(/^privacidade$/, async () => {
 });
 rota(/^config$/, async () => {
   const c = await config();
-  const html = cab("PERSONALIZAÇÃO", "Configurações") + `<form class="panel form-panel" id="f-cfg"><div class="form-grid"><label class="field">Nome do salão<input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}"></label><label class="field">Cor principal<input type="color" name="cor_principal" value="${esc(c.cor_principal)}"></label><label class="field">Tema<select name="tema">${opts([["claro", "Claro"], ["escuro", "Escuro"]], c.tema)}</select></label><label class="field">Expediente — início<input type="time" name="agenda_inicio" value="${esc(c.agenda_inicio)}"></label><label class="field">Expediente — fim<input type="time" name="agenda_fim" value="${esc(c.agenda_fim)}"></label><label class="field">Bloquear após (min sem uso; 0 desativa)<input type="number" name="bloqueio_minutos" min="0" max="720" value="${esc(c.bloqueio_minutos)}"></label><label class="field check-field"><span><input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}> Backup automático diário neste aparelho</span></label></div><div class="form-actions"><button class="button" type="submit">Salvar</button></div></form>
+  const html = cab("PERSONALIZAÇÃO", "Configurações") + `
+  <form class="panel form-panel" id="f-cfg">
+    <h2 class="form-section-title">Personalização</h2>
+    <div class="form-grid">
+      <label class="field field-full">Nome do salão<input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}"></label>
+      <label class="field">Cor principal<input type="color" name="cor_principal" value="${esc(c.cor_principal)}"></label>
+      <label class="field">Cor de fundo<input type="color" name="cor_fundo" value="${esc(c.cor_fundo)}"></label>
+      <label class="field">Tema<select name="tema">${opts([["claro", "Claro"], ["escuro", "Escuro"]], c.tema)}</select></label>
+    </div>
+
+    <h2 class="form-section-title">Agenda e funcionamento</h2>
+    <div class="form-grid">
+      <label class="field">Expediente — início<input type="time" name="agenda_inicio" required value="${esc(c.agenda_inicio)}"></label>
+      <label class="field">Expediente — fim<input type="time" name="agenda_fim" required value="${esc(c.agenda_fim)}"></label>
+    </div>
+
+    <h2 class="form-section-title">Segurança e acesso</h2>
+    <div class="form-grid">
+      <label class="field">Bloquear após (minutos sem uso; 0 desativa)<input type="number" name="bloqueio_minutos" min="0" max="720" step="1" required value="${esc(c.bloqueio_minutos)}"></label>
+      <div class="field"><span>Gestão de usuários</span><a class="button button-light" href="#/usuarios">${ic("users", 18)} Gerenciar usuários e permissões</a></div>
+    </div>
+
+    <h2 class="form-section-title">Dados e backups</h2>
+    <div class="form-grid">
+      <label class="field check-field"><span><input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}> Backup automático diário neste aparelho</span></label>
+      <label class="field check-field"><span><input type="checkbox" name="backup_antes_atualizar" ${c.backup_antes_atualizar === "1" ? "checked" : ""}> Criar e validar backup antes de atualizar</span></label>
+      <p class="field-full">O backup antes de atualizar é recomendado. Ao desativá-lo, o sistema pedirá uma confirmação extra antes de continuar sem criar essa cópia automática.</p>
+    </div>
+
+    <div class="form-actions"><button class="button" type="submit">Salvar configurações</button></div>
+  </form>
   <section class="panel panel-pad"><h2>Sistema</h2><dl class="facts"><div><dt>Salão.gestão</dt><dd>Versão ${esc(INFO.versao)} · ${dataBR(INFO.data)}</dd></div></dl><div class="form-actions"><a class="button" href="#/manutencao">${ic("wrench", 18)} Manutenção</a><a class="button button-light" href="#/diagnostico" id="cfg-diag">${ic("pulse", 18)} Diagnóstico</a><a class="button button-light" href="#/sobre">${ic("info", 18)} Sobre</a></div></section>`;
-  return { html, depois: (el) => ligarForm("#f-cfg", async (d) => { if (!/^#[0-9a-f]{6}$/i.test(d.cor_principal)) throw new Error("Cor inválida."); const bm = +d.bloqueio_minutos; if (!(bm >= 0 && bm <= 720)) throw new Error("Bloqueio: 0 a 720 minutos."); if (d.agenda_inicio >= d.agenda_fim) throw new Error("O fim do expediente deve ser depois do início.");
-    const novos = { nome_sistema: d.nome_sistema, cor_principal: d.cor_principal, tema: d.tema, agenda_inicio: d.agenda_inicio, agenda_fim: d.agenda_fim, bloqueio_minutos: d.bloqueio_minutos, backup_automatico: d.backup_automatico ? "1" : "0" };
-    for (const [k, v] of Object.entries(novos)) conferirGravacao(k, String(v ?? "")); // 11.5.1: tudo validado antes de gravar a primeira chave
-    for (const [k, v] of Object.entries(novos)) await definirConfig(k, v);
-    await transacao(["auditoria"], "readwrite", (t) => auditar(t, "edicao", "configuracao", null, "Configurações alteradas")); toast("Configurações salvas."); location.reload(); }, el) };
+  return { html, depois: (el) => ligarForm("#f-cfg", async (d) => {
+    const novos = {
+      nome_sistema: d.nome_sistema,
+      cor_principal: d.cor_principal,
+      cor_fundo: d.cor_fundo,
+      tema: d.tema,
+      agenda_inicio: d.agenda_inicio,
+      agenda_fim: d.agenda_fim,
+      bloqueio_minutos: d.bloqueio_minutos,
+      backup_automatico: d.backup_automatico ? "1" : "0",
+      backup_antes_atualizar: d.backup_antes_atualizar ? "1" : "0"
+    };
+    await definirConfiguracoes(novos);
+    toast("Configurações salvas em conjunto.");
+    location.reload();
+  }, el) };
 });
 rota(/^usuarios$/, async () => {
   const l = await Usr.listar();

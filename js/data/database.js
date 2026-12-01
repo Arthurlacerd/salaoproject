@@ -101,5 +101,19 @@ export async function normalizarConfiguracoes(motivo) {
     return [...new Set(feitas)].sort();
   });
 }
-/** Gravação validada na camada de dados (não só na tela): chave do catálogo e valor válido, senão nada é gravado. */
+/** Gravação validada de uma configuração (compatibilidade com os chamadores existentes). */
 export async function definirConfig(chave, valor) { const v = String(valor); conferirGravacao(chave, v); return transacao(["config"], "readwrite", (t) => t.config.salvar({ chave, valor: v })); }
+/** 11.9.0: grava um conjunto de configurações como uma única operação atômica.
+ *  Todas as chaves/valores são validados ANTES da transação; configuração e auditoria
+ *  são confirmadas juntas ou nenhuma delas é gravada. */
+export async function definirConfiguracoes(entradas) {
+  if (!entradas || typeof entradas !== "object" || Array.isArray(entradas)) throw new Error("Conjunto de configurações inválido: nada foi salvo.");
+  const novos = Object.entries(entradas).map(([chave, valor]) => [chave, String(valor ?? "")]);
+  if (!novos.length) throw new Error("Nenhuma configuração foi informada.");
+  for (const [chave, valor] of novos) conferirGravacao(chave, valor);
+  return transacao(["config", "auditoria"], "readwrite", async (t) => {
+    for (const [chave, valor] of novos) await t.config.salvar({ chave, valor });
+    await auditar(t, "edicao", "configuracao", null, "Configurações alteradas");
+    return novos.map(([chave]) => chave);
+  });
+}
