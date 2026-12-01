@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.6.0",
+  "versao": "11.7.0",
   "data": "2026-11-30",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Atendimento: ao concluir, abre «Observações do atendimento» para registrar o que foi feito; cancelar não desfaz a conclusão; depois, «Registrar/Editar observações» na tela do atendimento",
-    "Agendamento: o formulário de novo agendamento, edição e remarcação não tem mais Observações, e editar ou remarcar não apaga as observações já registradas",
-    "Observações salvas com segurança: só o atendimento correspondente, com registro na auditoria; se outra aba alterou o atendimento, o texto digitado é preservado e só substitui com sua confirmação"
+    "Financeiro analítico: recebimentos brutos, estornos, recebido líquido, despesas, resultado gerencial de caixa, ticket médio e pendências",
+    "Gráficos: evolução dos recebimentos, recebido líquido × despesas × resultado, formas de pagamento, despesas por categoria e frequência semanal de atendimentos",
+    "Comparativos com o período anterior, filtros diários, semanais, mensais, anuais e intervalo personalizado; banco e backups preservados"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -37,6 +37,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/diagnostico.js",
     "js/data/esquema_backup.js",
     "js/data/financeiro.js",
+    "js/data/financeiro_analise.js",
     "js/data/formatos_backup.js",
     "js/data/integridade.js",
     "js/data/manutencao.js",
@@ -57,7 +58,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "7ddbec67416afbf2ad1e03c6b4cdc4a0d93e96d815ea0855fe43a3d142972c92",
+    "css/ds11.css": "a611dedd8e1e81c159504411aa6c1534d58f11390f727aeb0d28f276c4189d9b",
     "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
     "css/style8.css": "799b425f9079e5f97b6fb10b26bd3ce0ec76f4b6152227498698f75b9e3a3530",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -67,7 +68,7 @@ globalThis.SALAO_VERSAO = {
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
     "js/app.js": "c6ff31b3df4f98da9f94edd4ecc1b27a0829ca1b8a438866f9150e14420f3e34",
-    "js/charts.js": "8e51d9d70753157c1cf6e9b92d8598023d36fafa77f1ada699e06eb884867c1f",
+    "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "3fa4e7580c7a7fc350abee33026915f1647441e405ae8918fa253ab81921dfec",
     "js/data/backup.js": "d173dc459a22f02949da4fe3342d6a3484de39eaa4f517fd9de164f5f0b6e799",
     "js/data/clientes.js": "d5dd4ff7e0b8bd3ecd5d13c586a1f140732b187b81feabe042fd54423a22f241",
@@ -77,7 +78,8 @@ globalThis.SALAO_VERSAO = {
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "aae684e7152a2873c969cced270c3b68f635e22c0d17b91e46fdb7d7ee79b07f",
     "js/data/esquema_backup.js": "41678e8da2420b21bcc2a521926cd40bb6a989672e6c407911913760e52e8f59",
-    "js/data/financeiro.js": "b58e126492ce4687690e9e7d9051b36422823244e736df7b21a137009daa85e0",
+    "js/data/financeiro.js": "4419723e37edf6300a8f8833257b8638c9beb20151636d41a63797fd647bf9cb",
+    "js/data/financeiro_analise.js": "18e51de50ae704fd732419761c57f4815bb6d489dc397902de0204efca940b08",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
     "js/data/integridade.js": "babcaaf9122f5c5d7ab35a9f931d2126c0a88400cf6a661c8a0fa5fefa74f05d",
     "js/data/manutencao.js": "a2615f4d0567f8d04be61aad2d96527498d1c63b49d3e49412cbec04c4bdd305",
@@ -93,7 +95,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "dcf0b86c11b39736e2d8147530e63816f3423df451b9cd3e427229a79b97a42a",
+    "js/ui/views.js": "eb824e85e870530ce995ae70db7c87f4fa9f903704ffea9b5bf1916b6c124a77",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

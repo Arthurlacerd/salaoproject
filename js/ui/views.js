@@ -264,16 +264,84 @@ async function formServico(id) {
 rota(/^servico\/novo$/, () => formServico(null)); rota(/^servico\/(\d+)$/, (m) => formServico(+m[1]));
 // ============================ FINANCEIRO / DESPESAS ============================
 rota(/^financeiro$/, async (_, q) => {
-  const { p: ch, de: qde, ate: qate } = parametrosPeriodo(q, "mes"), aba = PARAM.enumerado(["resumo", "recebimentos", "pendencias"], "resumo")(q.get("aba")); // 11.4: validados
-  const [i, f] = periodo(ch, qde, qate), r = await Fin.resumo(i, f);
+  const periodos = [["hoje", "Hoje"], ["7dias", "7 dias"], ["30dias", "30 dias"], ["mes", "Este mês"], ["mes_anterior", "Mês anterior"], ["ano", "Este ano"], ["ano_anterior", "Ano anterior"]];
+  const chaves = periodos.map(([k]) => k).concat(["personalizado"]);
+  let periodoEscolhido = chaves.includes(q.get("p")) ? q.get("p") : "mes";
+  const hoje = hojeISO(), ano = Number(hoje.slice(0, 4)), inicioMes = hoje.slice(0, 7) + "-01";
+  let i = inicioMes, f = hoje;
+  if (periodoEscolhido === "hoje") i = f = hoje;
+  else if (periodoEscolhido === "7dias") i = somarDias(hoje, -6);
+  else if (periodoEscolhido === "30dias") i = somarDias(hoje, -29);
+  else if (periodoEscolhido === "mes_anterior") { f = somarDias(inicioMes, -1); i = f.slice(0, 7) + "-01"; }
+  else if (periodoEscolhido === "ano") i = ano + "-01-01";
+  else if (periodoEscolhido === "ano_anterior") { i = (ano - 1) + "-01-01"; f = (ano - 1) + "-12-31"; }
+  else if (periodoEscolhido === "personalizado") {
+    const de = q.get("de"), ate = q.get("ate");
+    if (dataValida(de) && dataValida(ate) && de <= ate) { i = de; f = ate; }
+    else periodoEscolhido = "mes";
+  }
+  const dias = Math.round((Date.parse(f + "T00:00:00Z") - Date.parse(i + "T00:00:00Z")) / 86400000) + 1;
+  const padraoGrupo = dias <= 31 ? "dia" : dias <= 180 ? "semana" : "mes";
+  const grupo = ["dia", "semana", "mes"].includes(q.get("g")) ? q.get("g") : padraoGrupo;
+  const aba = PARAM.enumerado(["resumo", "recebimentos", "pendencias"], "resumo")(q.get("aba"));
+  const anteriorAte = somarDias(i, -1), anteriorDe = somarDias(anteriorAte, -(dias - 1));
+  const r = await Fin.analise(i, f, grupo, { de: anteriorDe, ate: anteriorAte });
   const ats = await Ag.listar(), pend = ats.filter((a) => ["Realizado", "A classificar"].includes(a.status_atendimento) && ["Pendente", "Parcial"].includes(a.status_pagamento) && a.saldo > 0).sort((a, b) => a.data.localeCompare(b.data));
   const cs = new Map(ats.map((a) => [a.id, a]));
+  const qs = "p=" + encodeURIComponent(periodoEscolhido) + (periodoEscolhido === "personalizado" ? "&de=" + encodeURIComponent(i) + "&ate=" + encodeURIComponent(f) : "");
+  const linkGrupo = (g) => "#/financeiro?" + qs + "&aba=" + aba + "&g=" + g;
+  const linkAba = (a) => "#/financeiro?" + qs + "&aba=" + a + "&g=" + grupo;
+  const diferenca = (atual, passado) => {
+    const delta = atual - passado, sinal = delta > 0 ? "+" : delta < 0 ? "−" : "";
+    const absoluto = sinal + moeda(Math.abs(delta));
+    const pct = passado > 0 ? " · " + (delta > 0 ? "+" : "") + (delta / passado * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : passado === 0 ? (atual === 0 ? " · 0%" : " · sem base anterior") : " · base anterior negativa";
+    return absoluto + pct;
+  };
+  const comparacaoCard = (rotulo, atual, passado) => `<div class="finance-compare"><span>${rotulo}</span><strong>${moeda(atual)}</strong><small>Anterior: ${moeda(passado)} · ${diferenca(atual, passado)}</small></div>`;
   const corpo = aba === "pendencias" ? `<section class="panel">${pend.length ? `<ul class="mini-list">${pend.map((a) => `<li><div><a class="text-link" href="#/atendimento/${a.id}"><strong>${esc(a.cliente_nome)}</strong></a><small>${esc(a.servico)} · ${esc(dataBR(a.data))}</small></div><div class="row-actions"><strong>${moeda(a.saldo)}</strong><button class="act-btn act-primary" data-saldo="${a.id}">Receber saldo</button></div></li>`).join("")}</ul>` : vazio("Nenhuma pendência")}</section>`
-   : aba === "recebimentos" ? `<section class="panel">${r.pagamentos.length ? `<div class="table-wrap"><table class="responsive-table"><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Forma</th><th>Valor</th></tr></thead><tbody>${r.pagamentos.sort((a, b) => b.data.localeCompare(a.data)).map((p) => `<tr><td data-label="Data">${esc(dataBR(p.data))}</td><td data-label="Cliente">${esc(cs.get(p.atendimento_id)?.cliente_nome || "—")}</td><td data-label="Tipo">${p.tipo === "estorno" ? "Estorno" : "Recebimento"}</td><td data-label="Forma">${esc(p.forma_pagamento)}</td><td class="num" data-label="Valor">${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</td></tr>`).join("")}</tbody></table></div>` : vazio("Nenhum recebimento no período")}</section>`
-   : `<div class="kpi-grid kpi-grid-sm"><div class="kpi kpi-accent"><span class="stat-label">Recebido</span><strong>${moeda(r.recebido)}</strong></div><div class="kpi"><span class="stat-label">Despesas</span><strong>${moeda(r.despesas)}</strong></div><div class="kpi"><span class="stat-label">Resultado</span><strong>${moeda(r.lucro)}</strong></div><div class="kpi kpi-warn"><span class="stat-label">A receber (total)</span><strong>${moeda(r.aReceber)}</strong></div></div>${grafico("Recebido por forma de pagamento", { labels: Object.keys(r.porForma), values: Object.values(r.porForma), kind: "donut", money: true })}`;
-  const html = cab("FINANCEIRO", "Financeiro", esc(`${dataBR(i)} a ${dataBR(f)}`)) + `<div class="period-filter panel"><div class="period-chips">${PERIODOS.map(([k, n]) => `<a class="chip${ch === k ? " active" : ""}" href="#/financeiro?p=${esc(k)}&aba=${esc(aba)}">${n}</a>`).join("")}</div></div>
-   <nav class="tabs">${[["resumo", "Resumo"], ["recebimentos", "Recebimentos"], ["pendencias", `Pendências (${pend.length})`]].map(([k, n]) => `<a class="${aba === k ? "active" : ""}" href="#/financeiro?p=${esc(ch)}&aba=${esc(k)}">${n}</a>`).join("")}</nav>` + corpo;
-  return { html, depois: (el, rec) => el.querySelectorAll("[data-saldo]").forEach((b) => (b.onclick = async () => { try { await Fin.receberSaldo(+b.dataset.saldo); toast("Saldo recebido."); rec(); } catch (e) { toast(e.message, "erro"); } })) };
+   : aba === "recebimentos" ? `<section class="panel">${r.pagamentos.length ? `<div class="table-wrap"><table class="responsive-table"><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Forma</th><th>Valor</th></tr></thead><tbody>${r.pagamentos.slice().sort((a, b) => b.data.localeCompare(a.data) || b.id - a.id).map((p) => `<tr><td data-label="Data">${esc(dataBR(p.data))}</td><td data-label="Cliente">${esc(cs.get(p.atendimento_id)?.cliente_nome || "—")}</td><td data-label="Tipo">${p.tipo === "estorno" ? "Estorno" : "Recebimento"}</td><td data-label="Forma">${esc(p.forma_pagamento)}</td><td class="num" data-label="Valor">${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</td></tr>`).join("")}</tbody></table></div>` : vazio("Nenhum recebimento no período")}</section>`
+   : (() => {
+      const multi = { kind: "grouped", money: true, labels: r.serie.map((x) => x.label), series: [
+        { label: "Recebido líquido", color: "#2f7f79", values: r.serie.map((x) => x.recebidoLiquido) },
+        { label: "Despesas", color: "#c58a1d", values: r.serie.map((x) => x.despesas) },
+        { label: "Resultado", color: "#a23a5a", values: r.serie.map((x) => x.resultado) }
+      ] };
+      const multiTemDados = multi.series.some((s) => s.values.some((v) => v !== 0));
+      const graficoMultiplo = `<div class="chart-card panel"><div class="panel-heading"><h2>Recebido líquido × despesas × resultado</h2></div><div class="chart-legend">${multi.series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>${multiTemDados ? `<div class="chart" role="img" aria-label="Gráfico: recebido líquido, despesas e resultado por ${esc(grupo)}" data-chart='${chartAttr(multi)}' style="height:260px"></div>` : '<p class="chart-empty muted">Sem dados neste período.</p>'}</div>`;
+      const comparativo = r.comparativo || { recebidoLiquido: 0, despesas: 0, resultado: 0 };
+      const kpis = `<div class="kpi-grid finance-kpis">
+        <div class="kpi kpi-accent"><span class="stat-label">Recebimentos brutos</span><strong>${moeda(r.recebidoBruto)}</strong><span class="stat-note">Entradas lançadas</span></div>
+        <div class="kpi"><span class="stat-label">Estornos</span><strong>${moeda(r.estornos)}</strong><span class="stat-note">Valores devolvidos</span></div>
+        <div class="kpi"><span class="stat-label">Recebido líquido</span><strong>${moeda(r.recebidoLiquido)}</strong><span class="stat-note">Entradas menos estornos</span></div>
+        <div class="kpi"><span class="stat-label">Despesas registradas</span><strong>${moeda(r.despesas)}</strong><span class="stat-note">No período selecionado</span></div>
+        <div class="kpi ${r.resultado >= 0 ? "kpi-accent" : "kpi-warn"}"><span class="stat-label">Resultado do período</span><strong>${moeda(r.resultado)}</strong><span class="stat-note">Recebido líquido − despesas</span></div>
+        <div class="kpi"><span class="stat-label">A receber (total em aberto)</span><strong>${moeda(r.aReceber)}</strong><span class="stat-note">${r.pendentes} atendimento(s) pendente(s), todos os períodos</span></div>
+        <div class="kpi"><span class="stat-label">Ticket médio realizado</span><strong>${moeda(r.ticketMedio)}</strong><span class="stat-note">${r.realizados} atendimento(s) realizado(s)</span></div>
+        <div class="kpi"><span class="stat-label">Cancelamentos e faltas</span><strong>${r.cancelados + r.faltas}</strong><span class="stat-note">${r.cancelados} cancelado(s) · ${r.faltas} falta(s)</span></div>
+      </div>`;
+      const comparacoes = `<section class="finance-comparisons"><div class="panel-heading"><h2>Comparação com o período anterior</h2><span class="muted">${dataBR(anteriorDe)} a ${dataBR(anteriorAte)}</span></div><div class="finance-compare-grid">${comparacaoCard("Recebido líquido", r.recebidoLiquido, comparativo.recebidoLiquido)}${comparacaoCard("Despesas registradas", r.despesas, comparativo.despesas)}${comparacaoCard("Resultado do período", r.resultado, comparativo.resultado)}</div></section>`;
+      const evolucao = grafico("Evolução dos recebimentos brutos", { kind: "line", money: true, labels: r.serie.map((x) => x.label), values: r.serie.map((x) => x.recebidoBruto) }, 220);
+      const formas = grafico("Recebimentos por forma de pagamento", { kind: "donut", money: true, labels: r.porForma.map((x) => x.label), values: r.porForma.map((x) => x.valor) }, 230);
+      const categorias = grafico("Despesas por categoria", { kind: "hbar", money: true, labels: r.porCategoria.slice(0, 8).map((x) => x.label), values: r.porCategoria.slice(0, 8).map((x) => x.valor) }, 230);
+      const frequencia = grafico("Frequência de atendimentos por dia da semana", { kind: "bar", money: false, labels: r.frequenciaSemana.map((x) => x.dia.slice(0, 3)), values: r.frequenciaSemana.map((x) => x.atendimentos) }, 220);
+      return `<div class="finance-dashboard">${kpis}${comparacoes}<div class="finance-chart-grid">${multiTemDados ? graficoMultiplo : '<div class="chart-card panel"><p class="chart-empty muted">Sem dados neste período para comparar recebimentos, despesas e resultado.</p></div>'}${evolucao}${formas}${categorias}${frequencia}</div><p class="finance-footnote muted">Recebimentos e estornos usam a data do lançamento; despesas usam a data da despesa; frequência e ticket médio usam a data do atendimento. Resultado é uma visão gerencial de caixa: recebimentos líquidos menos despesas registradas, não lucro contábil.</p></div>`;
+    })();
+  const html = cab("FINANCEIRO", "Financeiro analítico", esc(`${dataBR(i)} a ${dataBR(f)}`)) +
+    `<section class="panel finance-controls"><div class="period-chips">${periodos.map(([k, n]) => `<a class="chip${periodoEscolhido === k ? " active" : ""}" href="#/financeiro?p=${k}&aba=${aba}">${n}</a>`).join("")}</div>
+      <form class="finance-date-range" id="f-periodo"><label>De<input type="date" id="finance-de" name="de" value="${esc(i)}" required></label><label>Até<input type="date" id="finance-ate" name="ate" value="${esc(f)}" required></label><button class="button button-light" type="submit">Aplicar período</button></form>
+      <div class="finance-group period-chips"><span class="muted">Agrupar:</span><a class="chip${grupo === "dia" ? " active" : ""}" href="${linkGrupo("dia")}">Diário</a><a class="chip${grupo === "semana" ? " active" : ""}" href="${linkGrupo("semana")}">Semanal</a><a class="chip${grupo === "mes" ? " active" : ""}" href="${linkGrupo("mes")}">Mensal</a></div>
+    </section>
+    <nav class="tabs">${[["resumo", "Análise"], ["recebimentos", "Recebimentos"], ["pendencias", `Pendências (${pend.length})`]].map(([k, n]) => `<a class="${aba === k ? "active" : ""}" href="${linkAba(k)}">${n}</a>`).join("")}</nav>` + corpo;
+  return { html, depois: (el, rec) => {
+    const form = el.querySelector("#f-periodo");
+    if (form) form.onsubmit = (ev) => {
+      ev.preventDefault();
+      const de = form.elements.de.value, ate = form.elements.ate.value;
+      if (!dataValida(de) || !dataValida(ate) || de > ate) { toast("Informe um intervalo válido: a data inicial deve ser anterior ou igual à final.", "erro"); return; }
+      location.hash = "#/financeiro?p=personalizado&de=" + encodeURIComponent(de) + "&ate=" + encodeURIComponent(ate) + "&aba=" + aba + "&g=" + grupo;
+    };
+    el.querySelectorAll("[data-saldo]").forEach((b) => (b.onclick = async () => { try { await Fin.receberSaldo(+b.dataset.saldo); toast("Saldo recebido."); rec(); } catch (e) { toast(e.message, "erro"); } }));
+  } };
 });
 rota(/^despesas$/, async (_, q) => {
   const P = lerParametros(q, { editar: PARAM.id(), cat: PARAM.enumerado(Fin.CATEGORIAS_DESP, "") }), all = await Fin.listarDespesas({ categoria: P.cat }); // 11.4: validados

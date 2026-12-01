@@ -82,6 +82,7 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/unit/concorrencia.test.js` | 11.5 (B1): versão de edição só dos campos gravados pela tela; pagamento/situação não mudam a versão; conflito e excluído |
 | `tests/unit/configuracoes.test.js` | 11.5.1: catálogo das configurações — valores inválidos viram o padrão na leitura, são recusados na gravação e ignorados na restauração; nenhum valor de configuração entra no HTML sem `esc()` |
 | `tests/unit/observacoes.test.js` | 11.6.0: `registrarObservacoes` recusa identificador, texto, limite e versão inválidos e quem não pode concluir, antes de abrir o banco |
+| `tests/unit/financeiro_analise.test.js` | 11.7.0: recebimentos brutos, estornos, líquido, despesas, resultado, ticket médio, pendências, agrupamento diário/semanal/mensal, datas e comparação de intervalo |
 | `tests/unit/datas.test.js` | 11.3.1 (fuso de São Paulo): "Gerado em" na hora local; "próximo atendimento" de hoje não some depois das 21h |
 | `tests/unit/bytes.test.js` | 11.3.2: contagem de bytes UTF-8 igual à do `TextEncoder` (acentos, emoji, ideogramas, substitutos soltos, 3.000 textos aleatórios); cópia antiga sem `bytes` usa `tamanho`; retenção sem mudança (por `tamanho`); limite e formato sem mudança |
 | `tests/unit/validador_datas.test.js` | 11.4: regra única de datas (31/02, 31/04, 29/02, anos de 5–6 dígitos, "ontem", "1990/05/17", faixas), mesma resposta em São Paulo, Lisboa e Tóquio, equivalência com o esquema do backup da 11.3.2 |
@@ -118,6 +119,7 @@ O `npm` aqui é só um atalho: não há `node_modules`, e os comandos podem ser 
 | `tests/e2e/retorno_config_segura.test.js` | 11.5.1: retorno para a 11.5.0 (git) normaliza antes as configurações inválidas (auditoria com o valor anterior); o service worker recusa fixar versões anteriores à 11.5.1 sem essa conferência e não serve um pino sem a marca |
 | `tests/e2e/config_expediente.test.js` | 11.5.1: regra cruzada do expediente (início < fim, padrões das ausentes) na exportação (manual, cópia, automático) e na restauração (mesclar × substituir, prévia, decisão na transação) |
 | `tests/e2e/observacoes_atendimento.test.js` | 11.6.0: formulários de agendamento sem Observações (e sem apagar as antigas); Concluir → modal → salvar; Registrar/Editar observações na tela do atendimento; conflito com rascunho preservado e substituição só com confirmação explícita; cancelar/Escape/fora; vazio, idêntico, HTML, limite; permissões, sessão, falhas sem gravação parcial; demais modais |
+| `tests/e2e/financeiro_analitico.test.js` | 11.7.0: indicadores de caixa, ticket médio, cinco gráficos, comparativos, períodos anuais e personalizados, agrupamento diário/semanal/mensal |
 
 ### Testes de integração
 
@@ -136,7 +138,7 @@ push na `main` (job `verificar`).
 
 Desde a 11.5, o job `navegador` instala `playwright@1.63.0` e o Chromium e roda, com `SALAO_EXIGIR_NAVEGADOR=1`, os testes
 de navegador de segurança de URL, datas, integridade, equivalência de desempenho, retorno 11.4 → 11.3.2, todos os testes da
-11.5 e o retorno curto 11.5 → 11.4.0, a integridade das configurações, o expediente e o retorno seguro (11.5.1), as observações do atendimento (11.6.0) (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
+11.5 e o retorno curto 11.5 → 11.4.0, a integridade das configurações, o expediente e o retorno seguro (11.5.1), as observações do atendimento (11.6.0), o Financeiro analítico (11.7.0) (`fetch-depth: 0`, limite de 25 minutos). Com `SALAO_EXIGIR_NAVEGADOR=1`, a falta do
 Playwright **falha** (`tests/e2e/_ambiente.js`) em vez de pular, e o job reprova se algum teste aparecer como pulado: o CI
 não dá falso verde. Em falha, `tests/e2e/saida` fica disponível como artefato. O job passa a ser obrigatório para o PR depois
 de 3 execuções estáveis. Os testes `atualizacao` e `compat_versoes` (longos) continuam obrigatórios no processo local antes
