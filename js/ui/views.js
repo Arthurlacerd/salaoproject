@@ -294,7 +294,7 @@ rota(/^financeiro$/, async (_, q) => {
   const diferenca = (atual, passado) => {
     const delta = atual - passado, sinal = delta > 0 ? "+" : delta < 0 ? "−" : "";
     const absoluto = sinal + moeda(Math.abs(delta));
-    const pct = passado > 0 ? " · " + (delta > 0 ? "+" : "") + (delta / passado * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : passado === 0 ? (atual === 0 ? " · 0%" : " · sem base anterior") : " · base anterior negativa";
+    const pct = passado > 0 ? " · " + (delta > 0 ? "+" : "") + (delta / passado * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : passado === 0 ? " · sem base anterior" : " · base anterior negativa";
     return absoluto + pct;
   };
   const comparacaoCard = (rotulo, atual, passado) => `<div class="finance-compare"><span>${rotulo}</span><strong>${moeda(atual)}</strong><small>Anterior: ${moeda(passado)} · ${diferenca(atual, passado)}</small></div>`;
