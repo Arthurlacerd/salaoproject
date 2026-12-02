@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.9.0",
+  "versao": "11.10.0",
   "data": "2026-12-01",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Configurações 2.0 organizadas em Personalização, Agenda e funcionamento, Segurança e acesso, e Dados e backups",
-    "Exposição das cores principal e de fundo e dos controles de backup diário e antes de atualizar",
-    "Gravação do conjunto de configurações em uma única transação com auditoria; confirmação explícita ao atualizar sem backup"
+    "Configurações 3.0 com cartões por categoria, seletores visuais de tema e cores com HEX visível",
+    "Correção dos controles do tema escuro, setas dos seletores e sobreposição do botão flutuante na tela de Configurações",
+    "Layout responsivo para celular, tablet e desktop sem alterar a gravação atômica nem as regras de backup e segurança"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -59,7 +59,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "a611dedd8e1e81c159504411aa6c1534d58f11390f727aeb0d28f276c4189d9b",
+    "css/ds11.css": "e24476ec46f6776ed7ce2c672b3643a3b555be629e85a82a6472f5cacbb86ab2",
     "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
     "css/style8.css": "799b425f9079e5f97b6fb10b26bd3ce0ec76f4b6152227498698f75b9e3a3530",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -97,7 +97,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "acc665b7c50ac737c84b609225b645f3a397f98aa79b2921a2e68b452682d290",
+    "js/ui/views.js": "8c2e5b56387e067ce06c1364c44dcbcba92dff4150da0378370a4a17a3196ba5",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

@@ -542,54 +542,151 @@ rota(/^privacidade$/, async () => {
 });
 rota(/^config$/, async () => {
   const c = await config();
-  const html = cab("PERSONALIZAÇÃO", "Configurações") + `
-  <form class="panel form-panel" id="f-cfg">
-    <h2 class="form-section-title">Personalização</h2>
-    <div class="form-grid">
-      <label class="field field-full">Nome do salão<input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}"></label>
-      <label class="field">Cor principal<input type="color" name="cor_principal" value="${esc(c.cor_principal)}"></label>
-      <label class="field">Cor de fundo<input type="color" name="cor_fundo" value="${esc(c.cor_fundo)}"></label>
-      <label class="field">Tema<select name="tema">${opts([["claro", "Claro"], ["escuro", "Escuro"]], c.tema)}</select></label>
-    </div>
+  const html = cab("CENTRAL DO SALÃO", "Configurações", "Personalize a experiência e ajuste o funcionamento do seu salão.") + `
+  <div class="settings-page">
+    <form class="settings-form" id="f-cfg">
+      <section class="panel panel-pad settings-card" data-settings-section="appearance" aria-labelledby="settings-appearance-title">
+        <div class="settings-card-heading">
+          <span class="ico-tile tom-rose settings-card-icon">${ic("settings", 20)}</span>
+          <div><h2 id="settings-appearance-title">Aparência e personalização</h2><p>Deixe o aplicativo com a identidade do seu salão.</p></div>
+        </div>
+        <div class="settings-grid">
+          <label class="field settings-span-full">Nome do salão
+            <input name="nome_sistema" required maxlength="40" value="${esc(c.nome_sistema)}" autocomplete="organization">
+          </label>
+          <div class="settings-color-grid settings-span-full">
+            <label class="field settings-color-field">Cor principal
+              <span class="settings-color-control">
+                <input type="color" name="cor_principal" data-color-input value="${esc(c.cor_principal)}" aria-label="Escolher cor principal">
+                <output data-color-value="cor_principal">${esc(c.cor_principal.toUpperCase())}</output>
+              </span>
+            </label>
+            <label class="field settings-color-field">Cor de fundo
+              <span class="settings-color-control">
+                <input type="color" name="cor_fundo" data-color-input value="${esc(c.cor_fundo)}" aria-label="Escolher cor de fundo">
+                <output data-color-value="cor_fundo">${esc(c.cor_fundo.toUpperCase())}</output>
+              </span>
+            </label>
+          </div>
+          <fieldset class="settings-theme-fieldset settings-span-full">
+            <legend class="field">Tema do aplicativo</legend>
+            <div class="settings-theme-options">
+              <label class="settings-theme-option">
+                <input type="radio" name="tema" value="claro" ${c.tema === "claro" ? "checked" : ""}>
+                <span class="settings-theme-option-copy">
+                  <span class="settings-theme-icon settings-theme-icon-light">${ic("sun", 20)}</span>
+                  <span><strong>Claro</strong><small>Visual leve para ambientes iluminados.</small></span>
+                </span>
+              </label>
+              <label class="settings-theme-option">
+                <input type="radio" name="tema" value="escuro" ${c.tema === "escuro" ? "checked" : ""}>
+                <span class="settings-theme-option-copy">
+                  <span class="settings-theme-icon settings-theme-icon-dark">${ic("eye", 20)}</span>
+                  <span><strong>Escuro</strong><small>Conforto visual em ambientes com pouca luz.</small></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
 
-    <h2 class="form-section-title">Agenda e funcionamento</h2>
-    <div class="form-grid">
-      <label class="field">Expediente — início<input type="time" name="agenda_inicio" required value="${esc(c.agenda_inicio)}"></label>
-      <label class="field">Expediente — fim<input type="time" name="agenda_fim" required value="${esc(c.agenda_fim)}"></label>
-    </div>
+      <section class="panel panel-pad settings-card" data-settings-section="agenda" aria-labelledby="settings-agenda-title">
+        <div class="settings-card-heading">
+          <span class="ico-tile tom-sand settings-card-icon">${ic("calendar", 20)}</span>
+          <div><h2 id="settings-agenda-title">Agenda e funcionamento</h2><p>Defina o intervalo de atendimento do salão.</p></div>
+        </div>
+        <div class="settings-grid settings-grid-two">
+          <label class="field">Expediente — início
+            <input type="time" name="agenda_inicio" required value="${esc(c.agenda_inicio)}">
+          </label>
+          <label class="field">Expediente — fim
+            <input type="time" name="agenda_fim" required value="${esc(c.agenda_fim)}">
+          </label>
+        </div>
+        <p class="settings-hint">${ic("clock", 16)} O horário configurado será usado como referência para a disponibilidade da agenda.</p>
+      </section>
 
-    <h2 class="form-section-title">Segurança e acesso</h2>
-    <div class="form-grid">
-      <label class="field">Bloquear após (minutos sem uso; 0 desativa)<input type="number" name="bloqueio_minutos" min="0" max="720" step="1" required value="${esc(c.bloqueio_minutos)}"></label>
-      <div class="field"><span>Gestão de usuários</span><a class="button button-light" href="#/usuarios">${ic("users", 18)} Gerenciar usuários e permissões</a></div>
-    </div>
+      <section class="panel panel-pad settings-card" data-settings-section="security" aria-labelledby="settings-security-title">
+        <div class="settings-card-heading">
+          <span class="ico-tile tom-blush settings-card-icon">${ic("shield", 20)}</span>
+          <div><h2 id="settings-security-title">Segurança e acesso</h2><p>Controle o acesso ao aplicativo neste dispositivo.</p></div>
+        </div>
+        <div class="settings-grid settings-grid-security">
+          <label class="field">Bloquear após (minutos sem uso)
+            <input type="number" name="bloqueio_minutos" min="0" max="720" step="1" required value="${esc(c.bloqueio_minutos)}">
+            <small class="settings-field-help">Use 0 para desativar o bloqueio automático.</small>
+          </label>
+          <div class="settings-access-card">
+            <span class="settings-access-icon">${ic("users", 20)}</span>
+            <span><strong>Usuários e permissões</strong><small>Gerencie quem pode acessar cada área.</small></span>
+            <a class="button button-light button-small" href="#/usuarios">Gerenciar</a>
+          </div>
+        </div>
+      </section>
 
-    <h2 class="form-section-title">Dados e backups</h2>
-    <div class="form-grid">
-      <label class="field check-field"><span><input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}> Backup automático diário neste aparelho</span></label>
-      <label class="field check-field"><span><input type="checkbox" name="backup_antes_atualizar" ${c.backup_antes_atualizar === "1" ? "checked" : ""}> Criar e validar backup antes de atualizar</span></label>
-      <p class="field-full">O backup antes de atualizar é recomendado. Ao desativá-lo, o sistema pedirá uma confirmação extra antes de continuar sem criar essa cópia automática.</p>
-    </div>
+      <section class="panel panel-pad settings-card" data-settings-section="backups" aria-labelledby="settings-backup-title">
+        <div class="settings-card-heading">
+          <span class="ico-tile tom-wine settings-card-icon">${ic("database", 20)}</span>
+          <div><h2 id="settings-backup-title">Dados e backups</h2><p>Defina como o aplicativo protege as informações do salão.</p></div>
+        </div>
+        <div class="settings-toggle-list">
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-copy"><strong>Backup automático diário</strong><small>Cria uma cópia local dos dados neste aparelho.</small></span>
+            <input type="checkbox" name="backup_automatico" ${c.backup_automatico === "1" ? "checked" : ""}>
+          </label>
+          <label class="settings-toggle-row">
+            <span class="settings-toggle-copy"><strong>Backup antes de atualizar</strong><small>Cria e valida uma cópia antes de instalar uma nova versão.</small></span>
+            <input type="checkbox" name="backup_antes_atualizar" ${c.backup_antes_atualizar === "1" ? "checked" : ""}>
+          </label>
+        </div>
+        <p class="settings-hint">${ic("info", 16)} O backup antes de atualizar é recomendado. Ao desativá-lo, o aplicativo pedirá confirmação antes de seguir sem uma cópia automática.</p>
+      </section>
 
-    <div class="form-actions"><button class="button" type="submit">Salvar configurações</button></div>
-  </form>
-  <section class="panel panel-pad"><h2>Sistema</h2><dl class="facts"><div><dt>Salão.gestão</dt><dd>Versão ${esc(INFO.versao)} · ${dataBR(INFO.data)}</dd></div></dl><div class="form-actions"><a class="button" href="#/manutencao">${ic("wrench", 18)} Manutenção</a><a class="button button-light" href="#/diagnostico" id="cfg-diag">${ic("pulse", 18)} Diagnóstico</a><a class="button button-light" href="#/sobre">${ic("info", 18)} Sobre</a></div></section>`;
-  return { html, depois: (el) => ligarForm("#f-cfg", async (d) => {
-    const novos = {
-      nome_sistema: d.nome_sistema,
-      cor_principal: d.cor_principal,
-      cor_fundo: d.cor_fundo,
-      tema: d.tema,
-      agenda_inicio: d.agenda_inicio,
-      agenda_fim: d.agenda_fim,
-      bloqueio_minutos: d.bloqueio_minutos,
-      backup_automatico: d.backup_automatico ? "1" : "0",
-      backup_antes_atualizar: d.backup_antes_atualizar ? "1" : "0"
-    };
-    await definirConfiguracoes(novos);
-    toast("Configurações salvas em conjunto.");
-    location.reload();
-  }, el) };
+      <div class="settings-actions">
+        <div><strong>Pronto para salvar?</strong><small>As alterações serão validadas e registradas na auditoria em conjunto.</small></div>
+        <button class="button settings-save-button" type="submit">${ic("check", 18)} Salvar configurações</button>
+      </div>
+    </form>
+
+    <section class="panel panel-pad settings-card settings-system-card" data-settings-section="system" aria-labelledby="settings-system-title">
+      <div class="settings-card-heading">
+        <span class="ico-tile tom-sand settings-card-icon">${ic("info", 20)}</span>
+        <div><h2 id="settings-system-title">Sistema</h2><p>Informações e ferramentas de suporte.</p></div>
+      </div>
+      <div class="settings-system-meta"><strong>Salão.gestão ${esc(INFO.versao)}</strong><span>Versão de ${dataBR(INFO.data)}</span></div>
+      <div class="settings-system-links">
+        <a class="button button-light" href="#/manutencao">${ic("wrench", 18)} Manutenção</a>
+        <a class="button button-light" href="#/diagnostico" id="cfg-diag">${ic("chart", 18)} Diagnóstico</a>
+        <a class="button button-light" href="#/sobre">${ic("info", 18)} Sobre</a>
+      </div>
+    </section>
+  </div>`;
+  return { html, depois: (el) => {
+    const form = el.querySelector("#f-cfg");
+    form.querySelectorAll("[data-color-input]").forEach((input) => {
+      const output = form.querySelector(`[data-color-value="${input.name}"]`);
+      const atualizar = () => { if (output) output.value = input.value.toUpperCase(); };
+      input.addEventListener("input", atualizar);
+      input.addEventListener("change", atualizar);
+      atualizar();
+    });
+    return ligarForm("#f-cfg", async (d) => {
+      const novos = {
+        nome_sistema: d.nome_sistema,
+        cor_principal: d.cor_principal,
+        cor_fundo: d.cor_fundo,
+        tema: d.tema,
+        agenda_inicio: d.agenda_inicio,
+        agenda_fim: d.agenda_fim,
+        bloqueio_minutos: d.bloqueio_minutos,
+        backup_automatico: d.backup_automatico ? "1" : "0",
+        backup_antes_atualizar: d.backup_antes_atualizar ? "1" : "0"
+      };
+      await definirConfiguracoes(novos);
+      toast("Configurações salvas em conjunto.");
+      location.reload();
+    }, el);
+  } };
 });
 rota(/^usuarios$/, async () => {
   const l = await Usr.listar();
