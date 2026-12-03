@@ -176,7 +176,7 @@ for (const largura of [390, 768, 1280]) {
     const { ctx, page, erros } = await aparelho(largura);
     await page.evaluate(() => { location.hash = "#/config"; }); await page.waitForSelector("#f-cfg");
     await page.fill('#f-cfg [name="nome_sistema"]', "Studio Largura"); await page.evaluate(() => { const i = document.querySelector('#f-cfg [name="cor_principal"]'); i.value = "#336699"; });
-    await page.selectOption('#f-cfg [name="tema"]', "escuro");
+    await page.check('#f-cfg input[name="tema"][value="escuro"]');
     await Promise.all([page.waitForEvent("load", { timeout: 30000 }), page.click('#f-cfg button[type="submit"]')]); await page.waitForSelector("#vista");
     assert.equal(await page.title(), "Studio Largura");
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()), "#336699");
