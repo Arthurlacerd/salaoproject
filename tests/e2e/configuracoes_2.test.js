@@ -1,4 +1,4 @@
-// 11.9.0 — Configurações 2.0: controles, persistência, tema/cores e gravação atômica.
+// 11.10.0 — Configurações 3.0: layout responsivo, tema e controles visuais.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { semNavegador, versaoAtual, servidor, navegador, abrir, configurarAdmin, semear, limpar } from "./_ambiente.js";
@@ -19,13 +19,14 @@ async function aparelho() {
 T("Configurações 2.0 exibe e salva personalização, expediente, segurança e backups", async () => {
   const { ctx, page, erros } = await aparelho();
   try {
-    for (const nome of ["nome_sistema", "cor_principal", "cor_fundo", "tema", "agenda_inicio", "agenda_fim", "bloqueio_minutos", "backup_automatico", "backup_antes_atualizar"]) {
+    for (const nome of ["nome_sistema", "cor_principal", "cor_fundo", "agenda_inicio", "agenda_fim", "bloqueio_minutos", "backup_automatico", "backup_antes_atualizar"]) {
       assert.equal(await page.locator(`[name="${nome}"]`).count(), 1, `controle ${nome}`);
     }
+    assert.equal(await page.locator('[name="tema"]').count(), 2, "duas opções de tema acessíveis");
     await page.fill('[name="nome_sistema"]', "Studio Config 2");
     await page.fill('[name="cor_principal"]', "#123456");
     await page.fill('[name="cor_fundo"]', "#fff0f0");
-    await page.selectOption('[name="tema"]', "escuro");
+    await page.check('[name="tema"][value="escuro"]');
     await page.fill('[name="agenda_inicio"]', "09:00");
     await page.fill('[name="agenda_fim"]', "18:00");
     await page.fill('[name="bloqueio_minutos"]', "45");
@@ -224,5 +225,49 @@ T("proteções mantidas: sem confirmação a camada de dados recusa; o retorno d
     assert.deepEqual(r.fases, [], "recusada antes de qualquer etapa");
     assert.equal(r.voltou, true); assert.equal(r.novas, 1, "retorno cria backup obrigatório"); assert.equal(r.motivo, "pre_retorno_versao");
     assert.deepEqual(r.msgs, ["fixar-versao"]);
+  } finally { await ctx.close(); }
+});
+
+
+T("Configurações 3.0: cartões, tema por seleção visual, cores compactas e sem sobreposição no celular", async () => {
+  const { ctx, page, erros } = await aparelho();
+  try {
+    assert.equal(await page.locator("#f-cfg.settings-form").count(), 1);
+    assert.equal(await page.locator(".settings-card[data-settings-section]").count(), 5, "quatro áreas funcionais e o cartão Sistema");
+    assert.equal(await page.locator('[name="tema"]').count(), 2, "tema claro/escuro em controles de rádio acessíveis");
+    assert.equal(await page.locator('select[name="tema"]').count(), 0, "o tema não usa mais o select bugado no Android");
+    assert.equal(await page.locator("[data-color-value]").count(), 2, "HEX visível para as duas cores");
+    const colorWidth = await page.locator('[name="cor_principal"]').evaluate((e) => Math.round(e.getBoundingClientRect().width));
+    assert.ok(colorWidth <= 60, `seletor de cor compacto (largura: ${colorWidth}px)`);
+
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensoes = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        conteudo: document.documentElement.scrollWidth,
+        fab: document.querySelector(".fab") ? getComputedStyle(document.querySelector(".fab")).display : "none",
+        save: document.querySelector(".settings-save-button").getBoundingClientRect().toJSON()
+      }));
+      assert.ok(dimensoes.conteudo <= dimensoes.viewport + 1, `sem rolagem horizontal em ${width}px: ${JSON.stringify(dimensoes)}`);
+      assert.equal(dimensoes.fab, "none", "o botão flutuante não cobre campos em Configurações");
+      assert.ok(dimensoes.save.width > 0 && dimensoes.save.height > 0, "o botão salvar permanece visível");
+    }
+
+    const dark = await page.evaluate(() => {
+      document.documentElement.setAttribute("data-theme", "dark");
+      const select = document.createElement("select"); select.innerHTML = "<option>Teste</option>"; document.body.append(select);
+      const r = {
+        text: getComputedStyle(document.documentElement).getPropertyValue("--color-text").trim(),
+        surface: getComputedStyle(document.documentElement).getPropertyValue("--color-surface").trim(),
+        repeat: getComputedStyle(select).backgroundRepeat,
+        backgroundSize: getComputedStyle(select).backgroundSize
+      };
+      select.remove(); return r;
+    });
+    assert.match(dark.text, /^#f4edeb$/i);
+    assert.match(dark.surface, /^#251f1e$/i);
+    assert.equal(dark.repeat, "no-repeat", "a seta do select não pode se repetir no tema escuro");
+    assert.equal(dark.backgroundSize, "16px 16px");
+    assert.deepEqual(erros, []);
   } finally { await ctx.close(); }
 });
