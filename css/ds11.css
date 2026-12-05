@@ -547,7 +547,6 @@ html[data-theme="dark"] select { background-image: url("data:image/svg+xml,%3Csv
   .settings-color-control output { font-size: 11px; }
   .settings-access-card { flex-wrap: wrap; }
   .settings-access-card > span:nth-child(2) { flex-basis: calc(100% - 58px); }
-  .settings-access-card .button { margin-left: 50px; }
   .settings-toggle-row { padding: 12px; }
   .settings-actions { align-items: stretch; flex-direction: column; padding-top: 8px; }
   .settings-save-button { width: 100%; min-width: 0; }
