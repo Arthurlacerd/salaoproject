@@ -177,10 +177,11 @@ T("D1 — PRIMEIRO ACESSO (sem usuários): restauração sem login permitida pel
 
 T("A2 — aparelho com usuários mas NENHUM administrador que consiga entrar: sem login, a restauração é RECUSADA (antes era permitida) — função, login e #/restaurar", async () => {
   const { ctx, page } = await aparelho(), semUsuarios = await variante((T) => delete T.usuarios);
+  await sair(page); // a sessão termina ANTES de desativar os usuários: sem sessão aberta o app não tem o que encerrar nem recarrega sozinho (sem corrida com o reload do teste)
   for (const [caso, trava] of [["todos os usuários inativos", (u) => { u.ativo = 0; }], ["administrador ativo com senha ilegível", (u) => { u.ativo = 1; u.senha_hash = "ilegivel"; }]]) {
-    await page.goto(srv.url + "#/");
+    await page.goto(srv.url + "#/"); await page.waitForSelector('form#f input[name="senha"]'); // sem sessão: só o login, tela já estável
     await naPagina(page, async (src) => { const muda = (0, eval)(src), D = await import("./js/data/database.js"); await D.transacao(["usuarios"], "readwrite", async (t) => { for (const u of await t.usuarios.todos()) { muda(u); await t.usuarios.salvar(u); } }); }, trava.toString());
-    await sair(page); await page.waitForSelector('form#f input[name="senha"]');
+    await page.reload(); await page.waitForSelector('form#f input[name="senha"]'); // recarga única: o login já mostra o estado sem administrador utilizável
     assert.equal(await existe(page, '[data-login="sem-admin"]'), false, `${caso}: o aviso que levava à restauração sem login não existe mais`); assert.equal(await existe(page, 'a[href="#/restaurar"]'), false, caso);
     const antes = await impressao(page);
     for (const txt of [X, semUsuarios]) assert.equal((await restaurar(page, txt, DONA)).codigo, "NAO_AUTORIZADO", caso);
