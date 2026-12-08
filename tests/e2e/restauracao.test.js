@@ -177,16 +177,39 @@ T("D1 — PRIMEIRO ACESSO (sem usuários): restauração sem login permitida pel
 
 T("A2 — aparelho com usuários mas NENHUM administrador que consiga entrar: sem login, a restauração é RECUSADA (antes era permitida) — função, login e #/restaurar", async () => {
   const { ctx, page } = await aparelho(), semUsuarios = await variante((T) => delete T.usuarios);
+  await sair(page); // a sessão termina ANTES de desativar os usuários: sem sessão aberta o app não tem o que encerrar nem recarrega sozinho (sem corrida com o reload do teste)
   for (const [caso, trava] of [["todos os usuários inativos", (u) => { u.ativo = 0; }], ["administrador ativo com senha ilegível", (u) => { u.ativo = 1; u.senha_hash = "ilegivel"; }]]) {
-    await page.goto(srv.url + "#/");
+    await page.goto(srv.url + "#/"); await page.waitForSelector('form#f input[name="senha"]'); // sem sessão: só o login, tela já estável
     await naPagina(page, async (src) => { const muda = (0, eval)(src), D = await import("./js/data/database.js"); await D.transacao(["usuarios"], "readwrite", async (t) => { for (const u of await t.usuarios.todos()) { muda(u); await t.usuarios.salvar(u); } }); }, trava.toString());
-    await sair(page); await page.waitForSelector('form#f input[name="senha"]');
+    await page.reload(); await page.waitForSelector('form#f input[name="senha"]'); // recarga única: o login já mostra o estado sem administrador utilizável
     assert.equal(await existe(page, '[data-login="sem-admin"]'), false, `${caso}: o aviso que levava à restauração sem login não existe mais`); assert.equal(await existe(page, 'a[href="#/restaurar"]'), false, caso);
     const antes = await impressao(page);
     for (const txt of [X, semUsuarios]) assert.equal((await restaurar(page, txt, DONA)).codigo, "NAO_AUTORIZADO", caso);
     assert.deepEqual(await impressao(page), antes, `${caso}: nada alterado`);
     await page.goto(srv.url + "#/restaurar"); await page.waitForSelector('[data-restaurar="exige-login"]'); assert.equal(await existe(page, "#arq"), false, `${caso}: sem campo de arquivo`);
   }
+  await ctx.close();
+});
+
+T("A2b — sessão de administrador ATIVA que perde a autorização (todos os usuários desativados em outra aba): a restauração é RECUSADA pela própria função, nada muda, e a primeira navegação encerra a sessão", async () => {
+  const { ctx, page } = await aparelho(), semUsuarios = await variante((T) => delete T.usuarios);
+  await page.evaluate(() => { location.hash = "#/clientes"; }); await page.waitForSelector("#f-busca"); // app ocioso: esta navegação já conferiu a sessão e desenhou a tela
+  const origem = await page.evaluate(() => performance.timeOrigin); // identifica ESTE carregamento da página
+  const outra = await ctx.newPage(); await abrir(outra, srv.url); await outra.waitForSelector('form#f input[name="senha"]'); // outra aba, sem sessão
+  await naPagina(outra, async () => { const D = await import("./js/data/database.js"); await D.transacao(["usuarios"], "readwrite", async (t) => { for (const u of await t.usuarios.todos()) { u.ativo = 0; await t.usuarios.salvar(u); } }); });
+  await outra.close();
+  // pré-condição explícita: a sessão continua aberta nesta aba (senão o teste repetiria o cenário sem sessão)
+  assert.deepEqual(await naPagina(page, async () => { const D = await import("./js/data/database.js"); return { perfil: D.sessao.usuario && D.sessao.usuario.perfil, guardada: sessionStorage.getItem("salao_sessao") !== null }; }), { perfil: "admin", guardada: true });
+  const antes = await impressao(page);
+  for (const txt of [X, semUsuarios]) assert.equal((await restaurar(page, txt, DONA)).codigo, "NAO_AUTORIZADO");
+  assert.deepEqual(await impressao(page), antes, "nada alterado");
+  assert.equal(await page.evaluate(() => performance.timeOrigin), origem, "nenhuma recarga durante as tentativas: a recusa veio da função, com a sessão aberta");
+  // primeira navegação: o app encerra a sessão e recarrega UMA vez; o teste espera essa recarga em vez de disputar com ela
+  await Promise.all([page.waitForEvent("load", { timeout: 30000 }), page.evaluate(() => { location.hash = "#/dados"; })]);
+  await page.waitForSelector(".login-card .alert.aviso"); assert.match(await page.textContent(".login-card .alert.aviso"), /sessão foi encerrada/);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("salao_sessao")), null, "sair() executado");
+  assert.deepEqual(await impressao(page), antes, "nada alterado também depois de encerrar");
+  await page.goto(srv.url + "#/restaurar"); await page.waitForSelector('[data-restaurar="exige-login"]'); assert.equal(await existe(page, "#arq"), false, "sem campo de arquivo");
   await ctx.close();
 });
 
