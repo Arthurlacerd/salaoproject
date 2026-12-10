@@ -7,12 +7,13 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.6",
+  "versao": "11.10.7",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência"
+    "Cor principal: o texto e os indicadores sobre qualquer cor escolhida ficam legíveis nos temas claro e escuro (ajuste automático só na exibição; a cor escolhida continua salva como está)",
+    "Configurações: prévia do botão e do item de menu com a cor e o tema escolhidos, com aviso quando houver ajuste automático"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -49,6 +50,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/usuarios.js",
     "js/data/validacao_backup.js",
     "js/data/zip.js",
+    "js/ui/cores.js",
     "js/ui/icones.js",
     "js/ui/shell.js",
     "js/ui/util.js",
@@ -57,9 +59,9 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "b9230c97c449489648f216fb48496285a0eedd9db8c06cc6c1c1eed36a7fecbd",
+    "css/ds11.css": "2b3f266bc48c116ece8db929f835b2159f3aa4b438e6b97dc001c1c75b90d42e",
     "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
-    "css/style8.css": "5a8bbf17cfdbd5de6f1ae567f672e3fa7a229ec39946beb9403f7d67e8a53a72",
+    "css/style8.css": "fb28c6ab209593500ba9041355bc5cd11da74554b140b44be717109a4d6c10e2",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",
     "icons/icon-192.png": "37bc3f71fdae24118f8a8c33dd8864f342aa1e682e7f6f05c8751e1d99cdbe5d",
@@ -92,10 +94,11 @@ globalThis.SALAO_VERSAO = {
     "js/data/usuarios.js": "5efb6537a28a4c17d234ebe568c4b7fa4b4f96aed9c297a928c2d92ce7fd2716",
     "js/data/validacao_backup.js": "99f41b80c6b022b68b28a42c0f5750d471a887c56716df2c448276f1d81e7287",
     "js/data/zip.js": "46db4dd8cc3a7856c3d773c7957e0dca17a65940571438d89f95a6b550949ad3",
+    "js/ui/cores.js": "ad68ca2eb3cca431793b60deab9ba1fc25e519e06d2ceae109068b9c3e8532af",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
-    "js/ui/shell.js": "a3bc6e7cd8556de30cae12432c70447cae157bb4adb19852b860594ef8a913a2",
+    "js/ui/shell.js": "e19da00ca14e941ddde72bcbb655f3647a2d132fab46b3766820ef7c56b056c2",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "0668a31c18cd033e52bfca2f00f75ba6abcf47b01d2cab5f03ca5b40f397d131",
+    "js/ui/views.js": "097094b52884c9f80adac7d21a1cbbe08dd18bc0a43df9b5b67e61b15c5cc8bb",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

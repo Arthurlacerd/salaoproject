@@ -1,0 +1,809 @@
+{
+ "resumo": [
+  {
+   "tema": "claro",
+   "resumo": {
+    "cores": 58,
+    "medidos": 56956,
+    "sobreCor": 5920,
+    "menorSobreCor": 4.550556803515778
+   }
+  },
+  {
+   "tema": "escuro",
+   "resumo": {
+    "cores": 58,
+    "medidos": 56956,
+    "sobreCor": 5510,
+    "menorSobreCor": 4.525900538839396
+   }
+  }
+ ],
+ "porCor": {
+  "claro #a85e70": {
+   "menorTextoSobreCor": 4.667,
+   "menorIndicador": 4.042
+  },
+  "claro #e8a0b4": {
+   "menorTextoSobreCor": 8.454,
+   "menorIndicador": 3.021
+  },
+  "claro #f2c94c": {
+   "menorTextoSobreCor": 11.057,
+   "menorIndicador": 3.034
+  },
+  "claro #8fd3ff": {
+   "menorTextoSobreCor": 10.802,
+   "menorIndicador": 3.011
+  },
+  "claro #7cfc00": {
+   "menorTextoSobreCor": 13.185,
+   "menorIndicador": 3.033
+  },
+  "claro #ffffff": {
+   "menorTextoSobreCor": 4.551,
+   "menorIndicador": 3.03
+  },
+  "claro #1e3a8a": {
+   "menorTextoSobreCor": 9.979,
+   "menorIndicador": 8.971
+  },
+  "claro #000000": {
+   "menorTextoSobreCor": 20.233,
+   "menorIndicador": 15.195
+  },
+  "claro #f708ac": {
+   "menorTextoSobreCor": 4.666,
+   "menorIndicador": 3.256
+  },
+  "claro #a3c032": {
+   "menorTextoSobreCor": 8.474,
+   "menorIndicador": 3.033
+  },
+  "claro #6fd7d7": {
+   "menorTextoSobreCor": 10.341,
+   "menorIndicador": 3.046
+  },
+  "claro #16f998": {
+   "menorTextoSobreCor": 12.564,
+   "menorIndicador": 3.026
+  },
+  "claro #06e9fe": {
+   "menorTextoSobreCor": 11.775,
+   "menorIndicador": 3.008
+  },
+  "claro #2c4755": {
+   "menorTextoSobreCor": 9.456,
+   "menorIndicador": 8.5
+  },
+  "claro #7f3cc9": {
+   "menorTextoSobreCor": 5.965,
+   "menorIndicador": 5.362
+  },
+  "claro #c6ae2d": {
+   "menorTextoSobreCor": 7.931,
+   "menorIndicador": 3.022
+  },
+  "claro #6f11e8": {
+   "menorTextoSobreCor": 6.926,
+   "menorIndicador": 6.226
+  },
+  "claro #fc33b0": {
+   "menorTextoSobreCor": 5.213,
+   "menorIndicador": 3.024
+  },
+  "claro #ac5c07": {
+   "menorTextoSobreCor": 4.718,
+   "menorIndicador": 4.241
+  },
+  "claro #5909d4": {
+   "menorTextoSobreCor": 8.379,
+   "menorIndicador": 7.532
+  },
+  "claro #4b4ec0": {
+   "menorTextoSobreCor": 6.423,
+   "menorIndicador": 5.774
+  },
+  "claro #2e1cfd": {
+   "menorTextoSobreCor": 7.492,
+   "menorIndicador": 6.734
+  },
+  "claro #449c6a": {
+   "menorTextoSobreCor": 5.188,
+   "menorIndicador": 3.034
+  },
+  "claro #e534db": {
+   "menorTextoSobreCor": 4.884,
+   "menorIndicador": 3.111
+  },
+  "claro #29c3fc": {
+   "menorTextoSobreCor": 8.61,
+   "menorIndicador": 3.008
+  },
+  "claro #5ffcfd": {
+   "menorTextoSobreCor": 14.06,
+   "menorIndicador": 3.04
+  },
+  "claro #274c36": {
+   "menorTextoSobreCor": 9.31,
+   "menorIndicador": 8.368
+  },
+  "claro #036a5e": {
+   "menorTextoSobreCor": 6.27,
+   "menorIndicador": 5.636
+  },
+  "claro #9e5398": {
+   "menorTextoSobreCor": 4.882,
+   "menorIndicador": 4.388
+  },
+  "claro #ce8085": {
+   "menorTextoSobreCor": 5.891,
+   "menorIndicador": 3.013
+  },
+  "claro #d21e2c": {
+   "menorTextoSobreCor": 5.106,
+   "menorIndicador": 4.59
+  },
+  "claro #3985f2": {
+   "menorTextoSobreCor": 4.855,
+   "menorIndicador": 3.13
+  },
+  "claro #0db6eb": {
+   "menorTextoSobreCor": 7.442,
+   "menorIndicador": 3.03
+  },
+  "claro #fbda62": {
+   "menorTextoSobreCor": 12.788,
+   "menorIndicador": 3.02
+  },
+  "claro #9d78f4": {
+   "menorTextoSobreCor": 5.369,
+   "menorIndicador": 3.009
+  },
+  "claro #58d05c": {
+   "menorTextoSobreCor": 8.849,
+   "menorIndicador": 3.028
+  },
+  "claro #b4384d": {
+   "menorTextoSobreCor": 5.599,
+   "menorIndicador": 5.033
+  },
+  "claro #750c0b": {
+   "menorTextoSobreCor": 11.155,
+   "menorIndicador": 10.027
+  },
+  "claro #b68526": {
+   "menorTextoSobreCor": 5.324,
+   "menorIndicador": 3.013
+  },
+  "claro #a72a23": {
+   "menorTextoSobreCor": 6.747,
+   "menorIndicador": 6.065
+  },
+  "claro #8a5226": {
+   "menorTextoSobreCor": 6.102,
+   "menorIndicador": 5.485
+  },
+  "claro #0833fa": {
+   "menorTextoSobreCor": 7.064,
+   "menorIndicador": 6.35
+  },
+  "claro #68728f": {
+   "menorTextoSobreCor": 4.607,
+   "menorIndicador": 4.141
+  },
+  "claro #dc1f5d": {
+   "menorTextoSobreCor": 4.601,
+   "menorIndicador": 4.136
+  },
+  "claro #d060a8": {
+   "menorTextoSobreCor": 4.946,
+   "menorIndicador": 3.072
+  },
+  "claro #a0cf26": {
+   "menorTextoSobreCor": 9.564,
+   "menorIndicador": 3.009
+  },
+  "claro #349c7b": {
+   "menorTextoSobreCor": 5.169,
+   "menorIndicador": 3.012
+  },
+  "claro #cfd72a": {
+   "menorTextoSobreCor": 11.201,
+   "menorIndicador": 3.018
+  },
+  "claro #3044c5": {
+   "menorTextoSobreCor": 7.334,
+   "menorIndicador": 6.592
+  },
+  "claro #87d62e": {
+   "menorTextoSobreCor": 9.765,
+   "menorIndicador": 3.026
+  },
+  "claro #013d3f": {
+   "menorTextoSobreCor": 11.624,
+   "menorIndicador": 10.449
+  },
+  "claro #e81850": {
+   "menorTextoSobreCor": 4.678,
+   "menorIndicador": 3.888
+  },
+  "claro #91f97c": {
+   "menorTextoSobreCor": 13.405,
+   "menorIndicador": 3.021
+  },
+  "claro #be57f4": {
+   "menorTextoSobreCor": 4.895,
+   "menorIndicador": 3.104
+  },
+  "claro #b10a71": {
+   "menorTextoSobreCor": 6.42,
+   "menorIndicador": 5.771
+  },
+  "claro #8680df": {
+   "menorTextoSobreCor": 5.152,
+   "menorIndicador": 3.032
+  },
+  "claro #baad88": {
+   "menorTextoSobreCor": 7.871,
+   "menorIndicador": 3.013
+  },
+  "claro #0edc05": {
+   "menorTextoSobreCor": 9.406,
+   "menorIndicador": 3.01
+  },
+  "escuro #a85e70": {
+   "menorTextoSobreCor": 4.667,
+   "menorIndicador": 3.479
+  },
+  "escuro #e8a0b4": {
+   "menorTextoSobreCor": 6.202,
+   "menorIndicador": 7.823
+  },
+  "escuro #f2c94c": {
+   "menorTextoSobreCor": 7.871,
+   "menorIndicador": 10.232
+  },
+  "escuro #8fd3ff": {
+   "menorTextoSobreCor": 7.69,
+   "menorIndicador": 9.997
+  },
+  "escuro #7cfc00": {
+   "menorTextoSobreCor": 9.154,
+   "menorIndicador": 12.201
+  },
+  "escuro #ffffff": {
+   "menorTextoSobreCor": 11.983,
+   "menorIndicador": 16.236
+  },
+  "escuro #1e3a8a": {
+   "menorTextoSobreCor": 9.936,
+   "menorIndicador": 3.414
+  },
+  "escuro #000000": {
+   "menorTextoSobreCor": 19.07,
+   "menorIndicador": 3.424
+  },
+  "escuro #f708ac": {
+   "menorTextoSobreCor": 4.907,
+   "menorIndicador": 4.318
+  },
+  "escuro #a3c032": {
+   "menorTextoSobreCor": 6.203,
+   "menorIndicador": 7.842
+  },
+  "escuro #6fd7d7": {
+   "menorTextoSobreCor": 7.381,
+   "menorIndicador": 9.57
+  },
+  "escuro #16f998": {
+   "menorTextoSobreCor": 8.713,
+   "menorIndicador": 11.627
+  },
+  "escuro #06e9fe": {
+   "menorTextoSobreCor": 8.21,
+   "menorIndicador": 10.897
+  },
+  "escuro #2c4755": {
+   "menorTextoSobreCor": 9.416,
+   "menorIndicador": 3.411
+  },
+  "escuro #7f3cc9": {
+   "menorTextoSobreCor": 5.939,
+   "menorIndicador": 3.385
+  },
+  "escuro #c6ae2d": {
+   "menorTextoSobreCor": 5.859,
+   "menorIndicador": 7.34
+  },
+  "escuro #6f11e8": {
+   "menorTextoSobreCor": 6.896,
+   "menorIndicador": 3.386
+  },
+  "escuro #fc33b0": {
+   "menorTextoSobreCor": 4.663,
+   "menorIndicador": 4.824
+  },
+  "escuro #ac5c07": {
+   "menorTextoSobreCor": 4.698,
+   "menorIndicador": 3.388
+  },
+  "escuro #5909d4": {
+   "menorTextoSobreCor": 8.343,
+   "menorIndicador": 3.396
+  },
+  "escuro #4b4ec0": {
+   "menorTextoSobreCor": 6.395,
+   "menorIndicador": 3.384
+  },
+  "escuro #2e1cfd": {
+   "menorTextoSobreCor": 7.459,
+   "menorIndicador": 3.387
+  },
+  "escuro #449c6a": {
+   "menorTextoSobreCor": 4.569,
+   "menorIndicador": 4.801
+  },
+  "escuro #e534db": {
+   "menorTextoSobreCor": 4.72,
+   "menorIndicador": 4.52
+  },
+  "escuro #29c3fc": {
+   "menorTextoSobreCor": 6.225,
+   "menorIndicador": 7.968
+  },
+  "escuro #5ffcfd": {
+   "menorTextoSobreCor": 9.714,
+   "menorIndicador": 13.011
+  },
+  "escuro #274c36": {
+   "menorTextoSobreCor": 9.269,
+   "menorIndicador": 3.402
+  },
+  "escuro #036a5e": {
+   "menorTextoSobreCor": 6.243,
+   "menorIndicador": 3.386
+  },
+  "escuro #9e5398": {
+   "menorTextoSobreCor": 4.861,
+   "menorIndicador": 3.39
+  },
+  "escuro #ce8085": {
+   "menorTextoSobreCor": 4.526,
+   "menorIndicador": 5.451
+  },
+  "escuro #d21e2c": {
+   "menorTextoSobreCor": 5.084,
+   "menorIndicador": 3.39
+  },
+  "escuro #3985f2": {
+   "menorTextoSobreCor": 4.664,
+   "menorIndicador": 4.493
+  },
+  "escuro #0db6eb": {
+   "menorTextoSobreCor": 5.458,
+   "menorIndicador": 6.887
+  },
+  "escuro #fbda62": {
+   "menorTextoSobreCor": 8.975,
+   "menorIndicador": 11.834
+  },
+  "escuro #9d78f4": {
+   "menorTextoSobreCor": 4.742,
+   "menorIndicador": 4.969
+  },
+  "escuro #58d05c": {
+   "menorTextoSobreCor": 6.408,
+   "menorIndicador": 8.189
+  },
+  "escuro #b4384d": {
+   "menorTextoSobreCor": 5.575,
+   "menorIndicador": 3.4
+  },
+  "escuro #750c0b": {
+   "menorTextoSobreCor": 11.107,
+   "menorIndicador": 3.384
+  },
+  "escuro #b68526": {
+   "menorTextoSobreCor": 4.724,
+   "menorIndicador": 4.927
+  },
+  "escuro #a72a23": {
+   "menorTextoSobreCor": 6.718,
+   "menorIndicador": 3.388
+  },
+  "escuro #8a5226": {
+   "menorTextoSobreCor": 6.076,
+   "menorIndicador": 3.41
+  },
+  "escuro #0833fa": {
+   "menorTextoSobreCor": 7.033,
+   "menorIndicador": 3.409
+  },
+  "escuro #68728f": {
+   "menorTextoSobreCor": 4.587,
+   "menorIndicador": 3.396
+  },
+  "escuro #dc1f5d": {
+   "menorTextoSobreCor": 4.581,
+   "menorIndicador": 3.4
+  },
+  "escuro #d060a8": {
+   "menorTextoSobreCor": 4.567,
+   "menorIndicador": 4.577
+  },
+  "escuro #a0cf26": {
+   "menorTextoSobreCor": 6.896,
+   "menorIndicador": 8.851
+  },
+  "escuro #349c7b": {
+   "menorTextoSobreCor": 4.593,
+   "menorIndicador": 4.784
+  },
+  "escuro #cfd72a": {
+   "menorTextoSobreCor": 7.953,
+   "menorIndicador": 10.365
+  },
+  "escuro #3044c5": {
+   "menorTextoSobreCor": 7.302,
+   "menorIndicador": 3.415
+  },
+  "escuro #87d62e": {
+   "menorTextoSobreCor": 7.013,
+   "menorIndicador": 9.037
+  },
+  "escuro #013d3f": {
+   "menorTextoSobreCor": 11.574,
+   "menorIndicador": 3.41
+  },
+  "escuro #e81850": {
+   "menorTextoSobreCor": 4.678,
+   "menorIndicador": 3.617
+  },
+  "escuro #91f97c": {
+   "menorTextoSobreCor": 9.33,
+   "menorIndicador": 12.405
+  },
+  "escuro #be57f4": {
+   "menorTextoSobreCor": 4.634,
+   "menorIndicador": 4.53
+  },
+  "escuro #b10a71": {
+   "menorTextoSobreCor": 6.393,
+   "menorIndicador": 3.386
+  },
+  "escuro #8680df": {
+   "menorTextoSobreCor": 4.577,
+   "menorIndicador": 4.768
+  },
+  "escuro #baad88": {
+   "menorTextoSobreCor": 5.831,
+   "menorIndicador": 7.284
+  },
+  "escuro #0edc05": {
+   "menorTextoSobreCor": 6.691,
+   "menorIndicador": 8.704
+  }
+ },
+ "reprovadosComCorPadrao": [
+  {
+   "tema": "claro",
+   "w": 1280,
+   "rota": "agenda?modo=semana",
+   "reprovadosComCorPadrao": [
+    "section.panel.week-col > a.week-appt > small|Manicure",
+    "section.panel.week-col.is-today > a.week-appt > small|Corte feminino",
+    "section.panel.week-col.is-today > a.week-appt > small|Manicure"
+   ]
+  }
+ ],
+ "hover": [
+  {
+   "tema": "claro",
+   "cor": "#a85e70",
+   "sel": ".header-new",
+   "fundo": "#a85e70",
+   "max": 4.666647956940704
+  },
+  {
+   "tema": "claro",
+   "cor": "#a85e70",
+   "sel": "#vista .act-primary",
+   "fundo": "#a85e70",
+   "max": 4.666647956940704
+  },
+  {
+   "tema": "claro",
+   "cor": "#e8a0b4",
+   "sel": ".header-new",
+   "fundo": "#f1a6bb",
+   "max": 8.99593156082926
+  },
+  {
+   "tema": "claro",
+   "cor": "#e8a0b4",
+   "sel": "#vista .act-primary",
+   "fundo": "#f1a6bb",
+   "max": 8.99593156082926
+  },
+  {
+   "tema": "claro",
+   "cor": "#f2c94c",
+   "sel": ".header-new",
+   "fundo": "#fcd14f",
+   "max": 11.848295814097302
+  },
+  {
+   "tema": "claro",
+   "cor": "#f2c94c",
+   "sel": "#vista .act-primary",
+   "fundo": "#fcd14f",
+   "max": 11.848295814097302
+  },
+  {
+   "tema": "claro",
+   "cor": "#8fd3ff",
+   "sel": ".header-new",
+   "fundo": "#95dbff",
+   "max": 11.42154288003185
+  },
+  {
+   "tema": "claro",
+   "cor": "#8fd3ff",
+   "sel": "#vista .act-primary",
+   "fundo": "#95dbff",
+   "max": 11.42154288003185
+  },
+  {
+   "tema": "claro",
+   "cor": "#7cfc00",
+   "sel": ".header-new",
+   "fundo": "#81ff00",
+   "max": 13.385989476541335
+  },
+  {
+   "tema": "claro",
+   "cor": "#7cfc00",
+   "sel": "#vista .act-primary",
+   "fundo": "#81ff00",
+   "max": 13.385989476541335
+  },
+  {
+   "tema": "claro",
+   "cor": "#ffffff",
+   "sel": ".header-new",
+   "fundo": "#ffffff",
+   "max": 17.31221373221814
+  },
+  {
+   "tema": "claro",
+   "cor": "#ffffff",
+   "sel": "#vista .act-primary",
+   "fundo": "#ffffff",
+   "max": 17.31221373221814
+  },
+  {
+   "tema": "claro",
+   "cor": "#1e3a8a",
+   "sel": ".header-new",
+   "fundo": "#1f3c90",
+   "max": 9.959128820387557
+  },
+  {
+   "tema": "claro",
+   "cor": "#1e3a8a",
+   "sel": "#vista .act-primary",
+   "fundo": "#1f3c90",
+   "max": 9.959128820387557
+  },
+  {
+   "tema": "claro",
+   "cor": "#000000",
+   "sel": ".header-new",
+   "fundo": "#000000",
+   "max": 20.98715142823237
+  },
+  {
+   "tema": "claro",
+   "cor": "#000000",
+   "sel": "#vista .act-primary",
+   "fundo": "#000000",
+   "max": 20.98715142823237
+  },
+  {
+   "tema": "escuro",
+   "cor": "#a85e70",
+   "sel": ".header-new",
+   "fundo": "#a85e70",
+   "max": 4.666647956940704
+  },
+  {
+   "tema": "escuro",
+   "cor": "#a85e70",
+   "sel": "#vista .act-primary",
+   "fundo": "#a85e70",
+   "max": 4.666647956940704
+  },
+  {
+   "tema": "escuro",
+   "cor": "#e8a0b4",
+   "sel": ".header-new",
+   "fundo": "#f1a6bb",
+   "max": 9.502896982191325
+  },
+  {
+   "tema": "escuro",
+   "cor": "#e8a0b4",
+   "sel": "#vista .act-primary",
+   "fundo": "#f1a6bb",
+   "max": 9.502896982191325
+  },
+  {
+   "tema": "escuro",
+   "cor": "#f2c94c",
+   "sel": ".header-new",
+   "fundo": "#fcd14f",
+   "max": 12.516006127276091
+  },
+  {
+   "tema": "escuro",
+   "cor": "#f2c94c",
+   "sel": "#vista .act-primary",
+   "fundo": "#fcd14f",
+   "max": 12.516006127276091
+  },
+  {
+   "tema": "escuro",
+   "cor": "#8fd3ff",
+   "sel": ".header-new",
+   "fundo": "#95dbff",
+   "max": 12.065203545925856
+  },
+  {
+   "tema": "escuro",
+   "cor": "#8fd3ff",
+   "sel": "#vista .act-primary",
+   "fundo": "#95dbff",
+   "max": 12.065203545925856
+  },
+  {
+   "tema": "escuro",
+   "cor": "#7cfc00",
+   "sel": ".header-new",
+   "fundo": "#81ff00",
+   "max": 14.14035646448865
+  },
+  {
+   "tema": "escuro",
+   "cor": "#7cfc00",
+   "sel": "#vista .act-primary",
+   "fundo": "#81ff00",
+   "max": 14.14035646448865
+  },
+  {
+   "tema": "escuro",
+   "cor": "#ffffff",
+   "sel": ".header-new",
+   "fundo": "#ffffff",
+   "max": 18.287842956397686
+  },
+  {
+   "tema": "escuro",
+   "cor": "#ffffff",
+   "sel": "#vista .act-primary",
+   "fundo": "#ffffff",
+   "max": 18.287842956397686
+  },
+  {
+   "tema": "escuro",
+   "cor": "#1e3a8a",
+   "sel": ".header-new",
+   "fundo": "#1f3c90",
+   "max": 9.965225911830833
+  },
+  {
+   "tema": "escuro",
+   "cor": "#1e3a8a",
+   "sel": "#vista .act-primary",
+   "fundo": "#1f3c90",
+   "max": 9.965225911830833
+  },
+  {
+   "tema": "escuro",
+   "cor": "#000000",
+   "sel": ".header-new",
+   "fundo": "#000000",
+   "max": 21
+  },
+  {
+   "tema": "escuro",
+   "cor": "#000000",
+   "sel": "#vista .act-primary",
+   "fundo": "#000000",
+   "max": 21
+  }
+ ],
+ "padrao": {
+  "accent": "#a85e70",
+  "strong": "#a85e70",
+  "hover": "none",
+  "fundoBotao": "rgb(168, 94, 112)",
+  "textoBotao": "rgb(255, 255, 255)",
+  "menu": "rgb(168, 94, 112)",
+  "bordaMenu": "rgb(43, 17, 25)",
+  "segmentado": "rgb(168, 94, 112)",
+  "hojeSemana": null,
+  "focoStyle8": null,
+  "activeBorder": ""
+ },
+ "configuracoes": [
+  {
+   "passo": "inicial",
+   "tema": "claro",
+   "botao": "rgb(168, 94, 112)",
+   "botaoTexto": "rgb(255, 255, 255)",
+   "aviso": ""
+  },
+  {
+   "passo": "#f2c94c claro",
+   "tema": "claro",
+   "botao": "rgb(242, 201, 76)",
+   "botaoTexto": "rgb(43, 17, 25)",
+   "aviso": "Ajuste automático de contraste: para manter a leitura no tema claro, o texto sobre a cor aparece escuro; indicadores ativos e o contorno de foco usam um tom mais escuro da cor; textos na cor da marca usam um tom mais escuro. A cor escolhida, #F2C94C, continua salva exatamente como está."
+  },
+  {
+   "passo": "#f2c94c escuro",
+   "tema": "escuro",
+   "botao": "rgb(242, 201, 76)",
+   "botaoTexto": "rgb(23, 19, 18)",
+   "aviso": "Ajuste automático de contraste: para manter a leitura no tema escuro, o texto sobre a cor aparece escuro. A cor escolhida, #F2C94C, continua salva exatamente como está."
+  },
+  {
+   "passo": "#1e3a8a escuro",
+   "tema": "escuro",
+   "botao": "rgb(30, 58, 138)",
+   "botaoTexto": "rgb(255, 249, 247)",
+   "aviso": "Ajuste automático de contraste: para manter a leitura no tema escuro, indicadores ativos e o contorno de foco usam um tom mais claro da cor. A cor escolhida, #1E3A8A, continua salva exatamente como está."
+  },
+  {
+   "passo": "original",
+   "tema": "claro",
+   "botao": "rgb(168, 94, 112)",
+   "botaoTexto": "rgb(255, 255, 255)",
+   "aviso": ""
+  },
+  {
+   "passo": "salvar",
+   "alteradas": [
+    "cor_principal"
+   ],
+   "novas": [
+    "agenda_fim",
+    "agenda_inicio",
+    "backup_automatico",
+    "bloqueio_minutos",
+    "cor_fundo"
+   ]
+  },
+  {
+   "passo": "responsivo 320",
+   "aviso": {
+    "role": "status",
+    "live": "polite",
+    "texto": "Ajuste automático de contraste: para manter a leitura no tema claro, o texto sobre a cor aparece escuro; indicadores ativos e o contorno de foco usam um tom mais escuro da cor; textos na cor da marca usam um tom mais escuro. A cor escolhida, #FFFFFF, continua salva exatamente como está.",
+    "visivel": true
+   },
+   "rolagem": 0
+  },
+  {
+   "passo": "responsivo 390",
+   "aviso": {
+    "role": "status",
+    "live": "polite",
+    "texto": "Ajuste automático de contraste: para manter a leitura no tema claro, o texto sobre a cor aparece escuro; indicadores ativos e o contorno de foco usam um tom mais escuro da cor; textos na cor da marca usam um tom mais escuro. A cor escolhida, #FFFFFF, continua salva exatamente como está.",
+    "visivel": true
+   },
+   "rolagem": 0
+  }
+ ]
+}
