@@ -561,3 +561,21 @@ html[data-theme="dark"] select { background-image: url("data:image/svg+xml,%3Csv
   .settings-grid-two, .settings-grid-security { grid-template-columns: 1fr; }
   .settings-access-card .button { margin-left: 0; }
 }
+
+/* 16 — 11.10.1 (Fase 0 da auditoria UX/UI) --------------------------------------------------------
+   C1: no celular (≤ 760 px) a tabela responsiva vira cartões; a regra antiga `.table-wrap table { min-width: 560px }`
+   (style.css, mesma faixa) alargava cada cartão e empurrava os valores para fora da tela. Os cartões ocupam a largura
+   disponível. Tabelas sem a classe .responsive-table continuam com a largura mínima e rolagem própria.
+   AC1: contrastes do tema escuro abaixo de 4,5:1 (WCAG 2.2 1.4.3), corrigidos só no tema escuro:
+   item ativo do menu lateral e da barra inferior (rosa-claro sobre fundo quase branco, 1,45:1; passa a 5,7:1 com a cor padrão);
+   selo de data e subtítulo do topo de Hoje (1,25:1 e 2,42:1); badges Confirmado e Parcial (bordô sobre rosé escuro,
+   1,82:1 e 1,99:1). O tema claro não muda.
+-------------------------------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .table-wrap table.responsive-table { min-width: 0; }
+}
+html[data-theme="dark"] .sidebar .nav-link.active,
+html[data-theme="dark"] .bottom-nav .nav-link.active { background: var(--accent-dark); color: var(--color-on-primary); }
+html[data-theme="dark"] .dash-hero .eyebrow { background: var(--color-text); color: var(--color-background); }
+html[data-theme="dark"] .dash-hero .muted { color: var(--color-on-primary); }
+html[data-theme="dark"] :is(.badge-at-confirmado, .badge-pg-parcial) { color: var(--color-text); }

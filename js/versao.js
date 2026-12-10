@@ -7,14 +7,13 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.0",
-  "data": "2026-12-01",
+  "versao": "11.10.1",
+  "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Configurações 3.0 com cartões por categoria, seletores visuais de tema e cores com HEX visível",
-    "Correção dos controles do tema escuro, setas dos seletores e sobreposição do botão flutuante na tela de Configurações",
-    "Layout responsivo para celular, tablet e desktop sem alterar a gravação atômica nem as regras de backup e segurança"
+    "Listas de clientes, serviços, despesas, usuários e recebimentos legíveis no celular: os valores voltam a aparecer dentro de cada cartão",
+    "Tema escuro com contraste adequado no item ativo do menu, no topo da tela Hoje e nos selos Confirmado e Parcial"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -59,7 +58,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "81d83cc92ad8c7e6ff816b2b9e509c5cf27a1320808d263ae7c1a7b61c61283d",
+    "css/ds11.css": "1de68a7c7cce89d67125006d7b391e606245eb7d9f75626820358469dae27105",
     "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
     "css/style8.css": "799b425f9079e5f97b6fb10b26bd3ce0ec76f4b6152227498698f75b9e3a3530",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
