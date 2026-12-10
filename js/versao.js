@@ -7,13 +7,13 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.1",
+  "versao": "11.10.2",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Listas de clientes, serviços, despesas, usuários e recebimentos legíveis no celular: os valores voltam a aparecer dentro de cada cartão",
-    "Tema escuro com contraste adequado no item ativo do menu, no topo da tela Hoje e nos selos Confirmado e Parcial"
+    "Menu recolhido em tablets e no desktop: cada ícone tem nome para leitores de tela e mostra o nome ao passar o mouse; o botão Sair também",
+    "Títulos de grupo do menu recolhido deixam de aparecer cortados e viram separadores discretos"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -60,7 +60,7 @@ globalThis.SALAO_VERSAO = {
   "integridade": {
     "css/ds11.css": "1de68a7c7cce89d67125006d7b391e606245eb7d9f75626820358469dae27105",
     "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
-    "css/style8.css": "799b425f9079e5f97b6fb10b26bd3ce0ec76f4b6152227498698f75b9e3a3530",
+    "css/style8.css": "5416d0987d8bdbd32b4ff122bb2cf1af00392eccd21d4702e05c4dce93a11c41",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",
     "icons/icon-192.png": "37bc3f71fdae24118f8a8c33dd8864f342aa1e682e7f6f05c8751e1d99cdbe5d",
@@ -94,7 +94,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/validacao_backup.js": "99f41b80c6b022b68b28a42c0f5750d471a887c56716df2c448276f1d81e7287",
     "js/data/zip.js": "46db4dd8cc3a7856c3d773c7957e0dca17a65940571438d89f95a6b550949ad3",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
-    "js/ui/shell.js": "d347d28b5f1d3e2c07a61698b700bb82ecaea08b0bfb72961dee3cd7b8d9efb0",
+    "js/ui/shell.js": "a3bc6e7cd8556de30cae12432c70447cae157bb4adb19852b860594ef8a913a2",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
     "js/ui/views.js": "8c2e5b56387e067ce06c1364c44dcbcba92dff4150da0378370a4a17a3196ba5",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",

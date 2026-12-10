@@ -13,7 +13,7 @@ export const ACOES = [["cliente/novo", "user", "Novo cliente", "clientes.gravar"
 export const acoesRapidas = () => ACOES.filter((a) => pode(a[3]));
 export const qaHtml = (r) => `<a class="qa" href="#/${r[0]}">${tile(r[1], r[4], 20)}<span>${r[2]}</span></a>`;
 const permitidos = () => ITENS.filter((i) => !i[3] || pode(i[3]));
-const navLinks = (rota) => { let g = ""; return permitidos().map(([k, i, r, , grp]) => { const h = grp !== g ? `<div class="nav-group">${grp}</div>` : ""; g = grp; return `${h}<a class="nav-link${rota === k ? " active" : ""}" ${rota === k ? 'aria-current="page"' : ""} href="#/${k}"><span class="nav-icon" aria-hidden="true">${ic(i, 21)}</span><span class="nav-label">${r}</span></a>`; }).join(""); };
+const navLinks = (rota) => { let g = ""; return permitidos().map(([k, i, r, , grp]) => { const h = grp !== g ? `<div class="nav-group">${grp}</div>` : ""; g = grp; return `${h}<a class="nav-link${rota === k ? " active" : ""}" ${rota === k ? 'aria-current="page"' : ""} href="#/${k}" aria-label="${r}" title="${r}"><span class="nav-icon" aria-hidden="true">${ic(i, 21)}</span><span class="nav-label">${r}</span></a>`; }).join(""); }; // 11.10.2 (B2): nome acessível e dica também no trilho de ícones, onde .nav-label fica oculto
 export async function montar(rota) {
   const cfg = await config(), u = sessao.usuario;
   const principais = ["hoje", "agenda", "clientes", "financeiro"].filter((k) => permitidos().some((i) => i[0] === k));
@@ -35,8 +35,8 @@ export async function montar(rota) {
    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
     <a class="brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><span class="brand-copy"><span class="brand-name">${esc(cfg.nome_sistema)}</span><span class="brand-caption">GESTÃO DO SALÃO</span></span></a>
     <nav class="side-nav" aria-label="Navegação principal">${navLinks(rota)}</nav>
-    <div class="side-foot"><span class="who">${esc(u.nome)}</span>${u.perfil !== "admin" ? `<a class="nav-link" href="#/minha-senha"><span class="nav-icon">${ic("key", 21)}</span><span class="nav-label">Minha senha</span></a>` : ""}
-     <button class="nav-link logout-button" type="button" data-sair><span class="nav-icon">${ic("logout", 21)}</span><span class="nav-label">Sair</span></button></div>
+    <div class="side-foot"><span class="who">${esc(u.nome)}</span>${u.perfil !== "admin" ? `<a class="nav-link" href="#/minha-senha" aria-label="Minha senha" title="Minha senha"><span class="nav-icon" aria-hidden="true">${ic("key", 21)}</span><span class="nav-label">Minha senha</span></a>` : ""}
+     <button class="nav-link logout-button" type="button" data-sair aria-label="Sair" title="Sair"><span class="nav-icon" aria-hidden="true">${ic("logout", 21)}</span><span class="nav-label">Sair</span></button></div>
    </aside>
    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
    <div class="main-col">
