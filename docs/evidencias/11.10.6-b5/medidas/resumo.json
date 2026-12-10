@@ -1,0 +1,2227 @@
+{
+ "antes": "9a2ce1b8901f85515fc87c65e170c62124ca9ac1",
+ "depois": "9a2ce1b + css/ da árvore de trabalho (build oficial)",
+ "data_relogio": "2026-12-10",
+ "rotas": [
+  "hoje",
+  "agenda",
+  "agenda?modo=semana",
+  "atendimentos",
+  "atendimento/novo",
+  "clientes",
+  "servicos",
+  "financeiro",
+  "financeiro?aba=recebimentos",
+  "financeiro?aba=pendencias",
+  "painel",
+  "despesas",
+  "usuarios",
+  "dados",
+  "config",
+  "manutencao",
+  "diagnostico",
+  "sobre",
+  "instalar",
+  "desfazer",
+  "auditoria",
+  "integridade"
+ ],
+ "extras": [
+  "cliente/1",
+  "cliente/novo",
+  "servico/novo",
+  "atendimento/1",
+  "atendimento/1/editar",
+  "atendimento/1/pagamento",
+  "atendimento/encaixe",
+  "privacidade"
+ ],
+ "larguras": [
+  1280,
+  390
+ ],
+ "cenas": [
+  {
+   "cena": "claro 1280 hoje",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 hoje :hover/:focus",
+   "elementos": 1026,
+   "valores": 492480,
+   "diferentes": 0,
+   "interativos": 104,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 agenda",
+   "elementos": 507,
+   "valores": 243360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 agenda :hover/:focus",
+   "elementos": 344,
+   "valores": 165120,
+   "diferentes": 0,
+   "interativos": 52,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 agenda?modo=semana",
+   "elementos": 517,
+   "valores": 248160,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 agenda?modo=semana :hover/:focus",
+   "elementos": 292,
+   "valores": 140160,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimentos",
+   "elementos": 522,
+   "valores": 250560,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimentos :hover/:focus",
+   "elementos": 412,
+   "valores": 197760,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimento/novo",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimento/novo :hover/:focus",
+   "elementos": 224,
+   "valores": 107520,
+   "diferentes": 0,
+   "interativos": 28,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 clientes",
+   "elementos": 478,
+   "valores": 229440,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 clientes :hover/:focus",
+   "elementos": 274,
+   "valores": 131520,
+   "diferentes": 0,
+   "interativos": 33,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 servicos",
+   "elementos": 437,
+   "valores": 209760,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 servicos :hover/:focus",
+   "elementos": 176,
+   "valores": 84480,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 financeiro",
+   "elementos": 607,
+   "valores": 291360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 financeiro :hover/:focus",
+   "elementos": 156,
+   "valores": 74880,
+   "diferentes": 0,
+   "interativos": 71,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 financeiro?aba=recebimentos",
+   "elementos": 410,
+   "valores": 196800,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 financeiro?aba=recebimentos :hover/:focus",
+   "elementos": 92,
+   "valores": 44160,
+   "diferentes": 0,
+   "interativos": 21,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 financeiro?aba=pendencias",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 financeiro?aba=pendencias :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 painel",
+   "elementos": 500,
+   "valores": 240000,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 painel :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 39,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 despesas",
+   "elementos": 434,
+   "valores": 208320,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 despesas :hover/:focus",
+   "elementos": 198,
+   "valores": 95040,
+   "diferentes": 0,
+   "interativos": 23,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 usuarios",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 usuarios :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 13,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 dados",
+   "elementos": 388,
+   "valores": 186240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 dados :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 config",
+   "elementos": 511,
+   "valores": 245280,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 config :hover/:focus",
+   "elementos": 208,
+   "valores": 99840,
+   "diferentes": 0,
+   "interativos": 25,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 manutencao",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 manutencao :hover/:focus",
+   "elementos": 104,
+   "valores": 49920,
+   "diferentes": 0,
+   "interativos": 9,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 diagnostico",
+   "elementos": 534,
+   "valores": 256320,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 diagnostico :hover/:focus",
+   "elementos": 38,
+   "valores": 18240,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 sobre",
+   "elementos": 393,
+   "valores": 188640,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 sobre :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 instalar",
+   "elementos": 405,
+   "valores": 194400,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 instalar :hover/:focus",
+   "elementos": 12,
+   "valores": 5760,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 desfazer",
+   "elementos": 357,
+   "valores": 171360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 desfazer :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 auditoria",
+   "elementos": 559,
+   "valores": 268320,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 auditoria :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 integridade",
+   "elementos": 365,
+   "valores": 175200,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 integridade :hover/:focus",
+   "elementos": 16,
+   "valores": 7680,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 cliente/1",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 cliente/1 :hover/:focus",
+   "elementos": 20,
+   "valores": 9600,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 cliente/novo",
+   "elementos": 375,
+   "valores": 180000,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 cliente/novo :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 servico/novo",
+   "elementos": 379,
+   "valores": 181920,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 servico/novo :hover/:focus",
+   "elementos": 84,
+   "valores": 40320,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimento/1",
+   "elementos": 443,
+   "valores": 212640,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimento/1 :hover/:focus",
+   "elementos": 52,
+   "valores": 24960,
+   "diferentes": 0,
+   "interativos": 7,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimento/1/editar",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimento/1/editar :hover/:focus",
+   "elementos": 168,
+   "valores": 80640,
+   "diferentes": 0,
+   "interativos": 19,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimento/1/pagamento",
+   "elementos": 383,
+   "valores": 183840,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimento/1/pagamento :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 atendimento/encaixe",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 atendimento/encaixe :hover/:focus",
+   "elementos": 214,
+   "valores": 102720,
+   "diferentes": 0,
+   "interativos": 27,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 privacidade",
+   "elementos": 381,
+   "valores": 182880,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 privacidade :hover/:focus",
+   "elementos": 4,
+   "valores": 1920,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-perigo",
+   "elementos": 451,
+   "valores": 216480,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-perigo :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-campo",
+   "elementos": 414,
+   "valores": 198720,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-campo :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-comparar",
+   "elementos": 498,
+   "valores": 239040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: dialogo-comparar :hover/:focus",
+   "elementos": 28,
+   "valores": 13440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: paleta",
+   "elementos": 687,
+   "valores": 329760,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: paleta :hover/:focus",
+   "elementos": 32,
+   "valores": 15360,
+   "diferentes": 0,
+   "interativos": 8,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: busca",
+   "elementos": 682,
+   "valores": 327360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: busca :hover/:focus",
+   "elementos": 6,
+   "valores": 2880,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: alertas-e-faixas",
+   "elementos": 683,
+   "valores": 327840,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: alertas-e-faixas :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 3,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 componente: privacidade",
+   "elementos": 504,
+   "valores": 241920,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 componente: privacidade :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 40,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 hoje",
+   "elementos": 677,
+   "valores": 324960,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 hoje :hover/:focus",
+   "elementos": 1026,
+   "valores": 492480,
+   "diferentes": 0,
+   "interativos": 104,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 agenda",
+   "elementos": 507,
+   "valores": 243360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 agenda :hover/:focus",
+   "elementos": 344,
+   "valores": 165120,
+   "diferentes": 0,
+   "interativos": 52,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 agenda?modo=semana",
+   "elementos": 517,
+   "valores": 248160,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 agenda?modo=semana :hover/:focus",
+   "elementos": 292,
+   "valores": 140160,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimentos",
+   "elementos": 522,
+   "valores": 250560,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimentos :hover/:focus",
+   "elementos": 412,
+   "valores": 197760,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimento/novo",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimento/novo :hover/:focus",
+   "elementos": 224,
+   "valores": 107520,
+   "diferentes": 0,
+   "interativos": 28,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 clientes",
+   "elementos": 518,
+   "valores": 248640,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 clientes :hover/:focus",
+   "elementos": 354,
+   "valores": 169920,
+   "diferentes": 0,
+   "interativos": 33,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 servicos",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 servicos :hover/:focus",
+   "elementos": 232,
+   "valores": 111360,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 financeiro",
+   "elementos": 599,
+   "valores": 287520,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 financeiro :hover/:focus",
+   "elementos": 156,
+   "valores": 74880,
+   "diferentes": 0,
+   "interativos": 71,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 financeiro?aba=recebimentos",
+   "elementos": 425,
+   "valores": 204000,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 financeiro?aba=recebimentos :hover/:focus",
+   "elementos": 122,
+   "valores": 58560,
+   "diferentes": 0,
+   "interativos": 21,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 financeiro?aba=pendencias",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 financeiro?aba=pendencias :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 painel",
+   "elementos": 491,
+   "valores": 235680,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 painel :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 39,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 despesas",
+   "elementos": 450,
+   "valores": 216000,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 despesas :hover/:focus",
+   "elementos": 230,
+   "valores": 110400,
+   "diferentes": 0,
+   "interativos": 23,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 usuarios",
+   "elementos": 406,
+   "valores": 194880,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 usuarios :hover/:focus",
+   "elementos": 102,
+   "valores": 48960,
+   "diferentes": 0,
+   "interativos": 13,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 dados",
+   "elementos": 388,
+   "valores": 186240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 dados :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 config",
+   "elementos": 511,
+   "valores": 245280,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 config :hover/:focus",
+   "elementos": 208,
+   "valores": 99840,
+   "diferentes": 0,
+   "interativos": 25,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 manutencao",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 manutencao :hover/:focus",
+   "elementos": 104,
+   "valores": 49920,
+   "diferentes": 0,
+   "interativos": 9,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 diagnostico",
+   "elementos": 534,
+   "valores": 256320,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 diagnostico :hover/:focus",
+   "elementos": 38,
+   "valores": 18240,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 sobre",
+   "elementos": 393,
+   "valores": 188640,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 sobre :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 instalar",
+   "elementos": 405,
+   "valores": 194400,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 instalar :hover/:focus",
+   "elementos": 12,
+   "valores": 5760,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 desfazer",
+   "elementos": 357,
+   "valores": 171360,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 desfazer :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 auditoria",
+   "elementos": 559,
+   "valores": 268320,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 auditoria :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 integridade",
+   "elementos": 365,
+   "valores": 175200,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 integridade :hover/:focus",
+   "elementos": 16,
+   "valores": 7680,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 cliente/1",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 cliente/1 :hover/:focus",
+   "elementos": 20,
+   "valores": 9600,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 cliente/novo",
+   "elementos": 375,
+   "valores": 180000,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 cliente/novo :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 servico/novo",
+   "elementos": 379,
+   "valores": 181920,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 servico/novo :hover/:focus",
+   "elementos": 84,
+   "valores": 40320,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimento/1",
+   "elementos": 443,
+   "valores": 212640,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimento/1 :hover/:focus",
+   "elementos": 52,
+   "valores": 24960,
+   "diferentes": 0,
+   "interativos": 7,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimento/1/editar",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimento/1/editar :hover/:focus",
+   "elementos": 168,
+   "valores": 80640,
+   "diferentes": 0,
+   "interativos": 19,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimento/1/pagamento",
+   "elementos": 383,
+   "valores": 183840,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimento/1/pagamento :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 atendimento/encaixe",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 atendimento/encaixe :hover/:focus",
+   "elementos": 214,
+   "valores": 102720,
+   "diferentes": 0,
+   "interativos": 27,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 privacidade",
+   "elementos": 381,
+   "valores": 182880,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 privacidade :hover/:focus",
+   "elementos": 4,
+   "valores": 1920,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: dialogo-perigo",
+   "elementos": 479,
+   "valores": 229920,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: dialogo-perigo :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: dialogo-campo",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: dialogo-campo :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: dialogo-comparar",
+   "elementos": 538,
+   "valores": 258240,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: dialogo-comparar :hover/:focus",
+   "elementos": 28,
+   "valores": 13440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: paleta",
+   "elementos": 687,
+   "valores": 329760,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: paleta :hover/:focus",
+   "elementos": 32,
+   "valores": 15360,
+   "diferentes": 0,
+   "interativos": 8,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: folha-mais",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: folha-mais :hover/:focus",
+   "elementos": 190,
+   "valores": 91200,
+   "diferentes": 0,
+   "interativos": 17,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: folha-acoes",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: folha-acoes :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: alertas-e-faixas",
+   "elementos": 683,
+   "valores": 327840,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: alertas-e-faixas :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 3,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 componente: privacidade",
+   "elementos": 495,
+   "valores": 237600,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 componente: privacidade :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 40,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 hoje",
+   "elementos": 677,
+   "valores": 324960,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 hoje :hover/:focus",
+   "elementos": 1026,
+   "valores": 492480,
+   "diferentes": 0,
+   "interativos": 104,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 agenda",
+   "elementos": 507,
+   "valores": 243360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 agenda :hover/:focus",
+   "elementos": 344,
+   "valores": 165120,
+   "diferentes": 0,
+   "interativos": 52,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 agenda?modo=semana",
+   "elementos": 517,
+   "valores": 248160,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 agenda?modo=semana :hover/:focus",
+   "elementos": 292,
+   "valores": 140160,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimentos",
+   "elementos": 522,
+   "valores": 250560,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimentos :hover/:focus",
+   "elementos": 412,
+   "valores": 197760,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimento/novo",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimento/novo :hover/:focus",
+   "elementos": 224,
+   "valores": 107520,
+   "diferentes": 0,
+   "interativos": 28,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 clientes",
+   "elementos": 478,
+   "valores": 229440,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 clientes :hover/:focus",
+   "elementos": 274,
+   "valores": 131520,
+   "diferentes": 0,
+   "interativos": 33,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 servicos",
+   "elementos": 437,
+   "valores": 209760,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 servicos :hover/:focus",
+   "elementos": 176,
+   "valores": 84480,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 financeiro",
+   "elementos": 607,
+   "valores": 291360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 financeiro :hover/:focus",
+   "elementos": 156,
+   "valores": 74880,
+   "diferentes": 0,
+   "interativos": 71,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 financeiro?aba=recebimentos",
+   "elementos": 410,
+   "valores": 196800,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 financeiro?aba=recebimentos :hover/:focus",
+   "elementos": 92,
+   "valores": 44160,
+   "diferentes": 0,
+   "interativos": 21,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 financeiro?aba=pendencias",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 financeiro?aba=pendencias :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 painel",
+   "elementos": 500,
+   "valores": 240000,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 painel :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 39,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 despesas",
+   "elementos": 434,
+   "valores": 208320,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 despesas :hover/:focus",
+   "elementos": 198,
+   "valores": 95040,
+   "diferentes": 0,
+   "interativos": 23,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 usuarios",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 usuarios :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 13,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 dados",
+   "elementos": 388,
+   "valores": 186240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 dados :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 config",
+   "elementos": 511,
+   "valores": 245280,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 config :hover/:focus",
+   "elementos": 208,
+   "valores": 99840,
+   "diferentes": 0,
+   "interativos": 25,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 manutencao",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 manutencao :hover/:focus",
+   "elementos": 104,
+   "valores": 49920,
+   "diferentes": 0,
+   "interativos": 9,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 diagnostico",
+   "elementos": 534,
+   "valores": 256320,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 diagnostico :hover/:focus",
+   "elementos": 38,
+   "valores": 18240,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 sobre",
+   "elementos": 393,
+   "valores": 188640,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 sobre :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 instalar",
+   "elementos": 405,
+   "valores": 194400,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 instalar :hover/:focus",
+   "elementos": 12,
+   "valores": 5760,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 desfazer",
+   "elementos": 357,
+   "valores": 171360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 desfazer :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 auditoria",
+   "elementos": 559,
+   "valores": 268320,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 auditoria :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 integridade",
+   "elementos": 365,
+   "valores": 175200,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 integridade :hover/:focus",
+   "elementos": 16,
+   "valores": 7680,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 cliente/1",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 cliente/1 :hover/:focus",
+   "elementos": 20,
+   "valores": 9600,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 cliente/novo",
+   "elementos": 375,
+   "valores": 180000,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 cliente/novo :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 servico/novo",
+   "elementos": 379,
+   "valores": 181920,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 servico/novo :hover/:focus",
+   "elementos": 84,
+   "valores": 40320,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimento/1",
+   "elementos": 443,
+   "valores": 212640,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimento/1 :hover/:focus",
+   "elementos": 52,
+   "valores": 24960,
+   "diferentes": 0,
+   "interativos": 7,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimento/1/editar",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimento/1/editar :hover/:focus",
+   "elementos": 168,
+   "valores": 80640,
+   "diferentes": 0,
+   "interativos": 19,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimento/1/pagamento",
+   "elementos": 383,
+   "valores": 183840,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimento/1/pagamento :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 atendimento/encaixe",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 atendimento/encaixe :hover/:focus",
+   "elementos": 214,
+   "valores": 102720,
+   "diferentes": 0,
+   "interativos": 27,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 privacidade",
+   "elementos": 381,
+   "valores": 182880,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 privacidade :hover/:focus",
+   "elementos": 4,
+   "valores": 1920,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-perigo",
+   "elementos": 451,
+   "valores": 216480,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-perigo :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-campo",
+   "elementos": 414,
+   "valores": 198720,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-campo :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-comparar",
+   "elementos": 498,
+   "valores": 239040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: dialogo-comparar :hover/:focus",
+   "elementos": 28,
+   "valores": 13440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: paleta",
+   "elementos": 687,
+   "valores": 329760,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: paleta :hover/:focus",
+   "elementos": 32,
+   "valores": 15360,
+   "diferentes": 0,
+   "interativos": 8,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: busca",
+   "elementos": 682,
+   "valores": 327360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: busca :hover/:focus",
+   "elementos": 6,
+   "valores": 2880,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: alertas-e-faixas",
+   "elementos": 683,
+   "valores": 327840,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: alertas-e-faixas :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 3,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 componente: privacidade",
+   "elementos": 504,
+   "valores": 241920,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 componente: privacidade :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 40,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 hoje",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 hoje :hover/:focus",
+   "elementos": 1026,
+   "valores": 492480,
+   "diferentes": 0,
+   "interativos": 104,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 agenda",
+   "elementos": 507,
+   "valores": 243360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 agenda :hover/:focus",
+   "elementos": 344,
+   "valores": 165120,
+   "diferentes": 0,
+   "interativos": 52,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 agenda?modo=semana",
+   "elementos": 517,
+   "valores": 248160,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 agenda?modo=semana :hover/:focus",
+   "elementos": 292,
+   "valores": 140160,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimentos",
+   "elementos": 522,
+   "valores": 250560,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimentos :hover/:focus",
+   "elementos": 412,
+   "valores": 197760,
+   "diferentes": 0,
+   "interativos": 43,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimento/novo",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimento/novo :hover/:focus",
+   "elementos": 224,
+   "valores": 107520,
+   "diferentes": 0,
+   "interativos": 28,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 clientes",
+   "elementos": 518,
+   "valores": 248640,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 clientes :hover/:focus",
+   "elementos": 354,
+   "valores": 169920,
+   "diferentes": 0,
+   "interativos": 33,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 servicos",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 servicos :hover/:focus",
+   "elementos": 232,
+   "valores": 111360,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 financeiro",
+   "elementos": 599,
+   "valores": 287520,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 financeiro :hover/:focus",
+   "elementos": 156,
+   "valores": 74880,
+   "diferentes": 0,
+   "interativos": 71,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 financeiro?aba=recebimentos",
+   "elementos": 425,
+   "valores": 204000,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 financeiro?aba=recebimentos :hover/:focus",
+   "elementos": 122,
+   "valores": 58560,
+   "diferentes": 0,
+   "interativos": 21,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 financeiro?aba=pendencias",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 financeiro?aba=pendencias :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 22,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 painel",
+   "elementos": 491,
+   "valores": 235680,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 painel :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 39,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 despesas",
+   "elementos": 450,
+   "valores": 216000,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 despesas :hover/:focus",
+   "elementos": 230,
+   "valores": 110400,
+   "diferentes": 0,
+   "interativos": 23,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 usuarios",
+   "elementos": 406,
+   "valores": 194880,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 usuarios :hover/:focus",
+   "elementos": 102,
+   "valores": 48960,
+   "diferentes": 0,
+   "interativos": 13,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 dados",
+   "elementos": 388,
+   "valores": 186240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 dados :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 config",
+   "elementos": 511,
+   "valores": 245280,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 config :hover/:focus",
+   "elementos": 208,
+   "valores": 99840,
+   "diferentes": 0,
+   "interativos": 25,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 manutencao",
+   "elementos": 465,
+   "valores": 223200,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 manutencao :hover/:focus",
+   "elementos": 104,
+   "valores": 49920,
+   "diferentes": 0,
+   "interativos": 9,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 diagnostico",
+   "elementos": 534,
+   "valores": 256320,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 diagnostico :hover/:focus",
+   "elementos": 38,
+   "valores": 18240,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 sobre",
+   "elementos": 393,
+   "valores": 188640,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 sobre :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 instalar",
+   "elementos": 405,
+   "valores": 194400,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 instalar :hover/:focus",
+   "elementos": 12,
+   "valores": 5760,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 desfazer",
+   "elementos": 357,
+   "valores": 171360,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 desfazer :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 auditoria",
+   "elementos": 559,
+   "valores": 268320,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 auditoria :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 integridade",
+   "elementos": 365,
+   "valores": 175200,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 integridade :hover/:focus",
+   "elementos": 16,
+   "valores": 7680,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 cliente/1",
+   "elementos": 398,
+   "valores": 191040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 cliente/1 :hover/:focus",
+   "elementos": 20,
+   "valores": 9600,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 cliente/novo",
+   "elementos": 375,
+   "valores": 180000,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 cliente/novo :hover/:focus",
+   "elementos": 62,
+   "valores": 29760,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 servico/novo",
+   "elementos": 379,
+   "valores": 181920,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 servico/novo :hover/:focus",
+   "elementos": 84,
+   "valores": 40320,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimento/1",
+   "elementos": 443,
+   "valores": 212640,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimento/1 :hover/:focus",
+   "elementos": 52,
+   "valores": 24960,
+   "diferentes": 0,
+   "interativos": 7,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimento/1/editar",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimento/1/editar :hover/:focus",
+   "elementos": 168,
+   "valores": 80640,
+   "diferentes": 0,
+   "interativos": 19,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimento/1/pagamento",
+   "elementos": 383,
+   "valores": 183840,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimento/1/pagamento :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 12,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 atendimento/encaixe",
+   "elementos": 438,
+   "valores": 210240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 atendimento/encaixe :hover/:focus",
+   "elementos": 214,
+   "valores": 102720,
+   "diferentes": 0,
+   "interativos": 27,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 privacidade",
+   "elementos": 381,
+   "valores": 182880,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 privacidade :hover/:focus",
+   "elementos": 4,
+   "valores": 1920,
+   "diferentes": 0,
+   "interativos": 1,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-perigo",
+   "elementos": 479,
+   "valores": 229920,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-perigo :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 2,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-campo",
+   "elementos": 422,
+   "valores": 202560,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-campo :hover/:focus",
+   "elementos": 18,
+   "valores": 8640,
+   "diferentes": 0,
+   "interativos": 4,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-comparar",
+   "elementos": 538,
+   "valores": 258240,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: dialogo-comparar :hover/:focus",
+   "elementos": 28,
+   "valores": 13440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: paleta",
+   "elementos": 687,
+   "valores": 329760,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: paleta :hover/:focus",
+   "elementos": 32,
+   "valores": 15360,
+   "diferentes": 0,
+   "interativos": 8,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: folha-mais",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: folha-mais :hover/:focus",
+   "elementos": 190,
+   "valores": 91200,
+   "diferentes": 0,
+   "interativos": 17,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: folha-acoes",
+   "elementos": 673,
+   "valores": 323040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: folha-acoes :hover/:focus",
+   "elementos": 78,
+   "valores": 37440,
+   "diferentes": 0,
+   "interativos": 6,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: alertas-e-faixas",
+   "elementos": 683,
+   "valores": 327840,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: alertas-e-faixas :hover/:focus",
+   "elementos": 8,
+   "valores": 3840,
+   "diferentes": 0,
+   "interativos": 3,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 componente: privacidade",
+   "elementos": 495,
+   "valores": 237600,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 componente: privacidade :hover/:focus",
+   "elementos": 86,
+   "valores": 41280,
+   "diferentes": 0,
+   "interativos": 40,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 1280 entrar (sem sessão)",
+   "elementos": 23,
+   "valores": 11040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 1280 entrar (sem sessão) :hover/:focus",
+   "elementos": 24,
+   "valores": 11520,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "claro 390 entrar (sem sessão)",
+   "elementos": 23,
+   "valores": 11040,
+   "diferentes": 0
+  },
+  {
+   "cena": "claro 390 entrar (sem sessão) :hover/:focus",
+   "elementos": 24,
+   "valores": 11520,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 1280 entrar (sem sessão, tema forçado)",
+   "elementos": 23,
+   "valores": 11040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 1280 entrar (sem sessão, tema forçado) :hover/:focus",
+   "elementos": 24,
+   "valores": 11520,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  },
+  {
+   "cena": "escuro 390 entrar (sem sessão, tema forçado)",
+   "elementos": 23,
+   "valores": 11040,
+   "diferentes": 0
+  },
+  {
+   "cena": "escuro 390 entrar (sem sessão, tema forçado) :hover/:focus",
+   "elementos": 24,
+   "valores": 11520,
+   "diferentes": 0,
+   "interativos": 5,
+   "ignorados": []
+  }
+ ],
+ "totais": {
+  "elementos": 91390,
+  "valores": 43867200,
+  "diferentes": 0,
+  "claro": {
+   "cenas": 154,
+   "elementos": 45695,
+   "valores": 21933600,
+   "diferentes": 0
+  },
+  "escuro": {
+   "cenas": 154,
+   "elementos": 45695,
+   "valores": 21933600,
+   "diferentes": 0
+  },
+  "estados_ignorados": 0,
+  "capturas_diferentes_por_classificacao": {
+   "conteúdo variável entre as duas cópias (não é estilo)": 12,
+   "ruído de rasterização: Δ máx 1/255 em poucos pixels (ocorre também no controle antes × antes)": 1
+  },
+  "capturas": 122,
+  "capturas_iguais": 109,
+  "capturas_claro_iguais": "55/61",
+  "capturas_escuro_iguais": "54/61"
+ }
+}

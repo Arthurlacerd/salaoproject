@@ -194,24 +194,26 @@ body { -webkit-text-size-adjust: 100%; }
 .form-grid-3 > * { min-width: 0; } .form-grid-3 .field > :is(input, select, textarea) { min-width: 0; width: 100%; }
 @media (max-width: 429px) { .form-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Tema escuro ---------- */
-html[data-theme="dark"] { color-scheme: dark; --bg: #1c1816; --surface: #26211f; --text: #f1ebe8; --muted: #b3a8a3; --muted2: #c4b9b4; --line: #3a3330; --accent-soft: color-mix(in srgb, var(--accent) 22%, #26211f); --shadow: 0 8px 28px rgba(0,0,0,.35); --ok-bg: #173a2b; --ok: #7fd3a9; --warn-bg: #3d3010; --warn: #f0c56a; --bad-bg: #432024; --bad: #f5a3aa; --info-bg: #1b2f43; --info: #9cc6ee; }
+/* ---------- Tema escuro ----------
+   11.10.6 (B5): as cores do escuro vêm SÓ dos tokens do bloco central html[data-theme="dark"] de css/ds11.css (seção 12);
+   aqui as regras apenas consomem esses tokens, sem valores fixos. Saíram (eram sobrescritas por regras do ds11.css):
+   cor de .tabs/.segmented a.active, fundo de .segmented a.active e preenchimento de .chart text. */
 html[data-theme="dark"] body, html[data-theme="dark"] .login-page { background: var(--bg); color: var(--text); }
-html[data-theme="dark"] .app-header { background: rgba(38,33,31,.96); }
+html[data-theme="dark"] .app-header { background: color-mix(in srgb, var(--surface) 96%, transparent); }
 html[data-theme="dark"] .panel, html[data-theme="dark"] .stat-card, html[data-theme="dark"] .kpi, html[data-theme="dark"] .login-card, html[data-theme="dark"] .search-results, html[data-theme="dark"] .bell-panel { background: var(--surface); border-color: var(--line); color: var(--text); }
 html[data-theme="dark"] .today-card { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); border-color: var(--line); }
-html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea, html[data-theme="dark"] .global-search input { background: #1f1b19; color: var(--text); border-color: #4a413d; }
-html[data-theme="dark"] th { background: #2d2724; color: var(--muted); border-color: var(--line); } html[data-theme="dark"] td { color: var(--text); border-color: var(--line); } html[data-theme="dark"] td strong, html[data-theme="dark"] td small { color: var(--text); }
-html[data-theme="dark"] tbody tr:hover { background: #2d2724; }
-html[data-theme="dark"] .app-nav .nav-link, html[data-theme="dark"] .appt-service, html[data-theme="dark"] .field, html[data-theme="dark"] .tabs a, html[data-theme="dark"] .segmented a { color: #d7ccc7; }
-html[data-theme="dark"] .app-nav .nav-link.active, html[data-theme="dark"] .tabs a.active, html[data-theme="dark"] .text-link, html[data-theme="dark"] .segmented a.active { color: #ffb3c4; }
-html[data-theme="dark"] .button-light, html[data-theme="dark"] .chip, html[data-theme="dark"] .act-btn, html[data-theme="dark"] .logout-button, html[data-theme="dark"] .icon-button, html[data-theme="dark"] .menu-toggle { background: #322b28; color: #f1ebe8; border-color: #4a413d; }
-html[data-theme="dark"] .chip.active, html[data-theme="dark"] .act-primary { background: var(--accent); color: #fff; }
-html[data-theme="dark"] .segmented { background: #1f1b19; } html[data-theme="dark"] .segmented a.active { background: #3a3330; }
-html[data-theme="dark"] .week-appt, html[data-theme="dark"] .static-field { background: #2d2724; border-color: var(--line); }
-html[data-theme="dark"] .footer { color: var(--muted); border-color: var(--line); } html[data-theme="dark"] .chart text { fill: #c4b9b4; } html[data-theme="dark"] .chart .grid { stroke: #3a3330; }
-html[data-theme="dark"] .alert { filter: none; } html[data-theme="dark"] .calendar-cell { background: #26211f; border-color: var(--line); color: var(--text); }
-html[data-theme="dark"] .badge-at-cancelado, html[data-theme="dark"] .badge-pg-cancelado, html[data-theme="dark"] .badge-pg-nao-informado, html[data-theme="dark"] .tag { background: #3a3330; color: #d7ccc7; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea, html[data-theme="dark"] .global-search input { background: var(--color-field); color: var(--text); border-color: var(--color-field-border); }
+html[data-theme="dark"] th { background: var(--color-surface-raised); color: var(--muted); border-color: var(--line); } html[data-theme="dark"] td { color: var(--text); border-color: var(--line); } html[data-theme="dark"] td strong, html[data-theme="dark"] td small { color: var(--text); }
+html[data-theme="dark"] tbody tr:hover { background: var(--color-surface-raised); }
+html[data-theme="dark"] .app-nav .nav-link, html[data-theme="dark"] .appt-service, html[data-theme="dark"] .field, html[data-theme="dark"] .tabs a, html[data-theme="dark"] .segmented a { color: var(--color-text-secondary); }
+html[data-theme="dark"] .app-nav .nav-link.active, html[data-theme="dark"] .text-link { color: var(--color-link); }
+html[data-theme="dark"] .button-light, html[data-theme="dark"] .chip, html[data-theme="dark"] .act-btn, html[data-theme="dark"] .logout-button, html[data-theme="dark"] .icon-button, html[data-theme="dark"] .menu-toggle { background: var(--color-control); color: var(--text); border-color: var(--color-field-border); }
+html[data-theme="dark"] .chip.active, html[data-theme="dark"] .act-primary { background: var(--accent); color: var(--color-on-accent); }
+html[data-theme="dark"] .segmented { background: var(--color-field); }
+html[data-theme="dark"] .week-appt, html[data-theme="dark"] .static-field { background: var(--color-surface-raised); border-color: var(--line); }
+html[data-theme="dark"] .footer { color: var(--muted); border-color: var(--line); } html[data-theme="dark"] .chart .grid { stroke: var(--line); }
+html[data-theme="dark"] .alert { filter: none; } html[data-theme="dark"] .calendar-cell { background: var(--surface); border-color: var(--line); color: var(--text); }
+html[data-theme="dark"] .badge-at-cancelado, html[data-theme="dark"] .badge-pg-cancelado, html[data-theme="dark"] .badge-pg-nao-informado, html[data-theme="dark"] .tag { background: var(--color-neutral); color: var(--color-text-secondary); }
 
 @media print {
   .app-header, .fab, .footer, .heading-actions, .period-filter, .tabs, .alerts, .status-chips { display: none !important; }
@@ -342,8 +344,8 @@ pre, code { overflow-wrap: anywhere; }
 /* Agenda em tablets/desktop: dia em duas colunas (linha do tempo + resumo) */
 @media (min-width: 700px) and (max-width: 1099px) { .dash-grid { grid-template-columns: 1fr; } .detail-grid { grid-template-columns: 1fr; } .week-grid { grid-template-columns: repeat(4, 1fr); } }
 html[data-theme="dark"] .sidebar, html[data-theme="dark"] .bottom-nav, html[data-theme="dark"] .sheet-card, html[data-theme="dark"] .palette-card, html[data-theme="dark"] .appbar { background: var(--surface); border-color: var(--line); color: var(--text); }
-html[data-theme="dark"] .sidebar .nav-link, html[data-theme="dark"] .bottom-nav .nav-link, html[data-theme="dark"] .sheet-grid .nav-link, html[data-theme="dark"] .sheet-grid .qa, html[data-theme="dark"] .qa { color: #d7ccc7; background: transparent; border-color: var(--line); }
-html[data-theme="dark"] .sidebar .nav-link.active, html[data-theme="dark"] .bottom-nav .nav-link.active { color: #ffb3c4; background: var(--accent-soft); }
+html[data-theme="dark"] .sidebar .nav-link, html[data-theme="dark"] .bottom-nav .nav-link, html[data-theme="dark"] .sheet-grid .nav-link, html[data-theme="dark"] .sheet-grid .qa, html[data-theme="dark"] .qa { color: var(--color-text-secondary); background: transparent; border-color: var(--line); }
+/* 11.10.6 (B5): o item ativo do menu lateral e da barra inferior no escuro é definido só em css/ds11.css (seções 16 e 18). */
 html[data-theme="dark"] .palette-card input { color: var(--text); }
 @media print { .sidebar, .bottom-nav, .appbar, .sheet, .palette { display: none !important; } .shell { display: block; } }
 
