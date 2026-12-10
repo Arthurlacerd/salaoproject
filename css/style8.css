@@ -171,7 +171,7 @@ body { -webkit-text-size-adjust: 100%; }
   .today-strip, .kpi-grid, .kpi-grid-sm { grid-template-columns: repeat(2, 1fr); gap: 10px; } .today-card strong, .kpi strong { font-size: 19px; } .kpi { padding: 13px; }
   .dash-grid, .detail-grid, .chart-grid { grid-template-columns: 1fr; }
   .filter-panel { grid-template-columns: 1fr 1fr; } .filter-actions { grid-column: 1 / -1; }
-  .form-grid-3 { grid-template-columns: 1fr 1fr; } .field-span2 { grid-column: 1 / -1; }
+  .form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field-span2 { grid-column: 1 / -1; }
   .period-custom { margin-left: 0; width: 100%; } .period-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; } .chip { white-space: nowrap; }
   .segmented { margin-left: 0; width: 100%; } .segmented a { flex: 1; justify-content: center; } .agenda-date-nav, .agenda-filter, .agenda-filter select { width: 100%; } .agenda-date-form { flex: 1; } .agenda-date-form input { width: 100%; }
   .week-grid { grid-template-columns: 1fr; } .week-col { min-height: 0; }
@@ -189,6 +189,10 @@ body { -webkit-text-size-adjust: 100%; }
   .restore-form { flex-wrap: wrap; } .restore-form input { flex: 1 1 100%; }
 }
 @media (min-width: 761px) and (max-width: 1100px) { .week-grid { grid-template-columns: repeat(4, 1fr); } .today-strip, .kpi-grid { grid-template-columns: repeat(2, 1fr); } .dash-grid { grid-template-columns: 1fr; } .filter-panel { grid-template-columns: 1fr 1fr 1fr; } }
+/* 11.10.3 (B3/R3): os campos da grade de 3 (filtro de Atendimentos e formulário do atendimento) não podem ser mais
+   largos que a coluna: o campo de data tem ~176 px de largura mínima e empurrava a página para o lado. */
+.form-grid-3 > * { min-width: 0; } .form-grid-3 .field > :is(input, select, textarea) { min-width: 0; width: 100%; }
+@media (max-width: 429px) { .form-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Tema escuro ---------- */
 html[data-theme="dark"] { color-scheme: dark; --bg: #1c1816; --surface: #26211f; --text: #f1ebe8; --muted: #b3a8a3; --muted2: #c4b9b4; --line: #3a3330; --accent-soft: color-mix(in srgb, var(--accent) 22%, #26211f); --shadow: 0 8px 28px rgba(0,0,0,.35); --ok-bg: #173a2b; --ok: #7fd3a9; --warn-bg: #3d3010; --warn: #f0c56a; --bad-bg: #432024; --bad: #f5a3aa; --info-bg: #1b2f43; --info: #9cc6ee; }
