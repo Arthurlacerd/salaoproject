@@ -7,14 +7,15 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.4",
+  "versao": "11.10.5",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Tema escuro: link \"Pular para o conteúdo\", legenda da marca, tipo da ação na Auditoria e aba ativa do Financeiro com contraste de leitura",
-    "Tema escuro: a lupa da busca volta a aparecer",
-    "Tema escuro: o item ativo do menu, da barra inferior, da Agenda (Agendamentos/Atendimentos, Dia/Semana/Lista) e das abas ganhou borda clara bem visível"
+    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
+    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
+    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
+    "Financeiro: a aba ativa é anunciada aos leitores de tela"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -59,7 +60,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "139fccd36406a1803d48222ecf07e1fc83736055da795b4d8c0b922a7392a473",
+    "css/ds11.css": "e2d6945f61016c6f21f5e5652047cbf87839f6f9afa2cd249d929149484ccae5",
     "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
     "css/style8.css": "931f4590b444bf3ace413cc711dcee0edf189025c127ae9c61e716e12643cfb1",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -68,7 +69,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "a4dc7e3fccb456e9400527510423083ac22d635aa0123fe07de6f31efff31bef",
+    "js/app.js": "eedaea31bcddb1ab5a6274876b43a39c2296518372751b372a73d9aa91b448cf",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -97,7 +98,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "a3bc6e7cd8556de30cae12432c70447cae157bb4adb19852b860594ef8a913a2",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "8c2e5b56387e067ce06c1364c44dcbcba92dff4150da0378370a4a17a3196ba5",
+    "js/ui/views.js": "0668a31c18cd033e52bfca2f00f75ba6abcf47b01d2cab5f03ca5b40f397d131",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }
