@@ -579,3 +579,60 @@ html[data-theme="dark"] .bottom-nav .nav-link.active { background: var(--accent-
 html[data-theme="dark"] .dash-hero .eyebrow { background: var(--color-text); color: var(--color-background); }
 html[data-theme="dark"] .dash-hero .muted { color: var(--color-on-primary); }
 html[data-theme="dark"] :is(.badge-at-confirmado, .badge-pg-parcial) { color: var(--color-text); }
+
+/* 17 — 11.10.3 (Fase 1 da auditoria UX/UI, bloco B3: reflow e conteúdo vazando) ---------------------------
+   Corrige a causa (largura mínima de conteúdo maior que a coluna), sem esconder nada com overflow. */
+/* Números de métrica proporcionais ao espaço do próprio cartão (cqi = 1% da largura do cartão): no máximo o tamanho
+   de antes, menor só quando o valor não caberia. "R$ 10.000,00" cabe em ~7 em. */
+:is(.kpi, .today-card, .stat-card) { container-type: inline-size; }
+.today-card strong, .stat-card strong { font-size: min(var(--fs-metric), 14cqi); }
+.kpi strong { font-size: min(clamp(1.35rem, 2.3vw, 2rem), 14cqi); }
+.kpi strong.kpi-text { font-size: min(var(--fs-xl), 11cqi); white-space: normal; overflow-wrap: break-word; }
+@media (max-width: 699px) {
+  .today-card strong { font-size: min(clamp(1.35rem, 7vw, 1.8rem), 14cqi); }
+  .kpi strong { font-size: min(clamp(1.25rem, 6.4vw, 1.6rem), 14cqi); }
+}
+@media (max-width: 380px) { .today-card strong { font-size: min(1.3rem, 14cqi); } }
+/* Cabeçalho rótulo + ícone dos cartões de métrica: o ícone não é empurrado para fora; em cartão estreito (celular,
+   Painel em 430 px) o ícone vai para cima do rótulo, que fica com a largura toda e não parte palavras. */
+:is(.kpi, .today-card) .card-head { min-width: 0; gap: var(--space-2); } :is(.kpi, .today-card) .card-head > .stat-label { min-width: 0; }
+:is(.kpi, .today-card) .card-head > .ico-tile { flex: none; }
+@container (max-width: 11.5rem) { :is(.kpi, .today-card) .card-head { flex-direction: column-reverse; align-items: flex-start; } }
+/* Palavras inteiras: rótulos de métrica quebram só entre palavras (antes "anywhere" partia "PENDÊNCI-AS"). */
+.kpi .stat-label, .kpi .stat-note, .mini-stats span, .finance-kpis .kpi strong, .finance-compare strong, .finance-compare small { overflow-wrap: break-word; }
+.mini-stats strong { overflow-wrap: normal; white-space: nowrap; }
+/* Mini-indicadores (Clientes e Financeiro de Hoje): cada caixa com largura para a palavra mais longa;
+   se não couberem 3 numa linha, a sobra ocupa a linha de baixo inteira. */
+.mini-stats { display: flex; flex-wrap: wrap; } .mini-stats > div { flex: 1 1 10rem; }
+/* Grades que dependem da largura da área de conteúdo, e não da tela (o trilho de 74 px e a lateral de Hoje estreitam
+   a área): 4 indicadores lado a lado só com ≥ 44rem; a agenda dentro da coluna principal de Hoje com < 34rem empilha
+   o valor, como no celular (sem isso o nome da cliente ficava sob o valor em 768 px). */
+#vista { container: vista / inline-size; } .dash-main { container: dash-main / inline-size; }
+@container vista (max-width: 44rem) {
+  .dash-metrics, .finance-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container dash-main (max-width: 34rem) {
+  .appt { grid-template-columns: 78px minmax(0, 1fr); } .appt-money { grid-column: 1 / -1; text-align: left; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); }
+}
+/* Selos do cartão de atendimento quebram entre palavras em vez de sair do cartão. */
+.appt-badges .badge { max-width: 100%; white-space: normal; }
+/* Período do Financeiro: o campo de data acompanha o rótulo. */
+.finance-date-range label { min-width: 0; } .finance-date-range input { width: 100%; min-width: 0; }
+@media (min-width: 700px) { .finance-date-range label { flex: 0 1 12rem; } }
+/* Atalhos: o texto quebra entre palavras e, no celular, a letra acompanha a largura do atalho (13 a 18 px) para que a
+   palavra mais longa caiba ao lado do ícone. Na Manutenção (atalhos dentro de um painel), 2 colunas só se cada atalho
+   tiver ≥ 11.5rem; senão, uma coluna ("Verificar atualização" e "Informações da aplicação" saíam do atalho). */
+.quick-actions > .qa { container-type: inline-size; }
+.qa > span:not(.ico-tile) { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 699px) {
+  .quick-actions > .qa > span:not(.ico-tile) { font-size: clamp(13px, 17.5cqi - 10px, 18px); }
+  .panel .quick-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
+}
+/* Financeiro: abaixo de 421 px os indicadores em uma coluna, como as demais grades de KPI (regra 14). */
+@media (max-width: 420px) { .finance-kpis { grid-template-columns: minmax(0, 1fr); } }
+/* Tema em Configurações: abaixo de 430 px, uma opção por linha. */
+@media (max-width: 429px) { .settings-theme-options { grid-template-columns: minmax(0, 1fr); } }
+/* Agenda › Pendências: o texto explicativo com a mesma margem interna do cabeçalho do painel; o contador fica ao lado do título. */
+.panel > .panel-heading + p { margin: 0; padding: var(--space-4) var(--space-5) 0; }
+.panel-heading:has(+ p) { flex-wrap: nowrap; align-items: baseline; } .panel-heading:has(+ p) > h2 { min-width: 0; } .panel-heading:has(+ p) > .muted { flex: none; }
+@media (max-width: 699px) { .panel > .panel-heading + p { padding-inline: var(--space-4); } }

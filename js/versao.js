@@ -7,13 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.2",
+  "versao": "11.10.3",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Menu recolhido em tablets e no desktop: cada ícone tem nome para leitores de tela e mostra o nome ao passar o mouse; o botão Sair também",
-    "Títulos de grupo do menu recolhido deixam de aparecer cortados e viram separadores discretos"
+    "Atendimentos sem rolagem lateral no celular: o filtro passa a uma coluna em telas estreitas",
+    "Valores, rótulos e atalhos cabem nos seus cartões em Hoje, Financeiro, Painel e Manutenção, sem palavras partidas ao meio",
+    "Agenda: o texto do bloco de pendências ganhou margem interna e o contador fica ao lado do título"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -58,9 +59,9 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "1de68a7c7cce89d67125006d7b391e606245eb7d9f75626820358469dae27105",
+    "css/ds11.css": "3a6cdbb5e2cf114ae6a8532572d160ebb842b3ef0a4fe4963dbfc21d81ab032c",
     "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
-    "css/style8.css": "5416d0987d8bdbd32b4ff122bb2cf1af00392eccd21d4702e05c4dce93a11c41",
+    "css/style8.css": "931f4590b444bf3ace413cc711dcee0edf189025c127ae9c61e716e12643cfb1",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",
     "icons/icon-192.png": "37bc3f71fdae24118f8a8c33dd8864f342aa1e682e7f6f05c8751e1d99cdbe5d",
