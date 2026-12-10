@@ -4,7 +4,7 @@ import { pode } from "./data/permissoes.js";
 import * as Usr from "./data/usuarios.js";
 import * as Bkp from "./data/backup.js";
 import { contar } from "./data/database.js";
-import { esc, toast, esqueleto } from "./ui/util.js";
+import { esc, toast, esqueleto, confirmar } from "./ui/util.js";
 import { ic, tile } from "./ui/icones.js";
 import { montar, rede } from "./ui/shell.js";
 import { ROTAS, mostrarPrevia, painelDesfazer, erroNaPrevia, novaLeitura, leituraDescartada } from "./ui/views.js";
@@ -114,8 +114,9 @@ function mostrarAvisoAtualizacao() {
     bt.disabled = true;
     try {
       const cfg = await config(), semBackup = cfg.backup_antes_atualizar !== "1";
-      if (semBackup && !window.confirm("O backup antes de atualizar está desativado. Nenhuma cópia automática será criada agora. Você confirma que deseja continuar sem essa proteção?")) {
-        bt.disabled = false; bt.textContent = "Atualizar agora"; return;
+      // 11.10.5 (B4/CP3): o diálogo padrão do app (util.js), com os mesmos rótulos da Manutenção, no lugar do diálogo nativo do navegador
+      if (semBackup && !(await confirmar("O backup antes de atualizar está desativado. Nenhuma cópia automática será criada agora. Você confirma que deseja continuar sem essa proteção?", { perigo: true, titulo: "Atualizar sem backup", ok: "Atualizar sem backup" }))) {
+        bt.disabled = false; bt.textContent = "Atualizar agora"; bt.focus(); return;
       }
       bt.textContent = semBackup ? "Atualizando sem backup…" : "Criando backup…";
       await Man.aplicarAtualizacao((f) => {
