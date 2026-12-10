@@ -669,6 +669,12 @@ button.text-link {
 @media (pointer: coarse) { button.text-link { padding: 8px 4px; } }
 button.text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
 button.text-link:disabled { cursor: default; opacity: .6; }
-/* Variante de perigo (Desativar, Excluir, Remover data): cor de estado "ruim" do tema, sublinhado na mesma cor. */
-.text-link.text-link-danger, html[data-theme="dark"] .text-link.text-link-danger { color: var(--state-bad); text-decoration-color: currentColor; }
+/* Variante de perigo (Desativar, Excluir, Remover data): cor de estado "ruim" do tema, sublinhado na mesma cor.
+   No escuro, --state-bad (#f3a6ae) fica perto do rosa dos links (#ffb3c4); a revisão de Design pediu um tom mais quente
+   só aqui. A cor é local do componente: o token global --state-bad não muda (alertas, badges e diálogos seguem iguais). */
+.text-link.text-link-danger { color: var(--state-bad); text-decoration-color: currentColor; }
+html[data-theme="dark"] .text-link.text-link-danger { color: #ff8a5c; text-decoration-color: currentColor; }
+/* Em tabelas apertadas (768 px), a ação de duas palavras ("Redefinir senha") pode quebrar a linha dentro da coluna de
+   ações, que já empilha os botões; com espaço sobrando (1024 px ou mais) nada quebra. */
+.responsive-table .row-actions button.text-link { white-space: normal; }
 .update-banner button.text-link { font-weight: var(--fw-black); } /* mantém o peso do aviso de atualização (seção 6) */

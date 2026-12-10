@@ -73,6 +73,11 @@ const medirBotoes = (p = page) => p.evaluate(LIB + `;(() => {
       fonteLink: link ? getComputedStyle(link).fontFamily : null, corLink: link ? getComputedStyle(link).color : null }; });
 })()`);
 
+/** Matiz (graus, HSL) de "rgb(r, g, b)" e a menor distância entre dois matizes. */
+const matiz = (c) => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map((v) => +v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!d) return 0; const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (h * 60 + 360) % 360; };
+const distanciaMatiz = (a, b) => { const x = Math.abs(matiz(a) - matiz(b)) % 360; return Math.min(x, 360 - x); };
+
 T("CP1: <button class=\"text-link\"> sem fundo nem borda nativos, legível e com variante de perigo (claro e escuro; 390–1280 px)", async () => {
   const falhas = [];
   try {
@@ -94,6 +99,8 @@ T("CP1: <button class=\"text-link\"> sem fundo nem borda nativos, legível e com
             if (b.altura < 24) falhas.push(`${id}: altura ${b.altura}px < 24`);
             if (/^(Desativar|Excluir)$/.test(b.texto) && !b.perigo) falhas.push(`${id}: ação destrutiva sem a variante de perigo`);
             if (b.perigo && b.corLink && b.cor === b.corLink) falhas.push(`${id}: perigo com a mesma cor do link comum`);
+            // revisão de Design: no escuro, o perigo é um tom quente bem separado do rosa do link (matiz ≥ 25°)
+            if (b.perigo && b.corLink && t === "escuro" && distanciaMatiz(b.cor, b.corLink) < 25) falhas.push(`${id}: perigo (${b.cor}) perto do link (${b.corLink}) no matiz`);
           }
         }
       }
@@ -146,6 +153,15 @@ T("U1: Usuários mostra o nome do perfil, nunca o valor gravado; o seletor não 
     assert.deepEqual(u.opcoes, [["recepcao", "Recepção"], ["funcionario", "Funcionário"]], "valores gravados mantidos; rótulos curtos");
     assert.ok(!u.corta, `${w}px: seletor com texto cortado`);
     assert.ok(u.textoDoCampo + u.paddingH <= u.larguraSelect, `${w}px: «${u.selecionado}» (${u.textoDoCampo}px + ${u.paddingH}px) não cabe em ${u.larguraSelect}px`);
+  }
+  // revisão de Design: em 768 px os rótulos completos não alargam a tabela além da 11.10.4 (698 px com estes 3 usuários);
+  // a coluna de ações pode quebrar "Redefinir senha" em duas linhas; em 1024 px ou mais nada quebra
+  for (const [w, max] of [[768, 698], [1024, 0], [1280, 0]]) {
+    await page.setViewportSize({ width: w, height: 900 }); await ir("usuarios");
+    const t = await page.evaluate(() => { const wr = document.querySelector("#vista .table-wrap"); return { sw: wr.scrollWidth, cw: wr.clientWidth, alturas: [...document.querySelectorAll("#vista .row-actions button.text-link")].map((b) => b.getBoundingClientRect().height) }; });
+    resultado.u1["tabela" + w] = t;
+    if (max) assert.ok(t.sw <= max, `${w}px: tabela de Usuários com ${t.sw}px (11.10.4: ${max}px)`);
+    else { assert.ok(t.sw <= t.cw, `${w}px: tabela rola na horizontal`); for (const h of t.alturas) assert.ok(h < 30, `${w}px: ação quebrou em duas linhas (${h}px)`); }
   }
   await page.setViewportSize({ width: 390, height: 844 });
   // cria pelo formulário: o valor gravado continua o interno

@@ -60,7 +60,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "e2d6945f61016c6f21f5e5652047cbf87839f6f9afa2cd249d929149484ccae5",
+    "css/ds11.css": "b3208aa38234577107f6d3ed71767b736613da1beb3993f16125772b738bceb0",
     "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
     "css/style8.css": "931f4590b444bf3ace413cc711dcee0edf189025c127ae9c61e716e12643cfb1",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
