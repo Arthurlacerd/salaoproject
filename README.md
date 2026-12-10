@@ -4,7 +4,7 @@ Gestão de salão como **PWA 100% local**: agenda, clientes, serviços, financei
 auditoria. Os dados ficam **só no aparelho** (IndexedDB), funciona offline e se instala no Android como aplicativo.
 Nenhum dado é enviado a servidores.
 
-- **Versão atual:** veja `js/versao.js` (fonte única da versão). Novidades: `docs/CHANGELOG_11_10_1.md`.
+- **Versão atual:** veja `js/versao.js` (fonte única da versão). Novidades: `docs/CHANGELOG_11_10_2.md`.
 - **Publicado em:** GitHub Pages, a partir da branch `main` (pasta raiz), em `https://<usuario>.github.io/salaoproject/`.
 
 ## Estrutura
