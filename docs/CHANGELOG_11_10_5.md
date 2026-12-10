@@ -32,3 +32,5 @@ Era o único uso de diálogo nativo do navegador no código da aplicação.
   AC5 (uma única aba com `aria-current="page"`). Os 6 falham na 11.10.4 e passam na 11.10.5.
 - Novo `tests/unit/sem_dialogo_nativo.test.js`: varredura de `js/` e `sw.js` por diálogos nativos (`confirm`, `alert`,
   `prompt`). Falha na 11.10.4 (aponta `js/app.js`) e passa na 11.10.5.
+- Resultado: suíte E2E completa Chromium 327/327 (0 pulados; inclui `teclado_foco`, `responsivo` e `configuracoes_2`);
+  unitários 188 ok (1 pulado, igual à 11.10.4, sem fixture 9.x); build `--verificar` aprovado (0 erro, 0 aviso).
