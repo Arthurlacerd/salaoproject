@@ -15,7 +15,7 @@
 | **R4** Manutenção: "Verificar atualização" e "Informações da aplicação" fora do atalho (375–430 px) | atalhos em 2 colunas fixas; a palavra mais longa não cabia ao lado do ícone | 2 colunas só se cada atalho tiver ≥ 11.5rem, senão uma coluna; no celular a letra dos atalhos acompanha a largura (13–18 px) |
 | **R4** selos "Em atendimento" saindo do cartão em 320 px; tema em Configurações em 320/390 px | `white-space: nowrap` no selo; 2 opções de tema lado a lado | selo quebra entre palavras; tema em uma coluna abaixo de 430 px |
 | **H5** "PENDÊNCI AS", "ANIVERSÁ RIOS", "CANCELA MENTOS", "ATENDIMENT OS" (em todas as larguras) | `overflow-wrap: anywhere` em rótulos de caixas estreitas demais para a palavra | quebra só entre palavras (`break-word`); mini-indicadores com largura para a palavra mais longa (a sobra vai para a linha de baixo); em cartão estreito o ícone vai para cima do rótulo; Financeiro em uma coluna abaixo de 421 px, como as demais grades de KPI |
-| **A7** Agenda › Pendências: texto encostado na borda e contador "2" sozinho numa linha no celular | o parágrafo fica entre o cabeçalho e a lista sem padding; o cabeçalho quebra linha no celular | o texto recebe o recuo do cabeçalho do painel; o contador fica na linha do título |
+| **A7** Agenda › Pendências: texto encostado na borda e contador "2" sozinho numa linha no celular | o parágrafo fica entre o cabeçalho e a lista sem padding; o cabeçalho quebra linha no celular | só no painel de Pendências (`[data-pendencias]`): o texto recebe o recuo do cabeçalho do painel e o contador fica na linha do título |
 
 ## Escopo e cuidados
 

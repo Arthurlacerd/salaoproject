@@ -632,7 +632,7 @@ html[data-theme="dark"] :is(.badge-at-confirmado, .badge-pg-parcial) { color: va
 @media (max-width: 420px) { .finance-kpis { grid-template-columns: minmax(0, 1fr); } }
 /* Tema em Configurações: abaixo de 430 px, uma opção por linha. */
 @media (max-width: 429px) { .settings-theme-options { grid-template-columns: minmax(0, 1fr); } }
-/* Agenda › Pendências: o texto explicativo com a mesma margem interna do cabeçalho do painel; o contador fica ao lado do título. */
-.panel > .panel-heading + p { margin: 0; padding: var(--space-4) var(--space-5) 0; }
-.panel-heading:has(+ p) { flex-wrap: nowrap; align-items: baseline; } .panel-heading:has(+ p) > h2 { min-width: 0; } .panel-heading:has(+ p) > .muted { flex: none; }
-@media (max-width: 699px) { .panel > .panel-heading + p { padding-inline: var(--space-4); } }
+/* Agenda › Pendências (só este painel, marcado com data-pendencias): o texto explicativo com a mesma margem interna do cabeçalho do painel; o contador fica ao lado do título. */
+[data-pendencias] > .panel-heading + p { margin: 0; padding: var(--space-4) var(--space-5) 0; }
+[data-pendencias] > .panel-heading { flex-wrap: nowrap; align-items: baseline; } [data-pendencias] > .panel-heading > h2 { min-width: 0; } [data-pendencias] > .panel-heading > .muted { flex: none; }
+@media (max-width: 699px) { [data-pendencias] > .panel-heading + p { padding-inline: var(--space-4); } }
