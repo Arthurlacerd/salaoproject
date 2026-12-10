@@ -1,0 +1,864 @@
+[
+ {
+  "nome": "claro-1280-hoje",
+  "antes": "ec27c299863408ac",
+  "depois": "ec27c299863408ac",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-agenda",
+  "antes": "a6e29c562d133163",
+  "depois": "a6e29c562d133163",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-agenda-modo-semana",
+  "antes": "71cc0045f88eec9c",
+  "depois": "71cc0045f88eec9c",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-atendimentos",
+  "antes": "1c06659498d4806a",
+  "depois": "1c06659498d4806a",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-atendimento-novo",
+  "antes": "165ac6e86ee5947e",
+  "depois": "165ac6e86ee5947e",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-clientes",
+  "antes": "909948d23af91f08",
+  "depois": "909948d23af91f08",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-servicos",
+  "antes": "3cc3f1a3d87f7704",
+  "depois": "3cc3f1a3d87f7704",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-financeiro",
+  "antes": "c2a048caf56a6555",
+  "depois": "c2a048caf56a6555",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-financeiro-aba-recebimentos",
+  "antes": "9760102fe169e93e",
+  "depois": "9760102fe169e93e",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-financeiro-aba-pendencias",
+  "antes": "0bf3571d91c09207",
+  "depois": "0bf3571d91c09207",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-painel",
+  "antes": "ee01be7667bc7b50",
+  "depois": "ee01be7667bc7b50",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-despesas",
+  "antes": "b8dddcf6ed70f0da",
+  "depois": "b8dddcf6ed70f0da",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-usuarios",
+  "antes": "aefbdf0566dbe5c3",
+  "depois": "aefbdf0566dbe5c3",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-dados",
+  "antes": "a6d5d246ba771fbe",
+  "depois": "a6d5d246ba771fbe",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-config",
+  "antes": "2d0b27c5483193b5",
+  "depois": "2d0b27c5483193b5",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-manutencao",
+  "antes": "3f7545b45180a7cc",
+  "depois": "3f7545b45180a7cc",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-diagnostico",
+  "antes": "9b7968ee4df07ab7",
+  "depois": "fdfaf7c62a3fef63",
+  "iguais": false,
+  "pixels_diferentes": 2128,
+  "delta_max": 238,
+  "caixa": "x 579–707, y 1714–1769",
+  "elemento_na_caixa": null,
+  "texto_diferente": {
+   "antes": [
+    "http://127.0.0.1:35743/salaoproject/",
+    "http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "http://127.0.0.1:39009/salaoproject/",
+    "http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-sobre",
+  "antes": "ee7926889be08a54",
+  "depois": "f24bc29cc1029703",
+  "iguais": false,
+  "pixels_diferentes": 1061,
+  "delta_max": 238,
+  "caixa": "x 673–800, y 511–524",
+  "elemento_na_caixa": "dd",
+  "texto_diferente": {
+   "antes": [
+    "ativo · escopo http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "ativo · escopo http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-instalar",
+  "antes": "bc62f26c39d208d2",
+  "depois": "bc62f26c39d208d2",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-desfazer",
+  "antes": "0347fe79f9c8e571",
+  "depois": "0347fe79f9c8e571",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-auditoria",
+  "antes": "a3dce12ac59a382c",
+  "depois": "a3dce12ac59a382c",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-integridade",
+  "antes": "68a01d00829af463",
+  "depois": "68a01d00829af463",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-perigo",
+  "antes": "ffe2c5f415a26a47",
+  "depois": "ffe2c5f415a26a47",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-campo",
+  "antes": "a785373e73764055",
+  "depois": "a785373e73764055",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-comparar",
+  "antes": "d5398bfb823d330d",
+  "depois": "d5398bfb823d330d",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-paleta",
+  "antes": "5befc38800551283",
+  "depois": "5befc38800551283",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-busca",
+  "antes": "39ad65f45a0ea3d1",
+  "depois": "39ad65f45a0ea3d1",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-alertas-e-faixas",
+  "antes": "da2ba98c62ef7f30",
+  "depois": "da2ba98c62ef7f30",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-componente-privacidade",
+  "antes": "0c7ca3b994be0180",
+  "depois": "0c7ca3b994be0180",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-hoje",
+  "antes": "6323647f5e850499",
+  "depois": "6323647f5e850499",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-agenda",
+  "antes": "30096a9bc2deb1a2",
+  "depois": "30096a9bc2deb1a2",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-agenda-modo-semana",
+  "antes": "8408ab22cf42e797",
+  "depois": "8408ab22cf42e797",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-atendimentos",
+  "antes": "c8acf8fb4c87b9c1",
+  "depois": "c8acf8fb4c87b9c1",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-atendimento-novo",
+  "antes": "57da6cc581fe9671",
+  "depois": "57da6cc581fe9671",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-clientes",
+  "antes": "554796ed400452d7",
+  "depois": "554796ed400452d7",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-servicos",
+  "antes": "ca6a3ce3020ab710",
+  "depois": "ca6a3ce3020ab710",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-financeiro",
+  "antes": "184d64b856aa2d52",
+  "depois": "184d64b856aa2d52",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-financeiro-aba-recebimentos",
+  "antes": "a3b092e6572ad72b",
+  "depois": "a3b092e6572ad72b",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-financeiro-aba-pendencias",
+  "antes": "298e1ad37482ff49",
+  "depois": "298e1ad37482ff49",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-painel",
+  "antes": "b96064e86286cff2",
+  "depois": "b96064e86286cff2",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-despesas",
+  "antes": "ab182f2eb773ba92",
+  "depois": "ab182f2eb773ba92",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-usuarios",
+  "antes": "05c012e9e47cad36",
+  "depois": "05c012e9e47cad36",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-dados",
+  "antes": "67c8d2b92a8f3e16",
+  "depois": "67c8d2b92a8f3e16",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-config",
+  "antes": "f5b7c07565a022e8",
+  "depois": "f5b7c07565a022e8",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-manutencao",
+  "antes": "ccc1989204827e80",
+  "depois": "ccc1989204827e80",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-diagnostico",
+  "antes": "2c57c43e69e86f86",
+  "depois": "8af875737764f99f",
+  "iguais": false,
+  "pixels_diferentes": 2128,
+  "delta_max": 238,
+  "caixa": "x 145–273, y 2308–2381",
+  "elemento_na_caixa": null,
+  "texto_diferente": {
+   "antes": [
+    "http://127.0.0.1:35743/salaoproject/",
+    "http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "http://127.0.0.1:39009/salaoproject/",
+    "http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-sobre",
+  "antes": "869d7fff249e96be",
+  "depois": "ed5b3c82e5dad4a7",
+  "iguais": false,
+  "pixels_diferentes": 1064,
+  "delta_max": 238,
+  "caixa": "x 145–273, y 669–682",
+  "elemento_na_caixa": "dd",
+  "texto_diferente": {
+   "antes": [
+    "ativo · escopo http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "ativo · escopo http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-instalar",
+  "antes": "4fc39852ca8326d4",
+  "depois": "4fc39852ca8326d4",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-desfazer",
+  "antes": "4ce1ac2f56658ebb",
+  "depois": "4ce1ac2f56658ebb",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-auditoria",
+  "antes": "cc59849c752f7ce2",
+  "depois": "cc59849c752f7ce2",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-integridade",
+  "antes": "8a377219bb77ca43",
+  "depois": "8a377219bb77ca43",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-dialogo-perigo",
+  "antes": "69eeebf40b132f5f",
+  "depois": "69eeebf40b132f5f",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-dialogo-campo",
+  "antes": "2c2b20dab985f4f2",
+  "depois": "2c2b20dab985f4f2",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-dialogo-comparar",
+  "antes": "ff21ed85b2daab58",
+  "depois": "ff21ed85b2daab58",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-paleta",
+  "antes": "395635d054db7d81",
+  "depois": "395635d054db7d81",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-folha-mais",
+  "antes": "e1affeb5e9df54f7",
+  "depois": "e1affeb5e9df54f7",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-folha-acoes",
+  "antes": "fae283a0da6aacdb",
+  "depois": "fae283a0da6aacdb",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-alertas-e-faixas",
+  "antes": "abf1e3b15b7bb842",
+  "depois": "abf1e3b15b7bb842",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-privacidade",
+  "antes": "3b315133d10811eb",
+  "depois": "3b315133d10811eb",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-hoje",
+  "antes": "713adfe033e6e809",
+  "depois": "713adfe033e6e809",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-agenda",
+  "antes": "e06f6883093b689c",
+  "depois": "e06f6883093b689c",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-agenda-modo-semana",
+  "antes": "490c98749dfecd27",
+  "depois": "490c98749dfecd27",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-atendimentos",
+  "antes": "37e104a486bb57e3",
+  "depois": "37e104a486bb57e3",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-atendimento-novo",
+  "antes": "8cf0ed5b3165dd2d",
+  "depois": "8cf0ed5b3165dd2d",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-clientes",
+  "antes": "d2c1ea7a57f10d75",
+  "depois": "d2c1ea7a57f10d75",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-servicos",
+  "antes": "e725fd0305aae5ce",
+  "depois": "727c3233e606e880",
+  "iguais": false,
+  "pixels_diferentes": 1,
+  "delta_max": 1,
+  "caixa": "x 280–280, y 321–321",
+  "elemento_na_caixa": "section.panel",
+  "texto_diferente": {
+   "antes": [],
+   "depois": []
+  },
+  "classificacao": "ruído de rasterização: Δ máx 1/255 em poucos pixels (ocorre também no controle antes × antes)"
+ },
+ {
+  "nome": "escuro-1280-financeiro",
+  "antes": "e5938dba5d9643b9",
+  "depois": "e5938dba5d9643b9",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-financeiro-aba-recebimentos",
+  "antes": "b6919d0d3b055c26",
+  "depois": "b6919d0d3b055c26",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-financeiro-aba-pendencias",
+  "antes": "dba41edbcad1b813",
+  "depois": "0db2c9940fdac192",
+  "iguais": false,
+  "pixels_diferentes": 1,
+  "delta_max": 1,
+  "caixa": "x 280–280, y 321–321",
+  "elemento_na_caixa": "section.panel.finance-controls",
+  "texto_diferente": {
+   "antes": [],
+   "depois": []
+  },
+  "classificacao": "ruído de rasterização: Δ máx 1/255 em poucos pixels (ocorre também no controle antes × antes)"
+ },
+ {
+  "nome": "escuro-1280-painel",
+  "antes": "499573f4cf985801",
+  "depois": "499573f4cf985801",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-despesas",
+  "antes": "b7902458d20d82cf",
+  "depois": "b7902458d20d82cf",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-usuarios",
+  "antes": "e5b26585256994bc",
+  "depois": "e5b26585256994bc",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-dados",
+  "antes": "04917e6fecf0bf3a",
+  "depois": "04917e6fecf0bf3a",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-config",
+  "antes": "40e6e177f79a1343",
+  "depois": "40e6e177f79a1343",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-manutencao",
+  "antes": "c7ab357a55882aa9",
+  "depois": "c7ab357a55882aa9",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-diagnostico",
+  "antes": "cc3f36521c20472b",
+  "depois": "e1eff427a302d140",
+  "iguais": false,
+  "pixels_diferentes": 2128,
+  "delta_max": 207,
+  "caixa": "x 579–707, y 1714–1769",
+  "elemento_na_caixa": null,
+  "texto_diferente": {
+   "antes": [
+    "http://127.0.0.1:35743/salaoproject/",
+    "http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "http://127.0.0.1:39009/salaoproject/",
+    "http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-sobre",
+  "antes": "556e36a1f6bd0649",
+  "depois": "9d091fe4a243a8f9",
+  "iguais": false,
+  "pixels_diferentes": 1061,
+  "delta_max": 207,
+  "caixa": "x 673–800, y 511–524",
+  "elemento_na_caixa": "dd",
+  "texto_diferente": {
+   "antes": [
+    "ativo · escopo http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "ativo · escopo http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-instalar",
+  "antes": "7c9704eecebf14c3",
+  "depois": "7c9704eecebf14c3",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-desfazer",
+  "antes": "530ae7d6761ead60",
+  "depois": "530ae7d6761ead60",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-auditoria",
+  "antes": "c6caab95db8e81a8",
+  "depois": "c6caab95db8e81a8",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-integridade",
+  "antes": "0c434b9896c390d0",
+  "depois": "0c434b9896c390d0",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-perigo",
+  "antes": "ac7c2c81a13c341d",
+  "depois": "ac7c2c81a13c341d",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-campo",
+  "antes": "04f444e43a383694",
+  "depois": "04f444e43a383694",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-comparar",
+  "antes": "c628e8b6a152fb5d",
+  "depois": "c628e8b6a152fb5d",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-paleta",
+  "antes": "710391073a1e80a6",
+  "depois": "710391073a1e80a6",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-busca",
+  "antes": "bbc450cc1a82b83e",
+  "depois": "bbc450cc1a82b83e",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-alertas-e-faixas",
+  "antes": "53f721364702cb19",
+  "depois": "53f721364702cb19",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-componente-privacidade",
+  "antes": "9691aed9468a03e3",
+  "depois": "9691aed9468a03e3",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-hoje",
+  "antes": "e0467a0b8e7897cb",
+  "depois": "e0467a0b8e7897cb",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-agenda",
+  "antes": "bf15e7f567941046",
+  "depois": "bf15e7f567941046",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-agenda-modo-semana",
+  "antes": "6d84a855f869d2ae",
+  "depois": "6d84a855f869d2ae",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-atendimentos",
+  "antes": "2565866d99c2c688",
+  "depois": "2565866d99c2c688",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-atendimento-novo",
+  "antes": "1821fd6a8ae31c9b",
+  "depois": "1821fd6a8ae31c9b",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-clientes",
+  "antes": "19e0920a1b9201c6",
+  "depois": "19e0920a1b9201c6",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-servicos",
+  "antes": "e90f892cf55f31c5",
+  "depois": "e90f892cf55f31c5",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-financeiro",
+  "antes": "39c49caeb577a39a",
+  "depois": "39c49caeb577a39a",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-financeiro-aba-recebimentos",
+  "antes": "5aab3711db19556f",
+  "depois": "5aab3711db19556f",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-financeiro-aba-pendencias",
+  "antes": "b2dd25ec518ffc28",
+  "depois": "b2dd25ec518ffc28",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-painel",
+  "antes": "fb6466cdb9ec95b1",
+  "depois": "fb6466cdb9ec95b1",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-despesas",
+  "antes": "e46e4a087f562563",
+  "depois": "e46e4a087f562563",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-usuarios",
+  "antes": "95345bfaf45d5120",
+  "depois": "95345bfaf45d5120",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-dados",
+  "antes": "eb560f9222a07cd9",
+  "depois": "eb560f9222a07cd9",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-config",
+  "antes": "b62507fd0c594480",
+  "depois": "b62507fd0c594480",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-manutencao",
+  "antes": "48d27713030cfa63",
+  "depois": "48d27713030cfa63",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-diagnostico",
+  "antes": "2a65ae43dd869a6a",
+  "depois": "7ae34838a4340f7a",
+  "iguais": false,
+  "pixels_diferentes": 2128,
+  "delta_max": 207,
+  "caixa": "x 145–273, y 2308–2381",
+  "elemento_na_caixa": null,
+  "texto_diferente": {
+   "antes": [
+    "http://127.0.0.1:35743/salaoproject/",
+    "http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "http://127.0.0.1:39009/salaoproject/",
+    "http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-sobre",
+  "antes": "b3614b84dd601ea8",
+  "depois": "b8785f966747fc75",
+  "iguais": false,
+  "pixels_diferentes": 1064,
+  "delta_max": 207,
+  "caixa": "x 145–273, y 669–682",
+  "elemento_na_caixa": "dd",
+  "texto_diferente": {
+   "antes": [
+    "ativo · escopo http://127.0.0.1:35743/salaoproject/"
+   ],
+   "depois": [
+    "ativo · escopo http://127.0.0.1:39009/salaoproject/"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-instalar",
+  "antes": "de439d8ed39e5666",
+  "depois": "de439d8ed39e5666",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-desfazer",
+  "antes": "4d3e52dad2544095",
+  "depois": "4d3e52dad2544095",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-auditoria",
+  "antes": "fee3e9bf2cd2507c",
+  "depois": "fee3e9bf2cd2507c",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-integridade",
+  "antes": "1817b54f3684451a",
+  "depois": "1817b54f3684451a",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-perigo",
+  "antes": "6b2be8dbdab0ea73",
+  "depois": "6b2be8dbdab0ea73",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-campo",
+  "antes": "136db9c74e8e9b64",
+  "depois": "136db9c74e8e9b64",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-comparar",
+  "antes": "77788c07014b4afc",
+  "depois": "77788c07014b4afc",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-paleta",
+  "antes": "651b5e30b233e723",
+  "depois": "651b5e30b233e723",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-folha-mais",
+  "antes": "500c97a7d54089be",
+  "depois": "500c97a7d54089be",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-folha-acoes",
+  "antes": "038626471d430c03",
+  "depois": "038626471d430c03",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-alertas-e-faixas",
+  "antes": "c18819e021e7adeb",
+  "depois": "c18819e021e7adeb",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-privacidade",
+  "antes": "84a0f6ea5ee20fcd",
+  "depois": "84a0f6ea5ee20fcd",
+  "iguais": true
+ },
+ {
+  "nome": "claro-1280-entrar",
+  "antes": "cd247ee8695f648d",
+  "depois": "cd247ee8695f648d",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-entrar",
+  "antes": "1623adc533ad5fbd",
+  "depois": "1623adc533ad5fbd",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-entrar",
+  "antes": "941b408e05436051",
+  "depois": "941b408e05436051",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-entrar",
+  "antes": "0d6bf17a0c8f8c6d",
+  "depois": "0d6bf17a0c8f8c6d",
+  "iguais": true
+ }
+]

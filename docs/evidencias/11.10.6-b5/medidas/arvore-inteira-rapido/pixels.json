@@ -1,0 +1,2034 @@
+[
+ {
+  "nome": "claro-1280-hoje",
+  "antes": "ec27c299863408ac",
+  "depois": "381e7346ab3a9b9a",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-agenda",
+  "antes": "a6e29c562d133163",
+  "depois": "295c087226850ec9",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-agenda-modo-semana",
+  "antes": "71cc0045f88eec9c",
+  "depois": "ef8cb881b2816836",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-atendimentos",
+  "antes": "1c06659498d4806a",
+  "depois": "7cf77bc0899a073d",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-atendimento-novo",
+  "antes": "165ac6e86ee5947e",
+  "depois": "cd738b53ea510546",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-clientes",
+  "antes": "909948d23af91f08",
+  "depois": "f133627f04c8520f",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-servicos",
+  "antes": "3cc3f1a3d87f7704",
+  "depois": "54886955c37ee139",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-financeiro",
+  "antes": "c2a048caf56a6555",
+  "depois": "a930cfb1debd47a8",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-financeiro-aba-recebimentos",
+  "antes": "9760102fe169e93e",
+  "depois": "aab4a477b9bc47a4",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-financeiro-aba-pendencias",
+  "antes": "0bf3571d91c09207",
+  "depois": "36b59f298211a123",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-painel",
+  "antes": "ee01be7667bc7b50",
+  "depois": "cbf1d9dd63754336",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-despesas",
+  "antes": "b8dddcf6ed70f0da",
+  "depois": "f6a4281c7afe7b29",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-usuarios",
+  "antes": "aefbdf0566dbe5c3",
+  "depois": "8ad703917950a742",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-dados",
+  "antes": "a6d5d246ba771fbe",
+  "depois": "9b98d9c0287a8537",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-config",
+  "antes": "2d0b27c5483193b5",
+  "depois": "8f3a20baa76375a7",
+  "iguais": false,
+  "pixels_diferentes": 1205,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-manutencao",
+  "antes": "3f7545b45180a7cc",
+  "depois": "203bf572b4ebacd5",
+  "iguais": false,
+  "pixels_diferentes": 2026,
+  "texto_diferente": {
+   "antes": [
+    "11.10.5",
+    "864 KB",
+    "11.10.5 · em uso",
+    "salao-static-v11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6",
+    "865 KB",
+    "11.10.6 · em uso",
+    "salao-static-v11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-diagnostico",
+  "antes": "785ad5ce6c364dda",
+  "depois": "14355a679d604819",
+  "iguais": false,
+  "pixels_diferentes": 7412,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.5 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.5",
+    "42 arquivos da versão 11.10.5 guardados neste aparelho",
+    "11.10.5",
+    "http://127.0.0.1:46639/salaoproject/",
+    "http://127.0.0.1:46639/salaoproject/",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.6 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.6",
+    "42 arquivos da versão 11.10.6 guardados neste aparelho",
+    "11.10.6",
+    "http://127.0.0.1:36911/salaoproject/",
+    "http://127.0.0.1:36911/salaoproject/",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-sobre",
+  "antes": "d810f284c373cac8",
+  "depois": "df529a49347f3e28",
+  "iguais": false,
+  "pixels_diferentes": "tamanho 1280x1223 × 1280x1115",
+  "texto_diferente": {
+   "antes": [
+    "11.10.5 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:46639/salaoproject/",
+    "salao-static-v11.10.5",
+    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
+    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
+    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
+    "Financeiro: a aba ativa é anunciada aos leitores de tela",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:36911/salaoproject/",
+    "salao-static-v11.10.6",
+    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-instalar",
+  "antes": "bc62f26c39d208d2",
+  "depois": "7b1783368fb2531e",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-desfazer",
+  "antes": "0347fe79f9c8e571",
+  "depois": "bcfc83f6b0fe40d0",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-auditoria",
+  "antes": "a3dce12ac59a382c",
+  "depois": "8612fc8f1865ec41",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-integridade",
+  "antes": "68a01d00829af463",
+  "depois": "a3f16218831f96c3",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-perigo",
+  "antes": "ffe2c5f415a26a47",
+  "depois": "d706116773fde0be",
+  "iguais": false,
+  "pixels_diferentes": 3293,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-campo",
+  "antes": "a785373e73764055",
+  "depois": "aa8c71faaa0b050a",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-dialogo-comparar",
+  "antes": "d5398bfb823d330d",
+  "depois": "be9dd8601fae3ecf",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-paleta",
+  "antes": "5befc38800551283",
+  "depois": "d392e4ef4bbb48d3",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-busca",
+  "antes": "39ad65f45a0ea3d1",
+  "depois": "2380602e479449ee",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-alertas-e-faixas",
+  "antes": "da2ba98c62ef7f30",
+  "depois": "714031ab6ddd732e",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-componente-privacidade",
+  "antes": "0c7ca3b994be0180",
+  "depois": "13703e84ccd8fbec",
+  "iguais": false,
+  "pixels_diferentes": 1141,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-hoje",
+  "antes": "0d615f385ec99ae1",
+  "depois": "9f17dbe18fa0c39c",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-agenda",
+  "antes": "18de82cc02a581a6",
+  "depois": "230c7b66632ef708",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-agenda-modo-semana",
+  "antes": "e5783486d7323292",
+  "depois": "dc08ba59c21e09ea",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-atendimentos",
+  "antes": "2333732d4c4c3888",
+  "depois": "fbae32f83b49695e",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-atendimento-novo",
+  "antes": "57da6cc581fe9671",
+  "depois": "876c46f923c25e8e",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-clientes",
+  "antes": "554796ed400452d7",
+  "depois": "8ad22f02c7edef42",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-servicos",
+  "antes": "ca6a3ce3020ab710",
+  "depois": "71613739e7e23e67",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-financeiro",
+  "antes": "184d64b856aa2d52",
+  "depois": "dc1e2b75f38e2104",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-financeiro-aba-recebimentos",
+  "antes": "a3b092e6572ad72b",
+  "depois": "c79dcb4b0ab63cb9",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-financeiro-aba-pendencias",
+  "antes": "298e1ad37482ff49",
+  "depois": "f39bff678e6741fd",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-painel",
+  "antes": "b96064e86286cff2",
+  "depois": "d2eb1daabf4e7394",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-despesas",
+  "antes": "ab182f2eb773ba92",
+  "depois": "782dd50ac2c9cd10",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-usuarios",
+  "antes": "05c012e9e47cad36",
+  "depois": "c08b61279c974332",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-dados",
+  "antes": "67c8d2b92a8f3e16",
+  "depois": "b48a0b44276a3f82",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-config",
+  "antes": "f5b7c07565a022e8",
+  "depois": "2f3a2840d855cbd2",
+  "iguais": false,
+  "pixels_diferentes": 887,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-manutencao",
+  "antes": "ccc1989204827e80",
+  "depois": "26bdb96c049e91f1",
+  "iguais": false,
+  "pixels_diferentes": 1860,
+  "texto_diferente": {
+   "antes": [
+    "11.10.5",
+    "864 KB",
+    "11.10.5 · em uso",
+    "salao-static-v11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6",
+    "865 KB",
+    "11.10.6 · em uso",
+    "salao-static-v11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-diagnostico",
+  "antes": "dd60adec05d2bc53",
+  "depois": "856ac7610e2288eb",
+  "iguais": false,
+  "pixels_diferentes": 4974,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.5 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.5",
+    "42 arquivos da versão 11.10.5 guardados neste aparelho",
+    "11.10.5",
+    "http://127.0.0.1:46639/salaoproject/",
+    "http://127.0.0.1:46639/salaoproject/",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.6 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.6",
+    "42 arquivos da versão 11.10.6 guardados neste aparelho",
+    "11.10.6",
+    "http://127.0.0.1:36911/salaoproject/",
+    "http://127.0.0.1:36911/salaoproject/",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-sobre",
+  "antes": "21ec397926699874",
+  "depois": "7e7073bae6e1fce7",
+  "iguais": false,
+  "pixels_diferentes": "tamanho 390x1845 × 390x1575",
+  "texto_diferente": {
+   "antes": [
+    "11.10.5 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:46639/salaoproject/",
+    "salao-static-v11.10.5",
+    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
+    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
+    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
+    "Financeiro: a aba ativa é anunciada aos leitores de tela",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:36911/salaoproject/",
+    "salao-static-v11.10.6",
+    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-instalar",
+  "antes": "4fc39852ca8326d4",
+  "depois": "9d1dac81268bf11e",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-desfazer",
+  "antes": "4ce1ac2f56658ebb",
+  "depois": "ee83aa00692edda7",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-auditoria",
+  "antes": "cc59849c752f7ce2",
+  "depois": "262d75bb241b2b9e",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-integridade",
+  "antes": "8a377219bb77ca43",
+  "depois": "8a377219bb77ca43",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-componente-dialogo-perigo",
+  "antes": "69eeebf40b132f5f",
+  "depois": "dc2d619cf5354ce0",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-dialogo-campo",
+  "antes": "2c2b20dab985f4f2",
+  "depois": "3297a1a631abd88b",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-dialogo-comparar",
+  "antes": "ff21ed85b2daab58",
+  "depois": "959c38fb7f02330e",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-paleta",
+  "antes": "395635d054db7d81",
+  "depois": "3f17a795b17077d0",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-folha-mais",
+  "antes": "e1affeb5e9df54f7",
+  "depois": "6be5572b56c83836",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-folha-acoes",
+  "antes": "fae283a0da6aacdb",
+  "depois": "039650ba121a94bd",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-alertas-e-faixas",
+  "antes": "abf1e3b15b7bb842",
+  "depois": "33e99a7400b6c061",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-390-componente-privacidade",
+  "antes": "3341f132fee8e6a0",
+  "depois": "681a812ed32cd181",
+  "iguais": false,
+  "pixels_diferentes": 823,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-hoje",
+  "antes": "2a46749e2a8cbae9",
+  "depois": "f77d3a866fd67228",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-agenda",
+  "antes": "9c968abf29c8bd19",
+  "depois": "9a9cee00a88808e5",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-agenda-modo-semana",
+  "antes": "490c98749dfecd27",
+  "depois": "6400d6d8e81f7b43",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-atendimentos",
+  "antes": "37e104a486bb57e3",
+  "depois": "b81a134ee3e82696",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-atendimento-novo",
+  "antes": "8cf0ed5b3165dd2d",
+  "depois": "b09f626e5fd0bcb6",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-clientes",
+  "antes": "d2c1ea7a57f10d75",
+  "depois": "64cce1c4c01017fd",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-servicos",
+  "antes": "727c3233e606e880",
+  "depois": "07a03b306e2d6fa7",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-financeiro",
+  "antes": "e5938dba5d9643b9",
+  "depois": "635eb5d11a3c0e11",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-financeiro-aba-recebimentos",
+  "antes": "b6919d0d3b055c26",
+  "depois": "aabd7f3e71b6fdb5",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-financeiro-aba-pendencias",
+  "antes": "dba41edbcad1b813",
+  "depois": "68b66c839477b860",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-painel",
+  "antes": "499573f4cf985801",
+  "depois": "5f03fa142e89a799",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-despesas",
+  "antes": "b7902458d20d82cf",
+  "depois": "5f43a10d126e0c33",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-usuarios",
+  "antes": "e5b26585256994bc",
+  "depois": "b7ac66208a87acf1",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-dados",
+  "antes": "04917e6fecf0bf3a",
+  "depois": "ab5236a8c199c32f",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-config",
+  "antes": "40e6e177f79a1343",
+  "depois": "389374711b2f10f3",
+  "iguais": false,
+  "pixels_diferentes": 1199,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-manutencao",
+  "antes": "c7ab357a55882aa9",
+  "depois": "43808641098d3fce",
+  "iguais": false,
+  "pixels_diferentes": 2020,
+  "texto_diferente": {
+   "antes": [
+    "11.10.5",
+    "864 KB",
+    "11.10.5 · em uso",
+    "salao-static-v11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6",
+    "865 KB",
+    "11.10.6 · em uso",
+    "salao-static-v11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-diagnostico",
+  "antes": "f587d2887c84444d",
+  "depois": "ef1354b7a651fa3a",
+  "iguais": false,
+  "pixels_diferentes": 7400,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.5 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.5",
+    "42 arquivos da versão 11.10.5 guardados neste aparelho",
+    "11.10.5",
+    "http://127.0.0.1:46639/salaoproject/",
+    "http://127.0.0.1:46639/salaoproject/",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.6 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.6",
+    "42 arquivos da versão 11.10.6 guardados neste aparelho",
+    "11.10.6",
+    "http://127.0.0.1:36911/salaoproject/",
+    "http://127.0.0.1:36911/salaoproject/",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-sobre",
+  "antes": "f61331060f55fc33",
+  "depois": "1f4c49b239a6d036",
+  "iguais": false,
+  "pixels_diferentes": "tamanho 1280x1223 × 1280x1115",
+  "texto_diferente": {
+   "antes": [
+    "11.10.5 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:46639/salaoproject/",
+    "salao-static-v11.10.5",
+    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
+    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
+    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
+    "Financeiro: a aba ativa é anunciada aos leitores de tela",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:36911/salaoproject/",
+    "salao-static-v11.10.6",
+    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-instalar",
+  "antes": "7c9704eecebf14c3",
+  "depois": "54f67a89ed124e55",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-desfazer",
+  "antes": "530ae7d6761ead60",
+  "depois": "ac15eb4ff8e87e14",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-auditoria",
+  "antes": "c6caab95db8e81a8",
+  "depois": "66d85993feb45659",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-integridade",
+  "antes": "0c434b9896c390d0",
+  "depois": "92ad94d397225109",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-perigo",
+  "antes": "fbfedd1e9cf5b1b9",
+  "depois": "9595a83e87b1f4ad",
+  "iguais": false,
+  "pixels_diferentes": 3463,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-campo",
+  "antes": "04f444e43a383694",
+  "depois": "730369e655b3bba8",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-dialogo-comparar",
+  "antes": "c628e8b6a152fb5d",
+  "depois": "2992d8fb7e3a2db7",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-paleta",
+  "antes": "710391073a1e80a6",
+  "depois": "6244edcb6bc565c8",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-busca",
+  "antes": "bbc450cc1a82b83e",
+  "depois": "5e777d126bb41792",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-alertas-e-faixas",
+  "antes": "53f721364702cb19",
+  "depois": "cd08c888f8ea14a0",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-1280-componente-privacidade",
+  "antes": "76f3e9e952800584",
+  "depois": "dceb67af3b9a0c0b",
+  "iguais": false,
+  "pixels_diferentes": 1135,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-hoje",
+  "antes": "3a1492fdaa79c56a",
+  "depois": "fdf466dbb0b0f593",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-agenda",
+  "antes": "65831a611dd64b5b",
+  "depois": "7ed62f7dbb06ca90",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-agenda-modo-semana",
+  "antes": "6d84a855f869d2ae",
+  "depois": "48b10be0212948c5",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-atendimentos",
+  "antes": "2565866d99c2c688",
+  "depois": "f9ec544644f4aa96",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-atendimento-novo",
+  "antes": "1821fd6a8ae31c9b",
+  "depois": "48b6da14b973cc81",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-clientes",
+  "antes": "19e0920a1b9201c6",
+  "depois": "eca0b065a8f1911e",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-servicos",
+  "antes": "e90f892cf55f31c5",
+  "depois": "740c9f18ae92f1d2",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-financeiro",
+  "antes": "39c49caeb577a39a",
+  "depois": "b62787e2a5656a99",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-financeiro-aba-recebimentos",
+  "antes": "5aab3711db19556f",
+  "depois": "1ea5f2317d01244d",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-financeiro-aba-pendencias",
+  "antes": "b2dd25ec518ffc28",
+  "depois": "303c4ad35b47353f",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-painel",
+  "antes": "fb6466cdb9ec95b1",
+  "depois": "64e69b30d8164eb2",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-despesas",
+  "antes": "e46e4a087f562563",
+  "depois": "5fb98a9ce208775e",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-usuarios",
+  "antes": "95345bfaf45d5120",
+  "depois": "138820caca6a66e7",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-dados",
+  "antes": "eb560f9222a07cd9",
+  "depois": "19c82935804754ea",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-config",
+  "antes": "b62507fd0c594480",
+  "depois": "243c4556a297968f",
+  "iguais": false,
+  "pixels_diferentes": 881,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-manutencao",
+  "antes": "48d27713030cfa63",
+  "depois": "aefc7e476b36845f",
+  "iguais": false,
+  "pixels_diferentes": 1854,
+  "texto_diferente": {
+   "antes": [
+    "11.10.5",
+    "864 KB",
+    "11.10.5 · em uso",
+    "salao-static-v11.10.5",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6",
+    "865 KB",
+    "11.10.6 · em uso",
+    "salao-static-v11.10.6",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-diagnostico",
+  "antes": "de5e7b9821617ad7",
+  "depois": "44e89a94c0f7cfa6",
+  "iguais": false,
+  "pixels_diferentes": 4966,
+  "texto_diferente": {
+   "antes": [
+    "Salão.gestão 11.10.5 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.5 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.5",
+    "42 arquivos da versão 11.10.5 guardados neste aparelho",
+    "11.10.5",
+    "http://127.0.0.1:46639/salaoproject/",
+    "http://127.0.0.1:46639/salaoproject/",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão.gestão 11.10.6 (2026-12-10) · banco nativo v1 · schema dos dados v2/2",
+    "salao-static-v11.10.6 íntegro (41 arquivos conferidos por SHA-256)",
+    "versões guardadas: 11.10.6",
+    "42 arquivos da versão 11.10.6 guardados neste aparelho",
+    "11.10.6",
+    "http://127.0.0.1:36911/salaoproject/",
+    "http://127.0.0.1:36911/salaoproject/",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-sobre",
+  "antes": "215ffb3574f3a2cd",
+  "depois": "7b8a9f560b4ab950",
+  "iguais": false,
+  "pixels_diferentes": "tamanho 390x1845 × 390x1575",
+  "texto_diferente": {
+   "antes": [
+    "11.10.5 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:46639/salaoproject/",
+    "salao-static-v11.10.5",
+    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
+    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
+    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
+    "Financeiro: a aba ativa é anunciada aos leitores de tela",
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "11.10.6 (10/12/2026)",
+    "ativo · escopo http://127.0.0.1:36911/salaoproject/",
+    "salao-static-v11.10.6",
+    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência",
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-instalar",
+  "antes": "de439d8ed39e5666",
+  "depois": "6b211617c91ce770",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-desfazer",
+  "antes": "4d3e52dad2544095",
+  "depois": "778b9f78dd1e7149",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-auditoria",
+  "antes": "fee3e9bf2cd2507c",
+  "depois": "38f45d8476c2545e",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-integridade",
+  "antes": "1817b54f3684451a",
+  "depois": "1817b54f3684451a",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-perigo",
+  "antes": "6b2be8dbdab0ea73",
+  "depois": "f0812beec366f45a",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-campo",
+  "antes": "136db9c74e8e9b64",
+  "depois": "31ca73194a8d3ff4",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-dialogo-comparar",
+  "antes": "77788c07014b4afc",
+  "depois": "d8658b1b408ab740",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-paleta",
+  "antes": "651b5e30b233e723",
+  "depois": "82abc09ea1dab663",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-folha-mais",
+  "antes": "500c97a7d54089be",
+  "depois": "5ba014ec339b3297",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-folha-acoes",
+  "antes": "038626471d430c03",
+  "depois": "e18e7aa776f40f75",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-alertas-e-faixas",
+  "antes": "c18819e021e7adeb",
+  "depois": "ccee8ba913f818d0",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "escuro-390-componente-privacidade",
+  "antes": "ebf3bd3a63f11b83",
+  "depois": "2ba671e0bcd3dd31",
+  "iguais": false,
+  "pixels_diferentes": 817,
+  "texto_diferente": {
+   "antes": [
+    "Salão Teste · versão 11.10.5 · Seus dados são armazenados neste dispositivo"
+   ],
+   "depois": [
+    "Salão Teste · versão 11.10.6 · Seus dados são armazenados neste dispositivo"
+   ]
+  },
+  "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+ },
+ {
+  "nome": "claro-1280-entrar",
+  "antes": "cd247ee8695f648d",
+  "depois": "cd247ee8695f648d",
+  "iguais": true
+ },
+ {
+  "nome": "claro-390-entrar",
+  "antes": "1623adc533ad5fbd",
+  "depois": "1623adc533ad5fbd",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-1280-entrar",
+  "antes": "941b408e05436051",
+  "depois": "941b408e05436051",
+  "iguais": true
+ },
+ {
+  "nome": "escuro-390-entrar",
+  "antes": "0d6bf17a0c8f8c6d",
+  "depois": "0d6bf17a0c8f8c6d",
+  "iguais": true
+ }
+]

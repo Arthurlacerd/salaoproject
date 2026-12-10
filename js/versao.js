@@ -7,15 +7,12 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.5",
+  "versao": "11.10.6",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Ações em texto (Desativar, Excluir, Redefinir senha, Atualizar agora) sem fundo e borda do navegador, com a aparência dos links do app; ações destrutivas em vermelho",
-    "Usuários: perfil exibido como Recepção, Funcionário ou Administrador; seletor de perfil sem texto cortado",
-    "Atualizar agora sem backup: confirmação no diálogo do app, com Cancelar e Atualizar sem backup",
-    "Financeiro: a aba ativa é anunciada aos leitores de tela"
+    "Tema escuro: todas as cores vêm de um único conjunto de tokens do design system, sem mudança de aparência"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -60,9 +57,9 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "b3208aa38234577107f6d3ed71767b736613da1beb3993f16125772b738bceb0",
+    "css/ds11.css": "b9230c97c449489648f216fb48496285a0eedd9db8c06cc6c1c1eed36a7fecbd",
     "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
-    "css/style8.css": "931f4590b444bf3ace413cc711dcee0edf189025c127ae9c61e716e12643cfb1",
+    "css/style8.css": "5a8bbf17cfdbd5de6f1ae567f672e3fa7a229ec39946beb9403f7d67e8a53a72",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",
     "icons/icon-192.png": "37bc3f71fdae24118f8a8c33dd8864f342aa1e682e7f6f05c8751e1d99cdbe5d",

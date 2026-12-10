@@ -350,19 +350,54 @@ tr.is-inactive td { opacity: .55; }
 @media (pointer: coarse) { .button, .act-btn, .chip, .icon-button, .nav-link, input:not([type="checkbox"]):not([type="radio"]), select { min-height: var(--size-touch); } }
 @media print { body::before, body::after { display: none; } .panel, .kpi, .today-card { box-shadow: none; border-width: var(--bw-1); } }
 
-/* 12 ─ TEMA ESCURO (mesmos tokens, outra paleta) -------------------------------------------------- */
+/* 12 ─ TEMA ESCURO (mesmos tokens, outra paleta) --------------------------------------------------
+   11.10.6 (B5): ÚNICO bloco de tokens do tema escuro. Toda cor do escuro nasce aqui; as regras html[data-theme="dark"]
+   deste arquivo, do style8.css e do style.css só consomem tokens. Reúne os três blocos que existiam (style8.css
+   "Tema escuro", seção 12 e seção 13 deste arquivo) com os valores que já valiam: onde dois blocos davam valores
+   diferentes ao mesmo token, ficou o que vencia na cascata (o da seção 13). Exceções que não podem usar var():
+   o traço das imagens SVG em data: URI (seta do select e lupa da busca, %23f4edeb = --color-text). */
 html[data-theme="dark"] {
+  color-scheme: dark;
+  /* identidade (paleta escura) */
   --ink: #0b0507; --paper: #2d2227; --cream: #2a1d22; --cream-deep: #3d2a31; --rose-tint: #4a2d37; --blush: #35252b; --wine: #9b3a58; --wine-deep: #150a0e;
-  --color-text: #f6e9df; --color-text-soft: #cdb7ae; --color-border: #e9d3c6; --color-shadow: #0b0507; --color-line: color-mix(in srgb, #e9d3c6 22%, transparent);
-  --color-background: #1e1519; --color-surface: #281d21; --color-surface-alt: #31242a; --color-on-primary: #fff7ef;
-  --state-ok: #8fe0b6; --state-ok-bg: #173a2b; --state-warn: #f3cd7a; --state-warn-bg: #3d3010; --state-bad: #f7a9b3; --state-bad-bg: #43202a; --state-info: #9cc4ec; --state-info-bg: #1b2f43;
+  /* papéis semânticos do design system */
+  --color-background: #171312;
+  --color-surface: #251f1e;
+  --color-surface-alt: #302827;
+  --color-text: #f4edeb;
+  --color-text-soft: #c7b9b5;
+  --color-border: #514544;
+  --color-shadow: #100c0d;
+  --color-line: rgba(244,237,235,.16);
+  --color-on-primary: #fff9f7;
+  --state-ok: #8bd7b0; --state-ok-bg: #183a2d;
+  --state-warn: #f0c779; --state-warn-bg: #3d3017;
+  --state-bad: #f3a6ae; --state-bad-bg: #43252a;
+  --state-info: #a5c9ee; --state-info-bg: #1d3146;
+  /* papéis do escuro sem equivalente no claro (as regras do claro usam outros valores) */
+  --color-field: #1f1b19;                 /* fundo de campos (input, select, textarea, busca) e trilho do segmentado */
+  --color-field-border: #4a413d;          /* borda de campos e de botões secundários */
+  --color-control: #322b28;               /* botões secundários, chips, ações e botões de ícone */
+  --color-surface-raised: #2d2724;        /* cabeçalho de tabela, linha sob o mouse, cartões da semana, campo estático */
+  --color-neutral: #3a3330;               /* selos neutros (cancelado, não informado) e etiquetas */
+  --color-text-secondary: #d7ccc7;        /* itens de navegação inativos, abas, rótulos de campo, selos neutros */
+  --color-link: #ffb3c4;                  /* links de texto */
+  --color-link-danger: #ff8a5c;           /* B4: ação destrutiva em texto — coral quente, ≥ 25° de matiz do link, 6,99:1 */
+  --color-on-accent: #fff;                /* texto sobre a cor principal (chip ativo, ação principal do cartão) */
+  --color-title-accent: #e6a8b7;          /* títulos de seção dos formulários e dos cartões de Configurações */
+  --color-icon-accent: #f3c2cd;           /* ícone do cartão de acesso em Configurações */
+  --color-active-border: color-mix(in srgb, var(--accent) 45%, #fff); /* B1: borda do item ativo de navegação (≥ 3:1) */
+  /* aliases da camada antiga (style.css/style8.css) */
+  --bg: #1c1816; --surface: #26211f; --text: #f1ebe8; --muted: #b3a8a3; --muted2: #c4b9b4; --line: #3a3330;
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, var(--surface)); --shadow: 0 8px 28px rgba(0,0,0,.35);
+  --ok-bg: #173a2b; --ok: #7fd3a9; --warn-bg: #3d3010; --warn: #f0c56a; --bad-bg: #432024; --bad: #f5a3aa; --info-bg: #1b2f43; --info: #9cc6ee;
 }
 html[data-theme="dark"] body, html[data-theme="dark"] html { background: var(--color-background); }
 html[data-theme="dark"] :is(.panel, .chart-card, .week-col, .kpi, .today-card, .stat-card, .login-card, .search-results, .bell-panel, .appt, .qa, .modal, .palette-card, .sheet-card, .alert, .sidebar, .bottom-nav, .appbar) { border-color: var(--color-border); }
 html[data-theme="dark"] :is(.panel, .chart-card, .week-col, .kpi, .today-card, .stat-card, .login-card, .appt, .qa, .modal, .alert, .sidebar, .bottom-nav) { background: var(--color-surface); color: var(--color-text); }
 html[data-theme="dark"] .kpi-accent, html[data-theme="dark"] .today-card:first-child, html[data-theme="dark"] .kpi-grid > .kpi:first-child:not(.kpi-warn) { background: var(--accent); color: var(--color-on-primary); }
 html[data-theme="dark"] .appbar { background: color-mix(in srgb, var(--color-background) 92%, transparent); }
-html[data-theme="dark"] .chart text { fill: var(--color-text); } html[data-theme="dark"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f6e9df' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); }
+html[data-theme="dark"] .chart text { fill: var(--color-text); } /* a seta do select no escuro fica numa regra só, na seção 13 */
 html[data-theme="dark"] .alert.sucesso { background: var(--state-ok-bg); color: var(--state-ok); } html[data-theme="dark"] .alert.erro { background: var(--state-bad-bg); color: var(--state-bad); } html[data-theme="dark"] .alert.aviso { background: var(--state-warn-bg); color: var(--state-warn); }
 
 /* 13 ─ AJUSTES DE COMPOSIÇÃO (após revisão visual) ------------------------------------------------ */
@@ -515,25 +550,11 @@ html[data-theme="dark"] .alert.sucesso { background: var(--state-ok-bg); color: 
 .settings-system-links { display: flex; flex-wrap: wrap; gap: 9px; }
 body:has(#f-cfg) .fab { display: none !important; }
 select { background-repeat: no-repeat !important; background-size: 16px 16px; background-position: right 14px center; }
-html[data-theme="dark"] {
-  --color-background: #171312;
-  --color-surface: #251f1e;
-  --color-surface-alt: #302827;
-  --color-text: #f4edeb;
-  --color-text-soft: #c7b9b5;
-  --color-border: #514544;
-  --color-shadow: #100c0d;
-  --color-line: rgba(244,237,235,.16);
-  --color-on-primary: #fff9f7;
-  --state-ok: #8bd7b0; --state-ok-bg: #183a2d;
-  --state-warn: #f0c779; --state-warn-bg: #3d3017;
-  --state-bad: #f3a6ae; --state-bad-bg: #43252a;
-  --state-info: #a5c9ee; --state-info-bg: #1d3146;
-}
+/* 11.10.6 (B5): os tokens do escuro que ficavam aqui foram para o bloco central (seção 12). */
 html[data-theme="dark"] .form-section-title,
-html[data-theme="dark"] .settings-card-heading h2 { color: #e6a8b7; }
-html[data-theme="dark"] .settings-theme-option:has(input:checked) { background: color-mix(in srgb, var(--accent) 18%, #251f1e); }
-html[data-theme="dark"] .settings-access-icon { background: color-mix(in srgb, var(--accent) 22%, #251f1e); color: #f3c2cd; }
+html[data-theme="dark"] .settings-card-heading h2 { color: var(--color-title-accent); }
+html[data-theme="dark"] .settings-theme-option:has(input:checked) { background: color-mix(in srgb, var(--accent) 18%, var(--color-surface)); }
+html[data-theme="dark"] .settings-access-icon { background: color-mix(in srgb, var(--accent) 22%, var(--color-surface)); color: var(--color-icon-accent); }
 html[data-theme="dark"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f4edeb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); background-size: 16px 16px; background-position: right 14px center; }
 @media (max-width: 760px) {
   .settings-page { gap: 14px; }
@@ -652,7 +673,7 @@ html[data-theme="dark"] .global-search input, html[data-theme="dark"] .appbar .g
    preenchimento (2,7:1 contra a lateral), borda clara derivada da cor principal (≥ 3:1, WCAG 1.4.11). */
 html[data-theme="dark"] :is(.sidebar, .bottom-nav) .nav-link.active,
 html[data-theme="dark"] .segmented a.active,
-html[data-theme="dark"] .tabs a.active { background: var(--accent-dark); color: var(--color-on-primary); border-color: color-mix(in srgb, var(--accent) 45%, #fff); }
+html[data-theme="dark"] .tabs a.active { background: var(--accent-dark); color: var(--color-on-primary); border-color: var(--color-active-border); }
 /* Passar o mouse num item inativo do segmentado e das abas: "nav a:hover" (style.css) aplicava o fundo claro do tema
    claro sob o texto claro do escuro (1,35:1). */
 html[data-theme="dark"] :is(.tabs, .segmented) a:not(.active):hover { background: var(--rose-tint); color: var(--color-text); }
@@ -671,9 +692,10 @@ button.text-link:focus-visible { outline: 2px solid var(--accent); outline-offse
 button.text-link:disabled { cursor: default; opacity: .6; }
 /* Variante de perigo (Desativar, Excluir, Remover data): cor de estado "ruim" do tema, sublinhado na mesma cor.
    No escuro, --state-bad (#f3a6ae) fica perto do rosa dos links (#ffb3c4); a revisão de Design pediu um tom mais quente
-   só aqui. A cor é local do componente: o token global --state-bad não muda (alertas, badges e diálogos seguem iguais). */
+   só aqui. O token global --state-bad não muda (alertas, badges e diálogos seguem iguais); o coral do escuro é o token
+   próprio --color-link-danger, do bloco central (seção 12, 11.10.6/B5). */
 .text-link.text-link-danger { color: var(--state-bad); text-decoration-color: currentColor; }
-html[data-theme="dark"] .text-link.text-link-danger { color: #ff8a5c; text-decoration-color: currentColor; }
+html[data-theme="dark"] .text-link.text-link-danger { color: var(--color-link-danger); text-decoration-color: currentColor; }
 /* Em tabelas apertadas (768 px), a ação de duas palavras ("Redefinir senha") pode quebrar a linha dentro da coluna de
    ações, que já empilha os botões; com espaço sobrando (1024 px ou mais) nada quebra. */
 .responsive-table .row-actions button.text-link { white-space: normal; }
