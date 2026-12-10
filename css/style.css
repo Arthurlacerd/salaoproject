@@ -292,6 +292,8 @@ body { -webkit-font-smoothing: antialiased; }
   padding: 10px 14px; border-radius: 10px; background: var(--text); color: white;
 }
 .skip-link:focus { top: 12px; }
+/* 11.10.4 (B1/AC7): no tema escuro --text é claro, e o branco sobre ele dava 1,18:1. Superfície e texto do tema. */
+html[data-theme="dark"] .skip-link { background: var(--color-surface); color: var(--color-text); }
 .topbar {
   position: relative; min-height: 82px; height: auto;
   padding-top: 14px; padding-bottom: 14px;

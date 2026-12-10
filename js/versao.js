@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.3",
+  "versao": "11.10.4",
   "data": "2026-12-10",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Atendimentos sem rolagem lateral no celular: o filtro passa a uma coluna em telas estreitas",
-    "Valores, rótulos e atalhos cabem nos seus cartões em Hoje, Financeiro, Painel e Manutenção, sem palavras partidas ao meio",
-    "Agenda: o texto do bloco de pendências ganhou margem interna e o contador fica ao lado do título"
+    "Tema escuro: link \"Pular para o conteúdo\", legenda da marca, tipo da ação na Auditoria e aba ativa do Financeiro com contraste de leitura",
+    "Tema escuro: a lupa da busca volta a aparecer",
+    "Tema escuro: o item ativo do menu, da barra inferior, da Agenda (Agendamentos/Atendimentos, Dia/Semana/Lista) e das abas ganhou borda clara bem visível"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -59,8 +59,8 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "43133e96820054c95f0ab0164ac4dc4ad95d0075ce91edb6934cb2e09f225b03",
-    "css/style.css": "09fd94df914df3947b0fa3486f2a73c99cac7bff2b46393b453f2f75f9aa5580",
+    "css/ds11.css": "139fccd36406a1803d48222ecf07e1fc83736055da795b4d8c0b922a7392a473",
+    "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
     "css/style8.css": "931f4590b444bf3ace413cc711dcee0edf189025c127ae9c61e716e12643cfb1",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",

@@ -636,3 +636,23 @@ html[data-theme="dark"] :is(.badge-at-confirmado, .badge-pg-parcial) { color: va
 [data-pendencias] > .panel-heading + p { margin: 0; padding: var(--space-4) var(--space-5) 0; }
 [data-pendencias] > .panel-heading { flex-wrap: nowrap; align-items: baseline; } [data-pendencias] > .panel-heading > h2 { min-width: 0; } [data-pendencias] > .panel-heading > .muted { flex: none; }
 @media (max-width: 699px) { [data-pendencias] > .panel-heading + p { padding-inline: var(--space-4); } }
+
+/* 18 — 11.10.4 (Fase 1 da auditoria UX/UI, bloco B1: remanescentes de contraste do tema escuro, cor padrão) ------------
+   Só tema escuro: todas as regras começam com html[data-theme="dark"]; o tema claro não muda. */
+/* AC7 — textos abaixo de 4,5:1 */
+html[data-theme="dark"] .brand-caption { color: var(--color-text-soft); }          /* era --wine do escuro: 2,43:1 */
+html[data-theme="dark"] .audit-act { color: var(--color-text-soft); }              /* era --accent-dark: 2,73:1 */
+/* Lupa da busca: a regra escura do style8 (background: #1f1b19) apagava a imagem; volta com traço claro, como a seta do select. */
+html[data-theme="dark"] .global-search input, html[data-theme="dark"] .appbar .global-search input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f4edeb' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 16px center;
+}
+/* AC7 + AC8 — item ativo de navegação (menu lateral, barra inferior, segmentado da Agenda, abas do Financeiro):
+   mesmo par do menu (fundo --accent-dark, texto --color-on-primary, 5,7:1) e, como indicador que não depende só do
+   preenchimento (2,7:1 contra a lateral), borda clara derivada da cor principal (≥ 3:1, WCAG 1.4.11). */
+html[data-theme="dark"] :is(.sidebar, .bottom-nav) .nav-link.active,
+html[data-theme="dark"] .segmented a.active,
+html[data-theme="dark"] .tabs a.active { background: var(--accent-dark); color: var(--color-on-primary); border-color: color-mix(in srgb, var(--accent) 45%, #fff); }
+/* Passar o mouse num item inativo do segmentado e das abas: "nav a:hover" (style.css) aplicava o fundo claro do tema
+   claro sob o texto claro do escuro (1,35:1). */
+html[data-theme="dark"] :is(.tabs, .segmented) a:not(.active):hover { background: var(--rose-tint); color: var(--color-text); }
