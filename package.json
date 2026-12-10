@@ -1,6 +1,6 @@
 {
   "name": "salao-gestao",
-  "version": "11.10.3",
+  "version": "11.10.4",
   "private": true,
   "description": "Salão.gestão — PWA 100% local. Sem dependências: estes scripts só usam Node (node:test) e Python 3.",
   "type": "module",
