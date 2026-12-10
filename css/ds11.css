@@ -734,3 +734,6 @@ html[data-theme="dark"] .week-col.is-today { border-color: var(--accent-strong);
 /* Chip ativo (escuro): preenchido com a cor principal; com cores escuras o preenchimento some contra a superfície
    (1,6:1 com #000000), então a borda vira o indicador (--accent-fill-border). Com a cor padrão nada muda. */
 html[data-theme="dark"] .chip.active { border-color: var(--accent-fill-border); }
+/* Opção de tema marcada (escuro): o fundo mistura 18% da cor principal, então a borda na própria cor ficava abaixo de
+   3:1 (2,87:1 com a cor padrão); usa a borda clara dos itens ativos (B1), ≥ 3:1 para qualquer cor. */
+html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color: var(--color-active-border); }

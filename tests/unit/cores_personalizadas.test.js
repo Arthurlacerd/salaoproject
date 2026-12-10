@@ -133,3 +133,16 @@ test("nenhuma regra com fundo --accent/--accent-dark usa texto fixo ou --color-o
     .map((r) => `${r.f}: ${r.sel.slice(0, 70)}`);
   assert.deepEqual(achados, []);
 });
+
+test("opção de tema marcada em Configurações: borda ≥ 3:1 sobre o próprio fundo misturado, nos dois temas (revisão do Codex)", () => {
+  const falhas = [];
+  for (const cor of [...CORES, "#7b7163"]) {
+    const c = derivarCores(cor, "claro"), fundoC = rgbParaHex(misturar(cor, "#ffffff", 0.09));
+    if (contraste(c.accentStrong, fundoC) < 3) falhas.push(`claro ${cor}: ${contraste(c.accentStrong, fundoC)}`);
+    const e = derivarCores(cor, "escuro"), fundoE = misturar(cor, "#251f1e", 0.18), borda = misturar(e.accentStrong, "#ffffff", 0.45);
+    if (contraste(borda, fundoE) < 3) falhas.push(`escuro ${cor}: ${contraste(borda, fundoE)}`);
+  }
+  assert.deepEqual(falhas, []);
+  const regra = TODAS.find((r) => r.sel === 'html[data-theme="dark"] .settings-theme-option:has(input:checked)' && /border-color/.test(r.corpo));
+  assert.match(regra.corpo, /border-color:\s*var\(--color-active-border\)/);
+});

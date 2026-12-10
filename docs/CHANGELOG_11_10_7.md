@@ -43,6 +43,9 @@ ativos sumiam contra a superfície. A própria cor padrão `#a85e70` dava **4,49
    hoje na semana, faixa de "Confirmado" e ícone da opção de tema usam `--accent-strong`. Os `#fff` fixos sobre
    `--accent` do `style8.css` viraram tokens (os de `.calendar-count` e `.fab` ficaram, porque o `ds11.css` troca o
    fundo deles por `--wine`).
+   Opção de tema marcada em Configurações (revisão do Codex): no claro, o fundo dela (9% da cor) entra nas superfícies
+   do cálculo de `--accent-strong`; no escuro, a borda usa `--color-active-border` (o fundo de 18% da cor deixava a borda
+   em 2,87:1 com a cor padrão).
 4. **Configurações › Aparência**: prévia de um botão principal e de um item de menu ativo com a cor e o tema
    **escolhidos no formulário** (antes de salvar), as razões de contraste medidas e, quando há ajuste, um aviso
    (`role="status"`, `aria-live="polite"`) que diz o que foi ajustado na exibição e que a cor escolhida continua salva

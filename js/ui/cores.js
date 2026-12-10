@@ -99,7 +99,9 @@ export function derivarCores(cor, tema = "claro", fundo = "#f7efe4") {
   const accentDark = misturar(original, T.escurecer, 0.78);
   const candidatas = [...T.textoClaro, ...T.textoEscuro];
   const ink = corDoTexto(original, candidatas), darkInk = corDoTexto(accentDark, candidatas);
-  const superficies = T.superficies(fundoOk);
+  // + no claro, o fundo da opção de tema marcada em Configurações (color-mix(--accent 9%, --color-surface)), onde a borda
+  //   é --accent-strong; no escuro essa borda usa --color-active-border (clara, ≥ 3:1 sobre o fundo de 18%)
+  const superficies = tema === "escuro" ? T.superficies(fundoOk) : [...T.superficies(fundoOk), rgbParaHex(misturar(original, "#ffffff", 0.09))];
   const destaque = corDeDestaque(original, superficies, T.alvoIndicador);
   // texto da marca (--accent-text) só existe no claro: no escuro, a Auditoria usa --color-text-soft (B1)
   const textoMarca = tema === "escuro" ? { cor: rgbParaHex(accentDark), ajustada: false } : corDeDestaque(rgbParaHex(accentDark), superficies, T.alvoIndicador, MINIMO_TEXTO);
