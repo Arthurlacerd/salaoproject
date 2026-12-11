@@ -52,23 +52,27 @@ No máximo **duas** ações à vista: a principal da situação e "Mais ações"
 linha abaixo dos botões (os painéis cortam o que passa da borda, então um menu flutuante sumiria no último cartão).
 Quando sobra uma ação só, ela aparece direto, sem menu.
 
-| Situação | À vista | Em "Mais ações" (administração e recepção) |
-|---|---|---|
-| Agendado | **Iniciar** | Confirmar, Receber (com saldo), Editar / remarcar, Falta, Cancelar |
-| Confirmado | **Iniciar** | Receber (com saldo), Editar / remarcar, Falta, Cancelar |
-| Em atendimento | **Concluir** | Receber (com saldo), Editar / remarcar, Falta, Cancelar |
-| Realizado com saldo | **Receber** | Consultar, Editar / remarcar |
-| Realizado e pago | — | Consultar, Editar / remarcar |
-| Pendência (dia anterior) | **Foi realizado** | Iniciar, Confirmar (se Agendado), Receber, Editar / remarcar, Falta, Cancelar |
-| Cancelado, Falta | Editar / remarcar (a única: direto, sem menu) | — |
+A ação principal segue a decisão de produto revisada no PR #23: **Agendado → Confirmar**, **Confirmado → Iniciar**,
+**Em atendimento → Concluir**, **Realizado → Receber** (quando há saldo); Falta e Cancelado nunca mostram Receber.
 
+| Situação | À vista | Em "Mais ações" (administração e recepção) | Funcionário |
+|---|---|---|---|
+| Agendado | **Confirmar** | Receber (com saldo), Editar / remarcar, Falta, Cancelar | nenhuma ação |
+| Confirmado | **Iniciar** | Receber (com saldo), Editar / remarcar, Falta, Cancelar | **Iniciar** |
+| Em atendimento | **Concluir** | Receber (com saldo), Editar / remarcar, Falta, Cancelar | **Concluir** |
+| Realizado com saldo | **Receber** | Consultar, Editar / remarcar | Consultar |
+| Realizado e pago | — | Consultar, Editar / remarcar | Consultar |
+| Pendência Agendado (dia anterior) | **Foi realizado** | Confirmar, Receber, Editar / remarcar, Falta, Cancelar | nenhuma ação |
+| Pendência Confirmado (dia anterior) | **Foi realizado** | Iniciar, Receber, Editar / remarcar, Falta, Cancelar | **Iniciar** |
+| Cancelado, Falta | Editar / remarcar (a única: direto, sem menu) | — | nenhuma ação |
+
+- **Funcionário não inicia um Agendado pela tela.** Iniciar só aparece a partir de Confirmado, para todos os perfis,
+  como na 11.11.0: primeiro alguém com `agenda.gravar` confirma, depois o funcionário (`agenda.andamento`) pode iniciar.
+  A regra de dados (`mudarStatus`) não mudou.
 - **Nenhuma ação removida.** Mesmas ações, mesmos destinos, mesmas confirmações e as mesmas permissões de antes
   (`agenda.gravar`, `agenda.andamento`, `pagamentos.gravar`); encaixe continua com "Editar dados".
 - **Rótulo:** "Pagamento" passou a "Receber" (o mesmo link, `#/atendimento/ID/pagamento`), como na tabela do B8.
-- **Novas, pela tabela do B8:** Iniciar também a partir de Agendado (antes só depois de Confirmar; a regra de
-  `mudarStatus` sempre aceitou, não mudou) e Consultar no realizado (o mesmo link do nome da cliente; não aparece no
-  próprio detalhe). Para o perfil Funcionário isso significa Iniciar também no Agendado (antes ele não tinha ação nesse
-  cartão; a permissão `agenda.andamento` já permitia).
+- **Nova:** só Consultar no realizado (o mesmo link do nome da cliente; não aparece no próprio detalhe).
 - **Acessibilidade:** "Mais ações" é um botão com `aria-expanded` e `aria-controls`, nome acessível com a cliente e o
   horário ("Mais ações — Eduarda Lima, 13:00"), grupo com `role="group"`. Enter/Espaço abre, Tab entra no grupo,
   Escape fecha e devolve o foco ao botão, clique fora fecha, um aberto por vez.
@@ -113,7 +117,7 @@ Medidas e pranchas antes | depois: `docs/evidencias/11.12.0-b8/` (ferramenta `to
 | Hoje 768 × 1024 | 1250 / 1348 / 1024 | **601 / 698 / 1024** |
 | Hoje: previsto, recebido, pendências, próximo atendimento, aniversário, VIP, janelas livres | 2 a 3 vezes cada | **1 vez cada** |
 | Cartões (44: Hoje, Agenda e detalhes, 390 e 1280 px): máximo de ações à vista / com mais de 2 / com mais de 1 selo | 6 / 24 / 44 | **2 / 0 / 0** |
-| Ações de 66 cartões × 3 perfis comparadas com a 11.11.0: removidas | — | **0** (novas: Consultar e Iniciar no Agendado; "Pagamento" → "Receber") |
+| Ações de 66 cartões × 3 perfis comparadas com a 11.11.0: removidas | — | **0** (nova só Consultar, em 9 cartões; nenhum Iniciar num Agendado; "Pagamento" → "Receber") |
 | Botão + (13 telas × 390 e 320 px × 2 temas): cenas com conteúdo sob o botão | 52 de 52 | **0 de 40** (nos 12 formulários o botão sai) |
 | Botão + em 390 px: elementos cobertos ao rolar (campos / valores / ações) | 531 (34 / 30 / 45) | **0** |
 | Agenda 390 px: barra de data (topo, altura) / painel de pendências | 1372, 345 / antes da data (438) | **438, 192** / depois da lista (1343) |
@@ -122,40 +126,51 @@ Medidas e pranchas antes | depois: `docs/evidencias/11.12.0-b8/` (ferramenta `to
 
 Testes:
 
-- `tests/e2e/fase1_b8_hierarquia.test.js` (novo, 16 testes): C1 primeira tela de Hoje em 390 × 844 e 1280 × 900;
+- `tests/e2e/fase1_b8_hierarquia.test.js` (novo, 18 testes): C1 primeira tela de Hoje em 390 × 844 e 1280 × 900;
   C2 cartões (ações à vista, principal, selo e pagamento) em 390 e 1280 px; C3 nenhuma ação removida, para os três
   perfis, comparando com a 11.11.0 servida lado a lado; C4 teclado e clique do "Mais ações"; C5 botão + sem nada por
   baixo em 8 telas × 390/320 px × 2 temas, faixa, toque, fim da página e formulários; C6 atalhos em 390–1600 px;
   C7 ordem e barra de data da Agenda; C8 contraste ≥ 4,5:1 dos textos novos nos dois temas (inclusive ao passar o
-  mouse). Dados em `tests/e2e/_dia_b8.js`.
-- Ajustes em testes existentes, sem afrouxar nenhuma verificação: `agenda_atendimentos.test.js` e
-  `observacoes_atendimento.test.js` clicavam Confirmar, Iniciar, Falta e Cancelar direto no cartão; agora essas ações
-  estão no "Mais ações", e o novo `tests/e2e/_cartoes.js` (`clicarNoMenu`) confere que a ação está no grupo, abre o
-  grupo e clica — as verificações seguintes são as mesmas. `fase0_ux.test.js` (AC1, contraste) verificava o resumo do
-  topo de Hoje e o selo Parcial do cartão, que saíram; passa a verificar a saudação e o texto de pagamento do cartão em
-  Hoje, e o selo Parcial onde ele continua (painel Pagamento do detalhe), em 390 e 1280 px, nos dois temas.
+  mouse); C9 a ação principal e todas as ações de cada situação, nos três perfis (administração, recepção e
+  funcionário), em Hoje, Agenda, pendências e detalhe, e o fluxo do funcionário: sem ação no Agendado, a recepção
+  confirma, ele inicia. Dados em `tests/e2e/_dia_b8.js`.
+- Ajustes em testes existentes, sem afrouxar nenhuma verificação:
+  - `agenda_atendimentos.test.js`: Confirmar é a ação principal do Agendado e continua sendo clicado direto no cartão;
+    o teste agora confere que ele é a principal e que Iniciar só aparece depois de confirmado. Falta da pendência
+    está em "Mais ações": o novo `tests/e2e/_cartoes.js` (`clicarNoMenu`) confere que a ação está no grupo, abre o
+    grupo e clica.
+  - `observacoes_atendimento.test.js`: nos atendimentos de data passada (pendências), Confirmar, Iniciar, Falta e
+    Cancelar estão em "Mais ações" e são clicados com `clicarNoMenu`; as verificações seguintes são as mesmas.
+  - `fase0_ux.test.js` (AC1, contraste) verificava o resumo do topo de Hoje e o selo Parcial do cartão, que saíram;
+    passa a verificar a saudação e o texto de pagamento do cartão em Hoje, e o selo Parcial onde ele continua (painel
+    Pagamento do detalhe), em 390 e 1280 px, nos dois temas.
 
 Resultados:
 
 - **Suíte E2E completa** (`SALAO_EXIGIR_NAVEGADOR=1 node --test --test-concurrency=1 "tests/e2e/*.test.js"`):
-  **377/377**, nenhuma pulada. São 42 arquivos: os 359 testes da 11.11.0, os 16 do B8 e 2 novos em `fase0_ux`. Entre
-  eles: `fase1_b8_hierarquia` 16/16, `agenda_atendimentos` 10/10, `observacoes_atendimento` 13/13, `valores` 5/5,
+  **379/379**, nenhuma pulada. São 42 arquivos: os 359 testes da 11.11.0, os 18 do B8 e 2 novos em `fase0_ux`. Entre
+  eles: `fase1_b8_hierarquia` 18/18, `agenda_atendimentos` 10/10, `observacoes_atendimento` 13/13, `valores` 5/5,
   `fase0_ux` 34/34, `responsivo` 10/10, `fase1_b3_reflow` 11/11, `fase1_b5_tema_escuro` 4/4, `teclado_foco` 10/10 e
   `pwa` 5/5.
-- **Controle negativo:** rodados sobre a 11.11.0, os 16 testes de `fase1_b8_hierarquia` falham **todos**, cada um pelo
-  que verifica:
+- **Controle negativo:** rodados sobre a 11.11.0 (com os auxiliares `_dia_b8.js` e `_cartoes.js`), 17 dos 18 testes
+  de `fase1_b8_hierarquia` falham, cada um pelo que verifica:
   - C1: agenda e Próximo atendimento fora da primeira tela.
   - C2: cartões com 5 e 6 ações à vista, a principal errada e dois selos (três no encaixe).
-  - C3: sem Iniciar no Agendado.
+  - C3: falta Consultar no realizado.
   - C4: sem "Mais ações".
   - C5: conteúdo sob o botão + nas 8 telas e nenhuma faixa.
   - C6: atalhos grandes no celular.
   - C7: pendências antes da data e sem o aviso.
   - C8: os textos novos não existem.
+  - C9 (situações): ações à vista fora do "Mais ações", "Pagamento" em vez de Receber e Receber como principal
+    ausente.
 
-  Depois da suíte completa, quatro verificações desse arquivo passaram a medir mesmo sem a faixa ou os elementos novos,
-  para que, na 11.11.0, falhem com essa mensagem e não com um erro de medição. No código do B8, o arquivo rodou de novo:
-  16/16.
+  O 18º, C9 do fluxo do funcionário, **passa** na 11.11.0: ela já não deixava o funcionário iniciar um Agendado, e o
+  teste confirma que o B8 mantém isso. Sobre a versão anterior deste PR (Iniciar como principal do Agendado), C3 e os
+  dois C9 falham: Iniciar aparece como ação principal do Agendado para os três perfis, inclusive o funcionário.
+
+  Depois da primeira suíte completa, quatro verificações desse arquivo passaram a medir mesmo sem a faixa ou os
+  elementos novos, para que, na 11.11.0, falhem com essa mensagem e não com um erro de medição.
 - **Unitários** (`node --test "tests/unit/*.test.js"`): 217 ok e 1 pulado (fixture 9.x ausente, como antes), 0 falha.
 - **Build e integridade:** `python3 tools/construir_pwa.py` e `--verificar` **APROVADO** (0 erros, 0 avisos).
 
@@ -164,9 +179,11 @@ Resultados:
 - **320 × 640:** o Próximo atendimento fica na primeira tela, mas o título da Agenda de hoje começa em 655 px,
   abaixo da área livre (472 px). O critério é 390 × 844 e 1280 × 900; em 320 px a agenda começa 891 px
   mais acima que antes.
-- **Iniciar no Agendado** e **Consultar** são as únicas ações novas (tabela do B8); "Pagamento" virou "Receber". O
-  Funcionário passa a ver Iniciar também no Agendado (a regra de dados já permitia; nenhuma permissão mudou).
-- **Realizado e pago** mostra só "Mais ações" (Consultar e Editar), como pede a tabela do B8.
+- **Consultar** é a única ação nova; "Pagamento" virou "Receber". Iniciar continua só a partir de Confirmado, para
+  todos os perfis (decisão de produto): o Funcionário vê o Agendado sem nenhuma ação, como na 11.11.0.
+- **Realizado e pago** mostra só "Mais ações" (Consultar e Editar): não há ação principal sem saldo.
+- **Pendência de dia anterior:** a principal é **Foi realizado** (a ação que resolve a pendência, que já existia);
+  Confirmar (no Agendado) e Iniciar (no Confirmado) ficam em "Mais ações".
 - **Falta** continua mostrando "A receber R$ X" quando há saldo, como antes; Receber continua fora dos cartões de falta
   e de cancelado, como o "Pagamento" estava.
 - **A faixa do + ocupa o rodapé do celular:** com a barra inferior, 168 px em 390 × 844 (a área livre da primeira tela

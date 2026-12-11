@@ -271,12 +271,11 @@
      "id": 6,
      "lugar": "hoje",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -419,12 +418,11 @@
      "id": 6,
      "lugar": "agenda",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -444,9 +442,8 @@
       "Foi realizado",
       "Mais ações"
      ],
-     "total": 7,
+     "total": 6,
      "noMenu": [
-      "Iniciar",
       "Confirmar",
       "Receber",
       "Editar / remarcar",
@@ -731,12 +728,11 @@
      "id": 6,
      "lugar": "detalhe",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -866,9 +862,8 @@
       "Foi realizado",
       "Mais ações"
      ],
-     "total": 7,
+     "total": 6,
      "noMenu": [
-      "Iniciar",
       "Confirmar",
       "Receber",
       "Editar / remarcar",
@@ -1201,12 +1196,11 @@
      "id": 6,
      "lugar": "hoje",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -1349,12 +1343,11 @@
      "id": 6,
      "lugar": "agenda",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -1374,9 +1367,8 @@
       "Foi realizado",
       "Mais ações"
      ],
-     "total": 7,
+     "total": 6,
      "noMenu": [
-      "Iniciar",
       "Confirmar",
       "Receber",
       "Editar / remarcar",
@@ -1661,12 +1653,11 @@
      "id": 6,
      "lugar": "detalhe",
      "aVista": [
-      "Iniciar",
+      "Confirmar",
       "Mais ações"
      ],
-     "total": 6,
+     "total": 5,
      "noMenu": [
-      "Confirmar",
       "Receber",
       "Editar / remarcar",
       "Falta",
@@ -1796,9 +1787,8 @@
       "Foi realizado",
       "Mais ações"
      ],
-     "total": 7,
+     "total": 6,
      "noMenu": [
-      "Iniciar",
       "Confirmar",
       "Receber",
       "Editar / remarcar",

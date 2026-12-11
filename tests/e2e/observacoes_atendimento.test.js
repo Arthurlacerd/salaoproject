@@ -150,9 +150,9 @@ T("falha ao concluir: modal não abre; outras situações (Confirmar, Iniciar, F
   await semModalObs(page); assert.equal((await reg(page, id)).status_atendimento, "Em atendimento", "nada gravado");
   // Confirmar e Iniciar
   const outro = await criar(page, { hora: "14:00", situacao: "Agendado" });
-  // 11.12.0 (B8, H3): Confirmar, Falta e Cancelar ficam no "Mais ações" do cartão. Estes atendimentos são de 2026-11-21
-  // (data passada): são pendências, a ação à vista é «Foi realizado» e Iniciar também fica no "Mais ações". Como Iniciar
-  // existe antes e depois de confirmar, a tela redesenhada é reconhecida pelo sumiço de Confirmar.
+  // 11.12.0 (B8, H3): estes atendimentos são de 2026-11-21 (data passada): são pendências, a ação à vista é «Foi
+  // realizado» e Confirmar, Iniciar (só depois de confirmado), Falta e Cancelar ficam no "Mais ações" do cartão. A tela
+  // redesenhada é reconhecida pelo sumiço da ação usada.
   await detalhe(page, outro); await clicarNoMenu(page, `[data-status="${outro}:Confirmado"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Confirmado"]`), outro); await semModalObs(page);
   await clicarNoMenu(page, `[data-status="${outro}:Em atendimento"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Em atendimento"]`), outro); await semModalObs(page);
   // Falta e Cancelar (este com a confirmação que já existia)

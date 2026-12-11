@@ -84,8 +84,9 @@ T("transição: o MESMO registro passa de Agendamentos para Atendimentos ao inic
   const { ctx, page, hoje } = await aparelho();
   const id = await agendar(page, { data: hoje, hora: "18:00" }), antes = await contar(page, "atendimentos");
   await ir(page, "#/agenda", "#lista-ag");
-  // 11.12.0 (B8, H3): no Agendado a ação à vista é Iniciar; Confirmar continua, no "Mais ações" do cartão
-  await clicarNoMenu(page, `[data-status="${id}:Confirmado"]`); await page.waitForSelector(`[data-status="${id}:Em atendimento"]`);
+  // 11.12.0 (B8, H3): Confirmar é a ação à vista do Agendado; Iniciar só aparece depois de confirmado
+  assert.equal(await page.locator(`[data-status="${id}:Em atendimento"]`).count(), 0, "sem Iniciar antes de confirmar");
+  await page.click(`[data-status="${id}:Confirmado"].act-primary`); await page.waitForSelector(`[data-status="${id}:Em atendimento"].act-primary`);
   await page.click(`[data-status="${id}:Em atendimento"]`);
   await page.waitForFunction((i) => !document.querySelector(`#lista-ag [href="#/atendimento/${i}"]`), id);
   await ir(page, "#/atendimentos", "[data-andamento]"); assert.deepEqual(await idsNaTela(page, "[data-andamento]"), [id], "em andamento, mesmo id");

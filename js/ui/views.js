@@ -37,22 +37,25 @@ const badgeA = (s) => `<span class="badge badge-at-${slug(s)}">${esc(s)}</span>`
 const opts = (arr, sel) => arr.map((o) => { const [v, r] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(r)}</option>`; }).join("");
 const grafico = (titulo, d, alt = 220) => `<div class="chart-card panel"><div class="panel-heading"><h2>${titulo}</h2></div>${d.values.some((v) => v) ? `<div class="chart" role="img" aria-label="Gráfico: ${titulo}" data-chart='${chartAttr(d)}' style="height:${alt}px"></div>` : '<p class="chart-empty muted">Sem dados neste período.</p>'}</div>`;
 // 11.12.0 (B8, H3): no cartão, no máximo DUAS ações à vista — a principal da situação e "Mais ações", que abre as
-// demais logo abaixo (botão com aria-expanded + grupo; ligado em ligarStatus). Principal: pendência → Foi realizado;
-// Agendado/Confirmado → Iniciar; Em atendimento → Concluir; Realizado com saldo → Receber. Mesmas ações e mesmas
-// permissões de antes, nenhuma removida (Confirmar, Falta, Cancelar, Editar e Receber/Pagamento continuam, no menu);
-// novas: Iniciar também a partir de "Agendado" (mudarStatus sempre aceitou) e Consultar no realizado.
+// demais logo abaixo (botão com aria-expanded + grupo; ligado em ligarStatus). Principal (decisão de produto): pendência
+// → Foi realizado; Agendado → Confirmar; Confirmado → Iniciar; Em atendimento → Concluir; Realizado com saldo → Receber
+// (nunca em Falta ou Cancelado). Mesmas ações e mesmas permissões de antes, nenhuma removida (Falta, Cancelar, Editar e
+// Receber/Pagamento continuam, no menu); nova só Consultar no realizado. Iniciar só a partir de "Confirmado", como antes:
+// pela tela, o Agendado é confirmado (agenda.gravar) e só depois iniciado — o funcionário (agenda.andamento) não inicia um
+// Agendado.
 let nMais = 0; // ids únicos dos grupos (o mesmo atendimento pode aparecer duas vezes na tela: pendências e dia)
 function acoesCartao(a, { consultar = true } = {}) {
   const st = a.status_atendimento, gravar = pode("agenda.gravar"), andamento = gravar || pode("agenda.andamento"), pend = classificar(a, hojeISO()) === "pendencia";
   const ativo = !["Cancelado", "Falta", "Realizado"].includes(st);
   const bt = (novo, rotulo, extra = "") => `<button class="act-btn${extra.cls || ""}" type="button" data-status="${a.id}:${novo}"${extra.conf ? ` data-conf="${extra.conf}"` : ""}>${rotulo}</button>`;
   const lk = (href, rotulo) => `<a class="act-btn" href="${href}">${rotulo}</a>`;
-  const iniciar = andamento && ["Agendado", "Confirmado"].includes(st) ? bt("Em atendimento", "Iniciar") : "";
+  const confirmar = gravar && st === "Agendado" ? bt("Confirmado", "Confirmar") : "";
+  const iniciar = andamento && st === "Confirmado" ? bt("Em atendimento", "Iniciar") : "";
   const concluir = andamento && st === "Em atendimento" ? bt("Realizado", "Concluir") : "";
   const realizado = gravar && pend ? bt("Realizado", "Foi realizado", { conf: `Registrar como realizado o atendimento de ${esc(dataBR(a.data))}? Ele não foi concluído no sistema na data.` }) : ""; // 11.8: decisão explícita, nunca automática
   const receber = pode("pagamentos.gravar") && a.saldo > 0 && !["Cancelado", "Falta"].includes(st) ? lk(`#/atendimento/${a.id}/pagamento`, "Receber") : "";
-  const principal = realizado || iniciar || concluir || (st === "Realizado" ? receber : "");
-  const menu = [iniciar, gravar && st === "Agendado" ? bt("Confirmado", "Confirmar") : "", realizado, receber,
+  const principal = realizado || confirmar || iniciar || concluir || (st === "Realizado" ? receber : "");
+  const menu = [confirmar, iniciar, realizado, receber,
     consultar && st === "Realizado" ? lk(`#/atendimento/${a.id}`, "Consultar") : "",
     gravar ? (ehEncaixe(a) ? lk(`#/atendimento/${a.id}/encaixe`, "Editar dados") : lk(`#/atendimento/${a.id}/editar`, "Editar / remarcar")) : "",
     gravar && ativo ? bt("Falta", "Falta") : "", gravar && ativo ? bt("Cancelado", "Cancelar", { cls: " act-danger", conf: "Cancelar este atendimento?" }) : ""].filter((x) => x && x !== principal);

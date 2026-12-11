@@ -4,11 +4,15 @@
 //  C1  Hoje em 390×844 e 1280×900: o Próximo atendimento e a Agenda do dia (título e o primeiro cartão: horário e
 //      cliente) na primeira tela, antes dos indicadores; no celular, acima da barra inferior e da faixa do botão +.
 //      Cada informação uma vez: sem o resumo do topo, sem os avisos que repetiam o Próximo e o cartão Clientes.
-//  C2  Cartões (Hoje, Agenda, pendências e detalhe): no máximo duas ações à vista — a principal da situação, pela tabela
-//      do B8, e "Mais ações" com as demais —, um selo (a situação) e o pagamento uma vez, como texto junto do valor.
+//  C2  Cartões (Hoje, Agenda, pendências e detalhe): no máximo duas ações à vista — a principal da situação e "Mais
+//      ações" com as demais —, um selo (a situação) e o pagamento uma vez, como texto junto do valor.
 //  C3  Nenhuma ação removida: para administrador, recepção e funcionário, as ações de cada cartão (à vista + "Mais
-//      ações") contêm todas as da 11.11.0 (a main antes do B8, servida lado a lado com os mesmos dados); as únicas novas
-//      são Iniciar no Agendado e Consultar no realizado.
+//      ações") contêm todas as da 11.11.0 (a main antes do B8, servida lado a lado com os mesmos dados); a única nova é
+//      Consultar no realizado. Nenhum perfil tem Iniciar num Agendado.
+//  C9  Ação principal por situação (decisão de produto): Agendado → Confirmar; Confirmado → Iniciar; Em atendimento →
+//      Concluir; Realizado com saldo → Receber; Falta e Cancelado sem Receber; pendência → Foi realizado. Todas as ações
+//      de cada cartão, nos três perfis (administração, recepção, funcionário), em Hoje, Agenda, pendências e detalhe.
+//      O funcionário não inicia um Agendado pela tela: primeiro alguém com permissão confirma, depois ele inicia.
 //  C4  "Mais ações": botão com aria-expanded; teclado (Enter abre, Tab entra, Escape fecha e devolve o foco); clique
 //      fora fecha; um aberto por vez.
 //  C5  Botão + no celular: nada da tela por baixo dele, do topo ao fim de cada tela (o conteúdo passa por trás de uma
@@ -113,8 +117,8 @@ const cartoes = (p = page) => p.evaluate(() => [...document.querySelectorAll("#v
     noMenu: [...c.querySelectorAll(".appt-more button, .appt-more a")].map((e) => e.textContent.trim()), total: todas.filter((e) => !e.matches("[data-mais]")).length,
     selos: [...c.querySelectorAll(".badge")].map((b) => b.className.replace("badge ", "") + ":" + b.textContent.trim()), pagamento: [...c.querySelectorAll(".appt-pg")].map((e) => e.textContent.replace(/\s+/g, " ").trim()) };
 }));
-/** Ação principal esperada (administrador), pela tabela do B8. */
-const PRINCIPAL = { falta: [], pago: [], parcial: ["Receber"], andamento: ["Concluir"], confirmado: ["Iniciar"], agendado: ["Iniciar"], cancelado: [], encaixe: ["Receber"], pendAgendado: ["Foi realizado"], pendConfirmado: ["Foi realizado"] };
+/** Ação principal esperada (administrador), pela decisão de produto (veja C9). */
+const PRINCIPAL = { falta: [], pago: [], parcial: ["Receber"], andamento: ["Concluir"], confirmado: ["Iniciar"], agendado: ["Confirmar"], cancelado: [], encaixe: ["Receber"], pendAgendado: ["Foi realizado"], pendConfirmado: ["Foi realizado"] };
 const PAGAMENTO = { falta: ["A receber R$ 45,00"], pago: ["Pago"], parcial: ["Parcial · a receber R$ 170,00"], andamento: ["A receber R$ 90,00"], confirmado: ["A receber R$ 60,00"], agendado: ["A receber R$ 320,00"], cancelado: [], encaixe: ["A receber R$ 90,00"], pendAgendado: ["A receber R$ 220,00"], pendConfirmado: ["A receber R$ 90,00"] };
 
 for (const largura of [390, 1280]) T(`C2 ${largura}px: no máximo duas ações à vista (a principal da situação e "Mais ações"), um selo e o pagamento uma vez`, async () => {
@@ -155,7 +159,7 @@ async function coletarAcoes(p, i) {
   }
   await comoPerfil("admin", p); return out;
 }
-T("C3 nenhuma ação removida: cada cartão (admin, recepção, funcionário) tem todas as ações da 11.11.0; novas só Iniciar no Agendado e Consultar no realizado", async () => {
+T("C3 nenhuma ação removida: cada cartão (admin, recepção, funcionário) tem todas as ações da 11.11.0; nova só Consultar no realizado; nenhum Iniciar num Agendado", async () => {
   const dAnt = versaoGit(REF_11_11), sAnt = await servidor(dAnt), cAnt = await nav.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: "America/Sao_Paulo", locale: "pt-BR" });
   try {
     const pAnt = await cAnt.newPage(), iAnt = await preparar(pAnt, sAnt.url);
@@ -171,7 +175,7 @@ T("C3 nenhuma ação removida: cada cartão (admin, recepção, funcionário) te
     for (const [k, lista] of Object.entries(depois)) {
       const [, lugar, id] = k.split("|"), eram = new Set((antes[k] || []).map(([c]) => c));
       for (const [chave, rotulo] of lista.filter(([c]) => !eram.has(c))) {
-        const ok = (chave === "status:Em atendimento" && rotulo === "Iniciar" && st[id] === "Agendado") || (chave === `link:#/atendimento/${id}` && rotulo === "Consultar" && st[id] === "Realizado" && lugar !== "detalhe");
+        const ok = chave === `link:#/atendimento/${id}` && rotulo === "Consultar" && st[id] === "Realizado" && lugar !== "detalhe";
         (ok ? novas : inesperadas).push(`${k}: ${rotulo} (${chave})`);
       }
     }
@@ -179,7 +183,8 @@ T("C3 nenhuma ação removida: cada cartão (admin, recepção, funcionário) te
     assert.deepEqual(removidas, [], "ações da 11.11.0 que sumiram");
     assert.deepEqual(inesperadas, [], "ações novas fora das previstas");
     assert.ok(Object.keys(antes).length >= 60, `cartões comparados: ${Object.keys(antes).length}`);
-    for (const perfil of ["admin", "func"]) assert.ok(novas.some((n) => n.startsWith(`${perfil}|hoje|${ids.agendado}: Iniciar`)), `${perfil}: Iniciar no Agendado`);
+    const iniciarAgendado = Object.entries(depois).filter(([k, l]) => st[k.split("|")[2]] === "Agendado" && l.some(([c]) => c === "status:Em atendimento")).map(([k]) => k);
+    assert.deepEqual(iniciarAgendado, [], "Iniciar num Agendado (nenhum perfil: primeiro confirma)");
     assert.ok(novas.some((n) => n.startsWith(`admin|hoje|${ids.pago}: Consultar`)), "Consultar no realizado");
     // e o rótulo "Pagamento" virou "Receber" (mesmo endereço)
     assert.ok(antes[`admin|hoje|${ids.parcial}`].some(([c, r]) => c.endsWith("/pagamento") && r === "Pagamento") && depois[`admin|hoje|${ids.parcial}`].some(([c, r]) => c.endsWith("/pagamento") && r === "Receber"));
@@ -350,4 +355,86 @@ for (const t of ["claro", "escuro"]) for (const w of [390, 1280]) T(`C8 ${t} ${w
     await page.mouse.move(0, 0);
   }
   assert.deepEqual(falhas, []);
+});
+
+// ----------------------------------------------------------------- C9 -----------------------------------------------
+/** Decisão de produto: [ação principal, todas as ações do cartão (à vista + "Mais ações"), na ordem da tela], por perfil.
+ *  Administração e recepção têm agenda.gravar e pagamentos.gravar; o funcionário, só agenda.andamento (inicia o que já
+ *  está Confirmado e conclui; não confirma, não recebe, não edita). No detalhe do atendimento não há "Consultar". */
+const ESPERADO = {
+  gestao: {
+    falta: ["", ["Editar / remarcar"]],
+    pago: ["", ["Consultar", "Editar / remarcar"]],
+    parcial: ["Receber", ["Receber", "Consultar", "Editar / remarcar"]],
+    andamento: ["Concluir", ["Concluir", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    confirmado: ["Iniciar", ["Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    agendado: ["Confirmar", ["Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    cancelado: ["", ["Editar / remarcar"]],
+    encaixe: ["Receber", ["Receber", "Consultar", "Editar dados"]],
+    pendAgendado: ["Foi realizado", ["Foi realizado", "Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    pendConfirmado: ["Foi realizado", ["Foi realizado", "Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+  },
+  func: {
+    falta: ["", []], pago: ["", ["Consultar"]], parcial: ["", ["Consultar"]], andamento: ["Concluir", ["Concluir"]],
+    confirmado: ["Iniciar", ["Iniciar"]], agendado: ["", []], cancelado: ["", []], encaixe: ["", ["Consultar"]],
+    pendAgendado: ["", []], pendConfirmado: ["Iniciar", ["Iniciar"]],
+  },
+};
+/** Para cada cartão da tela: principal (.act-primary), ações na ordem da tela, quantas à vista e quantas no menu. */
+const acoesPorCartao = (p = page) => p.evaluate(() => [...document.querySelectorAll("#vista .appt")].map((c) => ({
+  id: +(c.querySelector(".appt-client").getAttribute("href").split("/").pop()),
+  lugar: c.closest("[data-pendencias]") ? "pendencias" : c.closest("#lista-hoje") ? "hoje" : c.closest("#lista-ag") ? "agenda" : c.closest(".detail-grid") ? "detalhe" : "outro",
+  principal: [...c.querySelectorAll(".appt-actions .act-primary")].map((e) => e.textContent.trim()),
+  acoes: [...c.querySelectorAll(".appt-actions [data-status], .appt-actions a.act-btn")].map((e) => e.textContent.trim()),
+  visiveis: [...c.querySelectorAll(".appt-actions button, .appt-actions a")].filter((e) => e.getClientRects().length > 0).length,
+  noMenu: c.querySelectorAll(".appt-more [data-status], .appt-more a").length, mais: !!c.querySelector("[data-mais]"),
+  iniciar: [...c.querySelectorAll("[data-status]")].filter((e) => e.dataset.status.endsWith(":Em atendimento")).length })));
+T("C9 ação principal por situação e todas as ações, nos três perfis: Agendado → Confirmar, Confirmado → Iniciar, Em atendimento → Concluir, Realizado com saldo → Receber, Falta e Cancelado sem Receber", async () => {
+  await tema("claro"); await page.setViewportSize({ width: 1280, height: 900 });
+  const apelido = Object.fromEntries(Object.entries(ids).map(([k, v]) => [v, k])), falhas = [], vistos = {};
+  for (const perfil of ["admin", "recep", "func"]) {
+    await comoPerfil(perfil); vistos[perfil] = new Set();
+    for (const rota of ["hoje", "agenda", ...Object.values(ids).map((i) => `atendimento/${i}`)]) {
+      await ir(rota);
+      for (const c of await acoesPorCartao()) {
+        const ap = apelido[c.id], k = `${perfil} ${rota} ${c.lugar} ${ap}`; vistos[perfil].add(`${ap}|${c.lugar === "detalhe" ? "detalhe" : "lista"}`);
+        const [pEsp, todas] = ESPERADO[perfil === "func" ? "func" : "gestao"][ap], aEsp = c.lugar === "detalhe" ? todas.filter((x) => x !== "Consultar") : todas;
+        if (JSON.stringify(c.principal) !== JSON.stringify(pEsp ? [pEsp] : [])) falhas.push(`${k}: principal ${JSON.stringify(c.principal)}, esperado ${JSON.stringify(pEsp)}`);
+        if (JSON.stringify(c.acoes) !== JSON.stringify(aEsp)) falhas.push(`${k}: ações ${JSON.stringify(c.acoes)}, esperado ${JSON.stringify(aEsp)}`);
+        const resto = c.acoes.length - c.principal.length;
+        if (resto >= 2 ? !(c.mais && c.noMenu === resto && c.visiveis === c.principal.length + 1) : c.mais || c.visiveis !== c.acoes.length)
+          falhas.push(`${k}: à vista ${c.visiveis}, no menu ${c.noMenu} (principal ${c.principal.length}, demais ${resto})`);
+        if ((ap === "agendado" || ap === "pendAgendado") && c.iniciar) falhas.push(`${k}: Iniciar num Agendado`);
+      }
+    }
+    for (const ap of Object.keys(ids)) for (const onde of ["lista", "detalhe"]) if (!vistos[perfil].has(`${ap}|${onde}`)) falhas.push(`${perfil}: cartão ${ap} não visto (${onde})`);
+  }
+  await comoPerfil("admin");
+  assert.deepEqual(falhas, []);
+});
+T("C9 funcionário: não inicia um Agendado pela tela; depois que a recepção confirma, Iniciar aparece e funciona", async () => {
+  const c2 = await nav.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/Sao_Paulo", locale: "pt-BR" });
+  try {
+    const p = await c2.newPage(), i = await preparar(p, srv.url), id = i.agendado;
+    const situacao = () => p.evaluate(async (x) => (await (await import("./js/data/database.js")).ler("atendimentos")).find((a) => a.id === x).status_atendimento, id);
+    const doCartao = (sel) => p.$$eval(sel, (l) => l.map((e) => e.textContent.trim()));
+    await comoPerfil("func", p);
+    for (const rota of ["hoje", "agenda", `atendimento/${id}`]) {
+      await ir(rota, p);
+      assert.equal(await p.locator(`#vista .appt:has(.appt-client[href="#/atendimento/${id}"])`).count() > 0, true, `${rota}: cartão do Agendado na tela`);
+      assert.deepEqual(await doCartao(`#vista [data-status^="${id}:"]`), [], `${rota}: funcionário sem ação de situação no Agendado (nem Iniciar, nem Confirmar)`);
+    }
+    await comoPerfil("recep", p); await ir("hoje", p);
+    const confirmar = p.locator(`#lista-hoje [data-status="${id}:Confirmado"]`);
+    assert.equal(await confirmar.getAttribute("class"), "act-btn act-primary", "recepção: Confirmar é a ação principal do Agendado");
+    assert.deepEqual(await doCartao(`#lista-hoje [data-status="${id}:Em atendimento"]`), [], "recepção: sem Iniciar antes de confirmar");
+    await confirmar.click(); await p.waitForSelector(`#lista-hoje [data-status="${id}:Em atendimento"]`);
+    assert.equal(await situacao(), "Confirmado");
+    await comoPerfil("func", p); await ir("hoje", p);
+    const iniciar = p.locator(`#lista-hoje [data-status="${id}:Em atendimento"]`);
+    assert.deepEqual([await iniciar.textContent(), await iniciar.getAttribute("class")], ["Iniciar", "act-btn act-primary"], "funcionário: Iniciar à vista depois de confirmado");
+    await iniciar.click(); await p.waitForSelector(`#lista-hoje [data-status="${id}:Realizado"]`);
+    assert.equal(await situacao(), "Em atendimento");
+    assert.equal(await p.locator(`#lista-hoje [data-status="${id}:Realizado"]`).textContent(), "Concluir", "e depois Concluir");
+  } finally { await c2.close(); }
 });

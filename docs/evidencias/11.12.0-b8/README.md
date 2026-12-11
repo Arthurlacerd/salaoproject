@@ -58,13 +58,13 @@ Exemplos (390 px; "menu" = "Mais ações"):
 
 | Cartão | Antes (à vista) | Depois (à vista + menu) | Pagamento antes → depois |
 |---|---|---|---|
-| Agendado | Confirmar, Falta, Cancelar, Editar / remarcar, Pagamento | **Iniciar**, Mais ações: Confirmar, Receber, Editar / remarcar, Falta, Cancelar | selo Pendente + "A receber R$ 320,00" → "A receber R$ 320,00" |
+| Agendado | Confirmar, Falta, Cancelar, Editar / remarcar, Pagamento | **Confirmar**, Mais ações: Receber, Editar / remarcar, Falta, Cancelar | selo Pendente + "A receber R$ 320,00" → "A receber R$ 320,00" |
 | Confirmado | Iniciar, Falta, Cancelar, Editar / remarcar, Pagamento | **Iniciar**, Mais ações: Receber, Editar / remarcar, Falta, Cancelar | selo + texto → texto |
 | Em atendimento | Concluir, Falta, Cancelar, Editar / remarcar, Pagamento | **Concluir**, Mais ações: Receber, Editar / remarcar, Falta, Cancelar | selo + texto → texto |
 | Realizado com saldo | Editar / remarcar, Pagamento | **Receber**, Mais ações: Consultar, Editar / remarcar | selo Parcial + "A receber R$ 170,00" → "Parcial · a receber R$ 170,00" |
 | Encaixe com saldo | Editar dados, Pagamento | **Receber**, Mais ações: Consultar, Editar dados | três selos → "A receber R$ 90,00" ("Encaixe" segue na coluna do horário) |
 | Realizado e pago | Editar / remarcar | Mais ações: Consultar, Editar / remarcar | selo Pago → "Pago" |
-| Pendência (Agendado, 08/12) | Confirmar, Falta, Cancelar, Foi realizado, Editar / remarcar, Pagamento | **Foi realizado**, Mais ações: Iniciar, Confirmar, Receber, Editar / remarcar, Falta, Cancelar | selo + texto → texto |
+| Pendência (Agendado, 08/12) | Confirmar, Falta, Cancelar, Foi realizado, Editar / remarcar, Pagamento | **Foi realizado**, Mais ações: Confirmar, Receber, Editar / remarcar, Falta, Cancelar | selo + texto → texto |
 | Falta | Editar / remarcar | Editar / remarcar (direto: é a única) | selo Pendente + "A receber R$ 45,00" → "A receber R$ 45,00" |
 | Cancelado | Editar / remarcar | Editar / remarcar (direto: é a única) | "Cancelado" duas vezes (situação e pagamento) → uma |
 
@@ -75,10 +75,11 @@ Ações de cada cartão (à vista + "Mais ações"), identificadas pelo que faze
 comparados com a 11.11.0.
 
 - **Removidas: 0.**
-- **Novas: 24**, todas de dois tipos, pela tabela do B8: **Consultar** (`link:#/atendimento/ID`, o mesmo destino do nome
-  da cliente) nos realizados de Hoje e da Agenda, e **Iniciar** (`status:Em atendimento`) nos agendamentos em
-  "Agendado" (o do dia e a pendência de 08/12), para os três perfis. Para o funcionário, Iniciar no Agendado é nova
-  (antes ele não tinha ação nesse cartão); a permissão `agenda.andamento` e a regra de `mudarStatus` já permitiam.
+- **Novas: 9**, todas **Consultar** (`link:#/atendimento/ID`, o mesmo destino do nome da cliente) nos três realizados de
+  Hoje, para os três perfis.
+- **Iniciar num Agendado: nenhum**, em nenhum perfil (o do dia e a pendência de 08/12, em Hoje, Agenda e detalhe). Pela
+  decisão de produto, o Agendado tem Confirmar como ação principal e Iniciar só aparece a partir de Confirmado, como na
+  11.11.0; o funcionário (sem `agenda.gravar`) não tem ação no cartão do Agendado, como antes.
 - **Rótulos trocados: 32**, todos "Pagamento" → **"Receber"** (mesmo link `#/atendimento/ID/pagamento`), administração e
   recepção (o funcionário não tem `pagamentos.gravar`, nem antes nem depois).
 

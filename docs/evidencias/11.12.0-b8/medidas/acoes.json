@@ -778,27 +778,12 @@
   "admin|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
   "admin|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
   "admin|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
-  "admin|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
-  "admin|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
-  "admin|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
-  "admin|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
-  "admin|detalhe|9 (Agendado): Iniciar (status:Em atendimento)",
   "recep|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
   "recep|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
   "recep|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
-  "recep|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
-  "recep|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
-  "recep|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
-  "recep|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
-  "recep|detalhe|9 (Agendado): Iniciar (status:Em atendimento)",
   "func|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
   "func|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
-  "func|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
-  "func|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
-  "func|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
-  "func|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
-  "func|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
-  "func|detalhe|9 (Agendado): Iniciar (status:Em atendimento)"
+  "func|hoje|8 (Realizado): Consultar (link:#/atendimento/8)"
  ],
  "rotulosTrocados": [
   "admin|hoje|3: Pagamento → Receber (link:#/atendimento/3/pagamento)",
@@ -925,10 +910,6 @@
   ],
   "admin|hoje|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -979,10 +960,6 @@
   ],
   "admin|agenda|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -1007,10 +984,6 @@
    [
     "status:Realizado",
     "Foi realizado"
-   ],
-   [
-    "status:Em atendimento",
-    "Iniciar"
    ],
    [
     "status:Confirmado",
@@ -1127,10 +1100,6 @@
   ],
   "admin|detalhe|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -1171,10 +1140,6 @@
    [
     "status:Realizado",
     "Foi realizado"
-   ],
-   [
-    "status:Em atendimento",
-    "Iniciar"
    ],
    [
     "status:Confirmado",
@@ -1313,10 +1278,6 @@
   ],
   "recep|hoje|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -1367,10 +1328,6 @@
   ],
   "recep|agenda|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -1395,10 +1352,6 @@
    [
     "status:Realizado",
     "Foi realizado"
-   ],
-   [
-    "status:Em atendimento",
-    "Iniciar"
    ],
    [
     "status:Confirmado",
@@ -1515,10 +1468,6 @@
   ],
   "recep|detalhe|6": [
    [
-    "status:Em atendimento",
-    "Iniciar"
-   ],
-   [
     "status:Confirmado",
     "Confirmar"
    ],
@@ -1559,10 +1508,6 @@
    [
     "status:Realizado",
     "Foi realizado"
-   ],
-   [
-    "status:Em atendimento",
-    "Iniciar"
    ],
    [
     "status:Confirmado",
@@ -1642,12 +1587,7 @@
     "Iniciar"
    ]
   ],
-  "func|hoje|6": [
-   [
-    "status:Em atendimento",
-    "Iniciar"
-   ]
-  ],
+  "func|hoje|6": [],
   "func|hoje|7": [],
   "func|agenda|5": [
    [
@@ -1655,18 +1595,8 @@
     "Iniciar"
    ]
   ],
-  "func|agenda|6": [
-   [
-    "status:Em atendimento",
-    "Iniciar"
-   ]
-  ],
-  "func|pendencias|9": [
-   [
-    "status:Em atendimento",
-    "Iniciar"
-   ]
-  ],
+  "func|agenda|6": [],
+  "func|pendencias|9": [],
   "func|pendencias|10": [
    [
     "status:Em atendimento",
@@ -1688,20 +1618,10 @@
     "Iniciar"
    ]
   ],
-  "func|detalhe|6": [
-   [
-    "status:Em atendimento",
-    "Iniciar"
-   ]
-  ],
+  "func|detalhe|6": [],
   "func|detalhe|7": [],
   "func|detalhe|8": [],
-  "func|detalhe|9": [
-   [
-    "status:Em atendimento",
-    "Iniciar"
-   ]
-  ],
+  "func|detalhe|9": [],
   "func|detalhe|10": [
    [
     "status:Em atendimento",
