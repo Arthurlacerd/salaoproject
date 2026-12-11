@@ -10,7 +10,7 @@ export const ITENS = [ // [rota, ícone, rótulo, permissão, grupo]
   ["dados", "transfer", "Dados e backup", "dados.gerir", "Sistema"], ["privacidade", "shield", "Privacidade", "dados.gerir", "Sistema"], ["usuarios", "user", "Usuários", "usuarios.gerir", "Sistema"],
   ["config", "settings", "Configurações", "config.gerir", "Sistema"], ["manutencao", "wrench", "Manutenção", "dados.gerir", "Sistema"], ["auditoria", "list", "Auditoria", "config.gerir", "Sistema"], ["instalar", "download", "Instalar app", null, "Sistema"], ["sobre", "info", "Sobre", null, "Sistema"],
 ];
-export const ACOES = [["cliente/novo", "user", "Novo cliente", "clientes.gravar", "rose"], ["atendimento/novo", "calendar", "Novo atendimento", "agenda.gravar", "wine"], ["despesas", "receipt", "Nova despesa", "despesas.gravar", "sand"], ["servico/novo", "scissors", "Novo serviço", "servicos.gravar", "blush"], ["financeiro", "wallet", "Registrar pagamento", "financeiro.ler", "rose"]];
+export const ACOES = [["cliente/novo", "user", "Novo cliente", "clientes.gravar", "rose"], ["atendimento/novo", "calendar", "Novo atendimento", "agenda.gravar", "wine"], ["despesas", "receipt", "Nova despesa", "despesas.gravar", "sand"], ["servico/novo", "scissors", "Novo serviço", "servicos.gravar", "blush"], ["financeiro?aba=pendencias", "wallet", "Registrar pagamento", "financeiro.ler", "rose"]];
 export const acoesRapidas = () => ACOES.filter((a) => pode(a[3]));
 export const qaHtml = (r) => `<a class="qa" href="#/${r[0]}">${tile(r[1], r[4], 20)}<span>${r[2]}</span></a>`;
 const permitidos = () => ITENS.filter((i) => !i[3] || pode(i[3]));

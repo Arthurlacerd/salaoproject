@@ -82,7 +82,7 @@ const medirHoje = () => page.evaluate(() => {
     clienteBottom: Math.round(r(c.querySelector(".appt-client")).bottom), cardBottom: Math.round(r(c).bottom), metTop: Math.round(r(met).top), metNaLateral: !!met.closest(".dash-side"),
     mainAntesDaLateral: !!(document.querySelector(".dash-main").compareDocumentPosition(document.querySelector(".dash-side")) & Node.DOCUMENT_POSITION_FOLLOWING),
     resumoTopo: document.querySelectorAll(".dash-hero p, .dash-hero .muted").length, avisos: [...document.querySelectorAll("#vista .insight")].map((i) => i.textContent.trim()),
-    vezes: Object.fromEntries(["Próximo atendimento", "Recebido hoje", "Previsto", "Aniversários", "Ver pendências"].map((s) => [s, txt.split(new RegExp(s, "i")).length - 1])) };
+    vezes: Object.fromEntries(["Próximo atendimento", "Recebido hoje", "Previsto", "Aniversários", "Ver valores a receber"].map((s) => [s, txt.split(new RegExp(s, "i")).length - 1])) };
 });
 
 T("C1 Hoje 390×844: Próximo atendimento e Agenda do dia (título, horário e cliente do 1º cartão) na primeira tela, antes dos indicadores", async () => {
@@ -95,7 +95,7 @@ T("C1 Hoje 390×844: Próximo atendimento e Agenda do dia (título, horário e c
   assert.equal(m.mainAntesDaLateral, true, "no código também: agenda antes do resumo (leitores de tela e ordem do Tab)");
   assert.equal(m.resumoTopo, 0, "o topo só tem data e saudação (o resumo repetia os indicadores)");
   assert.deepEqual(m.avisos, [], "às 10:40 nada está atrasado; os avisos que repetiam Próximo/Clientes saíram");
-  assert.deepEqual(m.vezes, { "Próximo atendimento": 1, "Recebido hoje": 1, "Previsto": 1, "Aniversários": 1, "Ver pendências": 1 }, "cada informação uma vez");
+  assert.deepEqual(m.vezes, { "Próximo atendimento": 1, "Recebido hoje": 1, "Previsto": 1, "Aniversários": 1, "Ver valores a receber": 1 }, "cada informação uma vez");
 });
 T("C1 Hoje 1280×900: Próximo e o 1º cartão inteiro da Agenda do dia na primeira tela; indicadores na lateral", async () => {
   await tema("claro"); await page.setViewportSize({ width: 1280, height: 900 }); await ir("hoje");
@@ -119,7 +119,8 @@ const cartoes = (p = page) => p.evaluate(() => [...document.querySelectorAll("#v
 }));
 /** Ação principal esperada (administrador), pela decisão de produto (veja C9). */
 const PRINCIPAL = { falta: [], pago: [], parcial: ["Receber"], andamento: ["Concluir"], confirmado: ["Iniciar"], agendado: ["Confirmar"], cancelado: [], encaixe: ["Receber"], pendAgendado: ["Foi realizado"], pendConfirmado: ["Foi realizado"] };
-const PAGAMENTO = { falta: ["A receber R$ 45,00"], pago: ["Pago"], parcial: ["Parcial · a receber R$ 170,00"], andamento: ["A receber R$ 90,00"], confirmado: ["A receber R$ 60,00"], agendado: ["A receber R$ 320,00"], cancelado: [], encaixe: ["A receber R$ 90,00"], pendAgendado: ["A receber R$ 220,00"], pendConfirmado: ["A receber R$ 90,00"] };
+// 11.13.0 (B9, G9): falta e cancelado não têm valor "a receber" (o Financeiro também não os conta).
+const PAGAMENTO = { falta: [], pago: ["Pago"], parcial: ["Parcial · a receber R$ 170,00"], andamento: ["A receber R$ 90,00"], confirmado: ["A receber R$ 60,00"], agendado: ["A receber R$ 320,00"], cancelado: [], encaixe: ["A receber R$ 90,00"], pendAgendado: ["A receber R$ 220,00"], pendConfirmado: ["A receber R$ 90,00"] };
 
 for (const largura of [390, 1280]) T(`C2 ${largura}px: no máximo duas ações à vista (a principal da situação e "Mais ações"), um selo e o pagamento uma vez`, async () => {
   await tema("claro"); await page.setViewportSize({ width: largura, height: largura < 700 ? 844 : 900 });

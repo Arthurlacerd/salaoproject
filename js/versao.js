@@ -98,10 +98,10 @@ globalThis.SALAO_VERSAO = {
     "js/data/zip.js": "46db4dd8cc3a7856c3d773c7957e0dca17a65940571438d89f95a6b550949ad3",
     "js/ui/cores.js": "2c182e9d8b8c9bfa5b51b2d6437e81cd93c6e0564b8e9c295d8dc930436af69b",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
-    "js/ui/shell.js": "e19da00ca14e941ddde72bcbb655f3647a2d132fab46b3766820ef7c56b056c2",
+    "js/ui/shell.js": "23bc4663536f34d257b31e6dba5713a1b7b435dd99f488f2f646f6890204265a",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "fba007ec30988a9792aba615d3fb07dd879b2a91b2024aea2e8e4814bce0c797",
-    "js/ui/views.js": "82968efb2846eef8a36705999be71a3a38e737ae8af8bca88bccfeb3ab856631",
+    "js/ui/views.js": "2c58c62f4c8bfcbba128c281cd302b90460b3951d2c9c21d5460ed6f0075857c",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }
