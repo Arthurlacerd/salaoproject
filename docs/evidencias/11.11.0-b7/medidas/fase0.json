@@ -1,0 +1,1017 @@
+{
+ "descricao": "Painel de cada tabela, 320–760 px: todas as propriedades computadas (elemento + ::before/::after) e pixels, antes × depois",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 375,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 430,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 50,
+   "pixels": {
+    "n": 50,
+    "delta_max": 38,
+    "caixa": "x 6–571, y 0–6",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 627,
+     "depois": 506
+    },
+    "isolado": {
+     "n": 49,
+     "delta_max": 38,
+     "caixa": "x 6–571, y 0–6"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (627 × 506 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 66,
+   "pixels": {
+    "n": 66,
+    "delta_max": 22,
+    "caixa": "x 0–577, y 6–21",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 638,
+     "depois": 675
+    },
+    "isolado": {
+     "n": 65,
+     "delta_max": 22,
+     "caixa": "x 0–577, y 6–21"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (638 × 675 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 4,
+   "pixels": {
+    "n": 4,
+    "delta_max": 10,
+    "caixa": "x 0–577, y 534–534",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 918,
+     "depois": 736
+    },
+    "isolado": {
+     "n": 4,
+     "delta_max": 9,
+     "caixa": "x 0–577, y 534–534"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (918 × 736 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 700,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 31,
+   "pixels": {
+    "n": 31,
+    "delta_max": 198,
+    "caixa": "x 8–577, y 0–3",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 466,
+     "depois": 402
+    },
+    "isolado": {
+     "n": 0
+    },
+    "classificacao": "vizinhança do painel vista pelos cantos arredondados (muda com a R2 acima da tabela); painel isolado idêntico, estilos computados idênticos"
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 38,
+   "pixels": {
+    "n": 38,
+    "delta_max": 66,
+    "caixa": "x 6–631, y 0–6",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 628,
+     "depois": 507
+    },
+    "isolado": {
+     "n": 38,
+     "delta_max": 34,
+     "caixa": "x 6–631, y 0–6"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (628 × 507 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 21,
+   "pixels": {
+    "n": 21,
+    "delta_max": 10,
+    "caixa": "x 6–631, y 733–739",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 342,
+     "depois": 279
+    },
+    "isolado": {
+     "n": 21,
+     "delta_max": 5,
+     "caixa": "x 6–631, y 733–739"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (342 × 279 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 760,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 31,
+   "pixels": {
+    "n": 31,
+    "delta_max": 198,
+    "caixa": "x 8–637, y 0–3",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 467,
+     "depois": 404
+    },
+    "isolado": {
+     "n": 0
+    },
+    "classificacao": "vizinhança do painel vista pelos cantos arredondados (muda com a R2 acima da tabela); painel isolado idêntico, estilos computados idênticos"
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 375,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 430,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 50,
+   "pixels": {
+    "n": 50,
+    "delta_max": 10,
+    "caixa": "x 6–571, y 0–6",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 627,
+     "depois": 506
+    },
+    "isolado": {
+     "n": 50,
+     "delta_max": 10,
+     "caixa": "x 6–571, y 0–6"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (627 × 506 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 63,
+   "pixels": {
+    "n": 63,
+    "delta_max": 7,
+    "caixa": "x 0–577, y 6–21",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 638,
+     "depois": 675
+    },
+    "isolado": {
+     "n": 63,
+     "delta_max": 7,
+     "caixa": "x 0–577, y 6–21"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (638 × 675 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 4,
+   "pixels": {
+    "n": 4,
+    "delta_max": 3,
+    "caixa": "x 0–577, y 534–534",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 918,
+     "depois": 736
+    },
+    "isolado": {
+     "n": 4,
+     "delta_max": 3,
+     "caixa": "x 0–577, y 534–534"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (918 × 736 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 700,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 28,
+   "pixels": {
+    "n": 28,
+    "delta_max": 7,
+    "caixa": "x 8–577, y 0–3",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 466,
+     "depois": 402
+    },
+    "isolado": {
+     "n": 0
+    },
+    "classificacao": "vizinhança do painel vista pelos cantos arredondados (muda com a R2 acima da tabela); painel isolado idêntico, estilos computados idênticos"
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "clientes",
+   "elementos": 81,
+   "valores": 38880,
+   "diferencas": 0,
+   "pixels_diferentes": 37,
+   "pixels": {
+    "n": 37,
+    "delta_max": 18,
+    "caixa": "x 6–631, y 0–6",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 628,
+     "depois": 507
+    },
+    "isolado": {
+     "n": 38,
+     "delta_max": 19,
+     "caixa": "x 6–631, y 0–6"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (628 × 507 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "servicos",
+   "elementos": 67,
+   "valores": 32160,
+   "diferencas": 0,
+   "pixels_diferentes": 36,
+   "pixels": {
+    "n": 36,
+    "delta_max": 10,
+    "caixa": "x 6–630, y 733–739",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 342,
+     "depois": 279
+    },
+    "isolado": {
+     "n": 35,
+     "delta_max": 10,
+     "caixa": "x 6–630, y 733–739"
+    },
+    "classificacao": "rasterização dependente da altura do painel na página (342 × 279 px): isolado e na mesma altura, as duas cópias ficam idênticas; estilos computados idênticos",
+    "mesma_altura": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "financeiro?p=ano&aba=recebimentos",
+   "elementos": 59,
+   "valores": 28320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "despesas",
+   "elementos": 50,
+   "valores": 24000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "usuarios",
+   "elementos": 35,
+   "valores": 16800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 760,
+   "tabela": "integridade",
+   "elementos": 31,
+   "valores": 14880,
+   "diferencas": 0,
+   "pixels_diferentes": 28,
+   "pixels": {
+    "n": 28,
+    "delta_max": 7,
+    "caixa": "x 8–637, y 0–3",
+    "capturas": 3,
+    "topo_do_painel": {
+     "antes": 467,
+     "depois": 404
+    },
+    "isolado": {
+     "n": 0
+    },
+    "classificacao": "vizinhança do painel vista pelos cantos arredondados (muda com a R2 acima da tabela); painel isolado idêntico, estilos computados idênticos"
+   }
+  }
+ ],
+ "total": {
+  "cenas": 84,
+  "valores": 2170560,
+  "diferencas": 0,
+  "capturas_diferentes": 14,
+  "capturas_por_classificacao": {
+   "rasterização dependente da altura do painel na página": 10,
+   "vizinhança do painel vista pelos cantos arredondados": 4
+  }
+ }
+}

@@ -165,8 +165,11 @@ body { -webkit-text-size-adjust: 100%; }
 .error-page { padding: 48px 34px; max-width: 640px; margin: 40px auto; text-align: center; } .error-ref { font-size: 15px; } .error-actions { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
 .login-logo-img { height: 54px; margin-bottom: 22px; border-radius: 12px; }
 
-/* ---------- Tabelas em celular viram cartões ---------- */
-@media (max-width: 760px) {
+/* ---------- Celular (até 699 px): composição de uma coluna ----------
+   11.11.0 (B7/R2): estas regras ficavam em max-width: 760px e valiam também na faixa 700–760 px, onde o app já usa o
+   trilho de tablet (faixa híbrida). Os três cortes do app são: celular até 699 px, tablet 700–1099 px, desktop a partir
+   de 1100 px (os mesmos do menu, seção "9.0" abaixo, e de css/ds11.css). */
+@media (max-width: 699px) {
   .container { padding: 18px 12px 40px; }
   .today-strip, .kpi-grid, .kpi-grid-sm { grid-template-columns: repeat(2, 1fr); gap: 10px; } .today-card strong, .kpi strong { font-size: 19px; } .kpi { padding: 13px; }
   .dash-grid, .detail-grid, .chart-grid { grid-template-columns: 1fr; }
@@ -180,15 +183,23 @@ body { -webkit-text-size-adjust: 100%; }
   .audit-list li { grid-template-columns: 1fr; gap: 2px; } .facts div { grid-template-columns: 1fr; gap: 2px; }
   .page-heading { flex-direction: column; align-items: stretch; } .heading-actions { display: flex; flex-wrap: wrap; gap: 8px; } .heading-actions .button { flex: 1 1 auto; min-height: 46px; }
   .profile-head { flex-direction: column; align-items: flex-start; }
-  .button, .act-btn, input, select, textarea { min-height: 46px; } input, select, textarea { font-size: 16px; }
+  .button, .act-btn, input, select, textarea { min-height: 46px; } input, select, textarea { font-size: 16px; } /* 16 px: sem efeito, css/ds11.css define a fonte dos campos depois (já era assim) */
   .calendar-cell { min-height: 64px; padding: 4px; } .calendar-mini-list { display: none; }
+  .restore-form { flex-wrap: wrap; } .restore-form input { flex: 1 1 100%; }
+}
+/* ---------- Tabelas em celular viram cartões (até 760 px) ----------
+   Exceção consciente ao corte de 700 px: o modo cartão das tabelas responsivas vai até 760 px desde a Fase 0 (C1,
+   11.10.1; ver também css/ds11.css, seção 16). Acima de 760 px a tabela continua tabela, com as colunas priorizadas no
+   tablet (css/ds11.css, seção 21). */
+@media (max-width: 760px) {
   .responsive-table thead { display: none; } .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; white-space: normal; }
   .responsive-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line); } .responsive-table td { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border: 0; text-align: right; }
   .responsive-table td::before { content: attr(data-label); font-weight: 800; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; text-align: left; flex: none; }
   .responsive-table td:not([data-label])::before { content: none; } .responsive-table td.row-actions { justify-content: flex-start; padding-top: 10px; }
-  .restore-form { flex-wrap: wrap; } .restore-form input { flex: 1 1 100%; }
 }
-@media (min-width: 761px) and (max-width: 1100px) { .week-grid { grid-template-columns: repeat(4, 1fr); } .today-strip, .kpi-grid { grid-template-columns: repeat(2, 1fr); } .dash-grid { grid-template-columns: 1fr; } .filter-panel { grid-template-columns: 1fr 1fr 1fr; } }
+/* Tablet (700–1099 px). 11.11.0 (B7/R2): era "761–1100 px", que deixava 700–760 px sem estas regras e as somava às do
+   desktop em 1100 px; recebeu a regra de tablet que ficava mais abaixo ("Agenda em tablets"). */
+@media (min-width: 700px) and (max-width: 1099px) { .week-grid { grid-template-columns: repeat(4, 1fr); } .today-strip, .kpi-grid { grid-template-columns: repeat(2, 1fr); } .dash-grid, .detail-grid { grid-template-columns: 1fr; } .filter-panel { grid-template-columns: 1fr 1fr 1fr; } }
 /* 11.10.3 (B3/R3): os campos da grade de 3 (filtro de Atendimentos e formulário do atendimento) não podem ser mais
    largos que a coluna: o campo de data tem ~176 px de largura mínima e empurrava a página para o lado. */
 .form-grid-3 > * { min-width: 0; } .form-grid-3 .field > :is(input, select, textarea) { min-width: 0; width: 100%; }
@@ -341,8 +352,7 @@ html.privacy .chart, html.privacy .chart-table { filter: blur(9px); pointer-even
 img, svg, table, .panel { max-width: 100%; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 pre, code { overflow-wrap: anywhere; }
-/* Agenda em tablets/desktop: dia em duas colunas (linha do tempo + resumo) */
-@media (min-width: 700px) and (max-width: 1099px) { .dash-grid { grid-template-columns: 1fr; } .detail-grid { grid-template-columns: 1fr; } .week-grid { grid-template-columns: repeat(4, 1fr); } }
+/* Agenda em tablets: a regra de tablet (700–1099 px) foi unida à de cima, na seção das tabelas (11.11.0, B7/R2). */
 html[data-theme="dark"] .sidebar, html[data-theme="dark"] .bottom-nav, html[data-theme="dark"] .sheet-card, html[data-theme="dark"] .palette-card, html[data-theme="dark"] .appbar { background: var(--surface); border-color: var(--line); color: var(--text); }
 html[data-theme="dark"] .sidebar .nav-link, html[data-theme="dark"] .bottom-nav .nav-link, html[data-theme="dark"] .sheet-grid .nav-link, html[data-theme="dark"] .sheet-grid .qa, html[data-theme="dark"] .qa { color: var(--color-text-secondary); background: transparent; border-color: var(--line); }
 /* 11.10.6 (B5): o item ativo do menu lateral e da barra inferior no escuro é definido só em css/ds11.css (seções 16 e 18). */
