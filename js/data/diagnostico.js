@@ -84,7 +84,7 @@ async function verificarManifest(ctx) {
   if (!tem(192, "any")) falhas.push("Ícone 192x192 não encontrado");
   if (!tem(512, "any")) falhas.push("Ícone 512x512 não encontrado");
   const semAdapt = !lista.some((x) => x.fin.includes("maskable"));
-  saida.push(item("icones", "Ícones", falhas.length ? "erro" : semAdapt ? "aviso" : "ok", falhas.length ? falhas.join("; ") : `${lista.length} ícone(s) PNG válidos (192x192, 512x512${semAdapt ? "" : " e adaptável 512x512"})` + (semAdapt ? "; falta o ícone adaptável (maskable)" : ""), lista.length ? `verificados na ${lista.every((x) => x.origem === "rede") ? "rede (endereço publicado)" : "cópia deste aparelho (sem internet)"}` : ""));
+  saida.push(item("icones", "Ícones", falhas.length ? "erro" : semAdapt ? "aviso" : "ok", falhas.length ? falhas.join("; ") : `${lista.length} ${lista.length === 1 ? "ícone PNG válido" : "ícones PNG válidos"} (192x192, 512x512${semAdapt ? "" : " e adaptável 512x512"})` + (semAdapt ? "; falta o ícone adaptável (maskable)" : ""), lista.length ? `verificados na ${lista.every((x) => x.origem === "rede") ? "rede (endereço publicado)" : "cópia deste aparelho (sem internet)"}` : ""));
   return saida;
 }
 
@@ -118,7 +118,7 @@ async function verificarCache() {
   if (!INFO.integridade) return item("cache", "Cache", "aviso", "Esta versão não tem hashes de integridade para conferir.", det);
   const divergentes = [];
   for (const [f, h] of Object.entries(INFO.integridade)) { const r = await c.match(f, { ignoreSearch: true }); if (r && hex(await crypto.subtle.digest("SHA-256", await r.arrayBuffer())) !== h) divergentes.push(f); }
-  if (divergentes.length) return item("cache", "Cache", "erro", `${divergentes.length} arquivo(s) guardado(s) não conferem com a versão ${INFO.versao}: ${divergentes.slice(0, 4).join(", ")}${divergentes.length > 4 ? "…" : ""}`, det);
+  if (divergentes.length) return item("cache", "Cache", "erro", `${divergentes.length} ${divergentes.length === 1 ? "arquivo guardado não confere" : "arquivos guardados não conferem"} com a versão ${INFO.versao}: ${divergentes.slice(0, 4).join(", ")}${divergentes.length > 4 ? "…" : ""}`, det);
   return item("cache", "Cache", "ok", `salao-static-v${INFO.versao} íntegro (${Object.keys(INFO.integridade).length} arquivos conferidos por SHA-256)`, det);
 }
 
@@ -138,7 +138,7 @@ async function verificarOffline() {
   const lista = [...new Set(["index.html", "sw.js", ...INFO.arquivos])], c = await cacheAtual();
   if (!c) return item("offline", "Offline", "erro", `A cópia da versão ${INFO.versao} ainda não está neste aparelho: o app não abre sem internet. Abra uma vez com internet e recarregue.`);
   const faltam = []; for (const f of lista) if (!(await c.match(f, { ignoreSearch: true }))) faltam.push(f);
-  if (faltam.length) return item("offline", "Offline", "erro", `Faltam ${faltam.length} arquivo(s) na cópia offline: ${faltam.slice(0, 4).join(", ")}${faltam.length > 4 ? "…" : ""}`);
+  if (faltam.length) return item("offline", "Offline", "erro", `${faltam.length === 1 ? "Falta 1 arquivo" : `Faltam ${faltam.length} arquivos`} na cópia offline: ${faltam.slice(0, 4).join(", ")}${faltam.length > 4 ? "…" : ""}`);
   const ctrl = !!navigator.serviceWorker?.controller;
   return item("offline", "Offline", ctrl ? "ok" : "aviso", `${lista.length} arquivos da versão ${INFO.versao} guardados neste aparelho` + (ctrl ? "" : " (recarregue para ativar)"));
 }
@@ -170,7 +170,7 @@ async function verificarIntegridade(sn) {
     const st = integridadeConhecida(), ult = sn ? sn.find((s) => !s.inconsistente) || null : await ultimaCopiaRestauravel();
     if (!st) return item("integridade", T, "ok", "Ainda não conferido neste aparelho. A conferência roda na cópia automática do dia e a cada backup gerado.");
     if (st.consistente) return item("integridade", T, "ok", `Dados consistentes (conferido em ${st.quando}).`);
-    return item("integridade", T, "erro", `${st.datas} registro(s) com data inválida e ${st.outros} outro(s) problema(s) (conferido em ${st.quando}). Backups gerados agora saem marcados como INCONSISTENTE e não podem ser restaurados normalmente.`,
+    return item("integridade", T, "erro", `${st.datas} ${st.datas === 1 ? "registro" : "registros"} com data inválida e ${st.outros} ${st.outros === 1 ? "outro problema" : "outros problemas"} (conferido em ${st.quando}). Backups gerados agora saem marcados como INCONSISTENTE e não podem ser restaurados normalmente.`,
       ult ? `Última cópia restaurável neste aparelho: ${ult.criado_em}.` : "Não há cópia restaurável neste aparelho.");
   } catch (e) { return item("integridade", T, "aviso", "Não foi possível consultar a integridade: " + e.message); }
 }

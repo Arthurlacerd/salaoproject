@@ -334,7 +334,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) T(`C7 Agenda ${w}px: data antes 
   await tema("claro"); await page.setViewportSize({ width: w, height: h }); await ir("agenda");
   const m = await medirAgenda(); resultado[`agenda${w}`] = m;
   assert.ok(m.barra < m.aviso && m.aviso < m.lista && m.lista < m.pend, `ordem: data (${m.barra}), aviso (${m.aviso}), dia (${m.lista}), pendências (${m.pend})`);
-  assert.match(m.avisoTexto, /^2 agendamento\(s\) de dias anteriores sem conclusão\. Ver pendências$/);
+  assert.match(m.avisoTexto, /^2 agendamentos de dias anteriores sem conclusão\. Ver pendências$/);
   assert.ok(m.avisoIcone.meio >= m.avisoIcone.linha1[0] && m.avisoIcone.meio <= m.avisoIcone.linha1[1], `ícone do aviso na primeira linha do texto: ${JSON.stringify(m.avisoIcone)}`);
   if (w < 700) {
     const linha = m.nav.filter((x) => x.el !== "hoje");

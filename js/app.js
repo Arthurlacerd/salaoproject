@@ -4,7 +4,7 @@ import { pode } from "./data/permissoes.js";
 import * as Usr from "./data/usuarios.js";
 import * as Bkp from "./data/backup.js";
 import { contar } from "./data/database.js";
-import { esc, toast, esqueleto, confirmar } from "./ui/util.js";
+import { esc, toast, esqueleto, confirmar, plural } from "./ui/util.js";
 import { ic, tile } from "./ui/icones.js";
 import { montar, rede } from "./ui/shell.js";
 import { ROTAS, mostrarPrevia, painelDesfazer, erroNaPrevia, novaLeitura, leituraDescartada } from "./ui/views.js";
@@ -38,7 +38,7 @@ async function verificarSemLogin(el, f) {
   catch (err) { if (!vigente()) return leituraDescartada(err); el.querySelector("#arq").value = ""; erroNaPrevia(el, "Não foi possível verificar o arquivo (nada foi alterado)", err); }
 }
 async function recuperacao(m) { // dados perdidos: aparelho sem usuários — restauração sem login permitida (D1)
-  const el = tela("Seus dados não foram encontrados", `<p>Este aparelho já tinha ${m.clientes} cliente(s) cadastrada(s) (última marcação: ${esc(m.quando)}), mas o banco está vazio. Isso acontece quando os <strong>dados do site são limpos</strong> no navegador, o app é desinstalado ou o modo privado é usado.</p><p class="muted">Não é possível recuperar dados apagados sem um arquivo de backup. Se você tiver um <strong>.salaobackup</strong>, restaure-o abaixo.</p><label class="field">Arquivo de backup<input type="file" id="arq" accept=".salaobackup,.json"></label><div class="form-actions"><button class="button" id="rest">Verificar arquivo</button><button class="button button-light" id="novo">Começar do zero</button></div><div id="previa"></div>`);
+  const el = tela("Seus dados não foram encontrados", `<p>Este aparelho já tinha ${plural(m.clientes, "cliente cadastrada", "clientes cadastradas")} (última marcação: ${esc(m.quando)}), mas o banco está vazio. Isso acontece quando os <strong>dados do site são limpos</strong> no navegador, o app é desinstalado ou o modo privado é usado.</p><p class="muted">Não é possível recuperar dados apagados sem um arquivo de backup. Se você tiver um <strong>.salaobackup</strong>, restaure-o abaixo.</p><label class="field">Arquivo de backup<input type="file" id="arq" accept=".salaobackup,.json"></label><div class="form-actions"><button class="button" id="rest">Verificar arquivo</button><button class="button button-light" id="novo">Começar do zero</button></div><div id="previa"></div>`);
   el.querySelector("#novo").onclick = () => { localStorage.removeItem("salao_marca"); location.reload(); };
   el.querySelector("#rest").onclick = async () => { const f = el.querySelector("#arq").files[0]; if (!f) return toast("Escolha o arquivo.", "erro"); await verificarSemLogin(el, f); };
 }

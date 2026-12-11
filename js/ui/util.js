@@ -19,6 +19,11 @@ export function dataHoraBackup(criado, origem) {
   }
   return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}`;
 }
+/** 11.13.0 (B9, H6): quantidade com a palavra no singular ou no plural — nunca "(s)". Em português só 1 vai no singular
+ *  (0, 2, 3… vão no plural). `um`/`varios` podem ser expressões inteiras, para a concordância sair certa:
+ *  plural(1, "atendimento realizado", "atendimentos realizados") → "1 atendimento realizado". `numero` (opcional)
+ *  substitui o número no texto, ex.: `<strong>${n}</strong>` (quem chama escapa o que não for número). */
+export function plural(n, um, varios, numero) { return `${numero ?? n} ${Number(n) === 1 ? um : varios}`; }
 export const dataBR = (d) => (d ? d.split("-").reverse().join("/") : "");
 const DIAS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 export const diaSemana = (d) => DIAS[new Date(d + "T12:00:00").getDay()];
