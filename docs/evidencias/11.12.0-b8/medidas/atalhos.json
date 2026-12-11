@@ -1,0 +1,128 @@
+{
+ "antes": "bb4e25c",
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Atalhos da tela Hoje por largura (tema claro)",
+ "cenas": [
+  {
+   "largura": 390,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 3,
+    "altura": 255,
+    "top": 405,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": false,
+    "n": 5
+   }
+  },
+  {
+   "largura": 700,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 3,
+    "altura": 269,
+    "top": 348,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 1,
+    "altura": 51,
+    "top": 283,
+    "icones": 0,
+    "partidas": []
+   }
+  },
+  {
+   "largura": 768,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 3,
+    "altura": 269,
+    "top": 353,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 1,
+    "altura": 56,
+    "top": 287,
+    "icones": 0,
+    "partidas": []
+   }
+  },
+  {
+   "largura": 1024,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 2,
+    "altura": 174,
+    "top": 368,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 1,
+    "altura": 56,
+    "top": 304,
+    "icones": 5,
+    "partidas": []
+   }
+  },
+  {
+   "largura": 1100,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 2,
+    "altura": 177,
+    "top": 370,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 1,
+    "altura": 56,
+    "top": 305,
+    "icones": 0,
+    "partidas": []
+   }
+  },
+  {
+   "largura": 1280,
+   "antes": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 2,
+    "altura": 181,
+    "top": 374,
+    "icones": 5,
+    "partidas": []
+   },
+   "depois": {
+    "aVista": true,
+    "n": 5,
+    "linhas": 1,
+    "altura": 56,
+    "top": 310,
+    "icones": 5,
+    "partidas": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,1712 @@
+{
+ "antes": {
+  "admin|hoje|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|hoje|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|hoje|3": [
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/3/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|hoje|8": [
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ],
+   [
+    "link:#/atendimento/8/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|hoje|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|hoje|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|pendencias|9": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|pendencias|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|agenda|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|3": [
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/3/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|8": [
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ],
+   [
+    "link:#/atendimento/8/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|9": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "admin|detalhe|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|hoje|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|hoje|3": [
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/3/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|8": [
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ],
+   [
+    "link:#/atendimento/8/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|hoje|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|pendencias|9": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|pendencias|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|agenda|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|3": [
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/3/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|6": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|8": [
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ],
+   [
+    "link:#/atendimento/8/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|9": [
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "recep|detalhe|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ],
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Pagamento"
+   ]
+  ],
+  "func|hoje|1": [],
+  "func|hoje|2": [],
+  "func|hoje|3": [],
+  "func|hoje|8": [],
+  "func|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ]
+  ],
+  "func|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|hoje|6": [],
+  "func|hoje|7": [],
+  "func|pendencias|9": [],
+  "func|pendencias|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|agenda|6": [],
+  "func|detalhe|1": [],
+  "func|detalhe|2": [],
+  "func|detalhe|3": [],
+  "func|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ]
+  ],
+  "func|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|detalhe|6": [],
+  "func|detalhe|7": [],
+  "func|detalhe|8": [],
+  "func|detalhe|9": [],
+  "func|detalhe|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ]
+ },
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Ações de cada cartão (à vista + Mais ações) por perfil|lugar|id, nas duas cópias",
+ "cartoes": 66,
+ "removidas": [],
+ "novas": [
+  "admin|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
+  "admin|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
+  "admin|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
+  "admin|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
+  "admin|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
+  "admin|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
+  "admin|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
+  "admin|detalhe|9 (Agendado): Iniciar (status:Em atendimento)",
+  "recep|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
+  "recep|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
+  "recep|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
+  "recep|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
+  "recep|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
+  "recep|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
+  "recep|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
+  "recep|detalhe|9 (Agendado): Iniciar (status:Em atendimento)",
+  "func|hoje|2 (Realizado): Consultar (link:#/atendimento/2)",
+  "func|hoje|3 (Realizado): Consultar (link:#/atendimento/3)",
+  "func|hoje|8 (Realizado): Consultar (link:#/atendimento/8)",
+  "func|hoje|6 (Agendado): Iniciar (status:Em atendimento)",
+  "func|agenda|6 (Agendado): Iniciar (status:Em atendimento)",
+  "func|pendencias|9 (Agendado): Iniciar (status:Em atendimento)",
+  "func|detalhe|6 (Agendado): Iniciar (status:Em atendimento)",
+  "func|detalhe|9 (Agendado): Iniciar (status:Em atendimento)"
+ ],
+ "rotulosTrocados": [
+  "admin|hoje|3: Pagamento → Receber (link:#/atendimento/3/pagamento)",
+  "admin|hoje|8: Pagamento → Receber (link:#/atendimento/8/pagamento)",
+  "admin|hoje|4: Pagamento → Receber (link:#/atendimento/4/pagamento)",
+  "admin|hoje|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "admin|hoje|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "admin|pendencias|9: Pagamento → Receber (link:#/atendimento/9/pagamento)",
+  "admin|pendencias|10: Pagamento → Receber (link:#/atendimento/10/pagamento)",
+  "admin|agenda|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "admin|agenda|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "admin|detalhe|3: Pagamento → Receber (link:#/atendimento/3/pagamento)",
+  "admin|detalhe|4: Pagamento → Receber (link:#/atendimento/4/pagamento)",
+  "admin|detalhe|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "admin|detalhe|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "admin|detalhe|8: Pagamento → Receber (link:#/atendimento/8/pagamento)",
+  "admin|detalhe|9: Pagamento → Receber (link:#/atendimento/9/pagamento)",
+  "admin|detalhe|10: Pagamento → Receber (link:#/atendimento/10/pagamento)",
+  "recep|hoje|3: Pagamento → Receber (link:#/atendimento/3/pagamento)",
+  "recep|hoje|8: Pagamento → Receber (link:#/atendimento/8/pagamento)",
+  "recep|hoje|4: Pagamento → Receber (link:#/atendimento/4/pagamento)",
+  "recep|hoje|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "recep|hoje|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "recep|pendencias|9: Pagamento → Receber (link:#/atendimento/9/pagamento)",
+  "recep|pendencias|10: Pagamento → Receber (link:#/atendimento/10/pagamento)",
+  "recep|agenda|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "recep|agenda|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "recep|detalhe|3: Pagamento → Receber (link:#/atendimento/3/pagamento)",
+  "recep|detalhe|4: Pagamento → Receber (link:#/atendimento/4/pagamento)",
+  "recep|detalhe|5: Pagamento → Receber (link:#/atendimento/5/pagamento)",
+  "recep|detalhe|6: Pagamento → Receber (link:#/atendimento/6/pagamento)",
+  "recep|detalhe|8: Pagamento → Receber (link:#/atendimento/8/pagamento)",
+  "recep|detalhe|9: Pagamento → Receber (link:#/atendimento/9/pagamento)",
+  "recep|detalhe|10: Pagamento → Receber (link:#/atendimento/10/pagamento)"
+ ],
+ "depois": {
+  "admin|hoje|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|hoje|2": [
+   [
+    "link:#/atendimento/2",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|hoje|3": [
+   [
+    "link:#/atendimento/3/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/3",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|hoje|8": [
+   [
+    "link:#/atendimento/8/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/8",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ]
+  ],
+  "admin|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|hoje|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|hoje|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|agenda|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|pendencias|9": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|pendencias|10": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|detalhe|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|3": [
+   [
+    "link:#/atendimento/3/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|detalhe|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|detalhe|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "admin|detalhe|8": [
+   [
+    "link:#/atendimento/8/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ]
+  ],
+  "admin|detalhe|9": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "admin|detalhe|10": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|hoje|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|hoje|2": [
+   [
+    "link:#/atendimento/2",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|hoje|3": [
+   [
+    "link:#/atendimento/3/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/3",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|hoje|8": [
+   [
+    "link:#/atendimento/8/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/8",
+    "Consultar"
+   ],
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ]
+  ],
+  "recep|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|hoje|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|hoje|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|agenda|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|pendencias|9": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|pendencias|10": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|detalhe|1": [
+   [
+    "link:#/atendimento/1/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|2": [
+   [
+    "link:#/atendimento/2/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|3": [
+   [
+    "link:#/atendimento/3/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/3/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ],
+   [
+    "link:#/atendimento/4/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/4/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/5/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/5/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|detalhe|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/6/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/6/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|detalhe|7": [
+   [
+    "link:#/atendimento/7/editar",
+    "Editar / remarcar"
+   ]
+  ],
+  "recep|detalhe|8": [
+   [
+    "link:#/atendimento/8/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/8/encaixe",
+    "Editar dados"
+   ]
+  ],
+  "recep|detalhe|9": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "status:Confirmado",
+    "Confirmar"
+   ],
+   [
+    "link:#/atendimento/9/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/9/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "recep|detalhe|10": [
+   [
+    "status:Realizado",
+    "Foi realizado"
+   ],
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ],
+   [
+    "link:#/atendimento/10/pagamento",
+    "Receber"
+   ],
+   [
+    "link:#/atendimento/10/editar",
+    "Editar / remarcar"
+   ],
+   [
+    "status:Falta",
+    "Falta"
+   ],
+   [
+    "status:Cancelado",
+    "Cancelar"
+   ]
+  ],
+  "func|hoje|1": [],
+  "func|hoje|2": [
+   [
+    "link:#/atendimento/2",
+    "Consultar"
+   ]
+  ],
+  "func|hoje|3": [
+   [
+    "link:#/atendimento/3",
+    "Consultar"
+   ]
+  ],
+  "func|hoje|8": [
+   [
+    "link:#/atendimento/8",
+    "Consultar"
+   ]
+  ],
+  "func|hoje|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ]
+  ],
+  "func|hoje|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|hoje|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|hoje|7": [],
+  "func|agenda|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|agenda|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|pendencias|9": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|pendencias|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|detalhe|1": [],
+  "func|detalhe|2": [],
+  "func|detalhe|3": [],
+  "func|detalhe|4": [
+   [
+    "status:Realizado",
+    "Concluir"
+   ]
+  ],
+  "func|detalhe|5": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|detalhe|6": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|detalhe|7": [],
+  "func|detalhe|8": [],
+  "func|detalhe|9": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ],
+  "func|detalhe|10": [
+   [
+    "status:Em atendimento",
+    "Iniciar"
+   ]
+  ]
+ }
+}

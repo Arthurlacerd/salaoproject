@@ -5,6 +5,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { semNavegador, versaoAtual, servidor, navegador, abrir, configurarAdmin, entrar, semear, limpar } from "./_ambiente.js";
+import { clicarNoMenu } from "./_cartoes.js";
 
 let dir, srv, nav;
 before(async () => { if (semNavegador) return; dir = versaoAtual(); srv = await servidor(dir); nav = await navegador(); });
@@ -149,12 +150,15 @@ T("falha ao concluir: modal não abre; outras situações (Confirmar, Iniciar, F
   await semModalObs(page); assert.equal((await reg(page, id)).status_atendimento, "Em atendimento", "nada gravado");
   // Confirmar e Iniciar
   const outro = await criar(page, { hora: "14:00", situacao: "Agendado" });
-  await detalhe(page, outro); await page.click(`[data-status="${outro}:Confirmado"]`); await page.waitForSelector(`[data-status="${outro}:Em atendimento"]`); await semModalObs(page);
-  await page.click(`[data-status="${outro}:Em atendimento"]`); await page.waitForSelector(`[data-status="${outro}:Realizado"]`); await semModalObs(page);
+  // 11.12.0 (B8, H3): Confirmar, Falta e Cancelar ficam no "Mais ações" do cartão. Estes atendimentos são de 2026-11-21
+  // (data passada): são pendências, a ação à vista é «Foi realizado» e Iniciar também fica no "Mais ações". Como Iniciar
+  // existe antes e depois de confirmar, a tela redesenhada é reconhecida pelo sumiço de Confirmar.
+  await detalhe(page, outro); await clicarNoMenu(page, `[data-status="${outro}:Confirmado"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Confirmado"]`), outro); await semModalObs(page);
+  await clicarNoMenu(page, `[data-status="${outro}:Em atendimento"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Em atendimento"]`), outro); await semModalObs(page);
   // Falta e Cancelar (este com a confirmação que já existia)
   const f = await criar(page, { hora: "15:00", situacao: "Agendado" }), c = await criar(page, { hora: "16:00", situacao: "Agendado" });
-  await detalhe(page, f); await page.click(`[data-status="${f}:Falta"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Falta"]`), f); await semModalObs(page);
-  await detalhe(page, c); await page.click(`[data-status="${c}:Cancelado"]`); await page.waitForSelector(".modal [data-ok]"); await page.click(".modal [data-ok]");
+  await detalhe(page, f); await clicarNoMenu(page, `[data-status="${f}:Falta"]`); await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Falta"]`), f); await semModalObs(page);
+  await detalhe(page, c); await clicarNoMenu(page, `[data-status="${c}:Cancelado"]`); await page.waitForSelector(".modal [data-ok]"); await page.click(".modal [data-ok]");
   await page.waitForFunction((i) => !document.querySelector(`[data-status="${i}:Cancelado"]`), c); await semModalObs(page);
   assert.deepEqual([(await reg(page, outro)).status_atendimento, (await reg(page, f)).status_atendimento, (await reg(page, c)).status_atendimento], ["Em atendimento", "Falta", "Cancelado"]);
   await ctx.close();

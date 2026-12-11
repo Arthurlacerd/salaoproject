@@ -6,6 +6,9 @@
 //      lateral e da barra inferior; selo de data e subtítulo do topo de Hoje; badges Confirmado e
 //      Parcial. Também ficam protegidos o item ativo da folha "Mais" e a tag VIP (já passavam). No tema claro, os mesmos
 //      elementos continuam ≥ 4,5:1.
+//      11.12.0 (B8): o subtítulo do topo de Hoje saiu (H1: repetia os indicadores) — a verificação passa para a saudação
+//      (h1), o outro texto do topo; no cartão, o selo de pagamento virou o texto junto do valor (H7, .appt-pg), que é
+//      verificado em Hoje; o selo Parcial continua no painel Pagamento do detalhe do atendimento e é verificado lá.
 // 11.11.0 — B7 (Fase 1, R1 e R2), nas SEIS tabelas (Clientes, Serviços, Recebimentos, Despesas, Usuários, Integridade):
 //  - até 760 px continuam cartões (C1, agora também em 700 px); de 761 a 1099 px (tablet) a tabela continua tabela, com
 //    Valor e ações dentro da área visível, nenhum conteúdo perdido e a sombra de rolagem só quando há conteúdo além da
@@ -104,7 +107,8 @@ const contrastes = (seletores) => page.evaluate((sels) => {
     const a = lum(cor(getComputedStyle(e).color)), b = lum(fundo(e)); out[s] = Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; }
   return out;
 }, seletores);
-const HOJE_SEL = [".dash-hero .eyebrow", ".dash-hero .muted", ".badge-at-confirmado", ".badge-pg-parcial"];
+const HOJE_SEL = [".dash-hero .eyebrow", ".dash-hero h1", ".badge-at-confirmado", ".appt-pg"];
+const idParcial = () => page.evaluate(async () => (await (await import("./js/data/database.js")).ler("atendimentos")).find((a) => a.status_pagamento === "Parcial").id);
 async function verificar(t, largura, rota, sels, extra) {
   await tema(t); await page.setViewportSize({ width: largura, height: largura < 768 ? 844 : 900 }); await ir(rota);
   if (extra) await extra();
@@ -118,6 +122,11 @@ for (const t of ["escuro", "claro"]) {
   T(`AC1 ${t} 390px: barra inferior ativa, topo de Hoje e badges com contraste ≥ 4,5:1`, () => verificar(t, 390, "hoje", [".bottom-nav .nav-link.active", ...HOJE_SEL]));
   T(`AC1 ${t} 390px: item ativo da folha "Mais" com contraste ≥ 4,5:1`, () => verificar(t, 390, "clientes", ["#folha-mais .sheet-grid .nav-link.active"], async () => { await page.click("#abrir-mais"); await page.waitForSelector("#folha-mais:not([hidden])"); }));
   T(`AC1 ${t} 1280px: tag VIP com contraste ≥ 4,5:1`, () => verificar(t, 1280, "clientes", [".tag-vip"]));
+  T(`AC1 ${t} 1280px e 390px: selo Parcial (painel Pagamento) e pagamento do cartão no detalhe do atendimento com contraste ≥ 4,5:1`, async () => {
+    const id = await idParcial();
+    await verificar(t, 1280, `atendimento/${id}`, [".money-box .badge-pg-parcial", ".appt-pg"]);
+    await verificar(t, 390, `atendimento/${id}`, [".money-box .badge-pg-parcial", ".appt-pg"]);
+  });
 }
 
 // ----------------------------------------------------------------- B7 (R1 e R2) ---------------------------------------

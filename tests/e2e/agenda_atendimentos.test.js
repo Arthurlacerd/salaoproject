@@ -4,6 +4,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { semNavegador, versaoAtual, versaoGit, refExiste, servidor, navegador, abrir, configurarAdmin, semear, limpar } from "./_ambiente.js";
+import { clicarNoMenu } from "./_cartoes.js";
 
 let dir, srv, nav;
 before(async () => { if (semNavegador) return; dir = versaoAtual(); srv = await servidor(dir); nav = await navegador(); });
@@ -83,7 +84,8 @@ T("transição: o MESMO registro passa de Agendamentos para Atendimentos ao inic
   const { ctx, page, hoje } = await aparelho();
   const id = await agendar(page, { data: hoje, hora: "18:00" }), antes = await contar(page, "atendimentos");
   await ir(page, "#/agenda", "#lista-ag");
-  await page.click(`[data-status="${id}:Confirmado"]`); await page.waitForSelector(`[data-status="${id}:Em atendimento"]`);
+  // 11.12.0 (B8, H3): no Agendado a ação à vista é Iniciar; Confirmar continua, no "Mais ações" do cartão
+  await clicarNoMenu(page, `[data-status="${id}:Confirmado"]`); await page.waitForSelector(`[data-status="${id}:Em atendimento"]`);
   await page.click(`[data-status="${id}:Em atendimento"]`);
   await page.waitForFunction((i) => !document.querySelector(`#lista-ag [href="#/atendimento/${i}"]`), id);
   await ir(page, "#/atendimentos", "[data-andamento]"); assert.deepEqual(await idsNaTela(page, "[data-andamento]"), [id], "em andamento, mesmo id");
@@ -167,7 +169,8 @@ T("pendência: decisão explícita «Foi realizado» (confirmação + observaç�
   await page.waitForSelector('.modal:has(h2:text-is("Observações do atendimento")) #md-campo'); await page.fill(".modal #md-campo", "Realizado, registrado depois."); await page.click(".modal [data-ok]");
   await page.waitForFunction(() => !document.querySelector(".modal")); await page.waitForTimeout(300);
   let r = await reg(page, p1); assert.deepEqual([r.status_atendimento, r.observacoes], ["Realizado", "Realizado, registrado depois."]);
-  await page.click(`[data-pendencias] [data-status="${p2}:Falta"]`); await page.waitForFunction((i) => !document.querySelector(`[data-pendencias] [data-status^="${i}:"]`), p2);
+  // 11.12.0 (B8, H3): na pendência a ação à vista é «Foi realizado»; Falta continua, no "Mais ações" do cartão
+  await clicarNoMenu(page, `[data-pendencias] [data-status="${p2}:Falta"]`); await page.waitForFunction((i) => !document.querySelector(`[data-pendencias] [data-status^="${i}:"]`), p2);
   assert.equal((await reg(page, p2)).status_atendimento, "Falta");
   await ir(page, `#/agenda?modo=lista&data=${dia(hoje, -3)}&situacao=Falta`, "#lista-ag"); assert.deepEqual(await idsNaTela(page, "#lista-ag"), [p2], "falta consultável");
   await ir(page, "#/atendimentos?situacao=realizados", "[data-realizados]"); assert.ok((await idsNaTela(page, "[data-realizados]")).includes(p1));

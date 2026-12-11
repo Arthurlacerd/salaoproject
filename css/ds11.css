@@ -774,3 +774,82 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
   .panel:has(> .table-wrap[data-mais-esquerda]:only-child)::before, .panel:has(> .table-wrap[data-mais-direita]:only-child)::after { opacity: 1; }
   .table-wrap[data-rolagem-foco]:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
 }
+
+/* 22 — 11.12.0 (Fase 1 da auditoria UX/UI, bloco B8: hierarquia de Hoje e Agenda, ações dos cartões e atalhos) ----------
+   H3 — ações do cartão de atendimento: no máximo duas à vista, a principal da situação e "Mais ações" (js/ui/views.js).
+   O grupo "Mais ações" abre DENTRO do cartão, numa linha inteira abaixo dos botões: não flutua, porque os painéis cortam
+   o que passa da borda (overflow: hidden) e um menu suspenso sumiria no último cartão da lista. A seta acompanha o
+   estado (aria-expanded). */
+.appt-more:not([hidden]) { flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: var(--space-2); }
+.act-more { gap: var(--space-2); }
+.act-more::after { content: ""; flex: none; width: .45em; height: .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.15em) rotate(45deg); }
+.act-more[aria-expanded="true"]::after { transform: translateY(.15em) rotate(225deg); }
+/* G5 — atalhos da tela Hoje: no celular (até 699 px) saem da tela, e o botão + flutuante, com os mesmos atalhos, é a
+   entrada única de criação; no tablet e no desktop ficam numa linha compacta (sem a aba colorida, ícone menor). Os
+   atalhos da Manutenção (dentro de um painel, outra tela) não mudam. Na linha, a letra acompanha a largura do atalho
+   (12 a 15 px; cada .qa é contêiner, seção 21) para a palavra mais longa ("atendimento") caber sem partir, e o ícone
+   sai quando não há lugar para ele e essa palavra lado a lado (tablet estreito, desktop de 1100 px). */
+@media (max-width: 699px) { .atalhos-hoje { display: none; } }
+@media (min-width: 700px) {
+  .atalhos-hoje { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .atalhos-hoje > .qa { min-height: 0; margin-top: 0; padding: var(--space-2); gap: var(--space-2); line-height: 1.2; }
+  .atalhos-hoje > .qa::before { display: none; }
+  .atalhos-hoje > .qa > span:not(.ico-tile) { font-size: clamp(12px, 15cqi, 15px); }
+  .atalhos-hoje > .qa .ico-tile { width: 30px; height: 30px; }
+}
+@container (max-width: 8.4rem) { .atalhos-hoje > .qa .ico-tile { display: none; } }
+/* G5 — o botão + no celular não cobre campos, valores nem ações. Antes ele flutuava sobre o conteúdo (60 × 60 px acima
+   da barra inferior) e, ao rolar, ficava por cima de valores, botões dos cartões e campos dos filtros. Agora fica sobre
+   uma faixa opaca, da cor do fundo da página, que vai da borda inferior da tela até um pouco acima dele: o conteúdo
+   passa por trás da faixa (como passa por trás da barra inferior) e nunca fica sob o botão. A faixa é o body::after,
+   que no celular não tinha uso (o círculo decorativo dele só aparece a partir de 700 px); fica abaixo da barra
+   (z-index 60), do botão (55) e do topo (40, cujas listas suspensas passam por cima dela) e recebe o toque (um toque
+   nela não atravessa para um botão escondido atrás). O fim da página tem folga maior que a faixa, e o scroll-padding
+   faz o foco pelo teclado parar acima dela (WCAG 2.4.11). Nas telas de digitação (cadastros e edições, pagamento,
+   despesas, Configurações, restauração de backup) e com um campo de texto em foco (teclado aberto), o botão e a faixa
+   saem: ali o botão só tiraria espaço do formulário. */
+@media screen and (max-width: 699px) {
+  :root { --fab-tam: 56px; --fab-base: calc(var(--size-nav-h) + var(--space-3) * 3 + var(--fab-tam) + var(--space-2) + env(safe-area-inset-bottom)); }
+  .fab { width: var(--fab-tam); height: var(--fab-tam); bottom: calc(var(--size-nav-h) + var(--space-3) * 2 + env(safe-area-inset-bottom)); }
+  body:has(.fab)::after { display: block; inset: auto 0 0; width: auto; height: var(--fab-base); aspect-ratio: auto; border-radius: 0; z-index: 39; pointer-events: auto; background: linear-gradient(to bottom, transparent, var(--color-background) var(--space-2)); }
+  .main-col .container { padding-bottom: calc(var(--fab-base) + var(--space-5)); }
+  html { scroll-padding-bottom: var(--fab-base); }
+  body:has(#vista :is(form.form-panel, form.settings-form, form.restore-form)) .fab,
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="range"], [type="color"], [type="file"]), textarea):focus) .fab { display: none; }
+  body:has(#vista :is(form.form-panel, form.settings-form, form.restore-form))::after,
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="range"], [type="color"], [type="file"]), textarea):focus)::after { display: none; }
+}
+/* H1/H2 — Hoje: o topo só com data e saudação; o Próximo atendimento compacto, acima da agenda; os indicadores (2 × 2) e
+   o cartão Clientes na lateral (abaixo da agenda no celular). */
+.dash-hero h1 { margin: 0; }
+.dash-side .dash-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+.today-card .progress { height: 12px; margin: var(--space-1) 0 0; }
+.today-card > .text-link { align-self: flex-start; }
+.dash-hero { gap: var(--space-1); padding-block: var(--space-4); } .dash-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; }
+@media (min-width: 700px) { .dash-side .dash-metrics { grid-template-columns: minmax(0, 1fr); } }
+.next-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "cab cab" "hora info" "acao acao"; column-gap: var(--space-4); row-gap: var(--space-2); align-items: center; padding: var(--space-4); }
+.next-card > .next-head { grid-area: cab; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.next-card > .big-time { grid-area: hora; font-size: clamp(2rem, 8vw, 2.75rem); }
+.next-card > .next-info { grid-area: info; min-width: 0; display: grid; gap: var(--space-1); }
+.next-card > .next-info h2 { margin: 0; font-size: var(--fs-lg); overflow-wrap: anywhere; }
+.next-card > .next-info p { margin: 0; }
+.next-card > .row-actions { grid-area: acao; justify-content: flex-start; }
+@container dash-main (min-width: 34rem) { .next-card { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "cab cab cab" "hora info acao"; } }
+/* A1 — Agenda: aviso das pendências acima da lista do dia (o painel das pendências fica depois da lista). "Ver
+   pendências" segue a frase, como o "Fazer backup" do aviso de backup; o ícone fica na altura da primeira linha. */
+.agenda-aviso-pend { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-4); border: var(--bw-2) solid var(--color-border); border-radius: var(--radius-md); background: var(--state-warn-bg); color: var(--state-warn); font-weight: var(--fw-bold); }
+.agenda-aviso-pend > .ico { flex: none; margin-top: .2em; margin-top: calc((1lh - 16px) / 2); }
+.agenda-aviso-pend > span { flex: 1 1 0; min-width: 0; }
+.agenda-aviso-pend .text-link { font-size: inherit; white-space: nowrap; }
+/* o link do aviso fica na cor do aviso em todos os estados (o :hover geral do .text-link usa a cor principal, que no
+   fundo amarelo do claro fica abaixo de 4,5:1); o passar do mouse engrossa o sublinhado */
+.agenda-aviso-pend .text-link, .agenda-aviso-pend .text-link:hover { color: inherit; text-decoration-color: currentColor; }
+.agenda-aviso-pend .text-link:hover { text-decoration-thickness: 3px; }
+/* A2 — Agenda no celular: ← data → numa linha (antes, cada controle ocupava uma linha inteira: 345 px a 390 px de largura);
+   "Hoje" vai para a linha de baixo só se não couber; modos e situação logo abaixo. */
+@media (max-width: 699px) {
+  .agenda-bar { gap: var(--space-2); }
+  .agenda-date-nav { gap: var(--space-2); }
+  .agenda-date-nav .button { width: auto; flex: none; padding-inline: var(--space-3); }
+  .agenda-date-nav input[type="date"] { flex: 1 1 9rem; width: auto; min-width: 0; }
+}
