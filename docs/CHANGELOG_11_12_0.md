@@ -138,7 +138,24 @@ Testes:
 Resultados:
 
 - **Suíte E2E completa** (`SALAO_EXIGIR_NAVEGADOR=1 node --test --test-concurrency=1 "tests/e2e/*.test.js"`):
-  em execução.
+  **377/377**, nenhuma pulada. São 42 arquivos: os 359 testes da 11.11.0, os 16 do B8 e 2 novos em `fase0_ux`. Entre
+  eles: `fase1_b8_hierarquia` 16/16, `agenda_atendimentos` 10/10, `observacoes_atendimento` 13/13, `valores` 5/5,
+  `fase0_ux` 34/34, `responsivo` 10/10, `fase1_b3_reflow` 11/11, `fase1_b5_tema_escuro` 4/4, `teclado_foco` 10/10 e
+  `pwa` 5/5.
+- **Controle negativo:** rodados sobre a 11.11.0, os 16 testes de `fase1_b8_hierarquia` falham **todos**, cada um pelo
+  que verifica:
+  - C1: agenda e Próximo atendimento fora da primeira tela.
+  - C2: cartões com 5 e 6 ações à vista, a principal errada e dois selos (três no encaixe).
+  - C3: sem Iniciar no Agendado.
+  - C4: sem "Mais ações".
+  - C5: conteúdo sob o botão + nas 8 telas e nenhuma faixa.
+  - C6: atalhos grandes no celular.
+  - C7: pendências antes da data e sem o aviso.
+  - C8: os textos novos não existem.
+
+  Depois da suíte completa, quatro verificações desse arquivo passaram a medir mesmo sem a faixa ou os elementos novos,
+  para que, na 11.11.0, falhem com essa mensagem e não com um erro de medição. No código do B8, o arquivo rodou de novo:
+  16/16.
 - **Unitários** (`node --test "tests/unit/*.test.js"`): 217 ok e 1 pulado (fixture 9.x ausente, como antes), 0 falha.
 - **Build e integridade:** `python3 tools/construir_pwa.py` e `--verificar` **APROVADO** (0 erros, 0 avisos).
 
