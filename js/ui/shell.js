@@ -3,6 +3,7 @@ import { ic, tile } from "./icones.js";
 import { pode } from "../data/permissoes.js";
 import { sessao, config, INFO } from "../data/database.js";
 import * as Usuarios from "../data/usuarios.js";
+import { derivarCores } from "./cores.js";
 export const ITENS = [ // [rota, ícone, rótulo, permissão, grupo]
   ["hoje", "sun", "Hoje", null, "Operação"], ["agenda", "calendar", "Agenda", "agenda.ler", "Operação"], ["clientes", "users", "Clientes", "clientes.ler", "Operação"], ["servicos", "scissors", "Serviços", "servicos.ler", "Operação"],
   ["painel", "chart", "Painel", "financeiro.ler", "Financeiro"], ["financeiro", "wallet", "Financeiro", "financeiro.ler", "Financeiro"], ["despesas", "receipt", "Despesas", "despesas.gravar", "Financeiro"],
@@ -20,9 +21,7 @@ export async function montar(rota) {
   const bn = principais.map((k) => { const i = ITENS.find((x) => x[0] === k); return `<a class="nav-link${rota === k ? " active" : ""}" href="#/${k}"><span class="nav-icon" aria-hidden="true">${ic(i[1], 22)}</span><span class="nav-label">${i[2]}</span></a>`; }).join("");
   const rapidas = acoesRapidas();
   document.documentElement.setAttribute("data-theme", cfg.tema === "escuro" ? "dark" : "light");
-  document.documentElement.style.setProperty("--accent", cfg.cor_principal);
-  document.documentElement.style.setProperty("--accent-dark", `color-mix(in srgb, ${cfg.cor_principal} 78%, #302925)`);
-  document.documentElement.style.setProperty("--accent-soft", `color-mix(in srgb, ${cfg.cor_principal} 12%, white)`);
+  aplicarCores(cfg);
   document.documentElement.style.setProperty("--bg", cfg.cor_fundo);
   document.documentElement.setAttribute("data-bloqueio", cfg.bloqueio_minutos);
   document.title = cfg.nome_sistema;
@@ -62,6 +61,17 @@ export async function montar(rota) {
   const alertas = document.getElementById("alertas"); if (alertas) for (const n of manter) alertas.appendChild(n); // cada uma some sozinha (~5 s, toast)
   window.__comandos = [...permitidos().map(([k, , r]) => ({ rotulo: "Abrir " + r, url: `#/${k}`, k: r })), ...rapidas.map((r) => ({ rotulo: r[2], url: `#/${r[0]}`, k: r[2] })), { rotulo: "Ocultar/mostrar valores", acao: "privacidade", k: "privacidade ocultar" }];
   ligar();
+}
+/** 11.10.7 (B6): tokens da cor principal no <html>. --accent continua sendo a cor gravada (cor_principal, nunca
+ *  alterada); --accent-ink, --accent-dark-ink e --accent-strong são calculados (js/ui/cores.js) para o tema atual,
+ *  com contraste ≥ 4,5:1 (texto) e ≥ 3:1 (indicadores). Nada disso é gravado. */
+export function aplicarCores(cfg, raiz = document.documentElement) {
+  const d = derivarCores(cfg.cor_principal, cfg.tema, cfg.cor_fundo), cor = d.original;
+  raiz.style.setProperty("--accent", cor);
+  raiz.style.setProperty("--accent-dark", `color-mix(in srgb, ${cor} 78%, #302925)`);
+  raiz.style.setProperty("--accent-soft", `color-mix(in srgb, ${cor} 12%, white)`);
+  for (const [k, v] of Object.entries(d.css)) if (v == null) raiz.style.removeProperty(k); else raiz.style.setProperty(k, v); // null = vale o do tema
+  return d;
 }
 // 11.5 (C3): foco. Visível = ocupa espaço na tela (a busca do topo some em telas estreitas).
 const FOCAVEIS = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';

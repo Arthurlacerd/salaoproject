@@ -21,6 +21,7 @@ import * as Integ from "../data/integridade.js";
 import { INFO } from "../data/database.js";
 import { dataValida, faixa } from "../data/datas.js";
 import { versaoDoRegistro } from "../data/concorrencia.js";
+import { derivarCores } from "./cores.js";
 
 // 11.4: limites dos campos de data (faixa de negócio de datas.js). Um valor já gravado, válido e fora da faixa amplia os
 // limites para não bloquear a edição dos outros campos (a faixa só vale para datas informadas ou alteradas).
@@ -568,6 +569,15 @@ rota(/^config$/, async () => {
               </span>
             </label>
           </div>
+          <div class="settings-preview settings-span-full" data-previa-cor>
+            <p class="settings-preview-title" id="previa-cor-titulo">Prévia da cor principal</p>
+            <div class="settings-preview-box" role="group" aria-labelledby="previa-cor-titulo" aria-describedby="previa-cor-medidas">
+              <span class="settings-preview-button" aria-hidden="true">${ic("plus", 16)} Agendar</span>
+              <span class="settings-preview-nav" aria-hidden="true">${ic("sun", 18)} Hoje</span>
+            </div>
+            <p class="settings-preview-medidas" id="previa-cor-medidas" data-previa-medidas></p>
+            <p class="settings-preview-aviso" role="status" aria-live="polite" data-previa-aviso></p>
+          </div>
           <fieldset class="settings-theme-fieldset settings-span-full">
             <legend class="field">Tema do aplicativo</legend>
             <div class="settings-theme-options">
@@ -670,6 +680,10 @@ rota(/^config$/, async () => {
       input.addEventListener("change", atualizar);
       atualizar();
     });
+    // 11.10.7 (B6): prévia do botão e do item de menu com a cor e o tema escolhidos, e aviso de ajuste automático.
+    const previa = () => pintarPreviaCor(form);
+    form.querySelectorAll('[name="cor_principal"], [name="cor_fundo"], [name="tema"]').forEach((i) => { i.addEventListener("input", previa); i.addEventListener("change", previa); });
+    previa();
     return ligarForm("#f-cfg", async (d) => {
       const novos = {
         nome_sistema: d.nome_sistema,
@@ -688,6 +702,28 @@ rota(/^config$/, async () => {
     }, el);
   } };
 });
+/** 11.10.7 (B6): razão de contraste para leitura, truncada (4,496 aparece como 4,49, nunca como 4,50). */
+const razaoBR = (r) => (Math.floor(r * 100) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ":1";
+/** 11.10.7 (B6): pinta a prévia de Configurações (as cores vêm de js/ui/cores.js, as mesmas que shell.js aplica no app)
+ *  e escreve o aviso quando há ajuste automático. Nada é gravado aqui: o formulário grava só a cor escolhida. */
+export function pintarPreviaCor(form) {
+  const cor = form.querySelector('[name="cor_principal"]').value, fundo = form.querySelector('[name="cor_fundo"]')?.value;
+  const tema = form.querySelector('[name="tema"]:checked')?.value === "escuro" ? "escuro" : "claro";
+  const d = derivarCores(cor, tema, fundo), p = d.previa, caixa = form.querySelector(".settings-preview-box");
+  if (!caixa) return d;
+  const vars = { "--pv-superficie": p.superficie, "--pv-texto": p.texto, "--pv-borda": p.borda, "--pv-botao": p.botao, "--pv-botao-texto": p.botaoTexto,
+    "--pv-menu": p.menu, "--pv-menu-texto": p.menuTexto, "--pv-menu-borda": p.menuBorda, "--pv-foco": p.foco };
+  for (const [k, v] of Object.entries(vars)) caixa.style.setProperty(k, v);
+  caixa.dataset.tema = tema;
+  form.querySelector("[data-previa-medidas]").textContent = `Tema ${tema}: texto do botão ${razaoBR(d.razoes.texto)}; texto do item ativo ${razaoBR(tema === "escuro" ? d.razoes.textoAtivo : d.razoes.texto)}; indicador e foco ${razaoBR(d.razoes.indicador)} (mínimos: 4,5:1 e 3:1).`;
+  const partes = [];
+  if (d.ajustes.texto || (tema === "escuro" && d.ajustes.textoAtivo)) partes.push(d.ajustes.texto ? "o texto sobre a cor aparece escuro" : "o texto do item ativo do menu aparece escuro");
+  if (d.ajustes.indicador) partes.push(`indicadores ativos e o contorno de foco usam um tom mais ${tema === "escuro" ? "claro" : "escuro"} da cor`);
+  if (d.ajustes.textoMarca) partes.push("textos na cor da marca usam um tom mais escuro");
+  const aviso = form.querySelector("[data-previa-aviso]"); // região viva sempre presente (vazia sem ajuste), para ser anunciada ao mudar
+  aviso.textContent = partes.length ? `Ajuste automático de contraste: para manter a leitura no tema ${tema}, ${partes.join("; ")}. A cor escolhida, ${cor.toUpperCase()}, continua salva exatamente como está.` : "";
+  return d;
+}
 /** 11.10.5 (B4/U1): nome do perfil para quem usa o app; o valor gravado (admin, recepcao, funcionario) não muda. */
 const ROTULO_PERFIL = { admin: "Administrador", recepcao: "Recepção", funcionario: "Funcionário" };
 rota(/^usuarios$/, async () => {
