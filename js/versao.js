@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.11.0",
+  "versao": "11.12.0",
   "data": "2026-12-11",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Tabelas no tablet (761 a 1099 px): Valor e ações sempre à vista, com o texto longo quebrando linha; no celular as tabelas continuam em cartões",
-    "Sombra discreta na borda das tabelas que têm mais conteúdo para o lado, só quando há (e só naquele lado); o foco do teclado rola a tabela até o item",
-    "Cortes de tela unificados: celular até 699 px, tablet de 700 a 1099 px, desktop a partir de 1100 px"
+    "Tela Hoje: o próximo atendimento e a agenda do dia vêm primeiro; os indicadores ficam ao lado (abaixo, no celular) e nenhuma informação aparece repetida",
+    "Cartões de atendimento: a ação principal da situação à vista (Confirmar, Iniciar, Concluir, Receber ou Foi realizado) e as demais em \"Mais ações\"",
+    "Celular: o botão + é a entrada de criação e não cobre mais campos, valores nem botões; na Agenda, a data vem antes das pendências, numa linha só"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -61,7 +61,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "d2f023b716a8c25358d980e4c16e8f5492e2516b2961fd6c1eff8d65602f38a1",
+    "css/ds11.css": "530f0504ab6881010311d3f0c1cae4b2c17fa80fa5d101c8db2ff53032820b88",
     "css/style.css": "9558a6e13fd2666dcf6e27d3698ea5f4d9b9839b55890c8a0dd864ca18c42531",
     "css/style8.css": "749a026fb368f30f64d25a43dcd20e774dd7a6ff53427e55fd95f1e388d998fe",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -101,7 +101,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/shell.js": "e19da00ca14e941ddde72bcbb655f3647a2d132fab46b3766820ef7c56b056c2",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "3ae81b130d6724665d7007928ffca8c8b59458f47421dde1b6d3364c680ef4cb",
+    "js/ui/views.js": "8ef8073311e4a4f35a977c34315ca20048d6c56fb25ee7bf9d1e8358cc7338ae",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

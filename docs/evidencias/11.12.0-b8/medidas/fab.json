@@ -1,0 +1,2831 @@
+{
+ "antes": "bb4e25c",
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Área do botão + com ele invisível (grade 7×7), rolando do topo ao fim em passos de 40 px: conteúdo que ele cobre",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "hoje",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 110,
+    "posicoesComConteudoSob": 105,
+    "elementos": 111,
+    "tipos": {
+     "campo": 0,
+     "valor": 9,
+     "acao": 12,
+     "outro": 90
+    },
+    "exemplos": [
+     "outro · section.dash-metrics: Atendimentos63 realizado(s) Rece",
+     "outro · article.today-card: Recebido hojeR$ 1.300,00Previsto",
+     "outro · div.card-head: Recebido hoje",
+     "outro · span.stat-label: Recebido hoje",
+     "valor · span.money: R$ 1.300,00",
+     "outro · strong: R$ 1.300,00",
+     "valor · span.money: R$ 2.030,00",
+     "outro · span.stat-note: Previsto R$ 2.030,00",
+     "outro · article.today-card: Horários livres2Próximo: 12:00–1",
+     "outro · div.card-head: Horários livres",
+     "outro · span.stat-label: Horários livres",
+     "outro · strong: 2",
+     "outro · span.stat-note: Próximo: 12:00–13:00",
+     "outro · div: HOJE · 10/12/2026 · Quinta-feira",
+     "outro · ul.insights.panel: Próximo: 11:00 — Daniela Rocha (",
+     "outro · li.insight.insight-positivo: Próximo: 11:00 — Daniela Rocha ("
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 71,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 52,
+    "posicoesComConteudoSob": 48,
+    "elementos": 46,
+    "tipos": {
+     "campo": 2,
+     "valor": 4,
+     "acao": 11,
+     "outro": 29
+    },
+    "exemplos": [
+     "outro · span.appt-service: Corte feminino · 08/12/2026",
+     "outro · div.appt-main: Helena PradoCorte feminino · 08/",
+     "outro · span.badge.badge-pg-pendente: Pendente",
+     "valor · div.appt-money: R$ 220,00A receber R$ 220,00",
+     "outro · div.appt-badges: Agendado Pendente",
+     "outro · article.appt.appt-agendado: 14:00até 15:0060 min Helena Prad",
+     "outro · div.appt-list: 14:00até 15:0060 min Helena Prad",
+     "outro · section.panel: Pendências — agendamentos passad",
+     "outro · div.appt-actions: ConfirmarFaltaCancelarFoi realiz",
+     "acao · button.act-btn: Falta",
+     "acao · button.act-btn: Foi realizado",
+     "acao · a.act-btn: Pagamento",
+     "outro · article.appt.appt-confirmado: 17:00até 18:0060 min Beatriz San",
+     "acao · a.appt-client: Beatriz Santos",
+     "outro · span.appt-service: Escova modelada · 09/12/2026",
+     "outro · div.appt-badges: Confirmado Pendente"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 39,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 53,
+    "posicoesComConteudoSob": 48,
+    "elementos": 55,
+    "tipos": {
+     "campo": 10,
+     "valor": 3,
+     "acao": 9,
+     "outro": 33
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: SituaçãoEm andamento e realizado",
+     "campo · label.field: ClienteTodasAna Paula Ferreira d",
+     "campo · label.field: Até",
+     "outro · form.panel.filter-panel: SituaçãoEm andamento e realizado",
+     "campo · select: TodasAna Paula Ferreira de Albuq",
+     "campo · label.field: Serviço",
+     "campo · input: ",
+     "campo · label.field: OrigemTodasAgendamentoEncaixe",
+     "campo · select: TodasAgendamentoEncaixe",
+     "campo · label.field: PagamentoTodasPendenteParcialPag",
+     "campo · select: TodasPendenteParcialPagoEstornad",
+     "outro · div.form-actions: FiltrarLimpar filtros",
+     "acao · a.text-link: Limpar filtros",
+     "acao · button.button.button-light: Filtrar",
+     "outro · div: O QUE FOI FEITOAtendimentosEm an"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 49,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "clientes",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 50,
+    "posicoesComConteudoSob": 46,
+    "elementos": 39,
+    "tipos": {
+     "campo": 0,
+     "valor": 3,
+     "acao": 0,
+     "outro": 36
+    },
+    "exemplos": [
+     "outro · td: Ana Paula Ferreira de Albuquerqu",
+     "outro · td.col-compacta: (11) 98877-1122",
+     "outro · td.num: 1",
+     "outro · tr: Ana Paula Ferreira de Albuquerqu",
+     "outro · tbody: Ana Paula Ferreira de Albuquerqu",
+     "outro · section.panel: NomeTelefoneVisitasÚltima visita",
+     "outro · td.col-compacta: 10/12/2026",
+     "outro · td.num.col-valor: R$ 1.250,00",
+     "valor · span.money: R$ 1.250,00",
+     "outro · td.row-actions.col-acoes: Agendar",
+     "outro · tr: Beatriz Santos Nova(11) 97766-22",
+     "outro · td: Beatriz Santos Nova",
+     "outro · td.col-compacta: (11) 97766-2233",
+     "valor · span.money: R$ 50,00",
+     "outro · td.num.col-valor: R$ 50,00",
+     "outro · tr: Carla Mendes Nova(11) 96655-3344"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 50,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 82,
+    "posicoesComConteudoSob": 78,
+    "elementos": 79,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 79
+    },
+    "exemplos": [
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · div.finance-dashboard: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi-grid.finance-kpis: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi.kpi-accent: Recebimentos brutosR$ 1.300,00En",
+     "outro · span.stat-label: Recebimentos brutos",
+     "outro · strong: R$ 1.300,00",
+     "outro · span.stat-note: Entradas lançadas",
+     "outro · div.kpi: EstornosR$ 0,00Valores devolvido",
+     "outro · span.stat-label: Estornos",
+     "outro · strong: R$ 0,00",
+     "outro · span.stat-note: Valores devolvidos",
+     "outro · div.kpi: Recebido líquidoR$ 1.300,00Entra",
+     "outro · span.stat-label: Recebido líquido",
+     "outro · span.stat-note: Entradas menos estornos",
+     "outro · div.kpi: Despesas registradasR$ 48,00No p",
+     "outro · span.stat-label: Despesas registradas"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 82,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 10,
+    "posicoesComConteudoSob": 6,
+    "elementos": 7,
+    "tipos": {
+     "campo": 0,
+     "valor": 2,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · li: Beatriz SantosCorte feminino · 1",
+     "valor · span.money: R$ 170,00",
+     "acao · button.act-btn.act-primary: Receber saldo",
+     "outro · section.panel: Beatriz SantosCorte feminino · 1",
+     "outro · li: Helena PradoEscova modelada · 10",
+     "valor · span.money: R$ 90,00"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 11,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "servicos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 29,
+    "posicoesComConteudoSob": 24,
+    "elementos": 32,
+    "tipos": {
+     "campo": 0,
+     "valor": 5,
+     "acao": 0,
+     "outro": 27
+    },
+    "exemplos": [
+     "outro · td: Cabelo",
+     "outro · td.num: 60 min",
+     "valor · span.money: R$ 220,00",
+     "outro · tr: Corte femininoCabelo60 minR$ 220",
+     "outro · tbody: Coloração completaCabelo120 minR",
+     "outro · section.panel: ServiçoCategoriaDuraçãoPreçoColo",
+     "outro · td.num.col-valor: R$ 220,00",
+     "outro · td.row-actions.col-acoes: EditarDesativar",
+     "outro · tr: Design de sobrancelhasEstética f",
+     "outro · strong: Design de sobrancelhas",
+     "outro · td: Design de sobrancelhas",
+     "outro · td: Estética facial",
+     "valor · span.money: R$ 45,00",
+     "outro · td.num.col-valor: R$ 45,00",
+     "outro · tr: Escova modeladaCabelo60 minR$ 90",
+     "outro · strong: Escova modelada"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 29,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "painel",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 38,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 38
+    },
+    "exemplos": [
+     "outro · strong: R$ 48,00",
+     "outro · div.kpi: DespesasR$ 48,00",
+     "outro · div.kpi-grid: RecebidoR$ 1.300,00DespesasR$ 48",
+     "outro · div.kpi: ResultadoR$ 1.252,00",
+     "outro · span.ico-tile.tom-wine: ",
+     "outro · svg.ico: ",
+     "outro · path: ",
+     "outro · strong: R$ 1.252,00",
+     "outro · div.card-head: Resultado",
+     "outro · div.kpi.kpi-warn: A receberR$ 260,002 pendência(s)",
+     "outro · div.card-head: A receber",
+     "outro · span.ico-tile.tom-sand: ",
+     "outro · strong: R$ 260,00",
+     "outro · span.stat-note: 2 pendência(s)",
+     "outro · div.kpi: Atendimentos103 realizados · 1 c",
+     "outro · div.card-head: Atendimentos"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 36,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "manutencao",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 55,
+    "posicoesComConteudoSob": 50,
+    "elementos": 40,
+    "tipos": {
+     "campo": 1,
+     "valor": 0,
+     "acao": 7,
+     "outro": 32
+    },
+    "exemplos": [
+     "outro · div.kpi: PWAOffline prontono navegador · ",
+     "outro · span.stat-label: PWA",
+     "outro · strong.kpi-text: Offline pronto",
+     "outro · span.stat-note: no navegador · online",
+     "outro · div.kpi-grid: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi.kpi-warn: Último backupnunca baixadocópia ",
+     "outro · span.stat-label: Último backup",
+     "outro · strong.kpi-text: nunca baixado",
+     "outro · span.stat-note: cópia automática: 2026-12-10 10:",
+     "outro · div.kpi: Espaço utilizado887 KB8 clientes",
+     "outro · span.stat-label: Espaço utilizado",
+     "outro · strong.kpi-text: 887 KB",
+     "outro · span.stat-note: 8 clientes · 10 atendimentos",
+     "outro · div: SISTEMAManutençãoBackup, restaur",
+     "outro · section.panel.panel-pad: Ações Exportar backupImportar ba",
+     "outro · h2: Ações"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 55,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/3",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 33,
+    "tipos": {
+     "campo": 0,
+     "valor": 3,
+     "acao": 1,
+     "outro": 29
+    },
+    "exemplos": [
+     "outro · div.appt-list: 09:00até 10:0060 min Beatriz San",
+     "outro · dt: Cliente",
+     "outro · dd: Beatriz Santos · (11) 97766-2233",
+     "outro · div: ClienteBeatriz Santos · (11) 977",
+     "outro · dl.facts: ClienteBeatriz Santos · (11) 977",
+     "outro · section.panel.panel-pad: 09:00até 10:0060 min Beatriz San",
+     "outro · dt: Origem",
+     "outro · div: OrigemAgendamento",
+     "outro · dd: Agendamento",
+     "outro · dt: Forma de pagamento",
+     "outro · dd: Pix",
+     "outro · div: Forma de pagamentoPix",
+     "outro · dt: Observações",
+     "outro · div: Observações— Registrar observaçõ",
+     "outro · dd: — Registrar observações",
+     "outro · div.detail-grid: 09:00até 10:0060 min Beatriz San"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 30,
+    "posicoesComConteudoSob": 25,
+    "elementos": 23,
+    "tipos": {
+     "campo": 13,
+     "valor": 0,
+     "acao": 2,
+     "outro": 8
+    },
+    "exemplos": [
+     "campo · label.field.field-full: Serviço",
+     "campo · input: ",
+     "outro · form.panel.form-panel: ClienteCliente cadastradaSelecio",
+     "outro · div.form-grid: Serviço Valor (R$)",
+     "campo · label.field: Valor (R$)",
+     "outro · h2.form-section-title: Horário",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: DataInícioTérmino Duração (min)",
+     "campo · label.field: Início",
+     "campo · label.field: Término",
+     "campo · label.field: Duração (min)",
+     "campo · input: 60",
+     "outro · h2.form-section-title: Pagamento",
+     "campo · label.field: FormaSelecionePixDinheiroDébitoC",
+     "campo · select: SelecionePixDinheiroDébitoCrédit"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 12,
+    "posicoesComConteudoSob": 8,
+    "elementos": 9,
+    "tipos": {
+     "campo": 4,
+     "valor": 0,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "outro · div.form-grid: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · form.panel.form-panel: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field.field-full: Observação",
+     "campo · input: ",
+     "outro · div.form-actions: Salvar lançamento",
+     "acao · button.button: Salvar lançamento",
+     "outro · div: FINANCEIRORegistrar pagamentoBea"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "despesas",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 17,
+    "posicoesComConteudoSob": 13,
+    "elementos": 19,
+    "tipos": {
+     "campo": 4,
+     "valor": 1,
+     "acao": 1,
+     "outro": 13
+    },
+    "exemplos": [
+     "campo · select: Outras despesas",
+     "outro · div.form-grid: DescriçãoValor (R$)DataCategoria",
+     "campo · label.field: CategoriaProdutos e materiaisAlu",
+     "outro · form.panel.form-panel: Nova despesaDescriçãoValor (R$)D",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "outro · div.form-actions: Salvar despesa",
+     "acao · button.button: Salvar despesa",
+     "outro · div: FINANCEIRODespesasTotal listado:",
+     "outro · div.table-wrap: DataDescriçãoCategoriaValor10/12",
+     "outro · tr: 10/12/2026Produtos de coloraçãoP",
+     "outro · td.col-compacta: 10/12/2026",
+     "outro · tbody: 10/12/2026Produtos de coloraçãoP",
+     "outro · section.panel: DataDescriçãoCategoriaValor10/12",
+     "outro · td: Produtos de coloração",
+     "outro · td: Produtos e materiais"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "hoje",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 137,
+    "posicoesComConteudoSob": 133,
+    "elementos": 120,
+    "tipos": {
+     "campo": 0,
+     "valor": 9,
+     "acao": 17,
+     "outro": 94
+    },
+    "exemplos": [
+     "acao · a.qa: Novo cliente",
+     "outro · section.quick-actions: Novo clienteNovo atendimentoNova",
+     "acao · a.qa: Novo atendimento",
+     "acao · a.qa: Nova despesa",
+     "acao · a.qa: Novo serviço",
+     "acao · a.qa: Registrar pagamento",
+     "outro · div: HOJE · 10/12/2026 · Quinta-feira",
+     "outro · section.dash-metrics: Atendimentos63 realizado(s) Rece",
+     "outro · article.today-card: Recebido hojeR$ 1.300,00Previsto",
+     "outro · div.card-head: Recebido hoje",
+     "outro · span.stat-label: Recebido hoje",
+     "valor · span.money: R$ 1.300,00",
+     "outro · strong: R$ 1.300,00",
+     "valor · span.money: R$ 2.030,00",
+     "outro · span.stat-note: Previsto R$ 2.030,00",
+     "outro · article.today-card: Horários livres2Próximo: 12:00–1"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 68,
+    "posicoesComConteudoSob": 63,
+    "elementos": 54,
+    "tipos": {
+     "campo": 2,
+     "valor": 8,
+     "acao": 11,
+     "outro": 33
+    },
+    "exemplos": [
+     "outro · h2: Pendências — agendamentos passad",
+     "outro · div.panel-heading: Pendências — agendamentos passad",
+     "outro · span.muted: 2",
+     "outro · section.panel: Pendências — agendamentos passad",
+     "outro · p.muted: Nada é marcado como realizado au",
+     "outro · div.appt-list: 14:00até 15:0060 min Helena Prad",
+     "outro · article.appt.appt-agendado: 14:00até 15:0060 min Helena Prad",
+     "acao · a.appt-client: Helena Prado",
+     "outro · span.appt-service: Corte feminino · 08/12/2026",
+     "outro · div.appt-main: Helena PradoCorte feminino · 08/",
+     "outro · div.appt-badges: Agendado Pendente",
+     "valor · div.appt-money: R$ 220,00A receber R$ 220,00",
+     "valor · small: A receber R$ 220,00",
+     "outro · div.appt-actions: ConfirmarFaltaCancelarFoi realiz",
+     "acao · button.act-btn: Falta",
+     "acao · button.act-btn: Foi realizado"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 53,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 68,
+    "posicoesComConteudoSob": 64,
+    "elementos": 60,
+    "tipos": {
+     "campo": 14,
+     "valor": 5,
+     "acao": 9,
+     "outro": 32
+    },
+    "exemplos": [
+     "outro · form.panel.filter-panel: SituaçãoEm andamento e realizado",
+     "campo · label.field: SituaçãoEm andamento e realizado",
+     "campo · select: Em andamento e realizadosEm anda",
+     "outro · div: O QUE FOI FEITOAtendimentosEm an",
+     "outro · div.form-grid.form-grid-3: SituaçãoEm andamento e realizado",
+     "campo · label.field: De",
+     "campo · input: 2026-11-10",
+     "campo · label.field: Até",
+     "campo · input: 2026-12-10",
+     "campo · label.field: ClienteTodasAna Paula Ferreira d",
+     "campo · select: TodasAna Paula Ferreira de Albuq",
+     "campo · label.field: Serviço",
+     "campo · input: ",
+     "campo · label.field: OrigemTodasAgendamentoEncaixe",
+     "campo · select: TodasAgendamentoEncaixe",
+     "campo · label.field: PagamentoTodasPendenteParcialPag"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 61,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "clientes",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 56,
+    "posicoesComConteudoSob": 52,
+    "elementos": 43,
+    "tipos": {
+     "campo": 2,
+     "valor": 3,
+     "acao": 1,
+     "outro": 37
+    },
+    "exemplos": [
+     "outro · form.panel.filter-panel: Buscar por nome ou telefoneBusca",
+     "campo · label.field: Buscar por nome ou telefone",
+     "campo · input: ",
+     "outro · div: CRMClientes8 cliente(s) Nova cli",
+     "acao · button.button: Buscar",
+     "outro · div.table-wrap: NomeTelefoneVisitasÚltima visita",
+     "outro · tr: Ana Paula Ferreira de Albuquerqu",
+     "outro · td: Ana Paula Ferreira de Albuquerqu",
+     "outro · tbody: Ana Paula Ferreira de Albuquerqu",
+     "outro · section.panel: NomeTelefoneVisitasÚltima visita",
+     "outro · td.col-compacta: (11) 98877-1122",
+     "outro · td.num: 1",
+     "outro · td.col-compacta: 10/12/2026",
+     "valor · span.money: R$ 1.250,00",
+     "outro · td.num.col-valor: R$ 1.250,00",
+     "outro · td.row-actions.col-acoes: Agendar"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 56,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 86,
+    "elementos": 89,
+    "tipos": {
+     "campo": 2,
+     "valor": 1,
+     "acao": 3,
+     "outro": 83
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · form.finance-date-range: DeAtéAplicar período",
+     "acao · button.button.button-light: Aplicar período",
+     "campo · label: Até",
+     "outro · section.panel.finance-controls: Hoje7 dias30 diasEste mêsMês ant",
+     "acao · a.chip: Mensal",
+     "outro · div.finance-group.period-chips: Agrupar:DiárioSemanalMensal",
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · nav.tabs: AnáliseRecebimentosPendências (2",
+     "acao · a: Pendências (2)",
+     "outro · div.finance-dashboard: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi-grid.finance-kpis: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi.kpi-accent: Recebimentos brutosR$ 1.300,00En",
+     "outro · span.stat-label: Recebimentos brutos",
+     "outro · strong: R$ 1.300,00",
+     "outro · span.stat-note: Entradas lançadas"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 16,
+    "posicoesComConteudoSob": 12,
+    "elementos": 16,
+    "tipos": {
+     "campo": 2,
+     "valor": 2,
+     "acao": 4,
+     "outro": 8
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · form.finance-date-range: DeAtéAplicar período",
+     "acao · button.button.button-light: Aplicar período",
+     "campo · label: Até",
+     "outro · section.panel.finance-controls: Hoje7 dias30 diasEste mêsMês ant",
+     "acao · a.chip: Mensal",
+     "outro · div.finance-group.period-chips: Agrupar:DiárioSemanalMensal",
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · nav.tabs: AnáliseRecebimentosPendências (2",
+     "acao · a.active: Pendências (2)",
+     "outro · li: Beatriz SantosCorte feminino · 1",
+     "valor · span.money: R$ 170,00",
+     "outro · section.panel: Beatriz SantosCorte feminino · 1",
+     "acao · button.act-btn.act-primary: Receber saldo",
+     "outro · li: Helena PradoEscova modelada · 10",
+     "valor · span.money: R$ 90,00"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 16,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "servicos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 39,
+    "tipos": {
+     "campo": 0,
+     "valor": 6,
+     "acao": 0,
+     "outro": 33
+    },
+    "exemplos": [
+     "outro · td: Coloração completa",
+     "outro · td: Cabelo",
+     "outro · td.num: 120 min",
+     "outro · tr: Coloração completaCabelo120 minR",
+     "outro · tbody: Coloração completaCabelo120 minR",
+     "outro · section.panel: ServiçoCategoriaDuraçãoPreçoColo",
+     "valor · span.money: R$ 320,00",
+     "outro · td.row-actions.col-acoes: EditarDesativar",
+     "outro · td.num.col-valor: R$ 320,00",
+     "outro · tr: Corte femininoCabelo60 minR$ 220",
+     "outro · strong: Corte feminino",
+     "outro · td: Corte feminino",
+     "outro · td.num: 60 min",
+     "valor · span.money: R$ 220,00",
+     "outro · td.num.col-valor: R$ 220,00",
+     "outro · tr: Design de sobrancelhasEstética f"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "painel",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 40,
+    "posicoesComConteudoSob": 36,
+    "elementos": 43,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 43
+    },
+    "exemplos": [
+     "outro · div.kpi.kpi-accent: RecebidoR$ 1.300,00",
+     "outro · span.ico-tile.tom-ink: ",
+     "outro · div.card-head: Recebido",
+     "outro · svg.ico: ",
+     "outro · path: ",
+     "outro · div.kpi-grid: RecebidoR$ 1.300,00DespesasR$ 48",
+     "outro · strong: R$ 1.300,00",
+     "outro · div.kpi: DespesasR$ 48,00",
+     "outro · div.card-head: Despesas",
+     "outro · span.ico-tile.tom-sand: ",
+     "outro · strong: R$ 48,00",
+     "outro · div.kpi: ResultadoR$ 1.252,00",
+     "outro · span.ico-tile.tom-wine: ",
+     "outro · strong: R$ 1.252,00",
+     "outro · div.card-head: Resultado",
+     "outro · div.kpi.kpi-warn: A receberR$ 260,002 pendência(s)"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 40,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "manutencao",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 65,
+    "posicoesComConteudoSob": 60,
+    "elementos": 49,
+    "tipos": {
+     "campo": 1,
+     "valor": 0,
+     "acao": 7,
+     "outro": 41
+    },
+    "exemplos": [
+     "outro · span.stat-label: Versão instalada",
+     "outro · strong.kpi-text: 11.11.0",
+     "outro · span.stat-note: de 11/12/2026",
+     "outro · div.kpi.kpi-accent: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi-grid: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi: ArmazenamentoIndexedDB ativoestr",
+     "outro · span.stat-label: Armazenamento",
+     "outro · strong.kpi-text: IndexedDB ativo",
+     "outro · span.stat-note: estrutura v1 · dados v2 · não pe",
+     "outro · div.kpi: PWAOffline prontono navegador · ",
+     "outro · span.stat-label: PWA",
+     "outro · strong.kpi-text: Offline pronto",
+     "outro · span.stat-note: no navegador · online",
+     "outro · div.kpi.kpi-warn: Último backupnunca baixadocópia ",
+     "outro · span.stat-label: Último backup",
+     "outro · strong.kpi-text: nunca baixado"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 65,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/3",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 45,
+    "posicoesComConteudoSob": 41,
+    "elementos": 45,
+    "tipos": {
+     "campo": 0,
+     "valor": 5,
+     "acao": 4,
+     "outro": 36
+    },
+    "exemplos": [
+     "acao · a.appt-client: Beatriz Santos",
+     "outro · span.appt-service: Corte feminino",
+     "outro · article.appt.appt-realizado: 09:00até 10:0060 min Beatriz San",
+     "outro · div.appt-list: 09:00até 10:0060 min Beatriz San",
+     "outro · section.panel.panel-pad: 09:00até 10:0060 min Beatriz San",
+     "outro · div.appt-main: Beatriz SantosCorte femininoReal",
+     "outro · div.appt-badges: Realizado Parcial",
+     "outro · span.badge.badge-at-realizado: Realizado",
+     "valor · div.appt-money: R$ 220,00A receber R$ 170,00",
+     "valor · small: A receber R$ 170,00",
+     "outro · div.appt-actions: Editar / remarcarPagamento",
+     "acao · a.act-btn: Editar / remarcar",
+     "acao · a.act-btn: Pagamento",
+     "outro · dt: Cliente",
+     "outro · dd: Beatriz Santos · (11) 97766-2233",
+     "outro · div: ClienteBeatriz Santos · (11) 977"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 44,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 29,
+    "tipos": {
+     "campo": 15,
+     "valor": 0,
+     "acao": 3,
+     "outro": 11
+    },
+    "exemplos": [
+     "outro · form.panel.form-panel: ClienteCliente cadastradaSelecio",
+     "campo · label.field.field-full: Cliente cadastradaSelecione uma ",
+     "campo · select: Selecione uma clienteAna Paula F",
+     "outro · div.form-grid: Cliente cadastradaSelecione uma ",
+     "acao · button.button.button-light: Cadastrar nova cliente aqui",
+     "outro · div.field.field-full: Cadastrar nova cliente aqui",
+     "outro · h2.form-section-title: Serviço",
+     "campo · label.field.field-full: Serviço",
+     "campo · input: ",
+     "outro · div.form-grid: Serviço Valor (R$)",
+     "campo · label.field: Valor (R$)",
+     "outro · h2.form-section-title: Horário",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: DataInícioTérmino Duração (min)",
+     "campo · label.field: Início"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 18,
+    "posicoesComConteudoSob": 14,
+    "elementos": 14,
+    "tipos": {
+     "campo": 9,
+     "valor": 0,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "campo · select: recebimento",
+     "outro · div.form-grid: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field: Valor (R$)",
+     "outro · form.panel.form-panel: TipoRecebimentoEstorno (devoluçã",
+     "campo · input: 170,00",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "campo · label.field.field-full: Observação",
+     "campo · input: ",
+     "outro · div.form-actions: Salvar lançamento",
+     "acao · button.button: Salvar lançamento",
+     "outro · div: FINANCEIRORegistrar pagamentoBea"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "despesas",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 23,
+    "posicoesComConteudoSob": 19,
+    "elementos": 23,
+    "tipos": {
+     "campo": 8,
+     "valor": 1,
+     "acao": 1,
+     "outro": 13
+    },
+    "exemplos": [
+     "outro · div.form-grid: DescriçãoValor (R$)DataCategoria",
+     "campo · label.field: Valor (R$)",
+     "campo · input: ",
+     "outro · form.panel.form-panel: Nova despesaDescriçãoValor (R$)D",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "campo · label.field: CategoriaProdutos e materiaisAlu",
+     "campo · select: Outras despesas",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "outro · div.form-actions: Salvar despesa",
+     "acao · button.button: Salvar despesa",
+     "outro · div: FINANCEIRODespesasTotal listado:",
+     "outro · div.table-wrap: DataDescriçãoCategoriaValor10/12",
+     "outro · tr: 10/12/2026Produtos de coloraçãoP",
+     "outro · tbody: 10/12/2026Produtos de coloraçãoP"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "hoje",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 110,
+    "posicoesComConteudoSob": 105,
+    "elementos": 111,
+    "tipos": {
+     "campo": 0,
+     "valor": 9,
+     "acao": 12,
+     "outro": 90
+    },
+    "exemplos": [
+     "outro · section.dash-metrics: Atendimentos63 realizado(s) Rece",
+     "outro · article.today-card: Recebido hojeR$ 1.300,00Previsto",
+     "outro · div.card-head: Recebido hoje",
+     "outro · span.stat-label: Recebido hoje",
+     "valor · span.money: R$ 1.300,00",
+     "outro · strong: R$ 1.300,00",
+     "valor · span.money: R$ 2.030,00",
+     "outro · span.stat-note: Previsto R$ 2.030,00",
+     "outro · article.today-card: Horários livres2Próximo: 12:00–1",
+     "outro · div.card-head: Horários livres",
+     "outro · span.stat-label: Horários livres",
+     "outro · strong: 2",
+     "outro · span.stat-note: Próximo: 12:00–13:00",
+     "outro · div: HOJE · 10/12/2026 · Quinta-feira",
+     "outro · ul.insights.panel: Próximo: 11:00 — Daniela Rocha (",
+     "outro · li.insight.insight-positivo: Próximo: 11:00 — Daniela Rocha ("
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 71,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 52,
+    "posicoesComConteudoSob": 48,
+    "elementos": 46,
+    "tipos": {
+     "campo": 2,
+     "valor": 4,
+     "acao": 11,
+     "outro": 29
+    },
+    "exemplos": [
+     "outro · span.appt-service: Corte feminino · 08/12/2026",
+     "outro · div.appt-main: Helena PradoCorte feminino · 08/",
+     "outro · span.badge.badge-pg-pendente: Pendente",
+     "valor · div.appt-money: R$ 220,00A receber R$ 220,00",
+     "outro · div.appt-badges: Agendado Pendente",
+     "outro · article.appt.appt-agendado: 14:00até 15:0060 min Helena Prad",
+     "outro · div.appt-list: 14:00até 15:0060 min Helena Prad",
+     "outro · section.panel: Pendências — agendamentos passad",
+     "outro · div.appt-actions: ConfirmarFaltaCancelarFoi realiz",
+     "acao · button.act-btn: Falta",
+     "acao · button.act-btn: Foi realizado",
+     "acao · a.act-btn: Pagamento",
+     "outro · article.appt.appt-confirmado: 17:00até 18:0060 min Beatriz San",
+     "acao · a.appt-client: Beatriz Santos",
+     "outro · span.appt-service: Escova modelada · 09/12/2026",
+     "outro · div.appt-badges: Confirmado Pendente"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 39,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 53,
+    "posicoesComConteudoSob": 48,
+    "elementos": 55,
+    "tipos": {
+     "campo": 10,
+     "valor": 3,
+     "acao": 9,
+     "outro": 33
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: SituaçãoEm andamento e realizado",
+     "campo · label.field: ClienteTodasAna Paula Ferreira d",
+     "campo · label.field: Até",
+     "outro · form.panel.filter-panel: SituaçãoEm andamento e realizado",
+     "campo · select: TodasAna Paula Ferreira de Albuq",
+     "campo · label.field: Serviço",
+     "campo · input: ",
+     "campo · label.field: OrigemTodasAgendamentoEncaixe",
+     "campo · select: TodasAgendamentoEncaixe",
+     "campo · label.field: PagamentoTodasPendenteParcialPag",
+     "campo · select: TodasPendenteParcialPagoEstornad",
+     "outro · div.form-actions: FiltrarLimpar filtros",
+     "acao · a.text-link: Limpar filtros",
+     "acao · button.button.button-light: Filtrar",
+     "outro · div: O QUE FOI FEITOAtendimentosEm an"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 49,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "clientes",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 50,
+    "posicoesComConteudoSob": 46,
+    "elementos": 39,
+    "tipos": {
+     "campo": 0,
+     "valor": 3,
+     "acao": 0,
+     "outro": 36
+    },
+    "exemplos": [
+     "outro · td: Ana Paula Ferreira de Albuquerqu",
+     "outro · td.col-compacta: (11) 98877-1122",
+     "outro · td.num: 1",
+     "outro · tr: Ana Paula Ferreira de Albuquerqu",
+     "outro · tbody: Ana Paula Ferreira de Albuquerqu",
+     "outro · section.panel: NomeTelefoneVisitasÚltima visita",
+     "outro · td.col-compacta: 10/12/2026",
+     "outro · td.num.col-valor: R$ 1.250,00",
+     "valor · span.money: R$ 1.250,00",
+     "outro · td.row-actions.col-acoes: Agendar",
+     "outro · tr: Beatriz Santos Nova(11) 97766-22",
+     "outro · td: Beatriz Santos Nova",
+     "outro · td.col-compacta: (11) 97766-2233",
+     "valor · span.money: R$ 50,00",
+     "outro · td.num.col-valor: R$ 50,00",
+     "outro · tr: Carla Mendes Nova(11) 96655-3344"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 50,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 82,
+    "posicoesComConteudoSob": 78,
+    "elementos": 79,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 79
+    },
+    "exemplos": [
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · div.finance-dashboard: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi-grid.finance-kpis: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi.kpi-accent: Recebimentos brutosR$ 1.300,00En",
+     "outro · span.stat-label: Recebimentos brutos",
+     "outro · strong: R$ 1.300,00",
+     "outro · span.stat-note: Entradas lançadas",
+     "outro · div.kpi: EstornosR$ 0,00Valores devolvido",
+     "outro · span.stat-label: Estornos",
+     "outro · strong: R$ 0,00",
+     "outro · span.stat-note: Valores devolvidos",
+     "outro · div.kpi: Recebido líquidoR$ 1.300,00Entra",
+     "outro · span.stat-label: Recebido líquido",
+     "outro · span.stat-note: Entradas menos estornos",
+     "outro · div.kpi: Despesas registradasR$ 48,00No p",
+     "outro · span.stat-label: Despesas registradas"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 82,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 10,
+    "posicoesComConteudoSob": 6,
+    "elementos": 7,
+    "tipos": {
+     "campo": 0,
+     "valor": 2,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · li: Beatriz SantosCorte feminino · 1",
+     "valor · span.money: R$ 170,00",
+     "acao · button.act-btn.act-primary: Receber saldo",
+     "outro · section.panel: Beatriz SantosCorte feminino · 1",
+     "outro · li: Helena PradoEscova modelada · 10",
+     "valor · span.money: R$ 90,00"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 11,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "servicos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 29,
+    "posicoesComConteudoSob": 24,
+    "elementos": 32,
+    "tipos": {
+     "campo": 0,
+     "valor": 5,
+     "acao": 0,
+     "outro": 27
+    },
+    "exemplos": [
+     "outro · td: Cabelo",
+     "outro · td.num: 60 min",
+     "valor · span.money: R$ 220,00",
+     "outro · tr: Corte femininoCabelo60 minR$ 220",
+     "outro · tbody: Coloração completaCabelo120 minR",
+     "outro · section.panel: ServiçoCategoriaDuraçãoPreçoColo",
+     "outro · td.num.col-valor: R$ 220,00",
+     "outro · td.row-actions.col-acoes: EditarDesativar",
+     "outro · tr: Design de sobrancelhasEstética f",
+     "outro · strong: Design de sobrancelhas",
+     "outro · td: Design de sobrancelhas",
+     "outro · td: Estética facial",
+     "valor · span.money: R$ 45,00",
+     "outro · td.num.col-valor: R$ 45,00",
+     "outro · tr: Escova modeladaCabelo60 minR$ 90",
+     "outro · strong: Escova modelada"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 29,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "painel",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 38,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 38
+    },
+    "exemplos": [
+     "outro · strong: R$ 48,00",
+     "outro · div.kpi: DespesasR$ 48,00",
+     "outro · div.kpi-grid: RecebidoR$ 1.300,00DespesasR$ 48",
+     "outro · div.kpi: ResultadoR$ 1.252,00",
+     "outro · span.ico-tile.tom-wine: ",
+     "outro · svg.ico: ",
+     "outro · path: ",
+     "outro · strong: R$ 1.252,00",
+     "outro · div.card-head: Resultado",
+     "outro · div.kpi.kpi-warn: A receberR$ 260,002 pendência(s)",
+     "outro · div.card-head: A receber",
+     "outro · span.ico-tile.tom-sand: ",
+     "outro · strong: R$ 260,00",
+     "outro · span.stat-note: 2 pendência(s)",
+     "outro · div.kpi: Atendimentos103 realizados · 1 c",
+     "outro · div.card-head: Atendimentos"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 36,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "manutencao",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 55,
+    "posicoesComConteudoSob": 50,
+    "elementos": 40,
+    "tipos": {
+     "campo": 1,
+     "valor": 0,
+     "acao": 7,
+     "outro": 32
+    },
+    "exemplos": [
+     "outro · div.kpi: PWAOffline prontono navegador · ",
+     "outro · span.stat-label: PWA",
+     "outro · strong.kpi-text: Offline pronto",
+     "outro · span.stat-note: no navegador · online",
+     "outro · div.kpi-grid: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi.kpi-warn: Último backupnunca baixadocópia ",
+     "outro · span.stat-label: Último backup",
+     "outro · strong.kpi-text: nunca baixado",
+     "outro · span.stat-note: cópia automática: 2026-12-10 10:",
+     "outro · div.kpi: Espaço utilizado887 KB8 clientes",
+     "outro · span.stat-label: Espaço utilizado",
+     "outro · strong.kpi-text: 887 KB",
+     "outro · span.stat-note: 8 clientes · 10 atendimentos",
+     "outro · div: SISTEMAManutençãoBackup, restaur",
+     "outro · section.panel.panel-pad: Ações Exportar backupImportar ba",
+     "outro · h2: Ações"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 55,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/3",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 33,
+    "tipos": {
+     "campo": 0,
+     "valor": 3,
+     "acao": 1,
+     "outro": 29
+    },
+    "exemplos": [
+     "outro · div.appt-list: 09:00até 10:0060 min Beatriz San",
+     "outro · dt: Cliente",
+     "outro · dd: Beatriz Santos · (11) 97766-2233",
+     "outro · div: ClienteBeatriz Santos · (11) 977",
+     "outro · dl.facts: ClienteBeatriz Santos · (11) 977",
+     "outro · section.panel.panel-pad: 09:00até 10:0060 min Beatriz San",
+     "outro · dt: Origem",
+     "outro · div: OrigemAgendamento",
+     "outro · dd: Agendamento",
+     "outro · dt: Forma de pagamento",
+     "outro · dd: Pix",
+     "outro · div: Forma de pagamentoPix",
+     "outro · dt: Observações",
+     "outro · div: Observações— Registrar observaçõ",
+     "outro · dd: — Registrar observações",
+     "outro · div.detail-grid: 09:00até 10:0060 min Beatriz San"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "w": 56
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 30,
+    "posicoesComConteudoSob": 25,
+    "elementos": 23,
+    "tipos": {
+     "campo": 13,
+     "valor": 0,
+     "acao": 2,
+     "outro": 8
+    },
+    "exemplos": [
+     "campo · label.field.field-full: Serviço",
+     "campo · input: ",
+     "outro · form.panel.form-panel: ClienteCliente cadastradaSelecio",
+     "outro · div.form-grid: Serviço Valor (R$)",
+     "campo · label.field: Valor (R$)",
+     "outro · h2.form-section-title: Horário",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: DataInícioTérmino Duração (min)",
+     "campo · label.field: Início",
+     "campo · label.field: Término",
+     "campo · label.field: Duração (min)",
+     "campo · input: 60",
+     "outro · h2.form-section-title: Pagamento",
+     "campo · label.field: FormaSelecionePixDinheiroDébitoC",
+     "campo · select: SelecionePixDinheiroDébitoCrédit"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 12,
+    "posicoesComConteudoSob": 8,
+    "elementos": 9,
+    "tipos": {
+     "campo": 4,
+     "valor": 0,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "outro · div.form-grid: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · form.panel.form-panel: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field.field-full: Observação",
+     "campo · input: ",
+     "outro · div.form-actions: Salvar lançamento",
+     "acao · button.button: Salvar lançamento",
+     "outro · div: FINANCEIRORegistrar pagamentoBea"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "despesas",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "w": 60
+    },
+    "passos": 17,
+    "posicoesComConteudoSob": 13,
+    "elementos": 19,
+    "tipos": {
+     "campo": 4,
+     "valor": 1,
+     "acao": 1,
+     "outro": 13
+    },
+    "exemplos": [
+     "campo · select: Outras despesas",
+     "outro · div.form-grid: DescriçãoValor (R$)DataCategoria",
+     "campo · label.field: CategoriaProdutos e materiaisAlu",
+     "outro · form.panel.form-panel: Nova despesaDescriçãoValor (R$)D",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "outro · div.form-actions: Salvar despesa",
+     "acao · button.button: Salvar despesa",
+     "outro · div: FINANCEIRODespesasTotal listado:",
+     "outro · div.table-wrap: DataDescriçãoCategoriaValor10/12",
+     "outro · tr: 10/12/2026Produtos de coloraçãoP",
+     "outro · td.col-compacta: 10/12/2026",
+     "outro · tbody: 10/12/2026Produtos de coloraçãoP",
+     "outro · section.panel: DataDescriçãoCategoriaValor10/12",
+     "outro · td: Produtos de coloração",
+     "outro · td: Produtos e materiais"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "hoje",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 137,
+    "posicoesComConteudoSob": 133,
+    "elementos": 120,
+    "tipos": {
+     "campo": 0,
+     "valor": 9,
+     "acao": 17,
+     "outro": 94
+    },
+    "exemplos": [
+     "acao · a.qa: Novo cliente",
+     "outro · section.quick-actions: Novo clienteNovo atendimentoNova",
+     "acao · a.qa: Novo atendimento",
+     "acao · a.qa: Nova despesa",
+     "acao · a.qa: Novo serviço",
+     "acao · a.qa: Registrar pagamento",
+     "outro · div: HOJE · 10/12/2026 · Quinta-feira",
+     "outro · section.dash-metrics: Atendimentos63 realizado(s) Rece",
+     "outro · article.today-card: Recebido hojeR$ 1.300,00Previsto",
+     "outro · div.card-head: Recebido hoje",
+     "outro · span.stat-label: Recebido hoje",
+     "valor · span.money: R$ 1.300,00",
+     "outro · strong: R$ 1.300,00",
+     "valor · span.money: R$ 2.030,00",
+     "outro · span.stat-note: Previsto R$ 2.030,00",
+     "outro · article.today-card: Horários livres2Próximo: 12:00–1"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 68,
+    "posicoesComConteudoSob": 63,
+    "elementos": 54,
+    "tipos": {
+     "campo": 2,
+     "valor": 8,
+     "acao": 11,
+     "outro": 33
+    },
+    "exemplos": [
+     "outro · h2: Pendências — agendamentos passad",
+     "outro · div.panel-heading: Pendências — agendamentos passad",
+     "outro · span.muted: 2",
+     "outro · section.panel: Pendências — agendamentos passad",
+     "outro · p.muted: Nada é marcado como realizado au",
+     "outro · div.appt-list: 14:00até 15:0060 min Helena Prad",
+     "outro · article.appt.appt-agendado: 14:00até 15:0060 min Helena Prad",
+     "acao · a.appt-client: Helena Prado",
+     "outro · span.appt-service: Corte feminino · 08/12/2026",
+     "outro · div.appt-main: Helena PradoCorte feminino · 08/",
+     "outro · div.appt-badges: Agendado Pendente",
+     "valor · div.appt-money: R$ 220,00A receber R$ 220,00",
+     "valor · small: A receber R$ 220,00",
+     "outro · div.appt-actions: ConfirmarFaltaCancelarFoi realiz",
+     "acao · button.act-btn: Falta",
+     "acao · button.act-btn: Foi realizado"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 53,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 68,
+    "posicoesComConteudoSob": 64,
+    "elementos": 60,
+    "tipos": {
+     "campo": 14,
+     "valor": 5,
+     "acao": 9,
+     "outro": 32
+    },
+    "exemplos": [
+     "outro · form.panel.filter-panel: SituaçãoEm andamento e realizado",
+     "campo · label.field: SituaçãoEm andamento e realizado",
+     "campo · select: Em andamento e realizadosEm anda",
+     "outro · div: O QUE FOI FEITOAtendimentosEm an",
+     "outro · div.form-grid.form-grid-3: SituaçãoEm andamento e realizado",
+     "campo · label.field: De",
+     "campo · input: 2026-11-10",
+     "campo · label.field: Até",
+     "campo · input: 2026-12-10",
+     "campo · label.field: ClienteTodasAna Paula Ferreira d",
+     "campo · select: TodasAna Paula Ferreira de Albuq",
+     "campo · label.field: Serviço",
+     "campo · input: ",
+     "campo · label.field: OrigemTodasAgendamentoEncaixe",
+     "campo · select: TodasAgendamentoEncaixe",
+     "campo · label.field: PagamentoTodasPendenteParcialPag"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 61,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "clientes",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 56,
+    "posicoesComConteudoSob": 52,
+    "elementos": 43,
+    "tipos": {
+     "campo": 2,
+     "valor": 3,
+     "acao": 1,
+     "outro": 37
+    },
+    "exemplos": [
+     "outro · form.panel.filter-panel: Buscar por nome ou telefoneBusca",
+     "campo · label.field: Buscar por nome ou telefone",
+     "campo · input: ",
+     "outro · div: CRMClientes8 cliente(s) Nova cli",
+     "acao · button.button: Buscar",
+     "outro · div.table-wrap: NomeTelefoneVisitasÚltima visita",
+     "outro · tr: Ana Paula Ferreira de Albuquerqu",
+     "outro · td: Ana Paula Ferreira de Albuquerqu",
+     "outro · tbody: Ana Paula Ferreira de Albuquerqu",
+     "outro · section.panel: NomeTelefoneVisitasÚltima visita",
+     "outro · td.col-compacta: (11) 98877-1122",
+     "outro · td.num: 1",
+     "outro · td.col-compacta: 10/12/2026",
+     "valor · span.money: R$ 1.250,00",
+     "outro · td.num.col-valor: R$ 1.250,00",
+     "outro · td.row-actions.col-acoes: Agendar"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 56,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 86,
+    "elementos": 89,
+    "tipos": {
+     "campo": 2,
+     "valor": 1,
+     "acao": 3,
+     "outro": 83
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · form.finance-date-range: DeAtéAplicar período",
+     "acao · button.button.button-light: Aplicar período",
+     "campo · label: Até",
+     "outro · section.panel.finance-controls: Hoje7 dias30 diasEste mêsMês ant",
+     "acao · a.chip: Mensal",
+     "outro · div.finance-group.period-chips: Agrupar:DiárioSemanalMensal",
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · nav.tabs: AnáliseRecebimentosPendências (2",
+     "acao · a: Pendências (2)",
+     "outro · div.finance-dashboard: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi-grid.finance-kpis: Recebimentos brutosR$ 1.300,00En",
+     "outro · div.kpi.kpi-accent: Recebimentos brutosR$ 1.300,00En",
+     "outro · span.stat-label: Recebimentos brutos",
+     "outro · strong: R$ 1.300,00",
+     "outro · span.stat-note: Entradas lançadas"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 90,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 16,
+    "posicoesComConteudoSob": 12,
+    "elementos": 16,
+    "tipos": {
+     "campo": 2,
+     "valor": 2,
+     "acao": 4,
+     "outro": 8
+    },
+    "exemplos": [
+     "campo · input: 2026-12-10",
+     "outro · form.finance-date-range: DeAtéAplicar período",
+     "acao · button.button.button-light: Aplicar período",
+     "campo · label: Até",
+     "outro · section.panel.finance-controls: Hoje7 dias30 diasEste mêsMês ant",
+     "acao · a.chip: Mensal",
+     "outro · div.finance-group.period-chips: Agrupar:DiárioSemanalMensal",
+     "outro · div: FINANCEIROFinanceiro analítico01",
+     "outro · nav.tabs: AnáliseRecebimentosPendências (2",
+     "acao · a.active: Pendências (2)",
+     "outro · li: Beatriz SantosCorte feminino · 1",
+     "valor · span.money: R$ 170,00",
+     "outro · section.panel: Beatriz SantosCorte feminino · 1",
+     "acao · button.act-btn.act-primary: Receber saldo",
+     "outro · li: Helena PradoEscova modelada · 10",
+     "valor · span.money: R$ 90,00"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 16,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "servicos",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 39,
+    "tipos": {
+     "campo": 0,
+     "valor": 6,
+     "acao": 0,
+     "outro": 33
+    },
+    "exemplos": [
+     "outro · td: Coloração completa",
+     "outro · td: Cabelo",
+     "outro · td.num: 120 min",
+     "outro · tr: Coloração completaCabelo120 minR",
+     "outro · tbody: Coloração completaCabelo120 minR",
+     "outro · section.panel: ServiçoCategoriaDuraçãoPreçoColo",
+     "valor · span.money: R$ 320,00",
+     "outro · td.row-actions.col-acoes: EditarDesativar",
+     "outro · td.num.col-valor: R$ 320,00",
+     "outro · tr: Corte femininoCabelo60 minR$ 220",
+     "outro · strong: Corte feminino",
+     "outro · td: Corte feminino",
+     "outro · td.num: 60 min",
+     "valor · span.money: R$ 220,00",
+     "outro · td.num.col-valor: R$ 220,00",
+     "outro · tr: Design de sobrancelhasEstética f"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "painel",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 40,
+    "posicoesComConteudoSob": 36,
+    "elementos": 43,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 43
+    },
+    "exemplos": [
+     "outro · div.kpi.kpi-accent: RecebidoR$ 1.300,00",
+     "outro · span.ico-tile.tom-ink: ",
+     "outro · div.card-head: Recebido",
+     "outro · svg.ico: ",
+     "outro · path: ",
+     "outro · div.kpi-grid: RecebidoR$ 1.300,00DespesasR$ 48",
+     "outro · strong: R$ 1.300,00",
+     "outro · div.kpi: DespesasR$ 48,00",
+     "outro · div.card-head: Despesas",
+     "outro · span.ico-tile.tom-sand: ",
+     "outro · strong: R$ 48,00",
+     "outro · div.kpi: ResultadoR$ 1.252,00",
+     "outro · span.ico-tile.tom-wine: ",
+     "outro · strong: R$ 1.252,00",
+     "outro · div.card-head: Resultado",
+     "outro · div.kpi.kpi-warn: A receberR$ 260,002 pendência(s)"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 40,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "manutencao",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 65,
+    "posicoesComConteudoSob": 60,
+    "elementos": 49,
+    "tipos": {
+     "campo": 1,
+     "valor": 0,
+     "acao": 7,
+     "outro": 41
+    },
+    "exemplos": [
+     "outro · span.stat-label: Versão instalada",
+     "outro · strong.kpi-text: 11.11.0",
+     "outro · span.stat-note: de 11/12/2026",
+     "outro · div.kpi.kpi-accent: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi-grid: Versão instalada11.11.0de 11/12/",
+     "outro · div.kpi: ArmazenamentoIndexedDB ativoestr",
+     "outro · span.stat-label: Armazenamento",
+     "outro · strong.kpi-text: IndexedDB ativo",
+     "outro · span.stat-note: estrutura v1 · dados v2 · não pe",
+     "outro · div.kpi: PWAOffline prontono navegador · ",
+     "outro · span.stat-label: PWA",
+     "outro · strong.kpi-text: Offline pronto",
+     "outro · span.stat-note: no navegador · online",
+     "outro · div.kpi.kpi-warn: Último backupnunca baixadocópia ",
+     "outro · span.stat-label: Último backup",
+     "outro · strong.kpi-text: nunca baixado"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 65,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/3",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 45,
+    "posicoesComConteudoSob": 41,
+    "elementos": 45,
+    "tipos": {
+     "campo": 0,
+     "valor": 5,
+     "acao": 4,
+     "outro": 36
+    },
+    "exemplos": [
+     "acao · a.appt-client: Beatriz Santos",
+     "outro · span.appt-service: Corte feminino",
+     "outro · article.appt.appt-realizado: 09:00até 10:0060 min Beatriz San",
+     "outro · div.appt-list: 09:00até 10:0060 min Beatriz San",
+     "outro · section.panel.panel-pad: 09:00até 10:0060 min Beatriz San",
+     "outro · div.appt-main: Beatriz SantosCorte femininoReal",
+     "outro · div.appt-badges: Realizado Parcial",
+     "outro · span.badge.badge-at-realizado: Realizado",
+     "valor · div.appt-money: R$ 220,00A receber R$ 170,00",
+     "valor · small: A receber R$ 170,00",
+     "outro · div.appt-actions: Editar / remarcarPagamento",
+     "acao · a.act-btn: Editar / remarcar",
+     "acao · a.act-btn: Pagamento",
+     "outro · dt: Cliente",
+     "outro · dd: Beatriz Santos · (11) 97766-2233",
+     "outro · div: ClienteBeatriz Santos · (11) 977"
+    ]
+   },
+   "depois": {
+    "botao": true,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "w": 56
+    },
+    "passos": 44,
+    "posicoesComConteudoSob": 0,
+    "elementos": 0,
+    "tipos": {
+     "campo": 0,
+     "valor": 0,
+     "acao": 0,
+     "outro": 0
+    },
+    "exemplos": []
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 35,
+    "posicoesComConteudoSob": 31,
+    "elementos": 29,
+    "tipos": {
+     "campo": 15,
+     "valor": 0,
+     "acao": 3,
+     "outro": 11
+    },
+    "exemplos": [
+     "outro · form.panel.form-panel: ClienteCliente cadastradaSelecio",
+     "campo · label.field.field-full: Cliente cadastradaSelecione uma ",
+     "campo · select: Selecione uma clienteAna Paula F",
+     "outro · div.form-grid: Cliente cadastradaSelecione uma ",
+     "acao · button.button.button-light: Cadastrar nova cliente aqui",
+     "outro · div.field.field-full: Cadastrar nova cliente aqui",
+     "outro · h2.form-section-title: Serviço",
+     "campo · label.field.field-full: Serviço",
+     "campo · input: ",
+     "outro · div.form-grid: Serviço Valor (R$)",
+     "campo · label.field: Valor (R$)",
+     "outro · h2.form-section-title: Horário",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "outro · div.form-grid.form-grid-3: DataInícioTérmino Duração (min)",
+     "campo · label.field: Início"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 18,
+    "posicoesComConteudoSob": 14,
+    "elementos": 14,
+    "tipos": {
+     "campo": 9,
+     "valor": 0,
+     "acao": 1,
+     "outro": 4
+    },
+    "exemplos": [
+     "campo · select: recebimento",
+     "outro · div.form-grid: TipoRecebimentoEstorno (devoluçã",
+     "campo · label.field: Valor (R$)",
+     "outro · form.panel.form-panel: TipoRecebimentoEstorno (devoluçã",
+     "campo · input: 170,00",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "campo · label.field.field-full: Observação",
+     "campo · input: ",
+     "outro · div.form-actions: Salvar lançamento",
+     "acao · button.button: Salvar lançamento",
+     "outro · div: FINANCEIRORegistrar pagamentoBea"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "despesas",
+   "antes": {
+    "botao": true,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "w": 60
+    },
+    "passos": 23,
+    "posicoesComConteudoSob": 19,
+    "elementos": 23,
+    "tipos": {
+     "campo": 8,
+     "valor": 1,
+     "acao": 1,
+     "outro": 13
+    },
+    "exemplos": [
+     "outro · div.form-grid: DescriçãoValor (R$)DataCategoria",
+     "campo · label.field: Valor (R$)",
+     "campo · input: ",
+     "outro · form.panel.form-panel: Nova despesaDescriçãoValor (R$)D",
+     "campo · label.field: Data",
+     "campo · input: 2026-12-10",
+     "campo · label.field: CategoriaProdutos e materiaisAlu",
+     "campo · select: Outras despesas",
+     "campo · label.field: FormaDinheiroPixDébitoCréditoTra",
+     "campo · select: Pix",
+     "outro · div.form-actions: Salvar despesa",
+     "acao · button.button: Salvar despesa",
+     "outro · div: FINANCEIRODespesasTotal listado:",
+     "outro · div.table-wrap: DataDescriçãoCategoriaValor10/12",
+     "outro · tr: 10/12/2026Produtos de coloraçãoP",
+     "outro · tbody: 10/12/2026Produtos de coloraçãoP"
+    ]
+   },
+   "depois": {
+    "botao": false
+   }
+  }
+ ],
+ "resumo": {
+  "antes": {
+   "cenasComBotao": 52,
+   "cenasComConteudoSob": 52,
+   "elementosSob": 2310,
+   "tipos": {
+    "campo": 178,
+    "valor": 140,
+    "acao": 212,
+    "outro": 1780
+   }
+  },
+  "depois": {
+   "cenasComBotao": 40,
+   "cenasComConteudoSob": 0,
+   "elementosSob": 0,
+   "tipos": {
+    "campo": 0,
+    "valor": 0,
+    "acao": 0,
+    "outro": 0
+   }
+  }
+ }
+}

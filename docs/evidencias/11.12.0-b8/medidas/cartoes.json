@@ -1,0 +1,1881 @@
+{
+ "antes": "bb4e25c",
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Cartões de atendimento (administrador, tema claro): ações à vista, total de ações, selos e dinheiro",
+ "cenas": [
+  {
+   "largura": 390,
+   "rota": "hoje",
+   "antes": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    },
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pago"
+     ],
+     "dinheiro": "R$ 1.250,00"
+    },
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Parcial"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 170,00"
+    },
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar dados",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pendente",
+      "Encaixe"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "hoje",
+     "aVista": [
+      "Concluir",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Em atendimento",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "hoje",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "hoje",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado",
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    },
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "hoje",
+     "aVista": [
+      "Mais ações"
+     ],
+     "total": 2,
+     "noMenu": [
+      "Consultar",
+      "Editar / remarcar"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 1.250,00 Pago"
+    },
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "hoje",
+     "aVista": [
+      "Receber",
+      "Mais ações"
+     ],
+     "total": 3,
+     "noMenu": [
+      "Consultar",
+      "Editar / remarcar"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 220,00 Parcial · a receber R$ 170,00"
+    },
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "hoje",
+     "aVista": [
+      "Receber",
+      "Mais ações"
+     ],
+     "total": 3,
+     "noMenu": [
+      "Consultar",
+      "Editar dados"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "hoje",
+     "aVista": [
+      "Concluir",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Em atendimento"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "hoje",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "hoje",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "agenda",
+   "antes": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "pendencias",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    },
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "pendencias",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "agenda",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "agenda",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "agenda",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "agenda",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "pendencias",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Confirmar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    },
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "pendencias",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Iniciar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/1",
+   "antes": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/2",
+   "antes": [
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pago"
+     ],
+     "dinheiro": "R$ 1.250,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 1.250,00 Pago"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/3",
+   "antes": [
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Parcial"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 170,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "detalhe",
+     "aVista": [
+      "Receber",
+      "Editar / remarcar"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 220,00 Parcial · a receber R$ 170,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/4",
+   "antes": [
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "detalhe",
+     "aVista": [
+      "Concluir",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Em atendimento",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "detalhe",
+     "aVista": [
+      "Concluir",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Em atendimento"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/5",
+   "antes": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/6",
+   "antes": [
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/7",
+   "antes": [
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado",
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/8",
+   "antes": [
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar dados",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pendente",
+      "Encaixe"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "detalhe",
+     "aVista": [
+      "Receber",
+      "Editar dados"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/9",
+   "antes": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "detalhe",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Confirmar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 390,
+   "rota": "atendimento/10",
+   "antes": [
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "detalhe",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Iniciar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "hoje",
+   "antes": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    },
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pago"
+     ],
+     "dinheiro": "R$ 1.250,00"
+    },
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Parcial"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 170,00"
+    },
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar dados",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pendente",
+      "Encaixe"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "hoje",
+     "aVista": [
+      "Concluir",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Em atendimento",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "hoje",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "hoje",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado",
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    },
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "hoje",
+     "aVista": [
+      "Mais ações"
+     ],
+     "total": 2,
+     "noMenu": [
+      "Consultar",
+      "Editar / remarcar"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 1.250,00 Pago"
+    },
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "hoje",
+     "aVista": [
+      "Receber",
+      "Mais ações"
+     ],
+     "total": 3,
+     "noMenu": [
+      "Consultar",
+      "Editar / remarcar"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 220,00 Parcial · a receber R$ 170,00"
+    },
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "hoje",
+     "aVista": [
+      "Receber",
+      "Mais ações"
+     ],
+     "total": 3,
+     "noMenu": [
+      "Consultar",
+      "Editar dados"
+     ],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "hoje",
+     "aVista": [
+      "Concluir",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Em atendimento"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "hoje",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "hoje",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "hoje",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "agenda",
+   "antes": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "pendencias",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    },
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "pendencias",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    },
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "agenda",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "agenda",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "agenda",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    },
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "agenda",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    },
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "pendencias",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Confirmar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    },
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "pendencias",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Iniciar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/1",
+   "antes": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "falta",
+     "situacao": "Falta",
+     "id": 1,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Falta"
+     ],
+     "dinheiro": "R$ 45,00 A receber R$ 45,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/2",
+   "antes": [
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pago"
+     ],
+     "dinheiro": "R$ 1.250,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pago",
+     "situacao": "Realizado",
+     "id": 2,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 1.250,00 Pago"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/3",
+   "antes": [
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Parcial"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 170,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "parcial",
+     "situacao": "Realizado",
+     "id": 3,
+     "lugar": "detalhe",
+     "aVista": [
+      "Receber",
+      "Editar / remarcar"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 220,00 Parcial · a receber R$ 170,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/4",
+   "antes": [
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "detalhe",
+     "aVista": [
+      "Concluir",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Em atendimento",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "andamento",
+     "situacao": "Em atendimento",
+     "id": 4,
+     "lugar": "detalhe",
+     "aVista": [
+      "Concluir",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Em atendimento"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/5",
+   "antes": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "confirmado",
+     "situacao": "Confirmado",
+     "id": 5,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 60,00 A receber R$ 60,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/6",
+   "antes": [
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 5,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "agendado",
+     "situacao": "Agendado",
+     "id": 6,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Mais ações"
+     ],
+     "total": 5,
+     "noMenu": [
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 320,00 A receber R$ 320,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/7",
+   "antes": [
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado",
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "cancelado",
+     "situacao": "Cancelado",
+     "id": 7,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar / remarcar"
+     ],
+     "total": 1,
+     "noMenu": [],
+     "selos": [
+      "Cancelado"
+     ],
+     "dinheiro": "R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/8",
+   "antes": [
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "detalhe",
+     "aVista": [
+      "Editar dados",
+      "Pagamento"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado",
+      "Pendente",
+      "Encaixe"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "encaixe",
+     "situacao": "Realizado",
+     "id": 8,
+     "lugar": "detalhe",
+     "aVista": [
+      "Receber",
+      "Editar dados"
+     ],
+     "total": 2,
+     "noMenu": [],
+     "selos": [
+      "Realizado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/9",
+   "antes": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "detalhe",
+     "aVista": [
+      "Confirmar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Agendado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pendAgendado",
+     "situacao": "Agendado",
+     "id": 9,
+     "lugar": "detalhe",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Confirmar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Agendado"
+     ],
+     "dinheiro": "R$ 220,00 A receber R$ 220,00"
+    }
+   ]
+  },
+  {
+   "largura": 1280,
+   "rota": "atendimento/10",
+   "antes": [
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "detalhe",
+     "aVista": [
+      "Iniciar",
+      "Falta",
+      "Cancelar",
+      "Foi realizado",
+      "Editar / remarcar",
+      "Pagamento"
+     ],
+     "total": 6,
+     "noMenu": [],
+     "selos": [
+      "Confirmado",
+      "Pendente"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ],
+   "depois": [
+    {
+     "apelido": "pendConfirmado",
+     "situacao": "Confirmado",
+     "id": 10,
+     "lugar": "detalhe",
+     "aVista": [
+      "Foi realizado",
+      "Mais ações"
+     ],
+     "total": 6,
+     "noMenu": [
+      "Iniciar",
+      "Receber",
+      "Editar / remarcar",
+      "Falta",
+      "Cancelar"
+     ],
+     "selos": [
+      "Confirmado"
+     ],
+     "dinheiro": "R$ 90,00 A receber R$ 90,00"
+    }
+   ]
+  }
+ ],
+ "resumo": {
+  "antes": {
+   "cartoes": 44,
+   "maxAVista": 6,
+   "comMaisDeDuasAVista": 24,
+   "comMaisDeUmSelo": 44,
+   "aVistaPorCartao": [
+    "1 ação(ões): 12",
+    "2 ação(ões): 8",
+    "5 ação(ões): 16",
+    "6 ação(ões): 8"
+   ]
+  },
+  "depois": {
+   "cartoes": 44,
+   "maxAVista": 2,
+   "comMaisDeDuasAVista": 0,
+   "comMaisDeUmSelo": 0,
+   "aVistaPorCartao": [
+    "1 ação(ões): 12",
+    "2 ação(ões): 32"
+   ]
+  }
+ }
+}

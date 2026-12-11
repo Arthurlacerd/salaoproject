@@ -1,0 +1,447 @@
+{
+ "antes": "bb4e25c",
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Agenda (Agendamentos, dia de hoje): posições (px a partir do topo da janela) e barra de data",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 390,
+   "antes": {
+    "barra": {
+     "top": 1372,
+     "bottom": 1717,
+     "h": 345
+    },
+    "aviso": null,
+    "resumo": {
+     "top": 1739,
+     "bottom": 1779,
+     "h": 40
+    },
+    "lista": {
+     "top": 1851,
+     "bottom": 2564,
+     "h": 713
+    },
+    "pendencias": {
+     "top": 438,
+     "bottom": 1350,
+     "h": 912
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 1386,
+      "meio": 1409,
+      "w": 330
+     },
+     {
+      "el": "data",
+      "top": 1444,
+      "meio": 1469,
+      "w": 330
+     },
+     {
+      "el": "Próximo",
+      "top": 1506,
+      "meio": 1529,
+      "w": 330
+     },
+     {
+      "el": "Hoje",
+      "top": 1564,
+      "meio": 1572,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": false,
+    "alturaPagina": 2878
+   },
+   "depois": {
+    "barra": {
+     "top": 438,
+     "bottom": 630,
+     "h": 192
+    },
+    "aviso": {
+     "top": 708,
+     "bottom": 775,
+     "h": 67
+    },
+    "resumo": {
+     "top": 652,
+     "bottom": 692,
+     "h": 40
+    },
+    "lista": {
+     "top": 847,
+     "bottom": 1319,
+     "h": 471
+    },
+    "pendencias": {
+     "top": 1343,
+     "bottom": 2013,
+     "h": 670
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 454,
+      "meio": 477,
+      "w": 46
+     },
+     {
+      "el": "data",
+      "top": 452,
+      "meio": 477,
+      "w": 186
+     },
+     {
+      "el": "Próximo",
+      "top": 454,
+      "meio": 477,
+      "w": 46
+     },
+     {
+      "el": "Hoje",
+      "top": 468,
+      "meio": 477,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 2329
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "antes": {
+    "barra": {
+     "top": 876,
+     "bottom": 1022,
+     "h": 146
+    },
+    "aviso": null,
+    "resumo": {
+     "top": 1044,
+     "bottom": 1064,
+     "h": 20
+    },
+    "lista": {
+     "top": 1136,
+     "bottom": 1542,
+     "h": 405
+    },
+    "pendencias": {
+     "top": 350,
+     "bottom": 854,
+     "h": 504
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 896,
+      "meio": 919,
+      "w": 47
+     },
+     {
+      "el": "data",
+      "top": 894,
+      "meio": 919,
+      "w": 180
+     },
+     {
+      "el": "Próximo",
+      "top": 896,
+      "meio": 919,
+      "w": 52
+     },
+     {
+      "el": "Hoje",
+      "top": 911,
+      "meio": 919,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 1699
+   },
+   "depois": {
+    "barra": {
+     "top": 350,
+     "bottom": 496,
+     "h": 146
+    },
+    "aviso": {
+     "top": 554,
+     "bottom": 598,
+     "h": 44
+    },
+    "resumo": {
+     "top": 518,
+     "bottom": 538,
+     "h": 20
+    },
+    "lista": {
+     "top": 670,
+     "bottom": 1075,
+     "h": 405
+    },
+    "pendencias": {
+     "top": 1099,
+     "bottom": 1604,
+     "h": 504
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 370,
+      "meio": 393,
+      "w": 47
+     },
+     {
+      "el": "data",
+      "top": 368,
+      "meio": 393,
+      "w": 180
+     },
+     {
+      "el": "Próximo",
+      "top": 370,
+      "meio": 393,
+      "w": 52
+     },
+     {
+      "el": "Hoje",
+      "top": 385,
+      "meio": 393,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 1759
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "antes": {
+    "barra": {
+     "top": 1372,
+     "bottom": 1717,
+     "h": 345
+    },
+    "aviso": null,
+    "resumo": {
+     "top": 1739,
+     "bottom": 1779,
+     "h": 40
+    },
+    "lista": {
+     "top": 1851,
+     "bottom": 2564,
+     "h": 713
+    },
+    "pendencias": {
+     "top": 438,
+     "bottom": 1350,
+     "h": 912
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 1386,
+      "meio": 1409,
+      "w": 330
+     },
+     {
+      "el": "data",
+      "top": 1444,
+      "meio": 1469,
+      "w": 330
+     },
+     {
+      "el": "Próximo",
+      "top": 1506,
+      "meio": 1529,
+      "w": 330
+     },
+     {
+      "el": "Hoje",
+      "top": 1564,
+      "meio": 1572,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": false,
+    "alturaPagina": 2878
+   },
+   "depois": {
+    "barra": {
+     "top": 438,
+     "bottom": 630,
+     "h": 192
+    },
+    "aviso": {
+     "top": 708,
+     "bottom": 775,
+     "h": 67
+    },
+    "resumo": {
+     "top": 652,
+     "bottom": 692,
+     "h": 40
+    },
+    "lista": {
+     "top": 847,
+     "bottom": 1319,
+     "h": 471
+    },
+    "pendencias": {
+     "top": 1343,
+     "bottom": 2013,
+     "h": 670
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 454,
+      "meio": 477,
+      "w": 46
+     },
+     {
+      "el": "data",
+      "top": 452,
+      "meio": 477,
+      "w": 186
+     },
+     {
+      "el": "Próximo",
+      "top": 454,
+      "meio": 477,
+      "w": 46
+     },
+     {
+      "el": "Hoje",
+      "top": 468,
+      "meio": 477,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 2329
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "antes": {
+    "barra": {
+     "top": 876,
+     "bottom": 1022,
+     "h": 146
+    },
+    "aviso": null,
+    "resumo": {
+     "top": 1044,
+     "bottom": 1064,
+     "h": 20
+    },
+    "lista": {
+     "top": 1136,
+     "bottom": 1542,
+     "h": 405
+    },
+    "pendencias": {
+     "top": 350,
+     "bottom": 854,
+     "h": 504
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 896,
+      "meio": 919,
+      "w": 47
+     },
+     {
+      "el": "data",
+      "top": 894,
+      "meio": 919,
+      "w": 180
+     },
+     {
+      "el": "Próximo",
+      "top": 896,
+      "meio": 919,
+      "w": 52
+     },
+     {
+      "el": "Hoje",
+      "top": 911,
+      "meio": 919,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 1699
+   },
+   "depois": {
+    "barra": {
+     "top": 350,
+     "bottom": 496,
+     "h": 146
+    },
+    "aviso": {
+     "top": 554,
+     "bottom": 598,
+     "h": 44
+    },
+    "resumo": {
+     "top": 518,
+     "bottom": 538,
+     "h": 20
+    },
+    "lista": {
+     "top": 670,
+     "bottom": 1075,
+     "h": 405
+    },
+    "pendencias": {
+     "top": 1099,
+     "bottom": 1604,
+     "h": 504
+    },
+    "navData": [
+     {
+      "el": "Anterior",
+      "top": 370,
+      "meio": 393,
+      "w": 47
+     },
+     {
+      "el": "data",
+      "top": 368,
+      "meio": 393,
+      "w": 180
+     },
+     {
+      "el": "Próximo",
+      "top": 370,
+      "meio": 393,
+      "w": 52
+     },
+     {
+      "el": "Hoje",
+      "top": 385,
+      "meio": 393,
+      "w": 29
+     }
+    ],
+    "navNumaLinha": true,
+    "alturaPagina": 1759
+   }
+  }
+ ]
+}

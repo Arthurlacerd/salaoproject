@@ -1,0 +1,1103 @@
+{
+ "antes": "bb4e25c",
+ "gerado": "node tools/visual/medir_b8.mjs",
+ "descricao": "Tela Hoje: posições (px a partir do topo da janela), limite da área livre e repetições",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 390,
+   "altura": 844,
+   "antes": {
+    "limite": 764,
+    "faixa": 0,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "h": 60
+    },
+    "topo": {
+     "top": 199,
+     "bottom": 381,
+     "h": 182
+    },
+    "atalhos": {
+     "top": 405,
+     "bottom": 660,
+     "h": 255
+    },
+    "avisos": {
+     "top": 1033,
+     "bottom": 1233,
+     "h": 200
+    },
+    "proximo": {
+     "top": 3676,
+     "bottom": 3960,
+     "h": 283
+    },
+    "agendaTitulo": {
+     "top": 1271,
+     "bottom": 1292,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1318,
+     "bottom": 1534,
+     "h": 216
+    },
+    "primeiroHorario": {
+     "top": 1332,
+     "bottom": 1356,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1332,
+     "bottom": 1356,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 684,
+     "bottom": 1009,
+     "h": 325
+    },
+    "alturaPagina": 5170,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 676,
+    "faixa": 168,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "h": 56
+    },
+    "topo": {
+     "top": 199,
+     "bottom": 310,
+     "h": 111
+    },
+    "atalhos": null,
+    "avisos": null,
+    "proximo": {
+     "top": 347,
+     "bottom": 526,
+     "h": 179
+    },
+    "agendaTitulo": {
+     "top": 564,
+     "bottom": 585,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 611,
+     "bottom": 827,
+     "h": 216
+    },
+    "primeiroHorario": {
+     "top": 625,
+     "bottom": 649,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 625,
+     "bottom": 649,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 2510,
+     "bottom": 2894,
+     "h": 384
+    },
+    "alturaPagina": 3620,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "altura": 640,
+   "antes": {
+    "limite": 560,
+    "faixa": 0,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "h": 60
+    },
+    "topo": {
+     "top": 216,
+     "bottom": 433,
+     "h": 217
+    },
+    "atalhos": {
+     "top": 457,
+     "bottom": 886,
+     "h": 429
+    },
+    "avisos": {
+     "top": 1301,
+     "bottom": 1508,
+     "h": 207
+    },
+    "proximo": {
+     "top": 4551,
+     "bottom": 4834,
+     "h": 283
+    },
+    "agendaTitulo": {
+     "top": 1546,
+     "bottom": 1568,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1594,
+     "bottom": 1916,
+     "h": 322
+    },
+    "primeiroHorario": {
+     "top": 1608,
+     "bottom": 1632,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1608,
+     "bottom": 1656,
+     "h": 48
+    },
+    "indicadores": {
+     "top": 910,
+     "bottom": 1277,
+     "h": 367
+    },
+    "alturaPagina": 6066,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 472,
+    "faixa": 168,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "h": 56
+    },
+    "topo": {
+     "top": 216,
+     "bottom": 343,
+     "h": 127
+    },
+    "atalhos": null,
+    "avisos": null,
+    "proximo": {
+     "top": 380,
+     "bottom": 617,
+     "h": 238
+    },
+    "agendaTitulo": {
+     "top": 655,
+     "bottom": 677,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 703,
+     "bottom": 992,
+     "h": 289
+    },
+    "primeiroHorario": {
+     "top": 717,
+     "bottom": 741,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 717,
+     "bottom": 765,
+     "h": 48
+    },
+    "indicadores": {
+     "top": 3033,
+     "bottom": 3443,
+     "h": 411
+    },
+    "alturaPagina": 4168,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "altura": 1024,
+   "antes": {
+    "limite": 1024,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 149,
+     "bottom": 329,
+     "h": 180
+    },
+    "atalhos": {
+     "top": 353,
+     "bottom": 622,
+     "h": 269
+    },
+    "avisos": {
+     "top": 1008,
+     "bottom": 1208,
+     "h": 200
+    },
+    "proximo": {
+     "top": 1021,
+     "bottom": 1336,
+     "h": 315
+    },
+    "agendaTitulo": {
+     "top": 1250,
+     "bottom": 1272,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1306,
+     "bottom": 1523,
+     "h": 218
+    },
+    "primeiroHorario": {
+     "top": 1324,
+     "bottom": 1348,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1324,
+     "bottom": 1348,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 646,
+     "bottom": 984,
+     "h": 338
+    },
+    "alturaPagina": 3705,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 1024,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 149,
+     "bottom": 263,
+     "h": 114
+    },
+    "atalhos": {
+     "top": 287,
+     "bottom": 343,
+     "h": 56
+    },
+    "avisos": null,
+    "proximo": {
+     "top": 380,
+     "bottom": 559,
+     "h": 179
+    },
+    "agendaTitulo": {
+     "top": 601,
+     "bottom": 622,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 656,
+     "bottom": 874,
+     "h": 218
+    },
+    "primeiroHorario": {
+     "top": 674,
+     "bottom": 698,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 674,
+     "bottom": 698,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 367,
+     "bottom": 1079,
+     "h": 712
+    },
+    "alturaPagina": 2733,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "altura": 900,
+   "antes": {
+    "limite": 900,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 162,
+     "bottom": 350,
+     "h": 188
+    },
+    "atalhos": {
+     "top": 374,
+     "bottom": 555,
+     "h": 181
+    },
+    "avisos": {
+     "top": 780,
+     "bottom": 976,
+     "h": 196
+    },
+    "proximo": {
+     "top": 793,
+     "bottom": 1092,
+     "h": 299
+    },
+    "agendaTitulo": {
+     "top": 1018,
+     "bottom": 1039,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1073,
+     "bottom": 1252,
+     "h": 179
+    },
+    "primeiroHorario": {
+     "top": 1091,
+     "bottom": 1115,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1091,
+     "bottom": 1115,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 579,
+     "bottom": 756,
+     "h": 177
+    },
+    "alturaPagina": 2835,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 900,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 162,
+     "bottom": 286,
+     "h": 124
+    },
+    "atalhos": {
+     "top": 310,
+     "bottom": 366,
+     "h": 56
+    },
+    "avisos": null,
+    "proximo": {
+     "top": 403,
+     "bottom": 536,
+     "h": 133
+    },
+    "agendaTitulo": {
+     "top": 578,
+     "bottom": 599,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 633,
+     "bottom": 812,
+     "h": 179
+    },
+    "primeiroHorario": {
+     "top": 651,
+     "bottom": 675,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 651,
+     "bottom": 675,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 390,
+     "bottom": 1130,
+     "h": 740
+    },
+    "alturaPagina": 2349,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "altura": 844,
+   "antes": {
+    "limite": 764,
+    "faixa": 0,
+    "fab": {
+     "top": 684,
+     "bottom": 744,
+     "h": 60
+    },
+    "topo": {
+     "top": 199,
+     "bottom": 381,
+     "h": 182
+    },
+    "atalhos": {
+     "top": 405,
+     "bottom": 660,
+     "h": 255
+    },
+    "avisos": {
+     "top": 1033,
+     "bottom": 1233,
+     "h": 200
+    },
+    "proximo": {
+     "top": 3676,
+     "bottom": 3960,
+     "h": 283
+    },
+    "agendaTitulo": {
+     "top": 1271,
+     "bottom": 1292,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1318,
+     "bottom": 1534,
+     "h": 216
+    },
+    "primeiroHorario": {
+     "top": 1332,
+     "bottom": 1356,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1332,
+     "bottom": 1356,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 684,
+     "bottom": 1009,
+     "h": 325
+    },
+    "alturaPagina": 5170,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 676,
+    "faixa": 168,
+    "fab": {
+     "top": 696,
+     "bottom": 752,
+     "h": 56
+    },
+    "topo": {
+     "top": 199,
+     "bottom": 310,
+     "h": 111
+    },
+    "atalhos": null,
+    "avisos": null,
+    "proximo": {
+     "top": 347,
+     "bottom": 526,
+     "h": 179
+    },
+    "agendaTitulo": {
+     "top": 564,
+     "bottom": 585,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 611,
+     "bottom": 827,
+     "h": 216
+    },
+    "primeiroHorario": {
+     "top": 625,
+     "bottom": 649,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 625,
+     "bottom": 649,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 2510,
+     "bottom": 2894,
+     "h": 384
+    },
+    "alturaPagina": 3620,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "altura": 640,
+   "antes": {
+    "limite": 560,
+    "faixa": 0,
+    "fab": {
+     "top": 480,
+     "bottom": 540,
+     "h": 60
+    },
+    "topo": {
+     "top": 216,
+     "bottom": 433,
+     "h": 217
+    },
+    "atalhos": {
+     "top": 457,
+     "bottom": 886,
+     "h": 429
+    },
+    "avisos": {
+     "top": 1301,
+     "bottom": 1508,
+     "h": 207
+    },
+    "proximo": {
+     "top": 4551,
+     "bottom": 4834,
+     "h": 283
+    },
+    "agendaTitulo": {
+     "top": 1546,
+     "bottom": 1568,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1594,
+     "bottom": 1916,
+     "h": 322
+    },
+    "primeiroHorario": {
+     "top": 1608,
+     "bottom": 1632,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1608,
+     "bottom": 1656,
+     "h": 48
+    },
+    "indicadores": {
+     "top": 910,
+     "bottom": 1277,
+     "h": 367
+    },
+    "alturaPagina": 6066,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 472,
+    "faixa": 168,
+    "fab": {
+     "top": 492,
+     "bottom": 548,
+     "h": 56
+    },
+    "topo": {
+     "top": 216,
+     "bottom": 343,
+     "h": 127
+    },
+    "atalhos": null,
+    "avisos": null,
+    "proximo": {
+     "top": 380,
+     "bottom": 617,
+     "h": 238
+    },
+    "agendaTitulo": {
+     "top": 655,
+     "bottom": 677,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 703,
+     "bottom": 992,
+     "h": 289
+    },
+    "primeiroHorario": {
+     "top": 717,
+     "bottom": 741,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 717,
+     "bottom": 765,
+     "h": 48
+    },
+    "indicadores": {
+     "top": 3033,
+     "bottom": 3443,
+     "h": 411
+    },
+    "alturaPagina": 4168,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "altura": 1024,
+   "antes": {
+    "limite": 1024,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 149,
+     "bottom": 329,
+     "h": 180
+    },
+    "atalhos": {
+     "top": 353,
+     "bottom": 622,
+     "h": 269
+    },
+    "avisos": {
+     "top": 1008,
+     "bottom": 1208,
+     "h": 200
+    },
+    "proximo": {
+     "top": 1021,
+     "bottom": 1336,
+     "h": 315
+    },
+    "agendaTitulo": {
+     "top": 1250,
+     "bottom": 1272,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1306,
+     "bottom": 1523,
+     "h": 218
+    },
+    "primeiroHorario": {
+     "top": 1324,
+     "bottom": 1348,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1324,
+     "bottom": 1348,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 646,
+     "bottom": 984,
+     "h": 338
+    },
+    "alturaPagina": 3705,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 1024,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 149,
+     "bottom": 263,
+     "h": 114
+    },
+    "atalhos": {
+     "top": 287,
+     "bottom": 343,
+     "h": 56
+    },
+    "avisos": null,
+    "proximo": {
+     "top": 380,
+     "bottom": 559,
+     "h": 179
+    },
+    "agendaTitulo": {
+     "top": 601,
+     "bottom": 622,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 656,
+     "bottom": 874,
+     "h": 218
+    },
+    "primeiroHorario": {
+     "top": 674,
+     "bottom": 698,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 674,
+     "bottom": 698,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 367,
+     "bottom": 1079,
+     "h": 712
+    },
+    "alturaPagina": 2733,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "altura": 900,
+   "antes": {
+    "limite": 900,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 162,
+     "bottom": 350,
+     "h": 188
+    },
+    "atalhos": {
+     "top": 374,
+     "bottom": 555,
+     "h": 181
+    },
+    "avisos": {
+     "top": 780,
+     "bottom": 976,
+     "h": 196
+    },
+    "proximo": {
+     "top": 793,
+     "bottom": 1092,
+     "h": 299
+    },
+    "agendaTitulo": {
+     "top": 1018,
+     "bottom": 1039,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 1073,
+     "bottom": 1252,
+     "h": 179
+    },
+    "primeiroHorario": {
+     "top": 1091,
+     "bottom": 1115,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 1091,
+     "bottom": 1115,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 579,
+     "bottom": 756,
+     "h": 177
+    },
+    "alturaPagina": 2835,
+    "vezes": {
+     "previsto do dia": 3,
+     "recebido hoje": 2,
+     "pendências (rótulo)": 2,
+     "próximo atendimento": 2,
+     "aniversário": 2,
+     "VIP sem agenda": 2,
+     "janelas livres": 2
+    },
+    "textoAvisos": [
+     "Próximo: 11:00 — Daniela Rocha (Manicure e pedicure)",
+     "Aniversário hoje: Helena Prado.",
+     "1 cliente(s) VIP estão sem agendamento."
+    ],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia! Você tem 6 atendimento(s), R$ 2.030,00 previstos e 2 janela(s) livre(s).",
+    "tituloNaPrimeiraTela": false,
+    "cartaoNaPrimeiraTela": false,
+    "proximoNaPrimeiraTela": false
+   },
+   "depois": {
+    "limite": 900,
+    "faixa": 0,
+    "fab": null,
+    "topo": {
+     "top": 162,
+     "bottom": 286,
+     "h": 124
+    },
+    "atalhos": {
+     "top": 310,
+     "bottom": 366,
+     "h": 56
+    },
+    "avisos": null,
+    "proximo": {
+     "top": 403,
+     "bottom": 536,
+     "h": 133
+    },
+    "agendaTitulo": {
+     "top": 578,
+     "bottom": 599,
+     "h": 22
+    },
+    "primeiroCartao": {
+     "top": 633,
+     "bottom": 812,
+     "h": 179
+    },
+    "primeiroHorario": {
+     "top": 651,
+     "bottom": 675,
+     "h": 24
+    },
+    "primeiroCliente": {
+     "top": 651,
+     "bottom": 675,
+     "h": 24
+    },
+    "indicadores": {
+     "top": 390,
+     "bottom": 1130,
+     "h": 740
+    },
+    "alturaPagina": 2349,
+    "vezes": {
+     "previsto do dia": 1,
+     "recebido hoje": 1,
+     "pendências (rótulo)": 1,
+     "próximo atendimento": 1,
+     "aniversário": 1,
+     "VIP sem agenda": 1,
+     "janelas livres": 1
+    },
+    "textoAvisos": [],
+    "textoTopo": "HOJE · 10/12/2026 · Quinta-feira Bom dia!",
+    "tituloNaPrimeiraTela": true,
+    "cartaoNaPrimeiraTela": true,
+    "proximoNaPrimeiraTela": true
+   }
+  }
+ ]
+}
