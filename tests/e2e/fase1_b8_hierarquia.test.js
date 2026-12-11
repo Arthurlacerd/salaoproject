@@ -190,6 +190,7 @@ T("C3 nenhuma ação removida: cada cartão (admin, recepção, funcionário) te
 T("C4 \"Mais ações\": Enter abre (aria-expanded), Tab entra no grupo, Escape fecha e devolve o foco; clique fora fecha; um aberto por vez", async () => {
   await tema("claro"); await page.setViewportSize({ width: 1280, height: 900 }); await ir("agenda");
   const bA = page.locator(`#lista-ag .appt:has(.appt-client[href="#/atendimento/${ids.agendado}"]) [data-mais]`), bB = page.locator(`#lista-ag .appt:has(.appt-client[href="#/atendimento/${ids.confirmado}"]) [data-mais]`);
+  assert.deepEqual([await bA.count(), await bB.count()], [1, 1], 'cartões Agendado e Confirmado com o botão "Mais ações"');
   const grupo = async (b) => page.locator("#" + (await b.getAttribute("aria-controls")));
   const gA = await grupo(bA), gB = await grupo(bB);
   assert.equal(await bA.getAttribute("aria-expanded"), "false"); assert.equal(await gA.isVisible(), false);
@@ -213,7 +214,7 @@ T("C4 \"Mais ações\": Enter abre (aria-expanded), Tab entra no grupo, Escape f
  *  A rolagem é instantânea: o app rola suave (html { scroll-behavior: smooth }) quando não há redução de movimento. */
 const sobOBotao = () => page.evaluate(async () => {
   const fab = document.querySelector(".fab"); if (!fab || getComputedStyle(fab).display === "none") return null;
-  const f = fab.getBoundingClientRect(), faixa = getComputedStyle(document.body, "::after"), alt = parseFloat(faixa.height), topoFaixa = innerHeight - alt;
+  const f = fab.getBoundingClientRect(), faixa = getComputedStyle(document.body, "::after"), alt = parseFloat(faixa.height) || 0 /* sem faixa: "auto" */, topoFaixa = innerHeight - alt;
   const nav = document.querySelector(".bottom-nav").getBoundingClientRect(), max = document.documentElement.scrollHeight - innerHeight, achados = new Set(); let passos = 0;
   const quadro = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   fab.style.visibility = "hidden";
@@ -268,7 +269,7 @@ T("C5 390px: o botão + e a faixa saem nos formulários (cadastro, edição, pag
 
 // ----------------------------------------------------------------- C6 -----------------------------------------------
 const linhaDeAtalhos = () => page.evaluate(() => {
-  const row = document.querySelector(".atalhos-hoje"), qs = [...row.querySelectorAll(".qa")], b = row.getBoundingClientRect();
+  const row = document.querySelector("#vista .quick-actions"); if (!row) return null; const qs = [...row.querySelectorAll(".qa")], b = row.getBoundingClientRect();
   const partidas = []; for (const q of qs) { const tw = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) for (const m of n.textContent.matchAll(/\S{3,}/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
       if (new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top / 4))).size > 1) partidas.push(m[0]); } }
@@ -277,13 +278,14 @@ const linhaDeAtalhos = () => page.evaluate(() => {
 });
 T("C6 atalhos: no celular saem da tela Hoje (o botão + abre os mesmos cinco); no tablet e no desktop, uma linha sem palavra partida", async () => {
   await tema("claro"); await page.setViewportSize({ width: 390, height: 844 }); await ir("hoje");
-  const cel = await linhaDeAtalhos(); assert.equal(cel.display, "none", "celular: sem os atalhos grandes");
+  const cel = await linhaDeAtalhos(); assert.ok(cel, "tela Hoje com a seção de atalhos"); assert.equal(cel.display, "none", "celular: sem os atalhos grandes");
   await page.click("#abrir-acoes"); await page.waitForSelector("#folha-acoes:not([hidden])");
   assert.deepEqual(await page.$$eval("#folha-acoes .qa", (l) => l.map((a) => a.getAttribute("href"))), cel.hrefs, "o + tem os mesmos atalhos");
   await page.keyboard.press("Escape"); await page.waitForSelector("#folha-acoes", { state: "hidden" });
   const falhas = [];
   for (const [w, h] of [[700, 900], [768, 1024], [1024, 768], [1100, 900], [1280, 900], [1600, 900]]) {
     await page.setViewportSize({ width: w, height: h }); await ir("hoje"); const m = await linhaDeAtalhos(); resultado[`atalhos${w}`] = m;
+    if (!m) { falhas.push(`${w}: sem a seção de atalhos`); continue; }
     if (m.display === "none" || m.n !== 5) falhas.push(`${w}: ${m.n} atalhos, display ${m.display}`);
     if (Math.max(...m.tops) - Math.min(...m.tops) > 1) falhas.push(`${w}: atalhos em mais de uma linha (${m.tops})`);
     if (m.altura > 72) falhas.push(`${w}: linha com ${m.altura} px (compacta: ≤ 72)`);
@@ -344,7 +346,7 @@ for (const t of ["claro", "escuro"]) for (const w of [390, 1280]) T(`C8 ${t} ${w
   for (const [rota, sels] of Object.entries(NOVOS)) { await ir(rota); await page.mouse.move(0, 0); const r = await contrastes(sels); resultado[`contraste-${t}-${w}-${rota}`] = r;
     for (const [s, v] of Object.entries(r)) { if (v == null) falhas.push(`${rota} ${s}: não encontrado`); else if (v < 4.5) falhas.push(`${rota} ${s}: ${v}:1`); }
     if (w === 390) await tela(`${rota}-${t}-${w}`);
-    for (const s of COM_MOUSE[rota]) { await page.hover(s); const v = (await contrastes([s]))[s]; if (!(v >= 4.5)) falhas.push(`${rota} ${s} com o mouse em cima: ${v}:1`); }
+    for (const s of COM_MOUSE[rota]) { if (r[s] == null) continue; await page.hover(s); const v = (await contrastes([s]))[s]; if (!(v >= 4.5)) falhas.push(`${rota} ${s} com o mouse em cima: ${v}:1`); }
     await page.mouse.move(0, 0);
   }
   assert.deepEqual(falhas, []);
