@@ -82,14 +82,27 @@ function cartao(a, volta = "", { detalhe = false } = {}) {
   ${vis.length || mais ? `<div class="appt-actions">${vis.join("")}${mais}</div>` : ""}</article>`;
 }
 /** B8: "Mais ações" — abre/fecha o grupo do cartão (um aberto por vez); Esc fecha e devolve o foco ao botão; clicar fora fecha. */
+// Clique fora: escutado no DOCUMENTO (fase de captura), não só na raiz da tela (#vista) — um clique no cabeçalho (busca,
+// botão de privacidade) ou em outro ponto fora de #vista também fecha. Um único ouvinte para o app inteiro (a raiz é
+// ligada de novo a cada desenho da tela); clicar dentro do grupo ou no próprio botão não passa por aqui, nem clicar na
+// confirmação aberta por uma ação do grupo (.modal-scrim): ao cancelar, o foco volta para a ação, que segue visível.
+let foraLigado = false;
+function ligarCliqueFora() {
+  if (foraLigado) return; foraLigado = true;
+  document.addEventListener("click", (e) => {
+    const alvo = e.target instanceof Element ? e.target : null;
+    if (alvo && alvo.closest("[data-mais], .appt-more, .modal-scrim")) return;
+    document.querySelectorAll('[data-mais][aria-expanded="true"]').forEach((b) => { const g = document.getElementById(b.getAttribute("aria-controls")); if (g) g.hidden = true; b.setAttribute("aria-expanded", "false"); });
+  }, true);
+}
 function ligarMaisAcoes(raiz) {
+  ligarCliqueFora();
   const fechar = (b, foco) => { const g = b && raiz.querySelector("#" + b.getAttribute("aria-controls")); if (!g) return; g.hidden = true; b.setAttribute("aria-expanded", "false"); if (foco) b.focus(); };
   const abertos = () => [...raiz.querySelectorAll('[data-mais][aria-expanded="true"]')];
   raiz.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mais]");
-    if (b) { const abrir = b.getAttribute("aria-expanded") !== "true"; abertos().forEach((x) => fechar(x)); if (abrir) { raiz.querySelector("#" + b.getAttribute("aria-controls")).hidden = false; b.setAttribute("aria-expanded", "true"); } return; }
-    if (!e.target.closest(".appt-more")) abertos().forEach((x) => fechar(x));
-  });
+    if (b) { const abrir = b.getAttribute("aria-expanded") !== "true"; abertos().forEach((x) => fechar(x)); if (abrir) { raiz.querySelector("#" + b.getAttribute("aria-controls")).hidden = false; b.setAttribute("aria-expanded", "true"); } }
+  }); // clique fora (dentro ou fora da raiz): ligarCliqueFora
   raiz.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const g = e.target.closest(".appt-more"), b = g ? raiz.querySelector(`[aria-controls="${g.id}"]`) : e.target.closest('[data-mais][aria-expanded="true"]'); if (b) fechar(b, true); });
 }
 function ligarStatus(raiz, recarregar) {

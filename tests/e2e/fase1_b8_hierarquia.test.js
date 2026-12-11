@@ -212,6 +212,23 @@ T("C4 \"Mais ações\": Enter abre (aria-expanded), Tab entra no grupo, Escape f
   assert.deepEqual([await gA.isVisible(), await gB.isVisible()], [false, true], "abrir outro fecha o primeiro");
   await page.click("#vista h1"); assert.equal(await gB.isVisible(), false, "clique fora fecha");
   await bB.click(); await bB.click(); assert.equal(await gB.isVisible(), false, "o próprio botão fecha");
+  // Regressão (revisão do PR #23): clique FORA da raiz da tela (#vista) também fecha — o cabeçalho (botão de privacidade,
+  // busca) fica fora dela. Clique dentro do grupo e na confirmação aberta por uma ação do grupo continuam sem fechar.
+  const aberto = async () => [await bB.getAttribute("aria-expanded"), await gB.isVisible()];
+  const priv = page.locator("#privacidade-btn"), privAntes = await priv.getAttribute("aria-pressed");
+  await bB.click(); assert.deepEqual(await aberto(), ["true", true]);
+  await priv.click(); assert.deepEqual(await aberto(), ["false", false], "clique no botão de privacidade (fora de #vista) fecha");
+  await priv.click(); assert.equal(await priv.getAttribute("aria-pressed"), privAntes, "privacidade de volta como estava");
+  await bB.click(); await page.click("#busca-global"); assert.deepEqual(await aberto(), ["false", false], "clique na busca do cabeçalho (fora de #vista) fecha");
+  await page.keyboard.press("Escape"); await page.waitForSelector("#paleta", { state: "hidden" });
+  await bB.click(); await page.mouse.click(5, 5); assert.deepEqual(await aberto(), ["false", false], "clique no canto da página (fora de #vista) fecha");
+  await bB.click(); await gB.dispatchEvent("click"); assert.deepEqual(await aberto(), ["true", true], "clique dentro do grupo não fecha");
+  await gB.locator('[data-status$=":Cancelado"]').click(); await page.waitForSelector(".modal-scrim [data-no]");
+  await page.click(".modal-scrim [data-no]"); await page.waitForSelector(".modal-scrim", { state: "detached" });
+  assert.deepEqual(await aberto(), ["true", true], "cancelar a confirmação de uma ação do grupo não fecha o grupo");
+  assert.equal(await page.evaluate(() => document.activeElement.matches('[data-status$=":Cancelado"]')), true, "foco de volta na ação, visível");
+  await page.keyboard.press("Escape"); assert.deepEqual(await aberto(), ["false", false], "Escape ainda fecha");
+  assert.equal(await page.evaluate(() => document.activeElement.matches("[data-mais]")), true, "e devolve o foco ao botão");
 });
 
 // ----------------------------------------------------------------- C5 -----------------------------------------------
