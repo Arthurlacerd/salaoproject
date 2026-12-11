@@ -10,6 +10,7 @@ import { montar, rede } from "./ui/shell.js";
 import { ROTAS, mostrarPrevia, painelDesfazer, erroNaPrevia, novaLeitura, leituraDescartada } from "./ui/views.js";
 import * as Rst from "./data/restauracao.js";
 import { marcarInstalacao } from "./data/diagnostico.js";
+import "./ui/tabelas.js"; // 11.11.0 (B7): indicação de rolagem horizontal nas tabelas
 
 const raiz = () => document.body;
 const PERM = { painel: "financeiro.ler", agenda: "agenda.ler", atendimento: "agenda.ler", atendimentos: "agenda.ler", clientes: "clientes.ler", cliente: "clientes.ler", servicos: "servicos.ler", servico: "servicos.gravar", financeiro: "financeiro.ler", despesas: "despesas.gravar", dados: "dados.gerir", privacidade: "dados.gerir", usuarios: "usuarios.gerir", config: "config.gerir", manutencao: "dados.gerir", desfazer: "dados.gerir", auditoria: "config.gerir", integridade: "dados.gerir" };

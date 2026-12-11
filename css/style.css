@@ -152,7 +152,7 @@ textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
   background: #dce8f8;
 }
 .footer { padding: 18px 24px; border-top: 1px solid var(--line); color: #9a918c; text-align: center; font-size: 11px; }
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .topbar { height: auto; padding: 15px 18px; align-items: flex-start; flex-direction: column; gap: 12px; }
   nav { width: 100%; gap: 3px; flex-wrap: wrap; }
   nav a { padding: 8px 10px; font-size: 12px; }
@@ -181,7 +181,7 @@ textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
 .login-fields { display: grid; gap: 18px; }
 .login-submit { width: 100%; margin-top: 5px; }
 .login-note { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 11px; }
-@media (max-width: 760px) { .login-card { padding: 26px 22px; } .logout-form { margin-left: 4px; } }
+@media (max-width: 699px) { .login-card { padding: 26px 22px; } .logout-form { margin-left: 4px; } }
 
 .home-actions { display: flex; gap: 10px; flex-wrap: wrap; } .settings-help { margin: -4px 0 20px; } input[type="color"] { min-height: 46px; padding: 5px; cursor: pointer; }
 
@@ -229,7 +229,7 @@ textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
   .report-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-charts-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .reports-heading { align-items: flex-start; }
   .report-period-label { white-space: normal; }
   .report-filter-panel { padding: 16px; }
@@ -261,7 +261,7 @@ textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
 .button-danger { background: #fff0f0; color: #9d2e38; border: 1px solid #f0c5c8; }
 .button-small { padding: .45rem .7rem; font-size: .85rem; }
 .report-expense-summary { margin-top: 1.25rem; }
-@media (max-width: 700px) {
+@media (max-width: 699px) {
   .expense-form { grid-template-columns: minmax(0, 1fr); }
   .expense-form .field-wide { grid-column: auto; }
   .expense-filter { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -361,7 +361,7 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: var(--foc
   .topbar { align-items: flex-start; flex-direction: column; gap: 12px; padding-left: 22px; padding-right: 22px; }
   .main-nav { width: 100%; flex-wrap: wrap; }
 }
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .topbar { padding: 14px 15px 12px; gap: 11px; }
   .main-nav {
     flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
@@ -621,7 +621,7 @@ input[type="color"] { border-radius: 12px; }
   .topbar { position: relative; }
   .main-nav { gap: 4px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .container { padding: 25px 15px 38px; }
   .page-heading { gap: 16px; }
   .page-heading h1 { font-size: 28px; }
@@ -734,7 +734,7 @@ img, svg, video, canvas { max-width: 100%; }
   .report-charts-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .topbar { width: 100%; }
   .brand { max-width: 100%; }
   .brand-copy { min-width: 0; }
@@ -764,7 +764,6 @@ img, svg, video, canvas { max-width: 100%; }
   .report-client-summary { grid-template-columns: minmax(0, 1fr); }
   .report-expense-summary > .panel-heading { align-items: stretch; }
   .report-expense-summary > .panel-heading > a.button { align-self: flex-start; }
-  .table-wrap table { min-width: 560px; }
   .daily-chart { max-width: 100%; }
 }
 
@@ -972,7 +971,7 @@ img, svg, video, canvas { max-width: 100%; }
 .calendar-mini-list b { margin-right:3px; }
 .calendar-mini-list small { font-size:10px; color:var(--muted); }
 .calendar-add { margin-top:auto; align-self:flex-end; color:var(--muted); font-size:14px; }
-@media (max-width:760px) {
+@media (max-width:699px) {
  .agenda-layout-toggle { width:100%; }
  .agenda-layout-toggle a { flex:1; }
  .calendar-view { padding:10px; }
@@ -1000,5 +999,13 @@ img, svg, video, canvas { max-width: 100%; }
 .quick-status-form{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .quick-status-form select{max-width:145px;border:1px solid #e8dada;border-radius:9px;padding:6px 8px;background:#fff;color:inherit;font:inherit;font-size:12px}
 .quick-status-form button{border:0;background:transparent;cursor:pointer}
-@media(max-width:760px){.attendance-status-bar{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}.attendance-filter{font-size:13px;padding:8px 10px}.attendance-actions{min-width:135px}}
+@media(max-width:699px){.attendance-status-bar{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}.attendance-filter{font-size:13px;padding:8px 10px}.attendance-actions{min-width:135px}}
 @media(prefers-reduced-motion:reduce){.attendance-filter{transition:none}.attendance-filter:hover{transform:none}}
+
+/* 11.11.0 (B7/R2) — cortes de layout. Os blocos "max-width: 699px" desta folha eram "max-width: 760px" (e um, de
+   despesas, "700px"): valiam também na faixa 700–760 px, onde o app já usa o trilho de tablet (faixa híbrida: menu do
+   trilho com letra de celular, título empilhado, formulário em uma coluna). Os cortes do app são: celular até 699 px,
+   tablet 700–1099 px, desktop a partir de 1100 px. Abaixo de 700 px nada muda. Única exceção, de propósito: tabelas,
+   que viram cartões até 760 px desde a Fase 0 (C1) — a largura mínima abaixo fica nessa faixa, como antes.
+   Os demais cortes desta folha (1040, 960, 850, 720, 560, 480, 420 e 360 px) são de componentes antigos, não de modo. */
+@media (max-width: 760px) { .table-wrap table { min-width: 560px; } }

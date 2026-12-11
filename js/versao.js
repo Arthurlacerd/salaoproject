@@ -7,13 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.10.7",
-  "data": "2026-12-10",
+  "versao": "11.11.0",
+  "data": "2026-12-11",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Cor principal: o texto e os indicadores sobre qualquer cor escolhida ficam legíveis nos temas claro e escuro (ajuste automático só na exibição; a cor escolhida continua salva como está)",
-    "Configurações: prévia do botão e do item de menu com a cor e o tema escolhidos, com aviso quando houver ajuste automático"
+    "Tabelas no tablet (761 a 1099 px): Valor e ações sempre à vista, com o texto longo quebrando linha; no celular as tabelas continuam em cartões",
+    "Sombra discreta na borda das tabelas que têm mais conteúdo para o lado, só quando há (e só naquele lado); o foco do teclado rola a tabela até o item",
+    "Cortes de tela unificados: celular até 699 px, tablet de 700 a 1099 px, desktop a partir de 1100 px"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -53,22 +54,23 @@ globalThis.SALAO_VERSAO = {
     "js/ui/cores.js",
     "js/ui/icones.js",
     "js/ui/shell.js",
+    "js/ui/tabelas.js",
     "js/ui/util.js",
     "js/ui/views.js",
     "js/versao.js",
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "9f0fabd4c34e78040e7531220c7d44c895fe78c5df402e8f7666537858c0c6b9",
-    "css/style.css": "2151b8e404d016a8e2494443d372d416ca5aec15fdf262a001eee0728f25e44c",
-    "css/style8.css": "fb28c6ab209593500ba9041355bc5cd11da74554b140b44be717109a4d6c10e2",
+    "css/ds11.css": "d2f023b716a8c25358d980e4c16e8f5492e2516b2961fd6c1eff8d65602f38a1",
+    "css/style.css": "9558a6e13fd2666dcf6e27d3698ea5f4d9b9839b55890c8a0dd864ca18c42531",
+    "css/style8.css": "749a026fb368f30f64d25a43dcd20e774dd7a6ff53427e55fd95f1e388d998fe",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
     "icons/apple-touch-icon.png": "ef3e66354287a99385cd65675f71cf04113069bb9819530f62aa490dbeafe109",
     "icons/icon-192.png": "37bc3f71fdae24118f8a8c33dd8864f342aa1e682e7f6f05c8751e1d99cdbe5d",
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "eedaea31bcddb1ab5a6274876b43a39c2296518372751b372a73d9aa91b448cf",
+    "js/app.js": "37bf6bbe875c84e50df2a27c3fcb00be9569981d68af79f1a6596508a24a6086",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -97,8 +99,9 @@ globalThis.SALAO_VERSAO = {
     "js/ui/cores.js": "2c182e9d8b8c9bfa5b51b2d6437e81cd93c6e0564b8e9c295d8dc930436af69b",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "e19da00ca14e941ddde72bcbb655f3647a2d132fab46b3766820ef7c56b056c2",
+    "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "308f4bf19a66a6907fe3b729c504921cd888a2e5827df7fbaf5c85338b286b4b",
-    "js/ui/views.js": "097094b52884c9f80adac7d21a1cbbe08dd18bc0a43df9b5b67e61b15c5cc8bb",
+    "js/ui/views.js": "3ae81b130d6724665d7007928ffca8c8b59458f47421dde1b6d3364c680ef4cb",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

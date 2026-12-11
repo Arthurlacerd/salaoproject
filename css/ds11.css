@@ -31,6 +31,7 @@
   --color-border: var(--ink);
   --color-shadow: var(--ink);
   --color-line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --color-scroll-shadow: color-mix(in srgb, var(--color-shadow) 38%, transparent); /* B7: borda de tabela com mais conteúdo */
   --color-on-primary: var(--paper);
   /* 11.10.7 (B6): cores derivadas da cor principal. js/ui/cores.js calcula e js/ui/shell.js aplica no <html> para a
      cor e o tema escolhidos (texto ≥ 4,5:1; indicador ≥ 3:1). Os valores abaixo valem só antes disso (tela de
@@ -380,6 +381,7 @@ html[data-theme="dark"] {
   --color-border: #514544;
   --color-shadow: #100c0d;
   --color-line: rgba(244,237,235,.16);
+  --color-scroll-shadow: color-mix(in srgb, var(--color-shadow) 90%, transparent); /* B7: sombra escura sobre superfície escura precisa ser mais densa */
   --color-on-primary: #fff9f7;
   --state-ok: #8bd7b0; --state-ok-bg: #183a2d;
   --state-warn: #f0c779; --state-warn-bg: #3d3017;
@@ -568,7 +570,9 @@ html[data-theme="dark"] .settings-card-heading h2 { color: var(--color-title-acc
 html[data-theme="dark"] .settings-theme-option:has(input:checked) { background: color-mix(in srgb, var(--accent) 18%, var(--color-surface)); }
 html[data-theme="dark"] .settings-access-icon { background: color-mix(in srgb, var(--accent) 22%, var(--color-surface)); color: var(--color-icon-accent); }
 html[data-theme="dark"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f4edeb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); background-size: 16px 16px; background-position: right 14px center; }
-@media (max-width: 760px) {
+/* 11.11.0 (B7/R2): composição de Configurações no celular; era max-width: 760px (faixa híbrida 700–760 px, já com o
+   trilho de tablet). */
+@media (max-width: 699px) {
   .settings-page { gap: 14px; }
   .settings-card { padding: 17px 15px; gap: 15px; }
   .settings-card-heading { gap: 11px; padding-bottom: 12px; }
@@ -737,3 +741,36 @@ html[data-theme="dark"] .chip.active { border-color: var(--accent-fill-border); 
 /* Opção de tema marcada (escuro): o fundo mistura 18% da cor principal, então a borda na própria cor ficava abaixo de
    3:1 (2,87:1 com a cor padrão); usa a borda clara dos itens ativos (B1), ≥ 3:1 para qualquer cor. */
 html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color: var(--color-active-border); }
+
+/* 21 — 11.11.0 (Fase 1 da auditoria UX/UI, bloco B7: tabelas no tablet e cortes de layout) ------------------------------
+   Cortes do app: celular até 699 px, tablet 700–1099 px, desktop a partir de 1100 px. Exceção consciente: as tabelas
+   responsivas viram cartões até 760 px (Fase 0, C1; style8.css e seção 16), então o modo "tabela de tablet" vai de 761
+   a 1099 px. Nessa faixa a tabela continua tabela (cabeçalhos, linhas e colunas iguais, nenhuma coluna escondida):
+   - margem lateral das células menor (de --space-5 para --space-3);
+   - o texto longo (nomes, descrição, categoria, referências e cabeçalhos) pode quebrar linha; valores, datas, telefone e
+     outros dados curtos marcados em js/ui/views.js (células .num, .col-valor, .col-compacta) nunca quebram no meio;
+   assim Valor e ações (.col-valor, .col-acoes) cabem na área visível em 761–1099 px. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .responsive-table :is(th, td) { padding-inline: var(--space-3); white-space: normal; }
+  .responsive-table td:is(.num, .col-valor, .col-compacta) { white-space: nowrap; }
+  /* A célula de ações (.row-actions) é "display: flex" em style8.css; numa linha que ficou mais alta (texto quebrado) ela não
+     acompanhava a altura da linha e o fio inferior aparecia no meio. Volta a ser célula de tabela; as ações ficam
+     alinhadas à direita, uma ao lado da outra ou empilhadas, conforme a largura da coluna. */
+  .responsive-table td.row-actions { display: table-cell; text-align: right; }
+  .responsive-table td.row-actions > * { display: inline-flex; align-items: center; min-height: 24px; margin: var(--space-1) 0 var(--space-1) var(--space-3); vertical-align: middle; }
+}
+/* Se ainda sobrar conteúdo além da borda (dados muito longos; ou no desktop, onde as tabelas largas de Clientes e
+   Integridade já rolavam), uma sombra discreta aparece SÓ na borda em que há mais conteúdo; js/ui/tabelas.js marca o
+   contêiner com data-mais-esquerda / data-mais-direita conforme a rolagem. A sombra fica no painel (que não rola) e não
+   recebe toque nem clique. Até 760 px (cartões) nada disso se aplica. */
+@media (min-width: 761px) {
+  .panel:has(> .table-wrap:only-child) { position: relative; }
+  .panel:has(> .table-wrap:only-child)::before, .panel:has(> .table-wrap:only-child)::after {
+    content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 1.5rem; pointer-events: none; opacity: 0;
+    transition: opacity var(--t-fast) ease;
+  }
+  .panel:has(> .table-wrap:only-child)::before { left: 0; background: linear-gradient(to right, var(--color-scroll-shadow), transparent); }
+  .panel:has(> .table-wrap:only-child)::after { right: 0; background: linear-gradient(to left, var(--color-scroll-shadow), transparent); }
+  .panel:has(> .table-wrap[data-mais-esquerda]:only-child)::before, .panel:has(> .table-wrap[data-mais-direita]:only-child)::after { opacity: 1; }
+  .table-wrap[data-rolagem-foco]:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+}

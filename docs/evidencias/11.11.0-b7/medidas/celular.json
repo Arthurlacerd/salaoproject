@@ -1,0 +1,1655 @@
+{
+ "descricao": "Celular (320, 390, 699 px): página inteira, todas as propriedades computadas e pixels, antes × depois",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "hoje",
+   "elementos": 551,
+   "valores": 264480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda",
+   "elementos": 408,
+   "valores": 195840,
+   "diferencas": 0,
+   "pixels_diferentes": 26,
+   "pixels": {
+    "n": 26,
+    "delta_max": 37,
+    "caixa": "x 282–293, y 977–982",
+    "rolagem_interna": {
+     "antes": [],
+     "depois": []
+    },
+    "classificacao": "oscilação entre carregamentos: igual depois de abrir a tela de novo"
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda?modo=semana",
+   "elementos": 467,
+   "valores": 224160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "elementos": 475,
+   "valores": 228000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "elementos": 440,
+   "valores": 211200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "clientes",
+   "elementos": 468,
+   "valores": 224640,
+   "diferencas": 0,
+   "pixels_diferentes": 115,
+   "pixels": {
+    "n": 115,
+    "delta_max": 56,
+    "caixa": "x 16–307, y 20–34",
+    "classificacao": "oscilação de rasterização: igual na 1ª nova captura"
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "servicos",
+   "elementos": 443,
+   "valores": 212640,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro",
+   "elementos": 613,
+   "valores": 294240,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 457,
+   "valores": 219360,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 410,
+   "valores": 196800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "painel",
+   "elementos": 510,
+   "valores": 244800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "despesas",
+   "elementos": 459,
+   "valores": 220320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "usuarios",
+   "elementos": 429,
+   "valores": 205920,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "dados",
+   "elementos": 414,
+   "valores": 198720,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "config",
+   "elementos": 541,
+   "valores": 259680,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "manutencao",
+   "elementos": 493,
+   "valores": 236640,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 238,
+    "caixa": "x 48–110, y 998–1015",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "diagnostico",
+   "elementos": 564,
+   "valores": 270720,
+   "diferencas": 0,
+   "pixels_diferentes": 4520,
+   "pixels": {
+    "n": 4520,
+    "delta_max": 238,
+    "caixa": "x 95–271, y 1219–2684",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "sobre",
+   "elementos": 422,
+   "valores": 202560,
+   "diferencas": 0,
+   "pixels_diferentes": 762,
+   "pixels": {
+    "n": 762,
+    "delta_max": 238,
+    "caixa": "x 137–243, y 701–714",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "instalar",
+   "elementos": 437,
+   "valores": 209760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "desfazer",
+   "elementos": 390,
+   "valores": 187200,
+   "diferencas": 0,
+   "pixels_diferentes": 115,
+   "pixels": {
+    "n": 115,
+    "delta_max": 56,
+    "caixa": "x 16–307, y 20–34",
+    "classificacao": "oscilação de rasterização: igual na 1ª nova captura"
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "auditoria",
+   "elementos": 524,
+   "valores": 251520,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "integridade",
+   "elementos": 433,
+   "valores": 207840,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "hoje",
+   "elementos": 574,
+   "valores": 275520,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda",
+   "elementos": 431,
+   "valores": 206880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda?modo=semana",
+   "elementos": 489,
+   "valores": 234720,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "elementos": 497,
+   "valores": 238560,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "elementos": 462,
+   "valores": 221760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "clientes",
+   "elementos": 490,
+   "valores": 235200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "servicos",
+   "elementos": 465,
+   "valores": 223200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro",
+   "elementos": 637,
+   "valores": 305760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 479,
+   "valores": 229920,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 432,
+   "valores": 207360,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "painel",
+   "elementos": 534,
+   "valores": 256320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "despesas",
+   "elementos": 481,
+   "valores": 230880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "usuarios",
+   "elementos": 451,
+   "valores": 216480,
+   "diferencas": 0,
+   "pixels_diferentes": 65,
+   "pixels": {
+    "n": 65,
+    "delta_max": 6,
+    "caixa": "x 34–355, y 744–877",
+    "classificacao": "oscilação de rasterização: igual na 1ª nova captura"
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "dados",
+   "elementos": 443,
+   "valores": 212640,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "config",
+   "elementos": 563,
+   "valores": 270240,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "manutencao",
+   "elementos": 515,
+   "valores": 247200,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 238,
+    "caixa": "x 48–110, y 959–976",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "diagnostico",
+   "elementos": 590,
+   "valores": 283200,
+   "diferencas": 0,
+   "pixels_diferentes": 4445,
+   "pixels": {
+    "n": 4445,
+    "delta_max": 238,
+    "caixa": "x 95–342, y 1086–2494",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "sobre",
+   "elementos": 444,
+   "valores": 213120,
+   "diferencas": 0,
+   "pixels_diferentes": 930,
+   "pixels": {
+    "n": 930,
+    "delta_max": 238,
+    "caixa": "x 137–271, y 669–682",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "instalar",
+   "elementos": 459,
+   "valores": 220320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "desfazer",
+   "elementos": 412,
+   "valores": 197760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "auditoria",
+   "elementos": 546,
+   "valores": 262080,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "integridade",
+   "elementos": 455,
+   "valores": 218400,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "hoje",
+   "elementos": 596,
+   "valores": 286080,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "agenda",
+   "elementos": 453,
+   "valores": 217440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "agenda?modo=semana",
+   "elementos": 511,
+   "valores": 245280,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "atendimentos",
+   "elementos": 519,
+   "valores": 249120,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "atendimento/novo",
+   "elementos": 484,
+   "valores": 232320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "clientes",
+   "elementos": 512,
+   "valores": 245760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "servicos",
+   "elementos": 487,
+   "valores": 233760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "financeiro",
+   "elementos": 672,
+   "valores": 322560,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 501,
+   "valores": 240480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 454,
+   "valores": 217920,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "painel",
+   "elementos": 560,
+   "valores": 268800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "despesas",
+   "elementos": 503,
+   "valores": 241440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "usuarios",
+   "elementos": 473,
+   "valores": 227040,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "dados",
+   "elementos": 465,
+   "valores": 223200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "config",
+   "elementos": 585,
+   "valores": 280800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "manutencao",
+   "elementos": 537,
+   "valores": 257760,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 238,
+    "caixa": "x 48–110, y 693–710",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "diagnostico",
+   "elementos": 612,
+   "valores": 293760,
+   "diferencas": 8,
+   "pixels_diferentes": 5871,
+   "classificacao_estilo": "geometria de texto variável entre as cópias (mesmas regras; não é estilo)",
+   "exemplos": [
+    {
+     "elemento": "290 div",
+     "propriedade": "inline-size",
+     "antes": "416.719px",
+     "depois": "417.047px"
+    },
+    {
+     "elemento": "290 div",
+     "propriedade": "perspective-origin",
+     "antes": "208.359px 32.6406px",
+     "depois": "208.516px 32.6406px"
+    },
+    {
+     "elemento": "290 div",
+     "propriedade": "transform-origin",
+     "antes": "208.359px 32.6406px",
+     "depois": "208.523px 32.6406px"
+    },
+    {
+     "elemento": "290 div",
+     "propriedade": "width",
+     "antes": "416.719px",
+     "depois": "417.047px"
+    },
+    {
+     "elemento": "300 div",
+     "propriedade": "inline-size",
+     "antes": "344.156px",
+     "depois": "344.75px"
+    },
+    {
+     "elemento": "300 div",
+     "propriedade": "perspective-origin",
+     "antes": "172.078px 23.2188px",
+     "depois": "172.375px 23.2188px"
+    },
+    {
+     "elemento": "300 div",
+     "propriedade": "transform-origin",
+     "antes": "172.078px 23.2188px",
+     "depois": "172.375px 23.2188px"
+    },
+    {
+     "elemento": "300 div",
+     "propriedade": "width",
+     "antes": "344.156px",
+     "depois": "344.75px"
+    }
+   ],
+   "pixels": {
+    "n": 5871,
+    "delta_max": 238,
+    "caixa": "x 95–536, y 955–2022",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "sobre",
+   "elementos": 466,
+   "valores": 223680,
+   "diferencas": 0,
+   "pixels_diferentes": 995,
+   "pixels": {
+    "n": 995,
+    "delta_max": 238,
+    "caixa": "x 51–364, y 618–748",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "instalar",
+   "elementos": 481,
+   "valores": 230880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "desfazer",
+   "elementos": 434,
+   "valores": 208320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "auditoria",
+   "elementos": 568,
+   "valores": 272640,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "claro",
+   "largura": 699,
+   "rota": "integridade",
+   "elementos": 477,
+   "valores": 228960,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "hoje",
+   "elementos": 618,
+   "valores": 296640,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda",
+   "elementos": 475,
+   "valores": 228000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda?modo=semana",
+   "elementos": 533,
+   "valores": 255840,
+   "diferencas": 0,
+   "pixels_diferentes": 16,
+   "pixels": {
+    "n": 16,
+    "delta_max": 7,
+    "caixa": "x 19–23, y 883–892",
+    "classificacao": "oscilação de rasterização: igual na 1ª nova captura"
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "elementos": 541,
+   "valores": 259680,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "elementos": 506,
+   "valores": 242880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "clientes",
+   "elementos": 534,
+   "valores": 256320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "servicos",
+   "elementos": 509,
+   "valores": 244320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro",
+   "elementos": 679,
+   "valores": 325920,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 523,
+   "valores": 251040,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 476,
+   "valores": 228480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "painel",
+   "elementos": 576,
+   "valores": 276480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "despesas",
+   "elementos": 525,
+   "valores": 252000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "usuarios",
+   "elementos": 495,
+   "valores": 237600,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "dados",
+   "elementos": 487,
+   "valores": 233760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "config",
+   "elementos": 607,
+   "valores": 291360,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "manutencao",
+   "elementos": 559,
+   "valores": 268320,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 207,
+    "caixa": "x 48–110, y 998–1015",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "diagnostico",
+   "elementos": 634,
+   "valores": 304320,
+   "diferencas": 0,
+   "pixels_diferentes": 4516,
+   "pixels": {
+    "n": 4516,
+    "delta_max": 207,
+    "caixa": "x 95–271, y 1219–2797",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "sobre",
+   "elementos": 488,
+   "valores": 234240,
+   "diferencas": 0,
+   "pixels_diferentes": 760,
+   "pixels": {
+    "n": 760,
+    "delta_max": 207,
+    "caixa": "x 137–243, y 701–714",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "instalar",
+   "elementos": 503,
+   "valores": 241440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "desfazer",
+   "elementos": 456,
+   "valores": 218880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "auditoria",
+   "elementos": 590,
+   "valores": 283200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "integridade",
+   "elementos": 499,
+   "valores": 239520,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "hoje",
+   "elementos": 640,
+   "valores": 307200,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda",
+   "elementos": 497,
+   "valores": 238560,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda?modo=semana",
+   "elementos": 555,
+   "valores": 266400,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "elementos": 563,
+   "valores": 270240,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "elementos": 528,
+   "valores": 253440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "clientes",
+   "elementos": 556,
+   "valores": 266880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "servicos",
+   "elementos": 531,
+   "valores": 254880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro",
+   "elementos": 703,
+   "valores": 337440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 545,
+   "valores": 261600,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 498,
+   "valores": 239040,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "painel",
+   "elementos": 600,
+   "valores": 288000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "despesas",
+   "elementos": 547,
+   "valores": 262560,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "usuarios",
+   "elementos": 517,
+   "valores": 248160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "dados",
+   "elementos": 509,
+   "valores": 244320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "config",
+   "elementos": 629,
+   "valores": 301920,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "manutencao",
+   "elementos": 581,
+   "valores": 278880,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 207,
+    "caixa": "x 48–110, y 959–976",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "diagnostico",
+   "elementos": 656,
+   "valores": 314880,
+   "diferencas": 0,
+   "pixels_diferentes": 4441,
+   "pixels": {
+    "n": 4441,
+    "delta_max": 207,
+    "caixa": "x 95–342, y 1086–2494",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "sobre",
+   "elementos": 510,
+   "valores": 244800,
+   "diferencas": 0,
+   "pixels_diferentes": 928,
+   "pixels": {
+    "n": 928,
+    "delta_max": 207,
+    "caixa": "x 137–271, y 669–682",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "instalar",
+   "elementos": 525,
+   "valores": 252000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "desfazer",
+   "elementos": 478,
+   "valores": 229440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "auditoria",
+   "elementos": 612,
+   "valores": 293760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "integridade",
+   "elementos": 521,
+   "valores": 250080,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "hoje",
+   "elementos": 662,
+   "valores": 317760,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "agenda",
+   "elementos": 519,
+   "valores": 249120,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "agenda?modo=semana",
+   "elementos": 577,
+   "valores": 276960,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "atendimentos",
+   "elementos": 585,
+   "valores": 280800,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "atendimento/novo",
+   "elementos": 550,
+   "valores": 264000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "clientes",
+   "elementos": 578,
+   "valores": 277440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "servicos",
+   "elementos": 553,
+   "valores": 265440,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "financeiro",
+   "elementos": 738,
+   "valores": 354240,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "financeiro?aba=recebimentos",
+   "elementos": 567,
+   "valores": 272160,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "financeiro?aba=pendencias",
+   "elementos": 520,
+   "valores": 249600,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "painel",
+   "elementos": 626,
+   "valores": 300480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "despesas",
+   "elementos": 569,
+   "valores": 273120,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "usuarios",
+   "elementos": 539,
+   "valores": 258720,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "dados",
+   "elementos": 531,
+   "valores": 254880,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "config",
+   "elementos": 651,
+   "valores": 312480,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "manutencao",
+   "elementos": 603,
+   "valores": 289440,
+   "diferencas": 0,
+   "pixels_diferentes": 806,
+   "pixels": {
+    "n": 806,
+    "delta_max": 207,
+    "caixa": "x 48–110, y 693–710",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "865 KB"
+    ],
+    "depois": [
+     "873 KB"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "diagnostico",
+   "elementos": 678,
+   "valores": 325440,
+   "diferencas": 8,
+   "pixels_diferentes": 5866,
+   "classificacao_estilo": "geometria de texto variável entre as cópias (mesmas regras; não é estilo)",
+   "exemplos": [
+    {
+     "elemento": "356 div",
+     "propriedade": "inline-size",
+     "antes": "416.719px",
+     "depois": "417.047px"
+    },
+    {
+     "elemento": "356 div",
+     "propriedade": "perspective-origin",
+     "antes": "208.359px 32.6406px",
+     "depois": "208.516px 32.6406px"
+    },
+    {
+     "elemento": "356 div",
+     "propriedade": "transform-origin",
+     "antes": "208.359px 32.6406px",
+     "depois": "208.523px 32.6406px"
+    },
+    {
+     "elemento": "356 div",
+     "propriedade": "width",
+     "antes": "416.719px",
+     "depois": "417.047px"
+    },
+    {
+     "elemento": "366 div",
+     "propriedade": "inline-size",
+     "antes": "344.156px",
+     "depois": "344.75px"
+    },
+    {
+     "elemento": "366 div",
+     "propriedade": "perspective-origin",
+     "antes": "172.078px 23.2188px",
+     "depois": "172.375px 23.2188px"
+    },
+    {
+     "elemento": "366 div",
+     "propriedade": "transform-origin",
+     "antes": "172.078px 23.2188px",
+     "depois": "172.375px 23.2188px"
+    },
+    {
+     "elemento": "366 div",
+     "propriedade": "width",
+     "antes": "344.156px",
+     "depois": "344.75px"
+    }
+   ],
+   "pixels": {
+    "n": 5866,
+    "delta_max": 207,
+    "caixa": "x 95–536, y 955–2022",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "salao-static-v11.10.7 íntegro (42 arquivos conferidos por SHA-256)",
+     "43 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.8 MB de 10240.8 MB",
+     "http://127.0.0.1:35625/salaoproject/",
+     "http://127.0.0.1:35625/salaoproject/"
+    ],
+    "depois": [
+     "salao-static-v11.10.7 íntegro (43 arquivos conferidos por SHA-256)",
+     "44 arquivos da versão 11.10.7 guardados neste aparelho",
+     "Armazenamento ainda não protegido: o navegador pode liberar espaço apagando dados. Instale o app e mantenha backups baixados. · uso 0.9 MB de 10240.9 MB",
+     "http://127.0.0.1:43639/salaoproject/",
+     "http://127.0.0.1:43639/salaoproject/"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "sobre",
+   "elementos": 532,
+   "valores": 255360,
+   "diferencas": 0,
+   "pixels_diferentes": 995,
+   "pixels": {
+    "n": 995,
+    "delta_max": 207,
+    "caixa": "x 51–364, y 618–748",
+    "classificacao": "conteúdo variável entre as duas cópias (não é estilo)"
+   },
+   "texto_diferente": {
+    "antes": [
+     "ativo · escopo http://127.0.0.1:35625/salaoproject/",
+     "41"
+    ],
+    "depois": [
+     "ativo · escopo http://127.0.0.1:43639/salaoproject/",
+     "42"
+    ]
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "instalar",
+   "elementos": 547,
+   "valores": 262560,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "desfazer",
+   "elementos": 500,
+   "valores": 240000,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "auditoria",
+   "elementos": 634,
+   "valores": 304320,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  },
+  {
+   "tema": "escuro",
+   "largura": 699,
+   "rota": "integridade",
+   "elementos": 543,
+   "valores": 260640,
+   "diferencas": 0,
+   "pixels_diferentes": 0
+  }
+ ],
+ "total": {
+  "cenas": 132,
+  "valores": 33342240,
+  "diferencas": 16,
+  "diferencas_por_classificacao": {
+   "geometria de texto variável entre as cópias (mesmas regras; não é estilo)": 2
+  },
+  "capturas_diferentes": 23,
+  "capturas_por_classificacao": {
+   "oscilação entre carregamentos: igual depois de abrir a tela de novo": 1,
+   "oscilação de rasterização: igual na 1ª nova captura": 4,
+   "conteúdo variável entre as duas cópias (não é estilo)": 18
+  }
+ }
+}
