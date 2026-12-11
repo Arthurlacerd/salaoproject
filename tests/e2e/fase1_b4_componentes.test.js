@@ -192,11 +192,11 @@ async function desfazerAviso() {
 }
 const copias = () => page.evaluate(async () => (await (await import("./js/data/backup.js")).snapshots()).length);
 
-T("CP3: Atualizar agora sem backup usa o diálogo do app; Escape e Cancelar não atualizam e o foco volta ao botão", async () => {
+T("CP3: Atualizar agora sem backup usa o diálogo do app; Escape e Voltar não atualizam e o foco volta ao botão", async () => {
   let nativos = 0; const contar = (d) => { nativos++; d.dismiss().catch(() => {}); }; page.on("dialog", contar);
   try {
     await avisoAtualizacao(); const antes = await copias();
-    for (const modo of ["Escape", "Cancelar"]) {
+    for (const modo of ["Escape", "Voltar"]) { // 11.13.0 (B9, H4): o botão que desiste é "Voltar"
       await page.focus("#botao-atualizar"); await page.keyboard.press("Enter");
       const dlg = page.locator('.modal[role="alertdialog"]'); await dlg.waitFor();
       const d = await page.evaluate(() => { const m = document.querySelector('.modal[role="alertdialog"]'), t = document.getElementById(m.getAttribute("aria-labelledby"));
@@ -204,7 +204,7 @@ T("CP3: Atualizar agora sem backup usa o diálogo do app; Escape e Cancelar não
           focoDentro: m.contains(document.activeElement), perigo: m.classList.contains("perigo") }; });
       resultado.cp3[modo] = d;
       assert.equal(d.modal, "true"); assert.equal(d.titulo, "Atualizar sem backup"); assert.ok(d.focoDentro, "foco dentro do diálogo");
-      assert.ok(d.botoes.includes("Cancelar") && d.botoes.includes("Atualizar sem backup"), JSON.stringify(d.botoes));
+      assert.deepEqual(d.botoes, ["Voltar", "Atualizar sem backup"], JSON.stringify(d.botoes));
       assert.ok(d.perigo, "ação destrutiva identificada (diálogo de perigo)");
       for (let i = 0; i < 6; i++) { await page.keyboard.press("Tab"); assert.ok(await page.evaluate(() => !!document.activeElement.closest('.modal[role="alertdialog"]')), "Tab sai do diálogo"); }
       await page.keyboard.press("Shift+Tab"); assert.ok(await page.evaluate(() => !!document.activeElement.closest('.modal[role="alertdialog"]')), "Shift+Tab sai do diálogo");

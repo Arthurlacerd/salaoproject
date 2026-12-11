@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.12.0",
+  "versao": "11.13.0",
   "data": "2026-12-11",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Tela Hoje: o próximo atendimento e a agenda do dia vêm primeiro; os indicadores ficam ao lado (abaixo, no celular) e nenhuma informação aparece repetida",
-    "Cartões de atendimento: a ação principal da situação à vista (Confirmar, Iniciar, Concluir, Receber ou Foi realizado) e as demais em \"Mais ações\"",
-    "Celular: o botão + é a entrada de criação e não cobre mais campos, valores nem botões; na Agenda, a data vem antes das pendências, numa linha só"
+    "Cada tela tem o mesmo nome no menu e no título; os atalhos dizem para onde levam (Nova cliente, Novo agendamento) e \"Registrar pagamento\" abre direto os valores a receber",
+    "\"Pendências\" agora é só da Agenda (agendamentos passados sem conclusão); os valores ainda não pagos aparecem como \"A receber\" em Hoje, Painel e Financeiro",
+    "Textos sem \"(s)\" (1 cliente, 2 clientes) e diálogos que dizem o que vai acontecer, com o botão da ação (ex.: \"Cancelar atendimento\") e \"Voltar\" para desistir"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -61,7 +61,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "530f0504ab6881010311d3f0c1cae4b2c17fa80fa5d101c8db2ff53032820b88",
+    "css/ds11.css": "389e4e3e201e1a2b8e7fc3eb7fdee421321836f043c1f0a557fb87d3d0ad7ba9",
     "css/style.css": "9558a6e13fd2666dcf6e27d3698ea5f4d9b9839b55890c8a0dd864ca18c42531",
     "css/style8.css": "749a026fb368f30f64d25a43dcd20e774dd7a6ff53427e55fd95f1e388d998fe",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -70,7 +70,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "397cf321344edeca85da6e29b6e53bc15f40bf5083942065a6ebe9d93f7d06b8",
+    "js/app.js": "9d65c4425339551df57cba49b83790468da8cbe1f76b0abd260d5b19a1514d6c",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -98,10 +98,10 @@ globalThis.SALAO_VERSAO = {
     "js/data/zip.js": "46db4dd8cc3a7856c3d773c7957e0dca17a65940571438d89f95a6b550949ad3",
     "js/ui/cores.js": "2c182e9d8b8c9bfa5b51b2d6437e81cd93c6e0564b8e9c295d8dc930436af69b",
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
-    "js/ui/shell.js": "23bc4663536f34d257b31e6dba5713a1b7b435dd99f488f2f646f6890204265a",
+    "js/ui/shell.js": "bc30fc93f0e30f684880a10a1004551584888c6bb86dd9fc99c1f5d8758877f3",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
-    "js/ui/util.js": "fba007ec30988a9792aba615d3fb07dd879b2a91b2024aea2e8e4814bce0c797",
-    "js/ui/views.js": "2c58c62f4c8bfcbba128c281cd302b90460b3951d2c9c21d5460ed6f0075857c",
+    "js/ui/util.js": "d899042106f1a3c4218fa2245a8f97ae7e0e6ad11c3c97f70de7928df75f135f",
+    "js/ui/views.js": "e6537123f994289f092187fdcfa04a69f24e4fd017eae8d3b40062e07be4fa74",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

@@ -53,7 +53,7 @@ export function avisoConflito(msg) {
 }
 import { ic, tile } from "./icones.js";
 /** Modal do design system (substitui confirm/prompt nativos). Retorna Promise. */
-function modal({ titulo, corpo = "", ok = "Confirmar", cancelar = "Cancelar", perigo = false, icone, campo = null, comparar = null }) {
+function modal({ titulo, corpo = "", ok = "Confirmar", cancelar = "Voltar", perigo = false, icone, campo = null, comparar = null }) {
   return new Promise((res) => {
     const antes = document.activeElement, scrim = document.createElement("div"); scrim.className = "modal-scrim";
     scrim.innerHTML = `<div class="modal${perigo ? " perigo" : ""}" role="alertdialog" aria-modal="true" aria-labelledby="md-t"><div class="modal-head">${tile(icone || (perigo ? "alert" : "info"), perigo ? "rose" : "wine")}<h2 id="md-t">${esc(titulo)}</h2></div>${corpo ? `<p>${esc(corpo)}</p>` : ""}${comparar ? comparar.map((c) => `<label class="field">${esc(c.rotulo)}<textarea readonly rows="4">${esc(c.texto)}</textarea></label>`).join("") /* 11.6: textos só para leitura (comparação) */ : ""}${campo ? campo.tipo === "textarea" ? `<label class="field">${esc(campo.rotulo)}<textarea id="md-campo" rows="6"${campo.maxlength ? ` maxlength="${+campo.maxlength}"` : ""}>${esc(campo.valor ?? "")}</textarea></label>` /* 11.6: texto multilinha, só quando pedido */ : `<label class="field">${esc(campo.rotulo)}<input id="md-campo" type="${campo.tipo || "text"}" autocomplete="off" ${campo.minlength ? `minlength="${campo.minlength}"` : ""}${campo.valor != null ? ` value="${esc(campo.valor)}"` : ""}${campo.min ? ` min="${esc(campo.min)}"` : ""}${campo.max ? ` max="${esc(campo.max)}"` : ""}></label>` : ""}<div class="modal-actions">${cancelar == null ? "" : `<button type="button" class="button button-light" data-no>${esc(cancelar)}</button>`}<button type="button" class="button${perigo ? " button-dark" : ""}" data-ok>${esc(ok)}</button></div></div>`;
@@ -64,11 +64,13 @@ function modal({ titulo, corpo = "", ok = "Confirmar", cancelar = "Cancelar", pe
     document.addEventListener("keydown", tecla, true); document.body.appendChild(scrim); (scrim.querySelector("#md-campo") || (comparar && scrim.querySelector("[data-no]")) || scrim.querySelector("[data-ok]")).focus(); // 11.6: na comparação, o foco começa na opção segura
   });
 }
-/** Confirmação (Promise<boolean>). Ações destrutivas ganham destaque. */
-export function confirmar(msg, o = {}) { const perigo = o.perigo ?? /excluir|cancelar este|apagar|substituir|remover/i.test(msg); return modal({ titulo: o.titulo || (perigo ? "Atenção" : "Confirmar"), corpo: msg, perigo, ok: o.ok || (perigo ? "Sim, continuar" : "Confirmar"), icone: o.icone }); }
+/** Confirmação (Promise<boolean>). 11.13.0 (B9, H4): quem chama diz o título e o botão da ação — o verbo do que vai
+ *  acontecer (ex.: "Excluir cliente") — e se ela é destrutiva (perigo: destaque). O outro botão é "Voltar" (não faz nada;
+ *  Escape e clicar fora também), ou o rótulo em `cancelar`. Sem título nem ok: "Confirmar" (nunca o genérico "Sim, continuar"). */
+export function confirmar(msg, o = {}) { return modal({ titulo: o.titulo || "Confirmar", corpo: msg, perigo: !!o.perigo, ok: o.ok || "Confirmar", cancelar: o.cancelar, icone: o.icone }); }
 /** 11.6: mostra textos só para leitura (ex.: comparação de um conflito) e pede uma decisão (Promise<boolean>; Escape,
  *  clicar fora ou a opção de cancelar → false). cancelar: null = só o botão de confirmar. */
-export function comparar(titulo, o = {}) { return modal({ titulo, corpo: o.corpo || "", ok: o.ok || "Confirmar", cancelar: o.cancelar === undefined ? "Cancelar" : o.cancelar, perigo: !!o.perigo, icone: o.icone || (o.perigo ? "alert" : "info"), comparar: o.itens || [] }); }
+export function comparar(titulo, o = {}) { return modal({ titulo, corpo: o.corpo || "", ok: o.ok || "Confirmar", cancelar: o.cancelar === undefined ? "Voltar" : o.cancelar, perigo: !!o.perigo, icone: o.icone || (o.perigo ? "alert" : "info"), comparar: o.itens || [] }); }
 /** Pergunta com campo (Promise<string|null>). */
 export function pedir(titulo, o = {}) { return modal({ titulo, corpo: o.corpo || "", ok: o.ok || "Salvar", icone: o.icone || "key", campo: { rotulo: o.rotulo || "Valor", tipo: o.tipo || "text", minlength: o.minlength, maxlength: o.maxlength, valor: o.valor, min: o.min, max: o.max } }); } // 11.4: valor inicial e limites opcionais; 11.6: tipo "textarea" + maxlength
 export const esqueleto = () => '<div class="skeleton" aria-busy="true" aria-label="Carregando"><i></i><i></i><i></i></div>';

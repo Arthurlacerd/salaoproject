@@ -17,7 +17,7 @@ const PERM = { painel: "financeiro.ler", agenda: "agenda.ler", atendimento: "age
 let relogio = null;
 
 function tela(titulo, corpo) {
-  raiz().innerHTML = `<main class="login-wrap"><section class="login-card"><div class="login-hero"><span class="brand-mark">S</span><div><span class="eyebrow">SALÃO.GESTÃO</span></div></div><h1>${titulo}</h1>${corpo}</section></main>`;
+  raiz().innerHTML = `<main class="login-wrap"><section class="login-card"><div class="login-hero"><span class="brand-mark">S</span><div><span class="eyebrow">Salão.gestão</span></div></div><h1>${titulo}</h1>${corpo}</section></main>`;
   return raiz().querySelector(".login-card");
 }
 const erroBox = (el) => el.querySelector(".login-erro") || el.insertAdjacentElement("afterbegin", Object.assign(document.createElement("div"), { className: "alert erro login-erro", role: "alert" }));

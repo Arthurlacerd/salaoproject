@@ -377,20 +377,21 @@ for (const t of ["claro", "escuro"]) for (const w of [390, 1280]) T(`C8 ${t} ${w
 
 // ----------------------------------------------------------------- C9 -----------------------------------------------
 /** Decisão de produto: [ação principal, todas as ações do cartão (à vista + "Mais ações"), na ordem da tela], por perfil.
+ *  11.13.0 (B9, G10/H4): os rótulos ganharam verbo — "Editar ou remarcar", "Registrar falta", "Cancelar atendimento".
  *  Administração e recepção têm agenda.gravar e pagamentos.gravar; o funcionário, só agenda.andamento (inicia o que já
  *  está Confirmado e conclui; não confirma, não recebe, não edita). No detalhe do atendimento não há "Consultar". */
 const ESPERADO = {
   gestao: {
-    falta: ["", ["Editar / remarcar"]],
-    pago: ["", ["Consultar", "Editar / remarcar"]],
-    parcial: ["Receber", ["Receber", "Consultar", "Editar / remarcar"]],
-    andamento: ["Concluir", ["Concluir", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    confirmado: ["Iniciar", ["Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    agendado: ["Confirmar", ["Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    cancelado: ["", ["Editar / remarcar"]],
+    falta: ["", ["Editar ou remarcar"]],
+    pago: ["", ["Consultar", "Editar ou remarcar"]],
+    parcial: ["Receber", ["Receber", "Consultar", "Editar ou remarcar"]],
+    andamento: ["Concluir", ["Concluir", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    confirmado: ["Iniciar", ["Iniciar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    agendado: ["Confirmar", ["Confirmar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    cancelado: ["", ["Editar ou remarcar"]],
     encaixe: ["Receber", ["Receber", "Consultar", "Editar dados"]],
-    pendAgendado: ["Foi realizado", ["Foi realizado", "Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    pendConfirmado: ["Foi realizado", ["Foi realizado", "Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    pendAgendado: ["Foi realizado", ["Foi realizado", "Confirmar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    pendConfirmado: ["Foi realizado", ["Foi realizado", "Iniciar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
   },
   func: {
     falta: ["", []], pago: ["", ["Consultar"]], parcial: ["", ["Consultar"]], andamento: ["Concluir", ["Concluir"]],

@@ -8,9 +8,9 @@ export const ITENS = [ // [rota, ícone, rótulo, permissão, grupo]
   ["hoje", "sun", "Hoje", null, "Operação"], ["agenda", "calendar", "Agenda", "agenda.ler", "Operação"], ["clientes", "users", "Clientes", "clientes.ler", "Operação"], ["servicos", "scissors", "Serviços", "servicos.ler", "Operação"],
   ["painel", "chart", "Painel", "financeiro.ler", "Financeiro"], ["financeiro", "wallet", "Financeiro", "financeiro.ler", "Financeiro"], ["despesas", "receipt", "Despesas", "despesas.gravar", "Financeiro"],
   ["dados", "transfer", "Dados e backup", "dados.gerir", "Sistema"], ["privacidade", "shield", "Privacidade", "dados.gerir", "Sistema"], ["usuarios", "user", "Usuários", "usuarios.gerir", "Sistema"],
-  ["config", "settings", "Configurações", "config.gerir", "Sistema"], ["manutencao", "wrench", "Manutenção", "dados.gerir", "Sistema"], ["auditoria", "list", "Auditoria", "config.gerir", "Sistema"], ["instalar", "download", "Instalar app", null, "Sistema"], ["sobre", "info", "Sobre", null, "Sistema"],
+  ["config", "settings", "Configurações", "config.gerir", "Sistema"], ["manutencao", "wrench", "Manutenção", "dados.gerir", "Sistema"], ["auditoria", "list", "Auditoria", "config.gerir", "Sistema"], ["instalar", "download", "Instalar aplicativo", null, "Sistema"], ["sobre", "info", "Sobre", null, "Sistema"],
 ];
-export const ACOES = [["cliente/novo", "user", "Novo cliente", "clientes.gravar", "rose"], ["atendimento/novo", "calendar", "Novo atendimento", "agenda.gravar", "wine"], ["despesas", "receipt", "Nova despesa", "despesas.gravar", "sand"], ["servico/novo", "scissors", "Novo serviço", "servicos.gravar", "blush"], ["financeiro?aba=pendencias", "wallet", "Registrar pagamento", "financeiro.ler", "rose"]];
+export const ACOES = [["cliente/novo", "user", "Nova cliente", "clientes.gravar", "rose"], ["atendimento/novo", "calendar", "Novo agendamento", "agenda.gravar", "wine"], ["despesas", "receipt", "Nova despesa", "despesas.gravar", "sand"], ["servico/novo", "scissors", "Novo serviço", "servicos.gravar", "blush"], ["financeiro?aba=pendencias", "wallet", "Registrar pagamento", "financeiro.ler", "rose"]];
 export const acoesRapidas = () => ACOES.filter((a) => pode(a[3]));
 export const qaHtml = (r) => `<a class="qa" href="#/${r[0]}">${tile(r[1], r[4], 20)}<span>${r[2]}</span></a>`;
 const permitidos = () => ITENS.filter((i) => !i[3] || pode(i[3]));
@@ -32,7 +32,7 @@ export async function montar(rota) {
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <div class="shell">
    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
-    <a class="brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><span class="brand-copy"><span class="brand-name">${esc(cfg.nome_sistema)}</span><span class="brand-caption">GESTÃO DO SALÃO</span></span></a>
+    <a class="brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><span class="brand-copy"><span class="brand-name">${esc(cfg.nome_sistema)}</span><span class="brand-caption">Gestão do salão</span></span></a>
     <nav class="side-nav" aria-label="Navegação principal">${navLinks(rota)}</nav>
     <div class="side-foot"><span class="who">${esc(u.nome)}</span>${u.perfil !== "admin" ? `<a class="nav-link" href="#/minha-senha" aria-label="Minha senha" title="Minha senha"><span class="nav-icon" aria-hidden="true">${ic("key", 21)}</span><span class="nav-label">Minha senha</span></a>` : ""}
      <button class="nav-link logout-button" type="button" data-sair aria-label="Sair" title="Sair"><span class="nav-icon" aria-hidden="true">${ic("logout", 21)}</span><span class="nav-label">Sair</span></button></div>
@@ -45,7 +45,7 @@ export async function montar(rota) {
       <form class="global-search" role="search" id="busca-form" autocomplete="off"><label class="sr-only" for="busca-global">Buscar</label><input id="busca-global" type="search" placeholder="Buscar cliente, telefone, serviço…  (Ctrl+K)" maxlength="60"><div class="search-results" id="busca-resultados" hidden></div></form>
       <div class="header-actions"><span class="net-pill" id="net-pill" data-estado="online" role="status"><span class="net-dot"></span><span id="net-texto">Online</span></span>
        <button class="icon-button" type="button" id="privacidade-btn" aria-pressed="false" aria-label="Ocultar valores" title="Ocultar valores">${ic("eye", 22)}</button>
-       <a class="profile-chip" href="#/minha-senha" title="Minha conta"><span class="avatar">${esc((u.nome || "?")[0].toUpperCase())}</span><span class="nm">${esc(u.nome.split(" ")[0])}</span></a>
+       <a class="profile-chip" href="#/minha-senha" title="Minha senha"><span class="avatar">${esc((u.nome || "?")[0].toUpperCase())}</span><span class="nm">${esc(u.nome.split(" ")[0])}</span></a>
        ${pode("agenda.gravar") ? `<a class="button button-small header-new" href="#/atendimento/novo">${ic("plus", 18)}<span class="header-new-label"> Agendar</span></a>` : ""}</div></div>
      <div class="offline-banner" id="offline-banner" role="status" hidden>Modo offline. Seus dados estão sendo salvos neste dispositivo.</div>
      <div class="update-banner" id="update-banner" hidden>Nova versão do aplicativo pronta. <button class="text-link" type="button" id="botao-atualizar">Atualizar agora</button></div>
@@ -59,7 +59,7 @@ export async function montar(rota) {
   ${rapidas.length ? `<button class="fab" type="button" id="abrir-acoes" aria-label="Ações rápidas">${ic("plus", 28)}</button>` : ""}
   <div class="palette" id="paleta" role="dialog" aria-modal="true" aria-label="Comandos e busca" hidden><div class="palette-card"><input id="paleta-entrada" type="text" placeholder="Digite um comando ou busque…" autocomplete="off"><ul id="paleta-lista"></ul></div></div>`;
   const alertas = document.getElementById("alertas"); if (alertas) for (const n of manter) alertas.appendChild(n); // cada uma some sozinha (~5 s, toast)
-  window.__comandos = [...permitidos().map(([k, , r]) => ({ rotulo: "Abrir " + r, url: `#/${k}`, k: r })), ...rapidas.map((r) => ({ rotulo: r[2], url: `#/${r[0]}`, k: r[2] })), { rotulo: "Ocultar/mostrar valores", acao: "privacidade", k: "privacidade ocultar" }];
+  window.__comandos = [...permitidos().map(([k, , r]) => ({ rotulo: "Abrir " + r, url: `#/${k}`, k: r })), ...rapidas.map((r) => ({ rotulo: r[2], url: `#/${r[0]}`, k: r[2] })), { rotulo: "Ocultar ou mostrar valores", acao: "privacidade", k: "privacidade ocultar" }];
   ligar();
 }
 /** 11.10.7 (B6): tokens da cor principal no <html>. --accent continua sendo a cor gravada (cor_principal, nunca
