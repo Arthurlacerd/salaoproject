@@ -787,17 +787,19 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
 /* G5 — atalhos da tela Hoje: no celular (até 699 px) saem da tela, e o botão + flutuante, com os mesmos atalhos, é a
    entrada única de criação; no tablet e no desktop ficam numa linha compacta (sem a aba colorida, ícone menor). Os
    atalhos da Manutenção (dentro de um painel, outra tela) não mudam. Na linha, a letra acompanha a largura do atalho
-   (12 a 15 px; cada .qa é contêiner, seção 21) para a palavra mais longa ("atendimento") caber sem partir, e o ícone
-   sai quando não há lugar para ele e essa palavra lado a lado (tablet estreito, desktop de 1100 px). */
+   (12 a 15 px; cada .qa é contêiner, seção 21) para a palavra mais longa caber sem partir, e o ícone
+   sai quando não há lugar para ele e essa palavra lado a lado (tablet estreito, desktop de 1100 px).
+   11.13.0 (B9): a palavra mais longa passou a ser "agendamento" (atalho "Novo agendamento": 103 px em 15 px; o antigo
+   "atendimento" tinha 96): a letra acompanha 14% da largura (era 15%) e o ícone sai até 9rem (era 8,4rem). */
 @media (max-width: 699px) { .atalhos-hoje { display: none; } }
 @media (min-width: 700px) {
   .atalhos-hoje { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
   .atalhos-hoje > .qa { min-height: 0; margin-top: 0; padding: var(--space-2); gap: var(--space-2); line-height: 1.2; }
   .atalhos-hoje > .qa::before { display: none; }
-  .atalhos-hoje > .qa > span:not(.ico-tile) { font-size: clamp(12px, 15cqi, 15px); }
+  .atalhos-hoje > .qa > span:not(.ico-tile) { font-size: clamp(12px, 14cqi, 15px); }
   .atalhos-hoje > .qa .ico-tile { width: 30px; height: 30px; }
 }
-@container (max-width: 8.4rem) { .atalhos-hoje > .qa .ico-tile { display: none; } }
+@container (max-width: 9rem) { .atalhos-hoje > .qa .ico-tile { display: none; } }
 /* G5 — o botão + no celular não cobre campos, valores nem ações. Antes ele flutuava sobre o conteúdo (60 × 60 px acima
    da barra inferior) e, ao rolar, ficava por cima de valores, botões dos cartões e campos dos filtros. Agora fica sobre
    uma faixa opaca, da cor do fundo da página, que vai da borda inferior da tela até um pouco acima dele: o conteúdo

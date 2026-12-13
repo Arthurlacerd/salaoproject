@@ -54,7 +54,7 @@ T("B3: pela tela, com outra aba cadastrando a mesma cliente entre a prévia e a 
   await B.evaluate(async () => (await import("./js/data/clientes.js")).salvar({ nome: "Cliente Corrida (outra aba)", telefone: "(11) 93333-0001" }));
   await page.click("#ok-csv"); await page.waitForURL(/#\/clientes$/);
   const textos = await page.$$eval("#alertas .alert", (l) => l.map((e) => e.textContent));
-  assert.ok(textos.includes("1 importadas, 1 ignoradas."), textos.join(" | "));
+  assert.ok(textos.includes("1 importada, 1 ignorada."), textos.join(" | ")); // 11.13.0 (B9, H6): singular com 1
   assert.ok(textos.some((t) => t === "Ignoradas: linha 2 (Cliente Corrida): telefone já cadastrado."), textos.join(" | "));
   const tels = await telefones(page); assert.equal(tels.filter((t) => t === "11933330001").length, 1, "sem duplicata"); assert.equal(tels.filter((t) => t === "11933330002").length, 1);
   await ctx.close();

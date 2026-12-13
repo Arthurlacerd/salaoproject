@@ -2,7 +2,8 @@
 // aceitação, no Chromium, com o dia de tests/e2e/_dia_b8.js (relógio 10/12/2026 10:40; um atendimento em cada situação,
 // duas pendências de dias anteriores e uma despesa):
 //  L1  Menu = título: em cada perfil (administração, recepção, funcionário), cada item do menu abre uma tela cujo título
-//      (h1) é o nome do item; os atalhos (Hoje, botão + e paleta) dizem o nome da tela que abrem.
+//      (h1) é o nome do item; os atalhos (Hoje, botão + e paleta) dizem o nome da tela que abrem. Na linha compacta
+//      de atalhos (700 a 1920 px), nenhum rótulo parte palavra ("agendamento" é mais larga que o antigo "atendimento").
 //  L2  "Pendências" só na Agenda (agendamentos passados sem conclusão); "A receber" nos valores não pagos: Hoje,
 //      Painel e Financeiro (aba e indicador), com o mesmo total e a mesma nota. As notas da versão (Sobre › Novidades
 //      desta versão) descrevem esta mudança e citam a palavra de propósito; ficam fora da busca.
@@ -112,6 +113,22 @@ T("L1 atalhos: o rótulo é o nome da tela que abre (Hoje, botão + e paleta sã
   assert.match(destino["Registrar pagamento"].aba, /^A receber \(\d+\)$/);
   // o botão do topo e os cartões de cliente usam o verbo "Agendar" e levam ao mesmo formulário
   await ir("hoje"); assert.equal((await page.textContent(".header-new")).trim(), "Agendar"); assert.equal(await page.getAttribute(".header-new", "href"), "#/atendimento/novo");
+});
+T("L1 atalhos na linha compacta (700 a 1920 px): nenhum rótulo parte palavra nem sai do atalho (\"Novo agendamento\")", async () => {
+  await tema("claro"); const falhas = [], medidas = {};
+  for (const w of [700, 720, 740, 760, 768, 800, 900, 1000, 1024, 1099, 1100, 1150, 1200, 1280, 1440, 1600, 1920]) {
+    await page.setViewportSize({ width: w, height: 900 }); await ir("hoje");
+    const m = await page.evaluate(() => [...document.querySelectorAll(".atalhos-hoje > .qa > span:not(.ico-tile)")].map((s) => {
+      const t = s.firstChild, partidas = []; let i = 0;
+      if (t && t.nodeType === 3) for (const p of t.data.split(/(\s+)/)) { if (p.trim()) { const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + p.length);
+        if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) partidas.push(p); } i += p.length; }
+      const b = s.getBoundingClientRect(), q = s.parentElement.getBoundingClientRect();
+      return { rotulo: s.textContent.trim(), partidas, fora: b.left < q.left - 1 || b.right > q.right + 1, fonte: getComputedStyle(s).fontSize }; }));
+    medidas[w] = m; if (m.length !== 5) falhas.push(`${w}px: ${m.length} atalhos`);
+    for (const x of m) { if (x.partidas.length) falhas.push(`${w}px: «${x.rotulo}» parte ${x.partidas.join(", ")}`); if (x.fora) falhas.push(`${w}px: «${x.rotulo}» sai do atalho`); }
+  }
+  resultado.atalhosLinha = medidas;
+  assert.deepEqual(falhas, []);
 });
 
 // ----------------------------------------------------------------- L2 -----------------------------------------------
