@@ -82,7 +82,7 @@ const medirHoje = () => page.evaluate(() => {
     clienteBottom: Math.round(r(c.querySelector(".appt-client")).bottom), cardBottom: Math.round(r(c).bottom), metTop: Math.round(r(met).top), metNaLateral: !!met.closest(".dash-side"),
     mainAntesDaLateral: !!(document.querySelector(".dash-main").compareDocumentPosition(document.querySelector(".dash-side")) & Node.DOCUMENT_POSITION_FOLLOWING),
     resumoTopo: document.querySelectorAll(".dash-hero p, .dash-hero .muted").length, avisos: [...document.querySelectorAll("#vista .insight")].map((i) => i.textContent.trim()),
-    vezes: Object.fromEntries(["Próximo atendimento", "Recebido hoje", "Previsto", "Aniversários", "Ver pendências"].map((s) => [s, txt.split(new RegExp(s, "i")).length - 1])) };
+    vezes: Object.fromEntries(["Próximo atendimento", "Recebido hoje", "Previsto", "Aniversários", "Ver valores a receber"].map((s) => [s, txt.split(new RegExp(s, "i")).length - 1])) };
 });
 
 T("C1 Hoje 390×844: Próximo atendimento e Agenda do dia (título, horário e cliente do 1º cartão) na primeira tela, antes dos indicadores", async () => {
@@ -95,7 +95,7 @@ T("C1 Hoje 390×844: Próximo atendimento e Agenda do dia (título, horário e c
   assert.equal(m.mainAntesDaLateral, true, "no código também: agenda antes do resumo (leitores de tela e ordem do Tab)");
   assert.equal(m.resumoTopo, 0, "o topo só tem data e saudação (o resumo repetia os indicadores)");
   assert.deepEqual(m.avisos, [], "às 10:40 nada está atrasado; os avisos que repetiam Próximo/Clientes saíram");
-  assert.deepEqual(m.vezes, { "Próximo atendimento": 1, "Recebido hoje": 1, "Previsto": 1, "Aniversários": 1, "Ver pendências": 1 }, "cada informação uma vez");
+  assert.deepEqual(m.vezes, { "Próximo atendimento": 1, "Recebido hoje": 1, "Previsto": 1, "Aniversários": 1, "Ver valores a receber": 1 }, "cada informação uma vez");
 });
 T("C1 Hoje 1280×900: Próximo e o 1º cartão inteiro da Agenda do dia na primeira tela; indicadores na lateral", async () => {
   await tema("claro"); await page.setViewportSize({ width: 1280, height: 900 }); await ir("hoje");
@@ -119,7 +119,8 @@ const cartoes = (p = page) => p.evaluate(() => [...document.querySelectorAll("#v
 }));
 /** Ação principal esperada (administrador), pela decisão de produto (veja C9). */
 const PRINCIPAL = { falta: [], pago: [], parcial: ["Receber"], andamento: ["Concluir"], confirmado: ["Iniciar"], agendado: ["Confirmar"], cancelado: [], encaixe: ["Receber"], pendAgendado: ["Foi realizado"], pendConfirmado: ["Foi realizado"] };
-const PAGAMENTO = { falta: ["A receber R$ 45,00"], pago: ["Pago"], parcial: ["Parcial · a receber R$ 170,00"], andamento: ["A receber R$ 90,00"], confirmado: ["A receber R$ 60,00"], agendado: ["A receber R$ 320,00"], cancelado: [], encaixe: ["A receber R$ 90,00"], pendAgendado: ["A receber R$ 220,00"], pendConfirmado: ["A receber R$ 90,00"] };
+// 11.13.0 (B9, G9): falta e cancelado não têm valor "a receber" (o Financeiro também não os conta).
+const PAGAMENTO = { falta: [], pago: ["Pago"], parcial: ["Parcial · a receber R$ 170,00"], andamento: ["A receber R$ 90,00"], confirmado: ["A receber R$ 60,00"], agendado: ["A receber R$ 320,00"], cancelado: [], encaixe: ["A receber R$ 90,00"], pendAgendado: ["A receber R$ 220,00"], pendConfirmado: ["A receber R$ 90,00"] };
 
 for (const largura of [390, 1280]) T(`C2 ${largura}px: no máximo duas ações à vista (a principal da situação e "Mais ações"), um selo e o pagamento uma vez`, async () => {
   await tema("claro"); await page.setViewportSize({ width: largura, height: largura < 700 ? 844 : 900 });
@@ -334,7 +335,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) T(`C7 Agenda ${w}px: data antes 
   await tema("claro"); await page.setViewportSize({ width: w, height: h }); await ir("agenda");
   const m = await medirAgenda(); resultado[`agenda${w}`] = m;
   assert.ok(m.barra < m.aviso && m.aviso < m.lista && m.lista < m.pend, `ordem: data (${m.barra}), aviso (${m.aviso}), dia (${m.lista}), pendências (${m.pend})`);
-  assert.match(m.avisoTexto, /^2 agendamento\(s\) de dias anteriores sem conclusão\. Ver pendências$/);
+  assert.match(m.avisoTexto, /^2 agendamentos de dias anteriores sem conclusão\. Ver pendências$/);
   assert.ok(m.avisoIcone.meio >= m.avisoIcone.linha1[0] && m.avisoIcone.meio <= m.avisoIcone.linha1[1], `ícone do aviso na primeira linha do texto: ${JSON.stringify(m.avisoIcone)}`);
   if (w < 700) {
     const linha = m.nav.filter((x) => x.el !== "hoje");
@@ -376,20 +377,21 @@ for (const t of ["claro", "escuro"]) for (const w of [390, 1280]) T(`C8 ${t} ${w
 
 // ----------------------------------------------------------------- C9 -----------------------------------------------
 /** Decisão de produto: [ação principal, todas as ações do cartão (à vista + "Mais ações"), na ordem da tela], por perfil.
+ *  11.13.0 (B9, G10/H4): os rótulos ganharam verbo — "Editar ou remarcar", "Registrar falta", "Cancelar atendimento".
  *  Administração e recepção têm agenda.gravar e pagamentos.gravar; o funcionário, só agenda.andamento (inicia o que já
  *  está Confirmado e conclui; não confirma, não recebe, não edita). No detalhe do atendimento não há "Consultar". */
 const ESPERADO = {
   gestao: {
-    falta: ["", ["Editar / remarcar"]],
-    pago: ["", ["Consultar", "Editar / remarcar"]],
-    parcial: ["Receber", ["Receber", "Consultar", "Editar / remarcar"]],
-    andamento: ["Concluir", ["Concluir", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    confirmado: ["Iniciar", ["Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    agendado: ["Confirmar", ["Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    cancelado: ["", ["Editar / remarcar"]],
+    falta: ["", ["Editar ou remarcar"]],
+    pago: ["", ["Consultar", "Editar ou remarcar"]],
+    parcial: ["Receber", ["Receber", "Consultar", "Editar ou remarcar"]],
+    andamento: ["Concluir", ["Concluir", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    confirmado: ["Iniciar", ["Iniciar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    agendado: ["Confirmar", ["Confirmar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    cancelado: ["", ["Editar ou remarcar"]],
     encaixe: ["Receber", ["Receber", "Consultar", "Editar dados"]],
-    pendAgendado: ["Foi realizado", ["Foi realizado", "Confirmar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
-    pendConfirmado: ["Foi realizado", ["Foi realizado", "Iniciar", "Receber", "Editar / remarcar", "Falta", "Cancelar"]],
+    pendAgendado: ["Foi realizado", ["Foi realizado", "Confirmar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
+    pendConfirmado: ["Foi realizado", ["Foi realizado", "Iniciar", "Receber", "Editar ou remarcar", "Registrar falta", "Cancelar atendimento"]],
   },
   func: {
     falta: ["", []], pago: ["", ["Consultar"]], parcial: ["", ["Consultar"]], andamento: ["Concluir", ["Concluir"]],

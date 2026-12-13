@@ -1,0 +1,752 @@
+{
+ "antes": "c898c1e",
+ "gerado": "node tools/visual/medir_b9.mjs",
+ "descricao": "Diálogos: título, texto, botões, destaque e foco inicial (390 px nos dois temas, 320 px no claro)",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "cancelar",
+   "nome": "Cancelar atendimento (sem valor recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Daniela Rocha em 10/12/2026 às 11:00 ficará como Cancelado e o horário será liberado.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "cancelar-com-valor",
+   "nome": "Cancelar atendimento (com R$ 50,00 recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Eduarda Lima em 10/12/2026 às 13:00 ficará como Cancelado e o horário será liberado. O valor já recebido continua registrado; nada é estornado automaticamente.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 524,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "foi-realizado",
+   "nome": "Foi realizado (pendência de dia anterior)",
+   "antes": {
+    "titulo": "Confirmar",
+    "corpo": "Registrar como realizado o atendimento de 08/12/2026? Ele não foi concluído no sistema na data.",
+    "botoes": [
+     "Cancelar",
+     "Confirmar"
+    ],
+    "perigo": false,
+    "foco": "Confirmar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Registrar como realizado?",
+    "corpo": "O atendimento de Helena Prado em 08/12/2026 às 14:00 não foi concluído no sistema na data. Ele passa a constar como realizado.",
+    "botoes": [
+     "Voltar",
+     "Registrar como realizado"
+    ],
+    "perigo": false,
+    "foco": "Registrar como realizado",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 533,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "excluir-cliente",
+   "nome": "Excluir cliente (sem atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Cliente Avulsa B9? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Excluir cliente?",
+    "corpo": "Cliente Avulsa B9 será excluída do cadastro. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir cliente"
+    ],
+    "perigo": true,
+    "foco": "Excluir cliente",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "excluir-cliente-com-atendimentos",
+   "nome": "Excluir cliente (com atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Ana Paula Ferreira de Albuquerque? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Esta cliente não pode ser excluída",
+    "corpo": "Ana Paula Ferreira de Albuquerque tem 1 atendimento registrado. Para preservar o histórico financeiro, clientes com atendimentos não podem ser excluídas.",
+    "botoes": [
+     "Fechar"
+    ],
+    "perigo": false,
+    "foco": "Fechar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 533,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "excluir-despesa",
+   "nome": "Excluir despesa",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir esta despesa?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Excluir despesa?",
+    "corpo": "A despesa \"Produtos de coloração\" de R$ 48,00 (10/12/2026) será excluída. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir despesa"
+    ],
+    "perigo": true,
+    "foco": "Excluir despesa",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "cancelar",
+   "nome": "Cancelar atendimento (sem valor recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Daniela Rocha em 10/12/2026 às 11:00 ficará como Cancelado e o horário será liberado.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "cancelar-com-valor",
+   "nome": "Cancelar atendimento (com R$ 50,00 recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Eduarda Lima em 10/12/2026 às 13:00 ficará como Cancelado e o horário será liberado. O valor já recebido continua registrado; nada é estornado automaticamente.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 524,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "foi-realizado",
+   "nome": "Foi realizado (pendência de dia anterior)",
+   "antes": {
+    "titulo": "Confirmar",
+    "corpo": "Registrar como realizado o atendimento de 08/12/2026? Ele não foi concluído no sistema na data.",
+    "botoes": [
+     "Cancelar",
+     "Confirmar"
+    ],
+    "perigo": false,
+    "foco": "Confirmar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Registrar como realizado?",
+    "corpo": "O atendimento de Helena Prado em 08/12/2026 às 14:00 não foi concluído no sistema na data. Ele passa a constar como realizado.",
+    "botoes": [
+     "Voltar",
+     "Registrar como realizado"
+    ],
+    "perigo": false,
+    "foco": "Registrar como realizado",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 533,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "excluir-cliente",
+   "nome": "Excluir cliente (sem atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Cliente Avulsa B9? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Excluir cliente?",
+    "corpo": "Cliente Avulsa B9 será excluída do cadastro. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir cliente"
+    ],
+    "perigo": true,
+    "foco": "Excluir cliente",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "excluir-cliente-com-atendimentos",
+   "nome": "Excluir cliente (com atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Ana Paula Ferreira de Albuquerque? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 594,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Esta cliente não pode ser excluída",
+    "corpo": "Ana Paula Ferreira de Albuquerque tem 1 atendimento registrado. Para preservar o histórico financeiro, clientes com atendimentos não podem ser excluídas.",
+    "botoes": [
+     "Fechar"
+    ],
+    "perigo": false,
+    "foco": "Fechar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 533,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "dialogo": "excluir-despesa",
+   "nome": "Excluir despesa",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir esta despesa?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 617,
+     "bottom": 820
+    }
+   },
+   "depois": {
+    "titulo": "Excluir despesa?",
+    "corpo": "A despesa \"Produtos de coloração\" de R$ 48,00 (10/12/2026) será excluída. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir despesa"
+    ],
+    "perigo": true,
+    "foco": "Excluir despesa",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 570,
+     "bottom": 820
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "cancelar",
+   "nome": "Cancelar atendimento (sem valor recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 355,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Daniela Rocha em 10/12/2026 às 11:00 ficará como Cancelado e o horário será liberado.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 271,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "cancelar-com-valor",
+   "nome": "Cancelar atendimento (com R$ 50,00 recebido)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Cancelar este atendimento?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 355,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Cancelar atendimento?",
+    "corpo": "O atendimento de Eduarda Lima em 10/12/2026 às 13:00 ficará como Cancelado e o horário será liberado. O valor já recebido continua registrado; nada é estornado automaticamente.",
+    "botoes": [
+     "Voltar",
+     "Cancelar atendimento"
+    ],
+    "perigo": true,
+    "foco": "Cancelar atendimento",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 225,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "foi-realizado",
+   "nome": "Foi realizado (pendência de dia anterior)",
+   "antes": {
+    "titulo": "Confirmar",
+    "corpo": "Registrar como realizado o atendimento de 08/12/2026? Ele não foi concluído no sistema na data.",
+    "botoes": [
+     "Cancelar",
+     "Confirmar"
+    ],
+    "perigo": false,
+    "foco": "Confirmar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 285,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Registrar como realizado?",
+    "corpo": "O atendimento de Helena Prado em 08/12/2026 às 14:00 não foi concluído no sistema na data. Ele passa a constar como realizado.",
+    "botoes": [
+     "Voltar",
+     "Registrar como realizado"
+    ],
+    "perigo": false,
+    "foco": "Registrar como realizado",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 271,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "excluir-cliente",
+   "nome": "Excluir cliente (sem atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Cliente Avulsa B9? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 332,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Excluir cliente?",
+    "corpo": "Cliente Avulsa B9 será excluída do cadastro. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir cliente"
+    ],
+    "perigo": true,
+    "foco": "Excluir cliente",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 366,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "excluir-cliente-com-atendimentos",
+   "nome": "Excluir cliente (com atendimentos)",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir Ana Paula Ferreira de Albuquerque? Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 308,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Esta cliente não pode ser excluída",
+    "corpo": "Ana Paula Ferreira de Albuquerque tem 1 atendimento registrado. Para preservar o histórico financeiro, clientes com atendimentos não podem ser excluídas.",
+    "botoes": [
+     "Fechar"
+    ],
+    "perigo": false,
+    "foco": "Fechar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 306,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "dialogo": "excluir-despesa",
+   "nome": "Excluir despesa",
+   "antes": {
+    "titulo": "Atenção",
+    "corpo": "Excluir esta despesa?",
+    "botoes": [
+     "Cancelar",
+     "Sim, continuar"
+    ],
+    "perigo": true,
+    "foco": "Sim, continuar",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 355,
+     "bottom": 616
+    }
+   },
+   "depois": {
+    "titulo": "Excluir despesa?",
+    "corpo": "A despesa \"Produtos de coloração\" de R$ 48,00 (10/12/2026) será excluída. Esta ação não pode ser desfeita.",
+    "botoes": [
+     "Voltar",
+     "Excluir despesa"
+    ],
+    "perigo": true,
+    "foco": "Excluir despesa",
+    "caixa": {
+     "left": 12,
+     "right": 308,
+     "top": 343,
+     "bottom": 616
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "dialogo": "observacoes",
+   "nome": "Observações depois de Concluir",
+   "antes": {
+    "titulo": "Observações do atendimento",
+    "corpo": "",
+    "botoes": [
+     "Cancelar",
+     "Salvar observações"
+    ],
+    "perigo": false,
+    "foco": "",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 379,
+     "bottom": 820
+    }
+   },
+   "antesSituacao": "Realizado",
+   "depois": {
+    "titulo": "Observações do atendimento",
+    "corpo": "O atendimento já está registrado como realizado. As observações são opcionais.",
+    "botoes": [
+     "Voltar",
+     "Salvar observações"
+    ],
+    "perigo": false,
+    "foco": "",
+    "caixa": {
+     "left": 12,
+     "right": 378,
+     "top": 376,
+     "bottom": 820
+    }
+   },
+   "depoisSituacao": "Realizado"
+  }
+ ],
+ "resumo": {
+  "antes": {
+   "cancelar": "Atenção | Cancelar / Sim, continuar (perigo)",
+   "cancelar-com-valor": "Atenção | Cancelar / Sim, continuar (perigo)",
+   "foi-realizado": "Confirmar | Cancelar / Confirmar",
+   "excluir-cliente": "Atenção | Cancelar / Sim, continuar (perigo)",
+   "excluir-cliente-com-atendimentos": "Atenção | Cancelar / Sim, continuar (perigo)",
+   "excluir-despesa": "Atenção | Cancelar / Sim, continuar (perigo)",
+   "observacoes": "Observações do atendimento | Cancelar / Salvar observações"
+  },
+  "depois": {
+   "cancelar": "Cancelar atendimento? | Voltar / Cancelar atendimento (perigo)",
+   "cancelar-com-valor": "Cancelar atendimento? | Voltar / Cancelar atendimento (perigo)",
+   "foi-realizado": "Registrar como realizado? | Voltar / Registrar como realizado",
+   "excluir-cliente": "Excluir cliente? | Voltar / Excluir cliente (perigo)",
+   "excluir-cliente-com-atendimentos": "Esta cliente não pode ser excluída | Fechar",
+   "excluir-despesa": "Excluir despesa? | Voltar / Excluir despesa (perigo)",
+   "observacoes": "Observações do atendimento | Voltar / Salvar observações"
+  }
+ },
+ "cabemEm320": {
+  "antes": true,
+  "depois": true
+ }
+}

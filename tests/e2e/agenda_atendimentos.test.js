@@ -165,7 +165,8 @@ T("pendência: decisão explícita «Foi realizado» (confirmação + observaç�
   const { ctx, page, hoje } = await aparelho();
   const p1 = await agendar(page, { data: dia(hoje, -3), hora: "10:00", situacao: "Confirmado" }), p2 = await agendar(page, { data: dia(hoje, -3), hora: "11:00" });
   await ir(page, "#/agenda", "[data-pendencias]");
-  await page.click(`[data-pendencias] [data-status="${p1}:Realizado"]`); await page.waitForSelector('.modal:has(h2:text-is("Confirmar")) [data-ok]');
+  await page.click(`[data-pendencias] [data-status="${p1}:Realizado"]`); await page.waitForSelector('.modal:has(h2:text-is("Registrar como realizado?")) [data-ok]'); // 11.13.0 (B9, H4)
+  assert.equal((await page.textContent(".modal [data-ok]")).trim(), "Registrar como realizado"); assert.equal((await page.textContent(".modal [data-no]")).trim(), "Voltar");
   assert.match(await page.textContent(".modal"), /não foi concluído no sistema/); await page.click(".modal [data-ok]");
   await page.waitForSelector('.modal:has(h2:text-is("Observações do atendimento")) #md-campo'); await page.fill(".modal #md-campo", "Realizado, registrado depois."); await page.click(".modal [data-ok]");
   await page.waitForFunction(() => !document.querySelector(".modal")); await page.waitForTimeout(300);

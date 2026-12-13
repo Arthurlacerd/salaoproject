@@ -176,7 +176,7 @@ test("mensagens NUNCA contêm conteúdo dos registros (nomes, telefones, senhas,
 });
 test("todos os problemas são listados (não só o primeiro), até 25 mensagens + resumo", async () => {
   const r = await com((T) => { for (let i = 2; i <= 41; i++) T.clientes.push({ id: i, telefone: "x" }); });
-  assert.equal(r.problemas.length, 40); assert.equal(r.erros.length, 26); assert.equal(r.erros[25], "… e mais 15 problema(s).");
+  assert.equal(r.problemas.length, 40); assert.equal(r.erros.length, 26); assert.equal(r.erros[25], "… e mais 15 problemas.");
 });
 
 // ---------- estado inconsistente (D3), cópia e 9.x ----------

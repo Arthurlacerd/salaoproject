@@ -1,0 +1,1255 @@
+{
+ "antes": "c898c1e",
+ "gerado": "node tools/visual/medir_b9.mjs",
+ "descricao": "Menu × título por perfil; atalhos e destino; \"(s)\" e \"pendênci\" no texto de cada tela; indicadores de valores não pagos (1280 px, tema claro)",
+ "menu": {
+  "admin": {
+   "antes": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Bom dia!",
+      "sobrancelha": "HOJE · 10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "ORGANIZAÇÃO DOS HORÁRIOS",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "CRM",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Serviços",
+      "href": "#/servicos",
+      "h1": "Serviços",
+      "sobrancelha": "CATÁLOGO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Painel",
+      "href": "#/painel",
+      "h1": "Como está o salão",
+      "sobrancelha": "PAINEL DE CONTROLE",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Financeiro",
+      "href": "#/financeiro",
+      "h1": "Financeiro analítico",
+      "sobrancelha": "FINANCEIRO",
+      "aba": "Análise",
+      "igual": false
+     },
+     {
+      "rotulo": "Despesas",
+      "href": "#/despesas",
+      "h1": "Despesas",
+      "sobrancelha": "FINANCEIRO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Dados e backup",
+      "href": "#/dados",
+      "h1": "Dados e backup",
+      "sobrancelha": "SEUS DADOS, NO SEU DISPOSITIVO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Privacidade",
+      "href": "#/privacidade",
+      "h1": "Privacidade e dados",
+      "sobrancelha": "PRIVACIDADE E DADOS",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Usuários",
+      "href": "#/usuarios",
+      "h1": "Usuários",
+      "sobrancelha": "ACESSO NESTE DISPOSITIVO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Configurações",
+      "href": "#/config",
+      "h1": "Configurações",
+      "sobrancelha": "CENTRAL DO SALÃO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Manutenção",
+      "href": "#/manutencao",
+      "h1": "Manutenção",
+      "sobrancelha": "SISTEMA",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Auditoria",
+      "href": "#/auditoria",
+      "h1": "Auditoria",
+      "sobrancelha": "HISTÓRICO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar app",
+      "href": "#/instalar",
+      "h1": "Instalar Salão.gestão",
+      "sobrancelha": "COMO UM APLICATIVO",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre o Salão.gestão",
+      "sobrancelha": "INFORMAÇÕES",
+      "aba": null,
+      "igual": false
+     }
+    ],
+    "diferentes": [
+     "Hoje → Bom dia!",
+     "Painel → Como está o salão",
+     "Financeiro → Financeiro analítico",
+     "Privacidade → Privacidade e dados",
+     "Instalar app → Instalar Salão.gestão",
+     "Sobre → Sobre o Salão.gestão"
+    ]
+   },
+   "depois": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Hoje",
+      "sobrancelha": "10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Serviços",
+      "href": "#/servicos",
+      "h1": "Serviços",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Painel",
+      "href": "#/painel",
+      "h1": "Painel",
+      "sobrancelha": "Financeiro",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Financeiro",
+      "href": "#/financeiro",
+      "h1": "Financeiro",
+      "sobrancelha": null,
+      "aba": "Análise",
+      "igual": true
+     },
+     {
+      "rotulo": "Despesas",
+      "href": "#/despesas",
+      "h1": "Despesas",
+      "sobrancelha": "Financeiro",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Dados e backup",
+      "href": "#/dados",
+      "h1": "Dados e backup",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Privacidade",
+      "href": "#/privacidade",
+      "h1": "Privacidade",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Usuários",
+      "href": "#/usuarios",
+      "h1": "Usuários",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Configurações",
+      "href": "#/config",
+      "h1": "Configurações",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Manutenção",
+      "href": "#/manutencao",
+      "h1": "Manutenção",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Auditoria",
+      "href": "#/auditoria",
+      "h1": "Auditoria",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar aplicativo",
+      "href": "#/instalar",
+      "h1": "Instalar aplicativo",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     }
+    ],
+    "diferentes": []
+   }
+  },
+  "recep": {
+   "antes": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Bom dia, Joana!",
+      "sobrancelha": "HOJE · 10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "ORGANIZAÇÃO DOS HORÁRIOS",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "CRM",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Serviços",
+      "href": "#/servicos",
+      "h1": "Serviços",
+      "sobrancelha": "CATÁLOGO",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar app",
+      "href": "#/instalar",
+      "h1": "Instalar Salão.gestão",
+      "sobrancelha": "COMO UM APLICATIVO",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre o Salão.gestão",
+      "sobrancelha": "INFORMAÇÕES",
+      "aba": null,
+      "igual": false
+     }
+    ],
+    "diferentes": [
+     "Hoje → Bom dia, Joana!",
+     "Instalar app → Instalar Salão.gestão",
+     "Sobre → Sobre o Salão.gestão"
+    ]
+   },
+   "depois": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Hoje",
+      "sobrancelha": "10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Serviços",
+      "href": "#/servicos",
+      "h1": "Serviços",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar aplicativo",
+      "href": "#/instalar",
+      "h1": "Instalar aplicativo",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     }
+    ],
+    "diferentes": []
+   }
+  },
+  "func": {
+   "antes": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Bom dia, Bruna!",
+      "sobrancelha": "HOJE · 10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "ORGANIZAÇÃO DOS HORÁRIOS",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "CRM",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar app",
+      "href": "#/instalar",
+      "h1": "Instalar Salão.gestão",
+      "sobrancelha": "COMO UM APLICATIVO",
+      "aba": null,
+      "igual": false
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre o Salão.gestão",
+      "sobrancelha": "INFORMAÇÕES",
+      "aba": null,
+      "igual": false
+     }
+    ],
+    "diferentes": [
+     "Hoje → Bom dia, Bruna!",
+     "Instalar app → Instalar Salão.gestão",
+     "Sobre → Sobre o Salão.gestão"
+    ]
+   },
+   "depois": {
+    "itens": [
+     {
+      "rotulo": "Hoje",
+      "href": "#/hoje",
+      "h1": "Hoje",
+      "sobrancelha": "10/12/2026 · Quinta-feira",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Agenda",
+      "href": "#/agenda",
+      "h1": "Agenda",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Clientes",
+      "href": "#/clientes",
+      "h1": "Clientes",
+      "sobrancelha": "Operação",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Instalar aplicativo",
+      "href": "#/instalar",
+      "h1": "Instalar aplicativo",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     },
+     {
+      "rotulo": "Sobre",
+      "href": "#/sobre",
+      "h1": "Sobre",
+      "sobrancelha": "Sistema",
+      "aba": null,
+      "igual": true
+     }
+    ],
+    "diferentes": []
+   }
+  }
+ },
+ "atalhos": {
+  "antes": {
+   "hoje": [
+    [
+     "Novo cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo atendimento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro"
+    ]
+   ],
+   "mais": [
+    [
+     "Novo cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo atendimento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro"
+    ]
+   ],
+   "paleta": [
+    [
+     "Novo cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo atendimento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro"
+    ]
+   ],
+   "destino": [
+    {
+     "rotulo": "Novo cliente",
+     "href": "#/cliente/novo",
+     "h1": "Nova cliente",
+     "sobrancelha": "CRM",
+     "aba": null,
+     "secao": null
+    },
+    {
+     "rotulo": "Novo atendimento",
+     "href": "#/atendimento/novo",
+     "h1": "Novo agendamento",
+     "sobrancelha": "AGENDA E HISTÓRICO",
+     "aba": null,
+     "secao": "Cliente"
+    },
+    {
+     "rotulo": "Nova despesa",
+     "href": "#/despesas",
+     "h1": "Despesas",
+     "sobrancelha": "FINANCEIRO",
+     "aba": null,
+     "secao": "Nova despesa"
+    },
+    {
+     "rotulo": "Novo serviço",
+     "href": "#/servico/novo",
+     "h1": "Novo serviço",
+     "sobrancelha": "CATÁLOGO",
+     "aba": null,
+     "secao": null
+    },
+    {
+     "rotulo": "Registrar pagamento",
+     "href": "#/financeiro",
+     "h1": "Financeiro analítico",
+     "sobrancelha": "FINANCEIRO",
+     "aba": "Análise",
+     "secao": null
+    }
+   ]
+  },
+  "depois": {
+   "hoje": [
+    [
+     "Nova cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo agendamento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro?aba=pendencias"
+    ]
+   ],
+   "mais": [
+    [
+     "Nova cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo agendamento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro?aba=pendencias"
+    ]
+   ],
+   "paleta": [
+    [
+     "Nova cliente",
+     "#/cliente/novo"
+    ],
+    [
+     "Novo agendamento",
+     "#/atendimento/novo"
+    ],
+    [
+     "Nova despesa",
+     "#/despesas"
+    ],
+    [
+     "Novo serviço",
+     "#/servico/novo"
+    ],
+    [
+     "Registrar pagamento",
+     "#/financeiro?aba=pendencias"
+    ]
+   ],
+   "destino": [
+    {
+     "rotulo": "Nova cliente",
+     "href": "#/cliente/novo",
+     "h1": "Nova cliente",
+     "sobrancelha": "Clientes",
+     "aba": null,
+     "secao": null
+    },
+    {
+     "rotulo": "Novo agendamento",
+     "href": "#/atendimento/novo",
+     "h1": "Novo agendamento",
+     "sobrancelha": "Agenda",
+     "aba": null,
+     "secao": "Cliente"
+    },
+    {
+     "rotulo": "Nova despesa",
+     "href": "#/despesas",
+     "h1": "Despesas",
+     "sobrancelha": "Financeiro",
+     "aba": null,
+     "secao": "Nova despesa"
+    },
+    {
+     "rotulo": "Novo serviço",
+     "href": "#/servico/novo",
+     "h1": "Novo serviço",
+     "sobrancelha": "Serviços",
+     "aba": null,
+     "secao": null
+    },
+    {
+     "rotulo": "Registrar pagamento",
+     "href": "#/financeiro?aba=pendencias",
+     "h1": "Financeiro",
+     "sobrancelha": null,
+     "aba": "A receber (2)",
+     "secao": null
+    }
+   ]
+  }
+ },
+ "texto": {
+  "antes": {
+   "total": {
+    "s": 25,
+    "telasComS": [
+     "hoje",
+     "agenda",
+     "agenda?modo=semana",
+     "agenda?modo=lista",
+     "clientes",
+     "painel",
+     "financeiro",
+     "dados",
+     "auditoria",
+     "diagnostico"
+    ],
+    "pendenci": 12,
+    "telasComPendenci": [
+     "hoje",
+     "agenda",
+     "agenda?modo=semana",
+     "agenda?modo=lista",
+     "painel",
+     "financeiro",
+     "financeiro?aba=recebimentos",
+     "financeiro?aba=pendencias"
+    ]
+   },
+   "porRota": {
+    "hoje": {
+     "s": 2,
+     "pendenci": 2,
+     "exemplosS": [
+      "realizado(s)",
+      "pago(s)"
+     ]
+    },
+    "agenda": {
+     "s": 3,
+     "pendenci": 2,
+     "exemplosS": [
+      "agendamento(s)",
+      "confirmado(s)"
+     ]
+    },
+    "agenda?modo=semana": {
+     "s": 3,
+     "pendenci": 2,
+     "exemplosS": [
+      "agendamento(s)",
+      "confirmado(s)"
+     ]
+    },
+    "agenda?modo=lista": {
+     "s": 3,
+     "pendenci": 2,
+     "exemplosS": [
+      "agendamento(s)",
+      "confirmado(s)"
+     ]
+    },
+    "atendimentos": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/encaixe": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/6/editar": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/8/encaixe": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/3": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/7": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/1": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/3/pagamento": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "clientes": {
+     "s": 1,
+     "pendenci": 0,
+     "exemplosS": [
+      "cliente(s)"
+     ]
+    },
+    "cliente/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "servicos": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "servico/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "painel": {
+     "s": 1,
+     "pendenci": 1,
+     "exemplosS": [
+      "pendência(s)"
+     ]
+    },
+    "financeiro": {
+     "s": 6,
+     "pendenci": 1,
+     "exemplosS": [
+      "atendimento(s)",
+      "pendente(s)",
+      "realizado(s)",
+      "cancelado(s)",
+      "falta(s)"
+     ]
+    },
+    "financeiro?aba=recebimentos": {
+     "s": 0,
+     "pendenci": 1,
+     "exemplosS": []
+    },
+    "financeiro?aba=pendencias": {
+     "s": 0,
+     "pendenci": 1,
+     "exemplosS": []
+    },
+    "despesas": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "dados": {
+     "s": 3,
+     "pendenci": 0,
+     "exemplosS": [
+      "cliente(s)",
+      "atendimento(s)",
+      "despesa(s)"
+     ]
+    },
+    "desfazer": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "privacidade": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "usuarios": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "config": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "minha-senha": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "auditoria": {
+     "s": 1,
+     "pendenci": 0,
+     "exemplosS": [
+      "evento(s)"
+     ]
+    },
+    "instalar": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "integridade": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "diagnostico": {
+     "s": 2,
+     "pendenci": 0,
+     "exemplosS": [
+      "aviso(s)",
+      "ícone(s)"
+     ]
+    },
+    "manutencao": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "sobre": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    }
+   }
+  },
+  "depois": {
+   "total": {
+    "s": 0,
+    "telasComS": [],
+    "pendenci": 6,
+    "telasComPendenci": [
+     "agenda",
+     "agenda?modo=semana",
+     "agenda?modo=lista"
+    ]
+   },
+   "porRota": {
+    "hoje": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "agenda": {
+     "s": 0,
+     "pendenci": 2,
+     "exemplosS": []
+    },
+    "agenda?modo=semana": {
+     "s": 0,
+     "pendenci": 2,
+     "exemplosS": []
+    },
+    "agenda?modo=lista": {
+     "s": 0,
+     "pendenci": 2,
+     "exemplosS": []
+    },
+    "atendimentos": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/encaixe": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/6/editar": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/8/encaixe": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/3": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/7": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/1": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "atendimento/3/pagamento": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "clientes": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "cliente/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "servicos": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "servico/novo": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "painel": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "financeiro": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "financeiro?aba=recebimentos": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "financeiro?aba=pendencias": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "despesas": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "dados": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "desfazer": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "privacidade": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "usuarios": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "config": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "minha-senha": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "auditoria": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "instalar": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "integridade": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "diagnostico": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "manutencao": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    },
+    "sobre": {
+     "s": 0,
+     "pendenci": 0,
+     "exemplosS": []
+    }
+   }
+  }
+ },
+ "indicadores": {
+  "antes": {
+   "hoje": [
+    {
+     "rotulo": "Pendências",
+     "valor": "2",
+     "nota": "R$ 260,00 a receber",
+     "link": [
+      "Ver pendências",
+      "#/financeiro?aba=pendencias"
+     ]
+    }
+   ],
+   "painel": [
+    {
+     "rotulo": "A receber",
+     "valor": "R$ 260,00",
+     "nota": "2 pendência(s)",
+     "link": null
+    }
+   ],
+   "financeiro": [
+    {
+     "rotulo": "A receber (total em aberto)",
+     "valor": "R$ 260,00",
+     "nota": "2 atendimento(s) pendente(s), todos os períodos",
+     "link": null
+    }
+   ],
+   "abas": [
+    "Análise",
+    "Recebimentos",
+    "Pendências (2)"
+   ],
+   "detalhe": [
+    "Valor",
+    "Recebido",
+    "Falta receber"
+   ],
+   "detalheFalta": [
+    "Valor",
+    "Recebido",
+    "Falta receber"
+   ],
+   "cartaoFalta": [
+    "A receber R$ 45,00"
+   ]
+  },
+  "depois": {
+   "hoje": [
+    {
+     "rotulo": "A receber",
+     "valor": "R$ 260,00",
+     "nota": "2 atendimentos, todos os períodos",
+     "link": [
+      "Ver valores a receber",
+      "#/financeiro?aba=pendencias"
+     ]
+    }
+   ],
+   "painel": [
+    {
+     "rotulo": "A receber",
+     "valor": "R$ 260,00",
+     "nota": "2 atendimentos, todos os períodos",
+     "link": null
+    }
+   ],
+   "financeiro": [
+    {
+     "rotulo": "A receber",
+     "valor": "R$ 260,00",
+     "nota": "2 atendimentos, todos os períodos",
+     "link": null
+    }
+   ],
+   "abas": [
+    "Análise",
+    "Recebimentos",
+    "A receber (2)"
+   ],
+   "detalhe": [
+    "Valor",
+    "Recebido",
+    "A receber"
+   ],
+   "detalheFalta": [
+    "Valor",
+    "Recebido"
+   ],
+   "cartaoFalta": []
+  }
+ },
+ "resumo": {
+  "antes": {
+   "menuDiferenteDoTitulo": {
+    "admin": 6,
+    "recep": 3,
+    "func": 3
+   },
+   "atalhos": [
+    "Novo cliente",
+    "Novo atendimento",
+    "Nova despesa",
+    "Novo serviço",
+    "Registrar pagamento"
+   ],
+   "s": 25,
+   "telasComS": 10,
+   "pendenci": [
+    "hoje",
+    "agenda",
+    "agenda?modo=semana",
+    "agenda?modo=lista",
+    "painel",
+    "financeiro",
+    "financeiro?aba=recebimentos",
+    "financeiro?aba=pendencias"
+   ]
+  },
+  "depois": {
+   "menuDiferenteDoTitulo": {
+    "admin": 0,
+    "recep": 0,
+    "func": 0
+   },
+   "atalhos": [
+    "Nova cliente",
+    "Novo agendamento",
+    "Nova despesa",
+    "Novo serviço",
+    "Registrar pagamento"
+   ],
+   "s": 0,
+   "telasComS": 0,
+   "pendenci": [
+    "agenda",
+    "agenda?modo=semana",
+    "agenda?modo=lista"
+   ]
+  }
+ }
+}

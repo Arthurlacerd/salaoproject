@@ -34,12 +34,12 @@ T("registros antigos inválidos: aviso fixo em Dados, Diagnóstico, revisão sem
   assert.match(dl.suggestedFilename(), /-INCONSISTENTE\.salaobackup$/, "a exportação continua possível e marcada");
   await page.waitForSelector('[data-integridade="inconsistente"]'); await page.waitForTimeout(2500);
   const aviso = await page.textContent('[data-integridade="inconsistente"]');
-  assert.match(aviso, /5 registro\(s\) com data inválida/); assert.match(aviso, /INCONSISTENTE/); assert.match(aviso, /Não há cópia restaurável|Última cópia restaurável/);
+  assert.match(aviso, /5 registros com data inválida/); assert.match(aviso, /INCONSISTENTE/); assert.match(aviso, /Não há cópia restaurável|Última cópia restaurável/);
   await ir(page, "manutencao", "#m-exp"); await ir(page, "dados", "#exportar"); assert.ok(await page.$('[data-integridade="inconsistente"] a[href="#/integridade"]'), "continua em Dados ao voltar, com o caminho para a revisão");
   // 2. Diagnóstico: item de integridade com falha, sem dado pessoal, com link
   await ir(page, "diagnostico", '[data-diag="integridade"]');
   assert.equal(await page.$eval('[data-diag="integridade"]', (e) => e.dataset.estado), "erro");
-  const diag = await page.textContent('[data-diag="integridade"]'); assert.match(diag, /5 registro\(s\) com data inválida/); assert.doesNotMatch(diag, /Separador|Despesa antiga|1990/);
+  const diag = await page.textContent('[data-diag="integridade"]'); assert.match(diag, /5 registros com data inválida/); assert.doesNotMatch(diag, /Separador|Despesa antiga|1990/);
   assert.ok(await page.$('[data-diag="integridade"] a[href="#/integridade"]'));
   // 3. revisão: lista os 5, com referências; abrir a tela NÃO altera nada
   await ir(page, "integridade", "[data-invalido]");

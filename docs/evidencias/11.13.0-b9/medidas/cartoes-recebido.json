@@ -1,0 +1,160 @@
+{
+ "antes": "7bf2dc9 (PR #24 antes do ajuste)",
+ "gerado": "cartões de cancelado/falta com valor recebido, normal quitado e normal com saldo (390 px)",
+ "antes_do_ajuste": {
+  "claro": {
+   "cancInt": {
+    "rotulo": "Cancelado, quitado (R$ 220,00)",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "cancParc": {
+    "rotulo": "Cancelado, parcial (R$ 50,00 de R$ 220,00)",
+    "texto": [
+     "Recebido R$ 50,00"
+    ]
+   },
+   "faltaInt": {
+    "rotulo": "Falta, quitada (R$ 90,00)",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "faltaParc": {
+    "rotulo": "Falta, parcial (R$ 30,00 de R$ 90,00)",
+    "texto": [
+     "Recebido R$ 30,00"
+    ]
+   },
+   "normPago": {
+    "rotulo": "Normal, quitado",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "normSaldo": {
+    "rotulo": "Normal, com saldo",
+    "texto": [
+     "Parcial · a receber R$ 100,00"
+    ]
+   }
+  },
+  "escuro": {
+   "cancInt": {
+    "rotulo": "Cancelado, quitado (R$ 220,00)",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "cancParc": {
+    "rotulo": "Cancelado, parcial (R$ 50,00 de R$ 220,00)",
+    "texto": [
+     "Recebido R$ 50,00"
+    ]
+   },
+   "faltaInt": {
+    "rotulo": "Falta, quitada (R$ 90,00)",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "faltaParc": {
+    "rotulo": "Falta, parcial (R$ 30,00 de R$ 90,00)",
+    "texto": [
+     "Recebido R$ 30,00"
+    ]
+   },
+   "normPago": {
+    "rotulo": "Normal, quitado",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "normSaldo": {
+    "rotulo": "Normal, com saldo",
+    "texto": [
+     "Parcial · a receber R$ 100,00"
+    ]
+   }
+  }
+ },
+ "depois_do_ajuste": {
+  "claro": {
+   "cancInt": {
+    "rotulo": "Cancelado, quitado (R$ 220,00)",
+    "texto": [
+     "Recebido R$ 220,00"
+    ]
+   },
+   "cancParc": {
+    "rotulo": "Cancelado, parcial (R$ 50,00 de R$ 220,00)",
+    "texto": [
+     "Recebido R$ 50,00"
+    ]
+   },
+   "faltaInt": {
+    "rotulo": "Falta, quitada (R$ 90,00)",
+    "texto": [
+     "Recebido R$ 90,00"
+    ]
+   },
+   "faltaParc": {
+    "rotulo": "Falta, parcial (R$ 30,00 de R$ 90,00)",
+    "texto": [
+     "Recebido R$ 30,00"
+    ]
+   },
+   "normPago": {
+    "rotulo": "Normal, quitado",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "normSaldo": {
+    "rotulo": "Normal, com saldo",
+    "texto": [
+     "Parcial · a receber R$ 100,00"
+    ]
+   }
+  },
+  "escuro": {
+   "cancInt": {
+    "rotulo": "Cancelado, quitado (R$ 220,00)",
+    "texto": [
+     "Recebido R$ 220,00"
+    ]
+   },
+   "cancParc": {
+    "rotulo": "Cancelado, parcial (R$ 50,00 de R$ 220,00)",
+    "texto": [
+     "Recebido R$ 50,00"
+    ]
+   },
+   "faltaInt": {
+    "rotulo": "Falta, quitada (R$ 90,00)",
+    "texto": [
+     "Recebido R$ 90,00"
+    ]
+   },
+   "faltaParc": {
+    "rotulo": "Falta, parcial (R$ 30,00 de R$ 90,00)",
+    "texto": [
+     "Recebido R$ 30,00"
+    ]
+   },
+   "normPago": {
+    "rotulo": "Normal, quitado",
+    "texto": [
+     "Pago"
+    ]
+   },
+   "normSaldo": {
+    "rotulo": "Normal, com saldo",
+    "texto": [
+     "Parcial · a receber R$ 100,00"
+    ]
+   }
+  }
+ }
+}

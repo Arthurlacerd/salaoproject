@@ -1,0 +1,4929 @@
+{
+ "antes": "c898c1e",
+ "gerado": "node tools/visual/medir_b9.mjs",
+ "descricao": "Layout de 34 telas: rolagem horizontal e elementos fora da tela (uma faixa que rola na horizontal conta como um todo)",
+ "cenas": [
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 247,
+     "ate": 382,
+     "inteira": false
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 247,
+     "ate": 370,
+     "inteira": false
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 320,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 247,
+     "ate": 382,
+     "inteira": false
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 247,
+     "ate": 370,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 390,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 98,
+     "ate": 182,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 98,
+     "ate": 182,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 190,
+     "ate": 321,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 190,
+     "ate": 321,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 329,
+     "ate": 464,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 329,
+     "ate": 452,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 768,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 280,
+     "ate": 364,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 280,
+     "ate": 364,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 372,
+     "ate": 503,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 372,
+     "ate": 503,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 511,
+     "ate": 646,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 511,
+     "ate": 634,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "claro",
+   "largura": 1280,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 247,
+     "ate": 382,
+     "inteira": false
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 247,
+     "ate": 370,
+     "inteira": false
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 320,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 16,
+     "ate": 100,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 108,
+     "ate": 239,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [
+     "tabs"
+    ],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 247,
+     "ate": 382,
+     "inteira": false
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 247,
+     "ate": 370,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 390,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 98,
+     "ate": 182,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 98,
+     "ate": 182,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 190,
+     "ate": 321,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 190,
+     "ate": 321,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 329,
+     "ate": 464,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 329,
+     "ate": 452,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 768,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "hoje",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "agenda",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "agenda?modo=semana",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "agenda?modo=lista",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/6/editar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/8/encaixe",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/3",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/7",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/1",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "atendimento/3/pagamento",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "clientes",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "cliente/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "servicos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "servico/novo",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "painel",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "financeiro",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 280,
+     "ate": 364,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Análise",
+     "de": 280,
+     "ate": 364,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "financeiro?aba=recebimentos",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 372,
+     "ate": 503,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Recebimentos",
+     "de": 372,
+     "ate": 503,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "financeiro?aba=pendencias",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "Pendências (2)",
+     "de": 511,
+     "ate": 646,
+     "inteira": true
+    }
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": {
+     "texto": "A receber (2)",
+     "de": 511,
+     "ate": 634,
+     "inteira": true
+    }
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "despesas",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "dados",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "desfazer",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "privacidade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "usuarios",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "config",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "minha-senha",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "auditoria",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "instalar",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "integridade",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "diagnostico",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "manutencao",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  },
+  {
+   "tema": "escuro",
+   "largura": 1280,
+   "rota": "sobre",
+   "antes": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   },
+   "depois": {
+    "rolagem": 0,
+    "fora": [],
+    "faixas": [],
+    "abaAtiva": null
+   }
+  }
+ ],
+ "resumo": {
+  "antes": {
+   "cenas": 272,
+   "comRolagem": 0,
+   "comElementoFora": [],
+   "abaAReceberCortada": [
+    "claro 320: Pendências (2) 247–382",
+    "claro 390: Pendências (2) 247–382",
+    "escuro 320: Pendências (2) 247–382",
+    "escuro 390: Pendências (2) 247–382"
+   ]
+  },
+  "depois": {
+   "cenas": 272,
+   "comRolagem": 0,
+   "comElementoFora": [],
+   "abaAReceberCortada": [
+    "claro 320: A receber (2) 247–370",
+    "escuro 320: A receber (2) 247–370"
+   ]
+  }
+ }
+}

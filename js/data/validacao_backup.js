@@ -43,7 +43,7 @@ export function mensagem(p) {
     case "SENHA_NAO_SUPORTADA": return `O backup contém um formato de senha não suportado por esta versão (usuário nº ${p.n}${p.id ? `, id ${p.id}` : ""}).`;
     case "USUARIOS_VAZIO": return "O backup contém uma tabela de usuários vazia: restaurá-lo deixaria este aparelho sem nenhum acesso.";
     case "SEM_ADMIN_ATIVO": return "O backup não contém nenhum administrador ativo com senha válida: restaurá-lo deixaria este aparelho sem acesso administrativo.";
-    case "MAIS": return `… e mais ${p.qtd} problema(s).`;
+    case "MAIS": return `… e mais ${p.qtd} ${p.qtd === 1 ? "problema" : "problemas"}.`;
     default: return "Problema não identificado no backup.";
   }
 }

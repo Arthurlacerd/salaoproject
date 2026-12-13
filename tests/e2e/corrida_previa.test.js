@@ -120,7 +120,7 @@ T("Dados › CSV: A lento + B rápido → prévia e importação de B; backup le
   const { ctx, page, log, A } = await aparelho(); await ir(page, "dados", "#analisar"); await atrasarLeitura(page, [["A", 2500]]);
   const csvA = "nome;telefone\nClara do CSV A;(11) 95555-0001\n", csvB = "nome;telefone\nDora do CSV B;(11) 95555-0002\nElisa do CSV B;(11) 95555-0003\n";
   await page.setInputFiles("#arq", arq("A-antigo.csv", csvA)); await page.click("#analisar"); await page.waitForTimeout(100); await gravar(page);
-  await page.setInputFiles("#arq", arq("B-ultimo.csv", csvB)); await page.click("#analisar"); await ate(page, /Importar 2 cliente/); await soB(page, /Importar 2 cliente\(s\)/i);
+  await page.setInputFiles("#arq", arq("B-ultimo.csv", csvB)); await page.click("#analisar"); await ate(page, /Importar 2 cliente/); await soB(page, /Importar 2 clientes/i);
   await page.click("#ok-csv"); await page.waitForURL(/#\/clientes$/);
   const nomes = await page.evaluate(async () => (await (await import("./js/data/database.js")).ler("clientes")).map((c) => c.nome));
   assert.ok(nomes.includes("Dora do CSV B") && nomes.includes("Elisa do CSV B") && !nomes.includes("Clara do CSV A"), "importadas as clientes de B, não as de A");

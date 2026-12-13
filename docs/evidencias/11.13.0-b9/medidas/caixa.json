@@ -1,0 +1,596 @@
+{
+ "antes": "c898c1e",
+ "gerado": "node tools/visual/medir_b9.mjs",
+ "descricao": "Botões e sobrancelhas: texto no código × texto que aparece e text-transform (390 px, tema claro)",
+ "telas": {
+  "hoje": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "HOJE · 10/12/2026 · Quinta-feira",
+     "tela": "HOJE · 10/12/2026 · Quinta-feira",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "sobrancelha",
+     "codigo": "PRÓXIMO ATENDIMENTO",
+     "tela": "PRÓXIMO ATENDIMENTO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Abrir atendimento",
+     "tela": "Abrir atendimento",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar / remarcar",
+     "tela": "Editar / remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Ana Paula Ferreira de Albuquerque, 08:00",
+     "tela": "Mais ações — Ana Paula Ferreira de Albuquerque, 08:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Beatriz Santos, 09:00",
+     "tela": "Mais ações — Beatriz Santos, 09:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Helena Prado, 09:30",
+     "tela": "Mais ações — Helena Prado, 09:30",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Concluir",
+     "tela": "Concluir",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Carla Mendes, 10:00",
+     "tela": "Mais ações — Carla Mendes, 10:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Iniciar",
+     "tela": "Iniciar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Daniela Rocha, 11:00",
+     "tela": "Mais ações — Daniela Rocha, 11:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Confirmar",
+     "tela": "Confirmar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Eduarda Lima, 13:00",
+     "tela": "Mais ações — Eduarda Lima, 13:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar / remarcar",
+     "tela": "Editar / remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "10/12/2026 · Quinta-feira",
+     "tela": "10/12/2026 · QUINTA-FEIRA",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Próximo atendimento",
+     "tela": "PRÓXIMO ATENDIMENTO",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Consultar",
+     "tela": "Consultar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar ou remarcar",
+     "tela": "Editar ou remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Ana Paula Ferreira de Albuquerque, 08:00",
+     "tela": "Mais ações — Ana Paula Ferreira de Albuquerque, 08:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Beatriz Santos, 09:00",
+     "tela": "Mais ações — Beatriz Santos, 09:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Helena Prado, 09:30",
+     "tela": "Mais ações — Helena Prado, 09:30",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Concluir",
+     "tela": "Concluir",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Carla Mendes, 10:00",
+     "tela": "Mais ações — Carla Mendes, 10:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Iniciar",
+     "tela": "Iniciar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Daniela Rocha, 11:00",
+     "tela": "Mais ações — Daniela Rocha, 11:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Confirmar",
+     "tela": "Confirmar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Mais ações — Eduarda Lima, 13:00",
+     "tela": "Mais ações — Eduarda Lima, 13:00",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar ou remarcar",
+     "tela": "Editar ou remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    }
+   ]
+  },
+  "clientes": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "CRM",
+     "tela": "CRM",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Nova cliente",
+     "tela": "NOVA CLIENTE",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Buscar",
+     "tela": "BUSCAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Operação",
+     "tela": "OPERAÇÃO",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Nova cliente",
+     "tela": "Nova cliente",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Buscar",
+     "tela": "Buscar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    }
+   ]
+  },
+  "painel": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "PAINEL DE CONTROLE",
+     "tela": "PAINEL DE CONTROLE",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Financeiro",
+     "tela": "FINANCEIRO",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    }
+   ]
+  },
+  "financeiro": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "FINANCEIRO",
+     "tela": "FINANCEIRO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Aplicar período",
+     "tela": "APLICAR PERÍODO",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "botão",
+     "codigo": "Aplicar período",
+     "tela": "Aplicar período",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    }
+   ]
+  },
+  "atendimento/novo": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "AGENDA E HISTÓRICO",
+     "tela": "AGENDA E HISTÓRICO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Voltar",
+     "tela": "VOLTAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Cadastrar nova cliente aqui",
+     "tela": "CADASTRAR NOVA CLIENTE AQUI",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Salvar agendamento",
+     "tela": "SALVAR AGENDAMENTO",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Cancelar",
+     "tela": "CANCELAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Agenda",
+     "tela": "AGENDA",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Voltar",
+     "tela": "Voltar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Cadastrar nova cliente aqui",
+     "tela": "Cadastrar nova cliente aqui",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Salvar agendamento",
+     "tela": "Salvar agendamento",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Sair sem salvar",
+     "tela": "Sair sem salvar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    }
+   ]
+  },
+  "servico/novo": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "CATÁLOGO",
+     "tela": "CATÁLOGO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Salvar",
+     "tela": "SALVAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Cancelar",
+     "tela": "CANCELAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Serviços",
+     "tela": "SERVIÇOS",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Salvar",
+     "tela": "Salvar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Sair sem salvar",
+     "tela": "Sair sem salvar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    }
+   ]
+  },
+  "atendimento/3": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "ATENDIMENTO",
+     "tela": "ATENDIMENTO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Voltar",
+     "tela": "VOLTAR",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar / remarcar",
+     "tela": "Editar / remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Registrar pagamento / estorno",
+     "tela": "REGISTRAR PAGAMENTO / ESTORNO",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Atendimento",
+     "tela": "ATENDIMENTO",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Voltar",
+     "tela": "Voltar",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Receber",
+     "tela": "Receber",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Editar ou remarcar",
+     "tela": "Editar ou remarcar",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Registrar pagamento ou estorno",
+     "tela": "Registrar pagamento ou estorno",
+     "textTransform": "none",
+     "letterSpacing": "-0.075px"
+    }
+   ]
+  },
+  "dados": {
+   "antes": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "SEUS DADOS, NO SEU DISPOSITIVO",
+     "tela": "SEUS DADOS, NO SEU DISPOSITIVO",
+     "textTransform": "none",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Exportar backup",
+     "tela": "EXPORTAR BACKUP",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Verificar arquivo",
+     "tela": "VERIFICAR ARQUIVO",
+     "textTransform": "uppercase",
+     "letterSpacing": "0.78px"
+    }
+   ],
+   "depois": [
+    {
+     "tipo": "sobrancelha",
+     "codigo": "Sistema",
+     "tela": "SISTEMA",
+     "textTransform": "uppercase",
+     "letterSpacing": "1.44px"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Exportar backup",
+     "tela": "Exportar backup",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    },
+    {
+     "tipo": "botão",
+     "codigo": "Verificar arquivo",
+     "tela": "Verificar arquivo",
+     "textTransform": "none",
+     "letterSpacing": "normal"
+    }
+   ]
+  }
+ },
+ "resumo": {
+  "antes": {
+   "botoesEmMaiusculas": 13,
+   "botoes": 29,
+   "sobrancelhasEmMaiusculas": 8,
+   "sobrancelhas": 9,
+   "sobrancelhasEscritasEmMaiusculasNoCodigo": 8
+  },
+  "depois": {
+   "botoesEmMaiusculas": 0,
+   "botoes": 29,
+   "sobrancelhasEmMaiusculas": 8,
+   "sobrancelhas": 8,
+   "sobrancelhasEscritasEmMaiusculasNoCodigo": 0
+  }
+ }
+}

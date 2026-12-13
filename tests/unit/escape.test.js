@@ -14,7 +14,11 @@ const EXCECOES = [
   [/r\.push\(\{ rotulo: `/, "resultados da busca global: texto escapado no destino (shell.js, pintar: esc(rotulo), esc(detalhe))"],
   [/b\.textContent = c \?/, "aviso de conflito de horário: gravado com textContent"],
   [/location\.hash = id \?/, "destino de navegação (location.hash), não é HTML"],
-  [/confirmar\(`Excluir \$\{c\.nome\}/, "texto do modal de confirmação: o modal escapa o corpo (util.js, esc(corpo))"],
+  // 11.13.0 (B9, H4): os diálogos dizem qual registro (nome, data, descrição): texto puro, que o modal escapa
+  [/confirmar\(`\$\{c\.nome\} será excluída do cadastro/, "texto do modal de confirmação: o modal escapa o corpo (util.js, esc(corpo))"],
+  [/comparar\("Esta cliente não pode ser excluída", \{ corpo: `\$\{c\.nome\} tem/, "texto do aviso (comparar): o modal escapa o corpo (util.js, esc(corpo))"],
+  [/const quem = `\$\{a\.cliente_nome\} em/, "texto dos diálogos dos cartões: entra em data-conf com esc() (bt) e o modal escapa o corpo de novo"],
+  [/confirmar\(x \? `A despesa "\$\{x\.descricao\}"/, "texto do modal de confirmação: o modal escapa o corpo (util.js, esc(corpo))"],
   [/Referências \(não aplicadas automaticamente\)/, "texto do modal (pedir): o modal escapa o corpo"],
   [/Remover a data de nascimento inválida/, "texto do modal de confirmação: o modal escapa o corpo"],
   [/toast\("Ignoradas: "/, "aviso da importação de CSV (11.5, B3): toast() grava com textContent (util.js)"],

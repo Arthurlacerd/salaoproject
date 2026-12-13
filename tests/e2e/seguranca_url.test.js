@@ -49,7 +49,7 @@ T("links válidos continuam funcionando como antes", async () => {
   await abrirHash(page, `#/atendimento/novo?cliente=${ids.cid}&data=2026-12-01&inicio=10:00`);
   assert.deepEqual(await page.$eval("#f-at", (f) => [f.cliente_id.value, f.data.value, f.horario_agendado.value]), [String(ids.cid), "2026-12-01", "10:00"]);
   await abrirHash(page, "#/atendimento/novo?cliente=999&inicio=25:00"); assert.deepEqual(await page.$eval("#f-at", (f) => [f.cliente_id.value, f.horario_agendado.value]), ["", ""], "cliente inexistente e hora inválida → vazio");
-  await abrirHash(page, "#/financeiro?p=7dias&aba=pendencias"); assert.match(await page.textContent("nav.tabs a.active"), /Pendências/); assert.match(await page.textContent(".period-chips a.active"), /7 dias/);
+  await abrirHash(page, "#/financeiro?p=7dias&aba=pendencias"); assert.match(await page.textContent("nav.tabs a.active"), /A receber/); assert.match(await page.textContent(".period-chips a.active"), /7 dias/);
   await abrirHash(page, "#/financeiro?p=personalizado&de=2026-11-01&ate=2026-11-30"); assert.match(await page.textContent(".page-heading"), /01\/11\/2026 a 30\/11\/2026/);
   await abrirHash(page, "#/painel?p=mes"); assert.match(await page.textContent(".period-chips a.active"), /Este mês/);
   await abrirHash(page, "#/clientes?q=Maria"); assert.equal(await page.$eval('#f-busca [name="q"]', (i) => i.value), "Maria"); assert.ok((await page.$$("#vista tbody tr")).length >= 1);
