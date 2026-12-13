@@ -22,6 +22,9 @@
 //      faixa que rola na horizontal por desenho (as abas: .tabs com overflow-x desde antes do B9) precisa caber na tela;
 //      o que está dentro dela se alcança rolando a faixa. A aba ativa "A receber" fica inteira à vista a partir de 390 px
 //      (na 11.12.0, "Pendências (2)" já passava da borda em 390 px).
+//  L9  Cartão de cancelado ou falta com valor recebido (ajuste do PR #24): diz "Recebido R$ X", também quando estava
+//      quitado (antes dizia "Pago"); sem "a receber"; os valores e o histórico de pagamentos não mudam; fora do indicador
+//      A receber. Normal quitado segue "Pago" e normal com saldo segue "Parcial · a receber R$ X".
 // Capturas em tests/e2e/saida/telas/ e medidas em tests/e2e/saida/fase1_b9_linguagem.json (fora do git).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -365,4 +368,61 @@ for (const t of ["claro", "escuro"]) T(`L8 ${t}: "Mais ações" e os diálogos c
   assert.equal(topo.h1, "Hoje"); assert.ok(topo.mesmaLinha, "em 390 px a saudação fica na linha do título (o topo não cresce)");
   await tela(`hoje-topo-${t}-390`);
   assert.deepEqual(falhas, []);
+});
+
+// ----------------------------------------------------------------- L9 -----------------------------------------------
+// Ajuste do PR #24 (G9): cancelado ou falta vêm antes de "Pago" no texto de pagamento do cartão. Um atendimento quitado
+// e depois cancelado (ou marcado como falta) mantém o valor recebido e o histórico; o cartão diz "Recebido R$ X", nunca
+// "Pago" nem "a receber", e o valor não entra no indicador "A receber". Roda por último: acrescenta atendimentos ao dia, depois das 16:00 (livre de qualquer outro teste do arquivo).
+T("L9 cartão de cancelado ou falta com valor recebido diz \"Recebido R$ X\" (mesmo quitado); normais seguem Pago e A receber; fora do indicador A receber", async () => {
+  await page.setViewportSize({ width: 1280, height: 900 }); await tema("claro");
+  const n = await page.evaluate(async (h) => {
+    const Ag = await import("./js/data/agenda.js"), Fin = await import("./js/data/financeiro.js"), D = await import("./js/data/database.js");
+    const cli = (await D.ler("clientes"))[0].id, o = {};
+    const novo = (hora, valor) => Ag.salvar({ cliente_id: cli, data: h, horario_agendado: hora, duracao_min: 60, servico: "Corte feminino", valor_centavos: valor, forma_pagamento: "Pix" });
+    const pagar = (id, v) => Fin.registrarPagamento(id, "recebimento", v, "Pix", h);
+    o.cancInt = await novo("16:00", 22000); await pagar(o.cancInt, 22000); await Ag.mudarStatus(o.cancInt, "Cancelado");   // cancelado, pagamento integral
+    o.cancParc = await novo("17:00", 22000); await pagar(o.cancParc, 5000); await Ag.mudarStatus(o.cancParc, "Cancelado"); // cancelado, pagamento parcial
+    o.faltaInt = await novo("18:00", 9000); await pagar(o.faltaInt, 9000); await Ag.mudarStatus(o.faltaInt, "Falta");       // falta, pagamento integral
+    o.faltaParc = await novo("19:00", 9000); await pagar(o.faltaParc, 3000); await Ag.mudarStatus(o.faltaParc, "Falta");    // falta, pagamento parcial
+    o.normPago = await novo("20:00", 6000); for (const s of ["Confirmado", "Em atendimento", "Realizado"]) await Ag.mudarStatus(o.normPago, s); await pagar(o.normPago, 6000); // normal, quitado
+    o.normSaldo = await novo("21:00", 12000); for (const s of ["Confirmado", "Em atendimento", "Realizado"]) await Ag.mudarStatus(o.normSaldo, s); await pagar(o.normSaldo, 2000); // normal, com saldo
+    return o;
+  }, HOJE_B8);
+  const esperado = { cancInt: ["Recebido R$ 220,00", 22000, "Pago"], cancParc: ["Recebido R$ 50,00", 5000, "Parcial"], faltaInt: ["Recebido R$ 90,00", 9000, "Pago"],
+    faltaParc: ["Recebido R$ 30,00", 3000, "Parcial"], normPago: ["Pago", 6000, "Pago"], normSaldo: ["Parcial · a receber R$ 100,00", 2000, "Parcial"] };
+  const pagamentosAntes = (await db("pagamentos")).filter((p) => Object.values(n).includes(p.atendimento_id));
+  // o dado: o valor recebido e a situação do pagamento ficam como estavam (nada é estornado nem recalculado para zero)
+  for (const [k, [, recebido, st]] of Object.entries(esperado)) { const a = await atendimento(n[k]); assert.equal(a.valor_recebido_centavos, recebido, `${k}: recebido`); assert.equal(a.status_pagamento, st, `${k}: pagamento`); }
+  assert.ok(!pagamentosAntes.some((p) => p.tipo === "estorno"), "nenhum estorno");
+  const textoCartao = (id) => page.$$eval(`article.appt:has(a.appt-client[href="#/atendimento/${id}"]) .appt-pg`, (l) => l.map((e) => e.textContent.replace(/\s+/g, " ").trim()));
+  const lidos = {};
+  // onde o cartão aparece: Hoje, o detalhe e, na Agenda, o filtro da situação (Cancelado e Falta são histórico consultável)
+  const telas = (k) => ["hoje", `atendimento/${n[k]}`, ...(k.startsWith("canc") ? [`agenda?data=${HOJE_B8}&situacao=Cancelado`] : k.startsWith("falta") ? [`agenda?data=${HOJE_B8}&situacao=Falta`] : [])];
+  for (const [k, [texto]] of Object.entries(esperado)) {
+    for (const rota of telas(k)) {
+      await ir(rota); const t = await textoCartao(n[k]); (lidos[k] ??= {})[rota] = t;
+      assert.deepEqual(t, [texto], `${rota} › ${k}: texto de pagamento do cartão`);
+      if (k.startsWith("canc") || k.startsWith("falta")) assert.ok(!/pago|a receber/i.test(t[0]), `${rota} › ${k}: nem "Pago" nem "a receber"`);
+    }
+  }
+  resultado.l9 = { ids: n, esperado, lidos };
+  // depois de desenhar as telas, os registros continuam iguais (só leitura)
+  for (const [k, [, recebido, st]] of Object.entries(esperado)) { const a = await atendimento(n[k]); assert.equal(a.valor_recebido_centavos, recebido, `${k}: recebido depois`); assert.equal(a.status_pagamento, st, `${k}: pagamento depois`); }
+  assert.deepEqual((await db("pagamentos")).filter((p) => Object.values(n).includes(p.atendimento_id)), pagamentosAntes, "histórico de pagamentos intacto");
+  // A receber: só normais (realizado ou a classificar) com saldo — cancelado e falta nunca entram, nem quitados nem parciais
+  const pend = (await db("atendimentos")).filter((a) => ["Realizado", "A classificar"].includes(a.status_atendimento) && ["Pendente", "Parcial"].includes(a.status_pagamento) && a.valor_centavos > (a.valor_recebido_centavos || 0));
+  const idsPend = pend.map((a) => a.id);
+  for (const k of ["cancInt", "cancParc", "faltaInt", "faltaParc", "normPago"]) assert.ok(!idsPend.includes(n[k]), `${k}: fora do A receber`);
+  assert.ok(idsPend.includes(n.normSaldo), "normal com saldo: no A receber");
+  const total = "R$ " + (pend.reduce((s, a) => s + a.valor_centavos - (a.valor_recebido_centavos || 0), 0) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  await ir("financeiro?aba=pendencias");
+  const hrefs = await page.$$eval("#vista .mini-list a[href^='#/atendimento/']", (l) => l.map((a) => +a.getAttribute("href").split("/")[2]));
+  assert.deepEqual([...hrefs].sort((a, b) => a - b), [...idsPend].sort((a, b) => a - b), "a aba A receber lista exatamente os atendimentos com saldo");
+  for (const k of ["cancInt", "cancParc", "faltaInt", "faltaParc"]) assert.ok(!hrefs.includes(n[k]), `${k}: fora da lista A receber`);
+  assert.equal((await page.textContent("nav.tabs a.active")).trim(), `A receber (${pend.length})`);
+  for (const rota of ["financeiro", "painel", "hoje"]) { await ir(rota);
+    const v = await page.$$eval(".kpi, .dash-metrics .today-card", (l) => l.filter((c) => c.querySelector(".stat-label")?.textContent.trim() === "A receber").map((c) => c.querySelector("strong").textContent.trim()));
+    assert.deepEqual(v, [total], `${rota}: indicador A receber = soma dos normais com saldo`); }
+  await tela("l9-cartoes");
 });

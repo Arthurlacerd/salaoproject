@@ -61,7 +61,9 @@ de dias anteriores e uma despesa; relógio 10/12/2026 10:40):
   - cartões: como no B8, "A receber R$ X" (ou "Parcial · a receber R$ X") — num agendamento futuro, é o valor que
     ainda vai ser cobrado.
 - **Falta e Cancelado não mostram "a receber"** no cartão nem no detalhe (o Financeiro também não os conta); se algo já
-  foi recebido, o cartão diz "Recebido R$ X". O saldo continua calculado igual e o pagamento continua possível pela
+  foi recebido, o cartão diz "Recebido R$ X" — também quando o atendimento estava quitado e depois foi cancelado ou
+  marcado como falta (a verificação de cancelado e falta vem antes da de "Pago"; o valor recebido e o histórico de
+  pagamentos não mudam e nada é estornado). O saldo continua calculado igual e o pagamento continua possível pela
   tela do atendimento, como antes.
 
 ### RC1 — "Registrar pagamento" abre a lista do que falta receber
@@ -161,8 +163,8 @@ no envio do encaixe, os termos de backup e manutenção, e o título da aba do n
 - **Unitários:** 222 testes — 221 aprovados, 0 falhas, 1 pulado (o backup real 9.x, que não está no repositório, como
   antes). Novo `tests/unit/plural.test.js`: `plural()` com 0, 1 e vários, número com marcação (`<strong>`) e uma
   varredura que falha se um "(s)" voltar ao texto de `js/`.
-- **Navegador (Chromium):** suíte completa com 401 testes — 401 aprovados, 0 falhas, 0 pulados. Novo
-  `tests/e2e/fase1_b9_linguagem.test.js` (22 testes):
+- **Navegador (Chromium):** suíte completa com 402 testes — 402 aprovados, 0 falhas, 0 pulados. Novo
+  `tests/e2e/fase1_b9_linguagem.test.js` (23 testes):
   - **L1** menu = título nos três perfis (e a barra inferior igual ao menu); atalhos de Hoje, do botão + e da paleta
     iguais, com o nome da tela que abrem; na linha compacta de atalhos, nenhuma palavra partida de 700 a 1920 px;
   - **L2** "Pendências" só na Agenda (varre as 34 telas); "A receber" em Hoje, Painel e Financeiro com o mesmo total;
@@ -174,9 +176,12 @@ no envio do encaixe, os termos de backup e manutenção, e o título da aba do n
     não estorna; Voltar nas observações não desfaz a conclusão); a exclusão de cliente com atendimentos continua
     recusada pelo núcleo;
   - **L7** botões sem `text-transform`; sobrancelhas em maiúsculas pela CSS e em caixa normal no código;
+  - **L9** cartão de cancelado ou falta com valor recebido (quitado ou parcial): "Recebido R$ X", sem "Pago" nem "a receber";
+    normal quitado segue "Pago" e normal com saldo segue "Parcial · a receber R$ X"; valores e histórico de pagamentos
+    intactos; cancelado e falta fora do indicador, da aba e da lista "A receber";
   - **L8** claro e escuro: 34 telas em 320, 390, 768 e 1280 px sem rolagem horizontal e sem título, botão ou aba fora
     da tela; "Mais ações" e os diálogos cabem em 320 px; título e saudação de Hoje com contraste ≥ 4,5:1.
-- **Controle negativo:** o mesmo arquivo na 11.12.0 falha em 20 dos 22 testes. Passam só "L3 func" (a permissão não
+- **Controle negativo:** o mesmo arquivo na 11.12.0 falha em 20 dos 22 primeiros testes. Passam só "L3 func" (a permissão não
   mudou) e a linha de atalhos de 700 a 1920 px (os rótulos antigos eram mais curtos; o teste guarda a correção da
   CSS). "L3 recep" falha só nos nomes dos atalhos ("Novo cliente", "Novo atendimento"), não na permissão; L8 falha
   porque, em 390 px, a aba ativa "Pendências (3)" ficava cortada (247–382 px).

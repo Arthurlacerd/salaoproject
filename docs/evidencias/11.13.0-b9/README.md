@@ -63,6 +63,7 @@ em 1150 px o ícone sai.
 | Detalhe (realizado com saldo) | Valor · Recebido · **Falta receber** | Valor · Recebido · **A receber** |
 | Detalhe (falta) | Valor · Recebido · Falta receber | Valor · Recebido |
 | Cartão (falta) | "A receber R$ 45,00" | — |
+| Cartão (cancelado ou falta, já quitado) | "Pago" (ajuste do PR #24) | "Recebido R$ X" (`medidas/cartoes-recebido.json`, `pranchas/cartoes-recebido.jpg`) |
 
 O total é o mesmo nas três telas, antes e depois (R$ 260,00). "pendênci" no texto visível das 34 telas: antes **12
 ocorrências em 8 telas** (Hoje, Agenda nas três visões, Painel e as três abas do Financeiro); depois **6, só na
@@ -131,6 +132,7 @@ A faixa de abas é a única faixa que rola (`.tabs`, `overflow-x: auto`); a medi
 | `formularios-390.jpg` | rodapé dos formulários, antes \| depois |
 | `dialogos-{claro,escuro}-390.jpg` | os sete diálogos, antes \| depois |
 | `dialogos-claro-320.jpg` | os diálogos em 320 px (janela inteira), antes (cima) \| depois (baixo) |
+| `cartoes-recebido.jpg` | cartões de cancelado e falta (quitados e parciais), normal quitado e normal com saldo: antes \| depois, claro e escuro |
 | `telas-{claro,escuro}-{320,390,768,1280}.jpg` | Hoje, Financeiro › A receber, Painel e o detalhe de um atendimento com saldo, primeira tela, antes \| depois |
 
 As capturas completas ficam em `capturas/` (fora do git; regeradas pela ferramenta).

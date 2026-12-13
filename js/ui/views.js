@@ -71,9 +71,10 @@ function acoesCartao(a, { consultar = true } = {}) {
 const semAReceber = (a) => ["Cancelado", "Falta"].includes(a.status_atendimento) || a.status_pagamento === "Cancelado";
 /** H7: o pagamento aparece UMA vez, como texto junto do valor (antes: selo de pagamento + "A receber"). */
 function pagamentoCartao(a) {
+  // 11.13.0 (B9, G9): cancelado ou falta vem primeiro — mesmo quitado, o cartão diz "Recebido R$ X", não "Pago" (o valor recebido não muda)
+  if (semAReceber(a) && a.valor_recebido_centavos > 0) return `<small class="appt-pg">Recebido ${moeda(a.valor_recebido_centavos)}</small>`;
   if (a.status_pagamento === "Pago") return `<small class="appt-pg">Pago</small>`;
   if (a.saldo > 0 && !semAReceber(a)) return `<small class="appt-pg">${a.status_pagamento && a.status_pagamento !== "Pendente" ? esc(a.status_pagamento) + " · a receber" : "A receber"} ${moeda(a.saldo)}</small>`;
-  if (semAReceber(a) && a.valor_recebido_centavos > 0) return `<small class="appt-pg">Recebido ${moeda(a.valor_recebido_centavos)}</small>`; // B9 (G9)
   // sem saldo: o que o selo de pagamento dizia e o selo da situação não diz (o "Cancelado" do atendimento cancelado não se repete)
   if (a.status_pagamento === "Cancelado" && a.status_atendimento !== "Cancelado") return `<small class="appt-pg">Pagamento cancelado</small>`;
   if (["Estornado", "Não informado"].includes(a.status_pagamento)) return `<small class="appt-pg">${esc(a.status_pagamento)}</small>`;
