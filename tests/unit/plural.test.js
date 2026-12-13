@@ -25,9 +25,35 @@ test("plural: expressão inteira concorda (substantivo, adjetivo e verbo)", () =
   assert.equal(plural(0, "outro problema", "outros problemas"), "0 outros problemas");
 });
 
-test("plural: o número pode vir formatado (ex.: em negrito), a palavra segue o valor", () => {
-  assert.equal(plural(1, "agendamento de dia anterior", "agendamentos de dias anteriores", "<strong>1</strong>"), "<strong>1</strong> agendamento de dia anterior");
-  assert.equal(plural(2, "agendamento de dia anterior", "agendamentos de dias anteriores", "<strong>2</strong>"), "<strong>2</strong> agendamentos de dias anteriores");
+test("plural: o número pode sair em negrito (destaque), a palavra segue o valor", () => {
+  assert.equal(plural(1, "agendamento de dia anterior", "agendamentos de dias anteriores", true), "<strong>1</strong> agendamento de dia anterior");
+  assert.equal(plural(2, "agendamento de dia anterior", "agendamentos de dias anteriores", true), "<strong>2</strong> agendamentos de dias anteriores");
+  assert.equal(plural(2, "a", "b", false), "2 b"); assert.equal(plural(2, "a", "b"), "2 b");
+});
+
+// 11.13.1 (P3-01): o resultado é HTML seguro. Nada que seja dado (número, palavras) vira marcação — nem se alguém passar um
+// registro por engano — e o 4º parâmetro não aceita mais HTML pronto (só o destaque true).
+const HOSTIS = ['"><img src=x onerror=alert(1)>', "<script>alert(1)</script>", "<svg onload=alert(1)>", "'><b>x</b>", "&lt;já escapado&gt;", "a&b"];
+test("plural: texto hostil em qualquer argumento sai como texto (sem <, > nem aspas soltas)", () => {
+  for (const h of HOSTIS) {
+    for (const r of [plural(h, "um", "vários"), plural(1, h, "vários"), plural(2, "um", h), plural(h, h, h, true), plural(1, h, h, h)]) {
+      const semStrong = r.replace(/<\/?strong>/g, ""); // o único marcador que a função mesma produz
+      assert.ok(!/[<>"']/.test(semStrong), `sem marcação ou aspa solta: ${r}`);
+    }
+  }
+  assert.equal(plural('"><img src=x onerror=alert(1)>', "um", "vários"), "&quot;&gt;&lt;img src=x onerror=alert(1)&gt; vários", "valor não numérico: plural, texto escapado");
+  assert.equal(plural(1, "<b>um</b>", "varios"), "1 &lt;b&gt;um&lt;/b&gt;");
+});
+test("plural: o 4º argumento não vira HTML (só true dá negrito)", () => {
+  assert.equal(plural(1, "um", "vários", "<strong>1</strong>"), "1 um");
+  assert.equal(plural(3, "um", "vários", "<img src=x onerror=1>"), "3 vários");
+  assert.equal(plural(3, "um", "vários", 1), "3 vários");
+  assert.equal(plural(3, "um", "vários", "true"), "3 vários");
+});
+test("plural: valores comuns não mudam (0, 1, muitos, texto numérico, decimal); sem valor, sai vazio", () => {
+  assert.equal(plural(0, "item", "itens"), "0 itens"); assert.equal(plural(1, "item", "itens"), "1 item"); assert.equal(plural(1000, "item", "itens"), "1000 itens");
+  assert.equal(plural(1.5, "item", "itens"), "1.5 itens"); assert.equal(plural(null, "item", "itens"), " itens", "antes (11.13.0) saía o texto \"null\""); assert.equal(plural(undefined, "item", "itens"), " itens");
+  assert.equal(plural("1", "item", "itens"), "1 item"); assert.equal(plural(" 1 ", "item", "itens"), " 1  item", "espaços ficam (o número vem do código, não de texto livre)");
 });
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
