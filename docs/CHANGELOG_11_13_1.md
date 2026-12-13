@@ -59,6 +59,8 @@ A quantidade vem de `localStorage` (`salao_marca`), que é texto controlável. O
 chegasse à tela (só valores que a linguagem converte em número positivo passam), então não era explorável — mas a
 interpolação dependia desse acaso.
 
+### Achado adicional (separado dos quatro P3): marca corrompida derrubava a abertura
+
 A investigação achou um problema vizinho, **já presente na 11.13.0** (reproduzido na `main`; o mesmo portão `m.clientes > 0` já existia antes do B9): uma marca
 com `clientes` igual a um objeto cujo `toString` não é função (`{"toString":1}`) faz o `m.clientes > 0` lançar
 `TypeError: Cannot convert object to primitive value` e o app **não abre** (tela em branco). Exige alterar o `localStorage`
@@ -69,12 +71,20 @@ Correção: `qtdMarca(m)` (`js/app.js`) só aceita número ou texto numérico (q
 (`esc` de um objeto sem `toString` também lançaria). Marcas legítimas (número gravado por `Bkp.marcar`) não mudam; `["1"]` e
 `0.4`, que antes passavam por acaso, agora contam 0.
 
+**Por que pertence a este escopo:** é o mesmo valor (`m.clientes`) e a mesma linha de código (o portão e a interpolação do P3-04). Tratar
+só o escape, deixando a conversão `m.clientes > 0` como estava, deixaria o valor não confiável entrar na tela por outro caminho
+(e travar a abertura). A correção é a mesma validação de tipo e não muda nenhum comportamento de dados legítimos.
+
+**Quando ocorre:** só em aparelho sem nenhum usuário (o portão é `!existeAlgum() && …`), que é justamente o caso em que a marca é consultada.
+
 ## Testes
 
 - `tests/unit/plural.test.js`: destaque, valores comuns e entradas hostis em todos os argumentos.
 - `tests/unit/confirmacoes_perigo.test.js` (novo): varredura estática descrita em P3-02.
 - `tests/e2e/seguranca_p3.test.js` (novo, Chromium): S1 dados hostis em diálogos e telas; S2 o fluxo de teclado dos três
   diálogos destrutivos; S3 confirmação comum; S4 a tela de dados não encontrados com marcas normais, hostis, malformadas e que antes derrubavam a abertura.
+- `tests/e2e/boot_marca_corrompida.test.js` (novo, Chromium): o achado adicional, isolado. Na `main` 3 de 6 falham (a abertura lança
+  `TypeError`); na 11.13.1 passam os 6. Os 3 casos de marca válida ou já tratada passam nas duas versões.
 - Os testes existentes não foram alterados nem removidos, exceto o do `plural()` com 4º argumento em HTML.
 
 ## Fora do escopo (não mudou)
