@@ -1,0 +1,1264 @@
+{
+ "claro-320": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "nav.bottom-nav",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "button.fab",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 15,
+   "comSombraNaPagina": 48,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5,
+    "span.nav-label 10.88": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": 6,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 4,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": 0,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 2.5,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "claro-390": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "nav.bottom-nav",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "button.fab",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 17,
+   "comSombraNaPagina": 48,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": 6,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 4,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": 0,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 2.5,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "claro-768": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    }
+   ],
+   "comSombraNaTela": 30,
+   "comSombraNaPagina": 53,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": 4,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": 0,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "claro-1280": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    }
+   ],
+   "comSombraNaTela": 28,
+   "comSombraNaPagina": 53,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": 4,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 0,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": 0,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "escuro-320": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "nav.bottom-nav",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "button.fab",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 15,
+   "comSombraNaPagina": 48,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5,
+    "span.nav-label 10.88": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": 6,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 4,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": 0,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 2.5,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "escuro-390": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "nav.bottom-nav",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "button.fab",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 17,
+   "comSombraNaPagina": 48,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": 6,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 4,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": null,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": 0,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": 2.5,
+    ".header-new": null
+   },
+   "fabToca": false,
+   "fundosDosIndicadores": [
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "escuro-768": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    }
+   ],
+   "comSombraNaTela": 30,
+   "comSombraNaPagina": 53,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": 4,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 2.5,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": 0,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ },
+ "escuro-1280": {
+  "antes": {
+   "md": [
+    {
+     "el": "section.dash-hero",
+     "deslocamento": 6,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "a.qa",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "section.panel",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": true
+    },
+    {
+     "el": "article.today-card",
+     "deslocamento": 4,
+     "naTela": false
+    },
+    {
+     "el": "section.panel.panel-pad",
+     "deslocamento": 4,
+     "naTela": false
+    }
+   ],
+   "comSombraNaTela": 28,
+   "comSombraNaPagina": 53,
+   "pequenos": {
+    "span 11.5": 8,
+    "small 11.5": 8,
+    "small.appt-pg 11.5": 6,
+    "span.money 11.5": 5
+   },
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 6,
+    ".qa": 4,
+    ".dash-main > .panel:not(.next-card)": 4,
+    ".today-card": 4,
+    ".dash-side > .panel": 4,
+    ".mini-stats > div": 2.5,
+    ".ico-tile": 0,
+    ".eyebrow": 2.5,
+    ".badge": 0,
+    ".appt": 2.5,
+    ".act-btn:not(.act-primary)": 2.5,
+    ".brand-mark": 2.5,
+    ".net-pill": 2.5,
+    ".profile-chip": 2.5,
+    ".appbar .icon-button": 2.5,
+    ".global-search input": 2.5,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(168, 94, 112)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": false
+  },
+  "depois": {
+   "md": [
+    {
+     "el": "section.panel.next-card",
+     "deslocamento": 4,
+     "naTela": true
+    }
+   ],
+   "comSombraNaTela": 3,
+   "comSombraNaPagina": 8,
+   "pequenos": {},
+   "rolagem": 0,
+   "papeis": {
+    ".dash-hero": 0,
+    ".qa": 0,
+    ".dash-main > .panel:not(.next-card)": 0,
+    ".today-card": 0,
+    ".dash-side > .panel": 0,
+    ".mini-stats > div": 0,
+    ".ico-tile": 0,
+    ".eyebrow": 0,
+    ".badge": 0,
+    ".appt": 0,
+    ".act-btn:not(.act-primary)": 0,
+    ".brand-mark": 0,
+    ".net-pill": 0,
+    ".profile-chip": 0,
+    ".appbar .icon-button": 0,
+    ".global-search input": 0,
+    ".bottom-nav": null,
+    ".next-card": 4,
+    ".next-card .act-primary": 2.5,
+    ".appt .act-primary": 2.5,
+    ".fab": null,
+    ".header-new": 2.5
+   },
+   "fabToca": null,
+   "fundosDosIndicadores": [
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)",
+    "rgb(37, 31, 30)"
+   ],
+   "texto": "10/12/2026 · QUINTA-FEIRA Hoje Bom dia! Nova cliente Novo agendamento Nova despesa Novo serviço Registrar pagamento PRÓXIMO ATENDIMENTO Confirmado 11:00 Daniela Rocha Manicure e pedicure · 60 min Consultar Agenda de hoje Abrir agenda 07:00 até 08:00 60 min Gabriela Nunes Design de sobrancelhas Falta R$ 45,00 Editar ou remarcar 08:00 até 09:00 60 min Ana Paula Ferreira de Albuquerque Mechas com tratamento Realizado R$ 1.250,00 Pago Mais ações — Ana Paula Ferreira de Albuquerque, 08:00 09:00 até 10:00 60 min Beatriz Santos Corte feminino Realizado R$ 220,00 Parcial · a receber R$ 170,00 Receber Mais ações — Beatriz Santos, 09:00 09:30 até 10:00 Encaixe Helena Prado Escova modelada Realizado R$ 90,00 A receber R$ 90,00 Receber Mais ações — Helena Prado, 09:30 10:00 até 11:00 60 min Carla Mendes Escova modelada Em atendimento R$ 90,00 A receber R$ 90,00 Concluir Mais ações — Carla Mendes, 10:00 11:00 até 12:00 60 min Daniela Rocha Manicure e pedicure Confirmado R$ 60,00 A receber R$ 60,00 Iniciar Mais ações — Daniela Rocha, 11:00 13:00 até 15:00 120 min Eduarda Lima Coloração completa Agendado R$ 320,00 A receber R$ 320,00 Confirmar Mais ações — Eduarda Lima, 13:00 15:00 até 16:00 60 min Fernanda Souza Corte feminino Cancelado R$ 220,00 Editar ou remarcar ATENDIMENTOS 6 3 realizados RECEBIDO HOJE R$ 1.300,00 Previsto R$ 2.030,00 · 1 pago A RECEBER R$ 260,00 2 atendimentos, todos os períodos Ver valores a receber HORÁRIOS LIVRES 2 Próximo: 12:00–13:00 Clientes 1 ANIVERSÁRIOS 0 SEM VISITA HÁ 30+ DIAS 1 VIP SEM AGENDAMENTO Hoje: Helena Prado Ver clientes sem visita",
+   "controles": 48,
+   "marca": true
+  },
+  "igual": {
+   "texto": true,
+   "controles": true
+  }
+ }
+}
