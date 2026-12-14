@@ -78,8 +78,9 @@ Hoje, antes (11.13.1) → depois, 320 / 390 / 768 / 1280 px, nos dois temas (res
 
 As 3 sombras restantes da primeira tela são o cartão do próximo atendimento (md) e duas ações sm ("Consultar" e o botão flutuante no celular ou "Agendar" no desktop).
 
-**Demais telas:** 33 telas × 2 temas × 4 larguras = 264 comparações de "impressão digital" de estilo de todos os elementos (sombra, contorno, tamanho da fonte, cores,
-transformação, exibição), antes × depois: **0 diferenças** e nenhuma mudança de rolagem. Na Hoje, 8 de 8 combinações diferem (como esperado).
+**Demais telas:** 33 telas × 2 temas × 4 larguras = 264 comparações antes × depois, **pela identidade estrutural** de cada elemento (tag, id, classes e posição entre irmãos equivalentes) e por 63 propriedades
+calculadas (sombra, bordas dos 4 lados, raios, contorno, decoração do texto, filtros, tipografia, cores, caixa): **0 diferenças de estilo, 0 de estrutura** (109.300 elementos medidos) e nenhuma mudança de rolagem;
+`tela-hoje` só na Hoje. Na Hoje, 8 de 8 combinações diferem de estilo (como esperado) e 0 de estrutura. A versão anterior da ferramenta comparava os elementos pela posição e só 15 propriedades; ver `docs/evidencias/11.14.0-b10/README.md`.
 
 ## Testes
 

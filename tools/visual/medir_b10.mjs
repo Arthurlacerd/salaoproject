@@ -19,6 +19,7 @@
 import path from "node:path";
 import { mkdirSync, writeFileSync, rmSync, cpSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { servidor, navegador, abrir, configurarAdmin, versaoGit, limpar, RAIZ } from "../../tests/e2e/_ambiente.js";
 import { semearDiaB8, AGORA_B8 } from "../../tests/e2e/_dia_b8.js";
 
@@ -75,17 +76,39 @@ const lerHoje = (page, vh) => page.evaluate((vh) => {
     texto: document.querySelector("#vista").innerText.replace(/\s+/g, " ").trim(), controles: document.querySelectorAll("#vista a, #vista button, #vista input, #vista select").length,
     marca: document.body.classList.contains("tela-hoje") };
 }, vh);
-/** "Impressão digital" de estilo: uma linha por elemento do <body>, na ordem do documento (o HTML é o mesmo antes e depois). */
-const impressao = (page) => page.evaluate(() => {
-  const P = ["boxShadow", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderTopColor", "fontSize", "fontWeight", "color", "backgroundColor", "transform", "display", "textTransform", "opacity", "outlineStyle"];
-  const lin = []; for (const e of document.querySelectorAll("body, body *")) { const s = getComputedStyle(e); lin.push({ e: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""), v: P.map((p) => s[p]) }); }
-  return { P, lin, corpo: document.body.className, rolagem: document.documentElement.scrollWidth - innerWidth };
-});
-function comparar(a, b) {
-  if (a.lin.length !== b.lin.length) return { mudou: -1, motivo: `número de elementos diferente: ${a.lin.length} ≠ ${b.lin.length}`, exemplos: [] };
-  const exemplos = []; let mudou = 0; const porProp = {};
-  a.lin.forEach((x, i) => { const y = b.lin[i]; a.P.forEach((p, j) => { if (x.v[j] !== y.v[j]) { mudou++; porProp[p] = (porProp[p] || 0) + 1; if (exemplos.length < 6) exemplos.push(`${x.e} ${p}: ${x.v[j]} → ${y.v[j]}`); } }); });
-  return { mudou, porProp, exemplos, rolagem: [a.rolagem, b.rolagem] };
+/** "Impressão digital" de estilo: uma entrada por elemento do <body>, com IDENTIDADE ESTRUTURAL (caminho: tag, id, classes e posição entre irmãos equivalentes) e os estilos calculados.
+ *  A classe de escopo `tela-hoje` do próprio <body> não entra na identidade (ela é verificada à parte, em `corpo`); qualquer outra diferença de estrutura é falha. */
+export const PROPS = [
+  // as 15 propriedades da primeira versão (nenhuma foi retirada)
+  "boxShadow", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderTopColor", "fontSize", "fontWeight", "color", "backgroundColor", "transform", "display", "textTransform", "opacity", "outlineStyle",
+  // ampliação: bordas (cores e estilos de todos os lados, raios), contorno, decoração do texto, filtros, tipografia e caixa
+  "borderRightColor", "borderBottomColor", "borderLeftColor", "borderTopStyle", "borderRightStyle", "borderBottomStyle", "borderLeftStyle",
+  "borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius",
+  "outlineWidth", "outlineColor", "outlineOffset",
+  "textDecorationLine", "textDecorationColor", "textDecorationStyle", "textDecorationThickness", "textUnderlineOffset",
+  "filter", "backdropFilter", "mixBlendMode",
+  "fontFamily", "fontStyle", "lineHeight", "letterSpacing", "textAlign", "whiteSpace", "textOverflow", "wordSpacing",
+  "backgroundImage", "visibility", "position", "overflowX", "overflowY", "zIndex", "cursor",
+  "width", "height", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginRight", "marginBottom", "marginLeft", "gap",
+];
+const impressao = (page) => page.evaluate((PROPS) => {
+  const lin = [], sig = (e) => { const cl = typeof e.className === "string" ? e.className.trim().split(/\s+/).filter((c) => c && !(e === document.body && c === "tela-hoje")) : []; return e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (cl.length ? "." + cl.join(".") : ""); };
+  const visita = (e, caminho) => { const s = getComputedStyle(e); lin.push({ c: caminho, v: PROPS.map((p) => s[p]) });
+    const cont = new Map(); for (const f of e.children) { const g = sig(f), n = cont.get(g) || 0; cont.set(g, n + 1); visita(f, `${caminho} > ${g}[${n}]`); } };
+  visita(document.body, sig(document.body) + "[0]");
+  return { P: PROPS, lin, corpo: document.body.className, rolagem: document.documentElement.scrollWidth - innerWidth };
+}, PROPS);
+/** Compara duas impressões PELA IDENTIDADE ESTRUTURAL, nunca só pela posição: elementos que existem só de um lado (ou em outro lugar da árvore) são falha estrutural e NÃO têm o estilo comparado
+ *  com o de outro elemento; os elementos comuns têm todas as propriedades comparadas. `mudou` = diferenças de estilo; `estrutural` = elementos só de um lado. */
+export function comparar(a, b) {
+  const mb = new Map(b.lin.map((y) => [y.c, y])), ma = new Map(a.lin.map((x) => [x.c, x]));
+  const soAntes = a.lin.filter((x) => !mb.has(x.c)).map((x) => x.c), soDepois = b.lin.filter((y) => !ma.has(y.c)).map((y) => y.c);
+  // mesma identidade em ordem diferente (irmãos trocados de lugar) também é diferença estrutural
+  const oa = a.lin.filter((x) => mb.has(x.c)).map((x) => x.c), ob = b.lin.filter((y) => ma.has(y.c)).map((y) => y.c), reordenados = oa.filter((c, i) => c !== ob[i]).length;
+  const exemplos = [], porProp = {}; let mudou = 0;
+  for (const x of a.lin) { const y = mb.get(x.c); if (!y) continue; a.P.forEach((p, j) => { if (x.v[j] !== y.v[j]) { mudou++; porProp[p] = (porProp[p] || 0) + 1; if (exemplos.length < 6) exemplos.push(`${x.c.split(" > ").slice(-2).join(" > ")} ${p}: ${x.v[j]} → ${y.v[j]}`); } }); }
+  const estrutural = soAntes.length + soDepois.length + reordenados, motivo = estrutural ? `estrutura diferente: ${soAntes.length} só antes, ${soDepois.length} só depois, ${reordenados} fora de ordem` : undefined;
+  return { mudou, estrutural, soAntes: soAntes.slice(0, 4), soDepois: soDepois.slice(0, 4), porProp, exemplos, rolagem: [a.rolagem, b.rolagem], motivo, elementos: [a.lin.length, b.lin.length] };
 }
 
 async function main() {
@@ -116,15 +139,16 @@ async function main() {
       for (const t of TEMAS) for (const w of Object.keys(VP)) { await Promise.all([A, D].map(async (X) => { await tema(X.page, t); await X.page.setViewportSize({ width: +w, height: VP[w] }); }));
         for (const [ri, r] of rotas.entries()) { const f = {};
           for (const X of [A, D]) { await ir(X.page, ROTAS(X.ids)[ri]); f[X.nome] = await impressao(X.page); if (r === "hoje" && w === "1280" || r === "painel" && w === "390") await X.page.screenshot({ path: path.join(SAIDA, "capturas", `tela-${X.nome}-${slug(r)}-${t}-${w}.png`) }); }
-          const c = comparar(f.antes, f.depois), ehHoje = r === "hoje"; saida[`${t}|${w}|${r}`] = { ehHoje, corpoAntes: f.antes.corpo, corpoDepois: f.depois.corpo, mudou: c.mudou, porProp: c.porProp, exemplos: c.exemplos, rolagem: c.rolagem, motivo: c.motivo };
+          const c = comparar(f.antes, f.depois), ehHoje = r === "hoje"; saida[`${t}|${w}|${r}`] = { ehHoje, corpoAntes: f.antes.corpo, corpoDepois: f.depois.corpo, elementos: c.elementos, estrutural: c.estrutural, soAntes: c.soAntes, soDepois: c.soDepois, mudou: c.mudou, porProp: c.porProp, exemplos: c.exemplos, rolagem: c.rolagem, motivo: c.motivo };
           if (f.antes.corpo !== "" || f.depois.corpo !== (ehHoje ? "tela-hoje" : "")) { falhas++; console.log(`CLASSE DO CORPO INESPERADA — ${t} ${w} ${r}: antes "${f.antes.corpo}", depois "${f.depois.corpo}"`); }
-          if (!ehHoje && c.mudou !== 0) { falhas++; console.log(`DIFERENÇA FORA DA HOJE — ${t} ${w} ${r}: ${c.mudou} ${c.motivo || ""} ${c.exemplos.join(" | ")}`); } }
+          if (!ehHoje && (c.mudou !== 0 || c.estrutural !== 0)) { falhas++; console.log(`DIFERENÇA FORA DA HOJE — ${t} ${w} ${r}: estilo ${c.mudou}, estrutura ${c.estrutural} ${c.motivo || ""} ${[...c.soAntes, ...c.soDepois].join(" | ")} ${c.exemplos.join(" | ")}`); }
+          if (ehHoje && c.estrutural !== 0) { falhas++; console.log(`ESTRUTURA DIFERENTE NA HOJE — ${t} ${w}: ${c.motivo} ${[...c.soAntes, ...c.soDepois].join(" | ")}`); } }
         console.log(`telas ${t} ${w}: ${rotas.length} telas comparadas`); }
       const fora = Object.entries(saida).filter(([k, v]) => !v.ehHoje), hoje = Object.entries(saida).filter(([k, v]) => v.ehHoje);
-      saida._resumo = { telasForaDaHoje: fora.length, comDiferenca: fora.filter(([, v]) => v.mudou !== 0).length, elementosAlteradosForaDaHoje: fora.reduce((s, [, v]) => s + Math.max(0, v.mudou), 0),
+      saida._resumo = { telasForaDaHoje: fora.length, comDiferenca: fora.filter(([, v]) => v.mudou !== 0 || v.estrutural !== 0).length, elementosAlteradosForaDaHoje: fora.reduce((s, [, v]) => s + Math.max(0, v.mudou), 0), diferencasEstruturaForaDaHoje: fora.filter(([, v]) => v.estrutural !== 0).length, estruturaDiferenteNaHoje: hoje.filter(([, v]) => v.estrutural !== 0).length, propriedadesComparadas: PROPS.length, elementosMedidos: fora.reduce((s, [, v]) => s + v.elementos[0], 0),
         classeResidualForaDaHoje: fora.filter(([, v]) => v.corpoDepois !== "").length, hojeComClasse: hoje.filter(([, v]) => v.corpoDepois === "tela-hoje").length, hojeComDiferenca: hoje.filter(([, v]) => v.mudou !== 0).length, hojeTotal: hoje.length };
       grava("telas", saida); console.log("resumo:", JSON.stringify(saida._resumo)); if (falhas) process.exitCode = 1;
     }
   } finally { await nav.close(); await A.srv.fechar(); await D.srv.fechar(); limpar(dirAntes, dirDepois); }
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e); process.exit(1); }); // importável (comparar) sem rodar a medição

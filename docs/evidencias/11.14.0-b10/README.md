@@ -32,13 +32,22 @@ Origem dos 27 textos < 12 px (11,5 px): `css/style8.css:135,138` (`.appt-time sp
 ## 2. As outras telas não mudaram (`medidas/telas.json`)
 
 Para cada uma das 34 rotas da administração (Hoje e as 33 outras: Agenda e suas visões, Atendimentos, formulários, Clientes, Serviços, Painel, Financeiro e abas, Despesas, Dados, Desfazer,
-Privacidade, Usuários, Configurações, Minha senha, Auditoria, Instalar, Integridade, Diagnóstico, Manutenção, Sobre), em 2 temas × 4 tamanhos, a ferramenta lê o estilo calculado de **todos**
-os elementos do `<body>` (sombra, contorno, tamanho e peso da fonte, cor, fundo, transformação, exibição, maiúsculas/minúsculas do texto, opacidade e estilo do contorno) e compara antes × depois elemento a elemento.
+Privacidade, Usuários, Configurações, Minha senha, Auditoria, Instalar, Integridade, Diagnóstico, Manutenção, Sobre), em 2 temas × 4 tamanhos, a ferramenta compara antes × depois **pela identidade estrutural**
+de cada elemento do `<body>`, e não pela posição na lista:
+
+- **Identidade:** o caminho do elemento na árvore — tag, `id`, classes e posição entre irmãos equivalentes em cada nível (ex.: `body > div.shell[0] > main#conteudo-principal.container[0] > div#vista[0] > section.dash-hero[0]`).
+  A única classe ignorada é `tela-hoje` do próprio `<body>` (verificada à parte). Elemento que existe só de um lado, em outro lugar da árvore, com outra classe ou id, ou irmãos trocados de ordem = **falha estrutural**;
+  o estilo de elementos diferentes **nunca é comparado entre si**.
+- **63 propriedades calculadas** por elemento (as 15 da primeira versão foram mantidas): sombra; largura, cor e estilo das bordas dos 4 lados; os 4 raios; contorno (estilo, largura, cor, deslocamento);
+  decoração do texto (linha, cor, estilo, espessura, deslocamento); `filter`, `backdrop-filter`, `mix-blend-mode`; tipografia (família, tamanho, peso, estilo, altura de linha, espaçamentos, alinhamento, quebra, reticências);
+  cor e fundo (inclusive `background-image`); transformação, exibição, visibilidade, posição, overflow, `z-index`, cursor, opacidade; largura, altura, margens, preenchimentos e `gap`.
+- **Fora da Hoje, qualquer diferença de estilo ou de estrutura é falha** (a ferramenta sai com código 1); na Hoje, diferença de estilo é esperada e diferença de estrutura também é falha (o HTML da Hoje é o mesmo).
+- Controle negativo: comparando com a versão anterior do piloto (`--antes 7e9a367`, em que o cabeçalho da Hoje ainda tinha a classe `hoje-marca`), a ferramenta aponta a diferença estrutural na Hoje nas 8 combinações e sai com código 1.
 
 | | Telas | Comparações | Com diferença |
 |---|---|---|---|
-| Fora da Hoje | 33 | 264 | **0** (0 elementos alterados; rolagem horizontal igual) |
-| Hoje | 1 | 8 | 8 de 8 (esperado) |
+| Fora da Hoje | 33 | 264 | **0** de estilo e **0** de estrutura (109.300 elementos medidos; rolagem horizontal igual) |
+| Hoje | 1 | 8 | 8 de 8 com diferença de estilo (esperado); **0** de estrutura |
 
 Em todas as 34 rotas a ferramenta também registra a classe do `<body>` depois do desenho: **`tela-hoje` só na Hoje** (8 de 8 combinações) e **vazia em todas as outras** (264 de 264).
 
