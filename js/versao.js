@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.13.0",
-  "data": "2026-12-11",
+  "versao": "11.13.1",
+  "data": "2026-12-13",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Cada tela tem o mesmo nome no menu e no título; os atalhos dizem para onde levam (Nova cliente, Novo agendamento) e \"Registrar pagamento\" abre direto os valores a receber",
-    "\"Pendências\" agora é só da Agenda (agendamentos passados sem conclusão); os valores ainda não pagos aparecem como \"A receber\" em Hoje, Painel e Financeiro",
-    "Textos sem \"(s)\" (1 cliente, 2 clientes) e diálogos que dizem o que vai acontecer, com o botão da ação (ex.: \"Cancelar atendimento\") e \"Voltar\" para desistir"
+    "Segurança: diálogos de ação destrutiva (excluir cliente ou despesa, cancelar atendimento) abrem com o foco em \"Voltar\"; apertar Enter ao abrir não executa mais a ação",
+    "Segurança: textos com quantidade e a tela de dados não encontrados passam a tratar qualquer conteúdo como texto, nunca como código",
+    "Remover a data de nascimento inválida passa a ter o destaque de ação destrutiva"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -70,7 +70,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "9d65c4425339551df57cba49b83790468da8cbe1f76b0abd260d5b19a1514d6c",
+    "js/app.js": "78be9ab001edba4ded7a9dabee597eab2c3d07ccd82d456d3a5c66286d7957cb",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -100,8 +100,8 @@ globalThis.SALAO_VERSAO = {
     "js/ui/icones.js": "e1db8ce43e2b0a1611735174945fd38d9ad47f6b7a7dbe3e7a19242128db399d",
     "js/ui/shell.js": "bc30fc93f0e30f684880a10a1004551584888c6bb86dd9fc99c1f5d8758877f3",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
-    "js/ui/util.js": "d899042106f1a3c4218fa2245a8f97ae7e0e6ad11c3c97f70de7928df75f135f",
-    "js/ui/views.js": "5b157761cf1b2b68b8c1137c6bd4fa33d003d95b9321622b8770d026e5a51082",
+    "js/ui/util.js": "b6e13aebc86b7da4ba1c7333e82aa0adac38b01184110b9b0336ab942fa4d50f",
+    "js/ui/views.js": "66d5297ec03a37b838fcc04082a8dda0d60af0d1657c554f2c8bcd567ca56bde",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

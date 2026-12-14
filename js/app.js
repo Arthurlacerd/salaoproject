@@ -37,8 +37,12 @@ async function verificarSemLogin(el, f) {
   try { const rel = await Rst.analisarArquivo(f); if (!vigente()) return leituraDescartada(); await mostrarPrevia(el, rel, f.name, { publico: true, vigente }); }
   catch (err) { if (!vigente()) return leituraDescartada(err); el.querySelector("#arq").value = ""; erroNaPrevia(el, "Não foi possível verificar o arquivo (nada foi alterado)", err); }
 }
+/** 11.13.1 (P3-04): a marca (salao_marca) vem do localStorage — texto que alguém pode ter mexido. A quantidade só vale se for número
+ *  (ou texto numérico), sempre inteira e ≥ 0; qualquer outra coisa (objeto, lista, HTML) conta 0 e não abre a tela nem derruba o boot. */
+const qtdMarca = (m) => { const v = m && m.clientes, n = typeof v === "number" || typeof v === "string" ? Number(v) : NaN; return Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : 0; };
 async function recuperacao(m) { // dados perdidos: aparelho sem usuários — restauração sem login permitida (D1)
-  const el = tela("Seus dados não foram encontrados", `<p>Este aparelho já tinha ${plural(m.clientes, "cliente cadastrada", "clientes cadastradas")} (última marcação: ${esc(m.quando)}), mas o banco está vazio. Isso acontece quando os <strong>dados do site são limpos</strong> no navegador, o app é desinstalado ou o modo privado é usado.</p><p class="muted">Não é possível recuperar dados apagados sem um arquivo de backup. Se você tiver um <strong>.salaobackup</strong>, restaure-o abaixo.</p><label class="field">Arquivo de backup<input type="file" id="arq" accept=".salaobackup,.json"></label><div class="form-actions"><button class="button" id="rest">Verificar arquivo</button><button class="button button-light" id="novo">Começar do zero</button></div><div id="previa"></div>`);
+  const qtd = qtdMarca(m), quando = typeof m.quando === "string" ? m.quando : "";
+  const el = tela("Seus dados não foram encontrados", `<p>Este aparelho já tinha ${plural(qtd, "cliente cadastrada", "clientes cadastradas")} (última marcação: ${esc(quando)}), mas o banco está vazio. Isso acontece quando os <strong>dados do site são limpos</strong> no navegador, o app é desinstalado ou o modo privado é usado.</p><p class="muted">Não é possível recuperar dados apagados sem um arquivo de backup. Se você tiver um <strong>.salaobackup</strong>, restaure-o abaixo.</p><label class="field">Arquivo de backup<input type="file" id="arq" accept=".salaobackup,.json"></label><div class="form-actions"><button class="button" id="rest">Verificar arquivo</button><button class="button button-light" id="novo">Começar do zero</button></div><div id="previa"></div>`);
   el.querySelector("#novo").onclick = () => { localStorage.removeItem("salao_marca"); location.reload(); };
   el.querySelector("#rest").onclick = async () => { const f = el.querySelector("#arq").files[0]; if (!f) return toast("Escolha o arquivo.", "erro"); await verificarSemLogin(el, f); };
 }
@@ -182,7 +186,7 @@ addEventListener("online", rede); addEventListener("offline", rede); addEventLis
     await Man.registrarVersaoInstalada();
   } catch (e) { tela("Não foi possível atualizar a estrutura dos dados", `<p>Seus dados <strong>não foram alterados</strong>. ${esc(e.message)}</p><p class="muted">Tente recarregar. Se persistir, restaure um backup.</p>`); return; }
   registrarSW();
-  const m = Bkp.marca(); if (!(await Usr.existeAlgum()) && m && m.clientes > 0 && !/restaurar/.test(location.hash)) return recuperacao(m);
+  const m = Bkp.marca(); if (!(await Usr.existeAlgum()) && qtdMarca(m) > 0 && !/restaurar/.test(location.hash)) return recuperacao(m);
   if (await Usr.restaurarSessao()) { // 11.3.1: sessão ativa ao reabrir — mostra o andamento em vez de uma tela em branco
     tela("Entrando…", `<p class="muted" role="status" id="entrando">Abrindo seus dados…</p>`);
     return iniciarSessao({ etapa: (t) => { const p = document.getElementById("entrando"); if (p) p.textContent = t; } });
