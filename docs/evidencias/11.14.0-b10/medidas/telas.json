@@ -1,0 +1,5391 @@
+{
+ "claro|320|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 343,
+  "porProp": {
+   "height": 63,
+   "boxShadow": 72,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 81,
+   "lineHeight": 11,
+   "borderTopColor": 6,
+   "borderRightColor": 6,
+   "borderBottomColor": 6,
+   "borderLeftColor": 6,
+   "borderLeftWidth": 3,
+   "marginRight": 5,
+   "marginLeft": 5
+  },
+  "exemplos": [
+   "body[0] height: 4176.05px → 4157.8px",
+   "body[0] > div.shell[0] height: 4176.05px → 4157.8px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 4176.05px → 4157.8px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   459,
+   459
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   557,
+   557
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|320|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 323,
+  "porProp": {
+   "height": 53,
+   "boxShadow": 72,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 27,
+   "width": 76,
+   "lineHeight": 11,
+   "borderTopColor": 6,
+   "borderRightColor": 6,
+   "borderBottomColor": 6,
+   "borderLeftColor": 6,
+   "borderLeftWidth": 3,
+   "marginRight": 5,
+   "marginLeft": 5
+  },
+  "exemplos": [
+   "body[0] height: 3637.73px → 3615.73px",
+   "body[0] > div.shell[0] height: 3637.73px → 3615.73px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 3637.73px → 3615.73px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   461,
+   461
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   559,
+   559
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|390|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 297,
+  "porProp": {
+   "height": 54,
+   "boxShadow": 69,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 57,
+   "lineHeight": 11,
+   "borderTopColor": 6,
+   "borderRightColor": 6,
+   "borderBottomColor": 6,
+   "borderLeftColor": 6,
+   "borderLeftWidth": 3
+  },
+  "exemplos": [
+   "body[0] height: 2731.08px → 2715.83px",
+   "body[0] > div.shell[0] height: 2731.08px → 2715.83px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 2731.08px → 2715.83px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   465,
+   465
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   564,
+   564
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|768|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 298,
+  "porProp": {
+   "height": 59,
+   "boxShadow": 69,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 53,
+   "lineHeight": 11,
+   "borderTopColor": 6,
+   "borderRightColor": 6,
+   "borderBottomColor": 6,
+   "borderLeftColor": 6,
+   "borderLeftWidth": 3
+  },
+  "exemplos": [
+   "body[0] height: 2348.91px → 2332.91px",
+   "body[0] > div.shell[0] height: 2348.91px → 2332.91px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 2348.91px → 2332.91px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(43, 17, 25) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   470,
+   470
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   567,
+   567
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "claro|1280|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 347,
+  "porProp": {
+   "height": 63,
+   "boxShadow": 72,
+   "borderTopColor": 7,
+   "borderRightColor": 7,
+   "borderBottomColor": 7,
+   "borderLeftColor": 7,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 81,
+   "lineHeight": 11,
+   "borderLeftWidth": 3,
+   "marginRight": 5,
+   "marginLeft": 5
+  },
+  "exemplos": [
+   "body[0] height: 4176.05px → 4157.8px",
+   "body[0] > div.shell[0] height: 4176.05px → 4157.8px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 4176.05px → 4157.8px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   459,
+   459
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   557,
+   557
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|320|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 327,
+  "porProp": {
+   "height": 53,
+   "boxShadow": 72,
+   "borderTopColor": 7,
+   "borderRightColor": 7,
+   "borderBottomColor": 7,
+   "borderLeftColor": 7,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 27,
+   "width": 76,
+   "lineHeight": 11,
+   "borderLeftWidth": 3,
+   "marginRight": 5,
+   "marginLeft": 5
+  },
+  "exemplos": [
+   "body[0] height: 3637.73px → 3615.73px",
+   "body[0] > div.shell[0] height: 3637.73px → 3615.73px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 3637.73px → 3615.73px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   461,
+   461
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   559,
+   559
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|390|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 301,
+  "porProp": {
+   "height": 54,
+   "boxShadow": 69,
+   "borderTopColor": 7,
+   "borderRightColor": 7,
+   "borderBottomColor": 7,
+   "borderLeftColor": 7,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 57,
+   "lineHeight": 11,
+   "borderLeftWidth": 3
+  },
+  "exemplos": [
+   "body[0] height: 2731.08px → 2715.83px",
+   "body[0] > div.shell[0] height: 2731.08px → 2715.83px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 2731.08px → 2715.83px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   465,
+   465
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   564,
+   564
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|768|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|hoje": {
+  "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
+  "elementos": [
+   617,
+   617
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 302,
+  "porProp": {
+   "height": 59,
+   "boxShadow": 69,
+   "borderTopColor": 7,
+   "borderRightColor": 7,
+   "borderBottomColor": 7,
+   "borderLeftColor": 7,
+   "color": 4,
+   "backgroundColor": 2,
+   "outlineColor": 4,
+   "textDecorationColor": 4,
+   "borderTopWidth": 11,
+   "borderRightWidth": 11,
+   "borderBottomWidth": 11,
+   "fontSize": 32,
+   "width": 53,
+   "lineHeight": 11,
+   "borderLeftWidth": 3
+  },
+  "exemplos": [
+   "body[0] height: 2348.91px → 2332.91px",
+   "body[0] > div.shell[0] height: 2348.91px → 2332.91px",
+   "a.brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "nav.side-nav[0] > a.nav-link.active[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none",
+   "div.shell[0] > div.main-col[0] height: 2348.91px → 2332.91px",
+   "a.mobile-brand[0] > span.brand-mark[0] boxShadow: rgb(16, 12, 13) 2.5px 2.5px 0px 0px → none"
+  ],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|agenda": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   476,
+   476
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|agenda?modo=semana": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   493,
+   493
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|agenda?modo=lista": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   472,
+   472
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   479,
+   479
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   406,
+   406
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   405,
+   405
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/6/editar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   394,
+   394
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/8/encaixe": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   377,
+   377
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/3": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   425,
+   425
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/7": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/1": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   396,
+   396
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|atendimento/3/pagamento": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   360,
+   360
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|clientes": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   457,
+   457
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|cliente/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   350,
+   350
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|servicos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   408,
+   408
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|servico/novo": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   354,
+   354
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|painel": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   470,
+   470
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|financeiro": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   567,
+   567
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|financeiro?aba=recebimentos": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   381,
+   381
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|financeiro?aba=pendencias": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   376,
+   376
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|despesas": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|dados": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|desfazer": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   339,
+   339
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|privacidade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   362,
+   362
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|usuarios": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   367,
+   367
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|config": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   486,
+   486
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|minha-senha": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   340,
+   340
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|auditoria": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   537,
+   537
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|instalar": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   385,
+   385
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|integridade": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   345,
+   345
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|diagnostico": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   513,
+   513
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|manutencao": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   433,
+   433
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "escuro|1280|sobre": {
+  "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
+  "elementos": [
+   373,
+   373
+  ],
+  "estrutural": 0,
+  "soAntes": [],
+  "soDepois": [],
+  "mudou": 0,
+  "porProp": {},
+  "exemplos": [],
+  "rolagem": [
+   0,
+   0
+  ]
+ },
+ "_resumo": {
+  "telasForaDaHoje": 264,
+  "comDiferenca": 0,
+  "elementosAlteradosForaDaHoje": 0,
+  "diferencasEstruturaForaDaHoje": 0,
+  "estruturaDiferenteNaHoje": 0,
+  "propriedadesComparadas": 63,
+  "elementosMedidos": 109300,
+  "classeResidualForaDaHoje": 0,
+  "hojeComClasse": 8,
+  "hojeComDiferenca": 8,
+  "hojeTotal": 8
+ }
+}

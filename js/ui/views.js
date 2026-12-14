@@ -186,6 +186,7 @@ rota(/^hoje$/, async () => {
   const r30 = perfis.filter((p) => p.dias_sem_visita != null && p.dias_sem_visita >= 30 && !p.proximo).length, vip = perfis.filter((p) => p.tags.includes("VIP") && !p.proximo).length;
   const sd = agoraD.getHours() < 12 ? "Bom dia" : agoraD.getHours() < 18 ? "Boa tarde" : "Boa noite", nome = sessao.usuario.perfil === "admin" ? "" : ", " + esc(sessao.usuario.nome.split(" ")[0]);
   const rap = acoesRapidas();
+  // 11.14.0 (B10): `tela: "hoje"` no retorno é o que faz rotear() (js/app.js) pôr a classe de escopo do piloto de elevação (css/ds11.css, seção 14).
   // 11.12.0 (B8, H1/H2): primeiro o que é do dia — avisos de atraso, próximo atendimento e agenda —, depois os
   // indicadores (na lateral a partir de 700 px; abaixo da agenda no celular). Cada informação aparece uma vez: o resumo
   // do topo repetia os indicadores; os avisos "Próximo", aniversário, 30 dias e VIP repetiam o cartão Próximo e o cartão
@@ -203,7 +204,7 @@ rota(/^hoje$/, async () => {
     (rap.length ? `<section class="quick-actions atalhos-hoje" aria-label="Ações rápidas">${rap.map(qaHtml).join("")}</section>` : "") +
     `<div class="dash"><div class="dash-main" style="display:grid;gap:var(--space-5);align-content:start">${ins.length ? `<ul class="insights panel" aria-label="Avisos da agenda">${ins.join("")}</ul>` : ""}${proximoCard}<section class="panel"><div class="panel-heading"><h2>Agenda de hoje</h2><a class="text-link" href="#/agenda">Abrir agenda ${ic("right", 16)}</a></div>${lista.length ? `<div class="appt-list" id="lista-hoje">${lista.map((a) => cartao(a)).join("")}</div>` : vazio("Nenhum atendimento hoje", "Que tal preencher a agenda?", "#/atendimento/novo", "Novo agendamento")}</section></div>
     <aside class="dash-side" aria-label="Resumo do dia">${indicadores}${cliCard}</aside></div>`;
-  return { html, depois: (el, rec) => ligarStatus(el, rec) };
+  return { html, depois: (el, rec) => ligarStatus(el, rec), tela: "hoje" };
 });
 // ============================ PAINEL ============================
 rota(/^(painel|)$/, async (_, q) => {
