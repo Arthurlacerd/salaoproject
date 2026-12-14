@@ -19,6 +19,8 @@
 //      <body> é o único acréscimo; o HTML da tela não muda).
 //  E9  Ciclo de vida do escopo: a classe tela-hoje do <body> existe só com a Hoje desenhada; some ao navegar para qualquer outra
 //      tela, depois de erro de desenho, ao redirecionar, ao encerrar a sessão e nas telas de entrada; nunca fica residual.
+//  E11 :active prevalece sobre :hover nas ações dos cartões e nos atalhos: com o ponteiro sobre o botão, hover = sombra sm e sobe 1 px; pressionado = sem sombra e desce 2 px (estilo
+//      calculado); ao soltar, o hover volta ao normal. A ação principal e os atalhos seguem o mesmo contrato.
 //  E10 Falha na MONTAGEM da casca (montar(), antes do desenho da rota) enquanto a Hoje está ativa — ao ir para outra tela e ao
 //      redesenhar a própria Hoje, falhando antes e depois de a casca ser trocada: a classe não fica, o erro é registrado e mostrado,
 //      e a navegação seguinte funciona; a classe só volta quando a Hoje é desenhada com sucesso.
@@ -317,4 +319,33 @@ T("E10 · falha na montagem da casca com a Hoje ativa: sem classe residual, erro
     await consertar(); await p.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange"))); await p.waitForSelector(HOJE); assert.deepEqual(await corpo(), ON, `${quando}: recuperou na própria Hoje`);
   }
   await c.close();
+});
+
+T("E11 · :active prevalece sobre :hover (ação secundária, ação principal e atalho), nos dois temas", async () => {
+  const estilo = (sel) => page.evaluate((q) => { const e = [...document.querySelectorAll(q)].find(window.__vis); const c = getComputedStyle(e), m = c.transform.match(/matrix\(([^)]+)\)/), n = m ? m[1].split(",").map(Number) : [1, 0, 0, 1, 0, 0];
+    return { hover: e.matches(":hover"), ativo: e.matches(":active"), sombra: window.__sb(c.boxShadow).off, tx: n[4], ty: n[5] }; }, sel);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const t of ["claro", "escuro"]) {
+    await tema(page, t); await ir(page, "hoje", HOJE);
+    // o clique do teste não pode abrir menus nem navegar: só o estado do ponteiro importa
+    await page.evaluate(() => window.addEventListener("click", (e) => { if (e.target.closest(".act-btn, .qa")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+    for (const [rotulo, sel] of [["ação secundária", ".appt .act-btn:not(.act-primary)"], ["ação principal", ".appt .act-primary"], ["atalho", ".quick-actions .qa"]]) {
+      const loc = page.locator(sel).first(); await loc.scrollIntoViewIfNeeded();
+      const repouso = await estilo(sel); assert.deepEqual([repouso.hover, repouso.ativo, repouso.tx, repouso.ty], [false, false, 0, 0], `${t}/${rotulo}: repouso`);
+      await loc.hover(); const hover = await estilo(sel);
+      assert.equal(hover.hover, true, `${t}/${rotulo}: hover não pegou`); assert.equal(hover.ativo, false);
+      assert.deepEqual([hover.sombra, hover.tx, hover.ty], [2.5, -1, -1], `${t}/${rotulo}: hover = sombra sm e sobe 1 px (${JSON.stringify(hover)})`);
+      await page.mouse.down(); const ativo = await estilo(sel);   // pressionado, ponteiro ainda sobre o botão (hover E active ao mesmo tempo)
+      assert.deepEqual([ativo.hover, ativo.ativo], [true, true], `${t}/${rotulo}: pressionado com o ponteiro sobre o botão`);
+      assert.deepEqual([ativo.sombra, ativo.tx, ativo.ty], [0, 2, 2], `${t}/${rotulo}: pressionado = sem sombra e desce 2 px, não o hover (${JSON.stringify(ativo)})`);
+      await page.mouse.up(); const solto = await estilo(sel);
+      assert.deepEqual([solto.hover, solto.ativo], [true, false], `${t}/${rotulo}: solto`); assert.deepEqual([solto.sombra, solto.tx, solto.ty], [2.5, -1, -1], `${t}/${rotulo}: ao soltar o hover volta ao normal (${JSON.stringify(solto)})`);
+      await page.mouse.move(0, 0); const fora = await estilo(sel); assert.deepEqual([fora.tx, fora.ty], [0, 0], `${t}/${rotulo}: fora do botão volta ao repouso`);
+    }
+    // foco por teclado preservado nas ações secundárias: o contorno de foco continua (sem depender do hover/active)
+    await page.focus(".appt .act-btn:not(.act-primary)"); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+    const foco = await page.evaluate(() => { const e = document.activeElement, c = getComputedStyle(e); return { ok: e.matches(".act-btn:not(.act-primary):focus-visible"), contorno: c.outlineStyle !== "none" ? parseFloat(c.outlineWidth) : 0, sombra: window.__sb(c.boxShadow).off }; });
+    assert.deepEqual([foco.ok, foco.contorno >= 2, foco.sombra], [true, true, 0], `${t}: foco por teclado da ação secundária (${JSON.stringify(foco)})`);
+    await page.evaluate(() => document.activeElement.blur());
+  }
 });

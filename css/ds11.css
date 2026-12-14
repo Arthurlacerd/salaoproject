@@ -899,7 +899,7 @@ body.tela-hoje .qa:hover { transform: translate(-1px, -1px); box-shadow: var(--s
 
 /* ---------- 6. AÇÕES DOS CARTÕES: só a principal tem sombra (sm); "Mais ações"/"Editar ou remarcar" ficam só com contorno ---------- */
 body.tela-hoje .act-btn:not(.act-primary) { box-shadow: none; }
-body.tela-hoje .act-btn:not(.act-primary):hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
+body.tela-hoje .act-btn:not(.act-primary):hover:not(:active) { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); } /* :not(:active): com este seletor mais específico, o hover não pode vencer o pressionado */
 body.tela-hoje .act-primary:hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
 body.tela-hoje :is(.act-btn, .qa):active { transform: translate(2px, 2px); box-shadow: none; }
 
