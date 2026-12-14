@@ -861,7 +861,7 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
 }
 
 /* 14 ─ ELEVAÇÃO E POLUIÇÃO VISUAL — PILOTO NA TELA HOJE (11.14.0, B10) ------------------------------------
-   Vale SÓ na tela Hoje: o marcador é a classe .hoje-marca no cabeçalho dela (js/ui/views.js), que nenhuma outra tela tem.
+   Vale SÓ na tela Hoje: o escopo é a classe tela-hoje no <body>, posta e retirada por rotear() (js/app.js) — só existe enquanto a Hoje está desenhada.
    Isso inclui a casca visível ao lado (menu, cabeçalho, barra inferior e botão flutuante) — somente enquanto a Hoje está aberta.
    A generalização (demais telas, casca, G2 abas por posição, G13 animação de entrada, CF1 Configurações) é etapa posterior.
    Três níveis, só com os tokens existentes (--shadow-md, --shadow-sm, none, --bw-*, --fs-xs):
@@ -870,53 +870,53 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
      CONTÊINER / LEITURA       = só contorno, sem sombra (campos, chips, selos, rótulos e tiles de leitura nunca têm sombra).
    Hover, :active e foco continuam: o realce de foco (anel e contorno) não é tocado. */
 /* ---------- 1. FOCO: o único md ---------- */
-body:has(#vista > .hoje-marca) .next-card { box-shadow: var(--shadow-md); }
+body.tela-hoje .next-card { box-shadow: var(--shadow-md); }
 /* no escuro a sombra (#100c0d) quase some contra o fundo (#171312): o foco é reforçado pelo contorno na cor de destaque do tema */
-html[data-theme="dark"] body:has(#vista > .hoje-marca) .next-card { border-color: var(--accent-strong); }
+html[data-theme="dark"] body.tela-hoje .next-card { border-color: var(--accent-strong); }
 
 /* ---------- 2. CONTÊINERS: sem sombra, contorno 2 px (o foco mantém 2,5) ---------- */
-body:has(#vista > .hoje-marca) .dash-hero { box-shadow: none; }
-body:has(#vista > .hoje-marca) :is(.dash-main > .panel:not(.next-card), .dash-main > .insights, .today-card, .dash-side > .panel) { box-shadow: none; border-width: var(--bw-2); }
+body.tela-hoje .dash-hero { box-shadow: none; }
+body.tela-hoje :is(.dash-main > .panel:not(.next-card), .dash-main > .insights, .today-card, .dash-side > .panel) { box-shadow: none; border-width: var(--bw-2); }
 /* aba de pasta acompanha a espessura do contorno do cartão (a geometria é a mesma, com 2 px) */
-body:has(#vista > .hoje-marca) :is(.today-card, .dash-side > .panel.tabbed, .dash-main > .panel.tabbed:not(.next-card))::before { top: calc(-1 * (13px + var(--bw-2))); border-width: var(--bw-2); border-bottom: 0; }
+body.tela-hoje :is(.today-card, .dash-side > .panel.tabbed, .dash-main > .panel.tabbed:not(.next-card))::before { top: calc(-1 * (13px + var(--bw-2))); border-width: var(--bw-2); border-bottom: 0; }
 /* indicadores não são clicáveis: não "levantam" ao passar o mouse */
-body:has(#vista > .hoje-marca) .today-card:hover { transform: none; box-shadow: none; }
+body.tela-hoje .today-card:hover { transform: none; box-shadow: none; }
 
 /* ---------- 3. G1 local: o primeiro indicador não ganha destaque só por estar em 1º ---------- */
-body:has(#vista > .hoje-marca) .dash-metrics > .today-card:first-child { background: var(--color-surface); }
-body:has(#vista > .hoje-marca) .dash-metrics > .today-card:first-child strong { color: var(--color-text); }
-body:has(#vista > .hoje-marca) .dash-metrics > .today-card:first-child :is(.stat-label, .stat-note) { color: var(--color-text-soft); }
+body.tela-hoje .dash-metrics > .today-card:first-child { background: var(--color-surface); }
+body.tela-hoje .dash-metrics > .today-card:first-child strong { color: var(--color-text); }
+body.tela-hoje .dash-metrics > .today-card:first-child :is(.stat-label, .stat-note) { color: var(--color-text-soft); }
 
 /* ---------- 4. LEITURA: tiles de ícone, tiles de números e cartões de agendamento ---------- */
-body:has(#vista > .hoje-marca) :is(.ico-tile, .mini-stats > div) { box-shadow: none; }
-body:has(#vista > .hoje-marca) .mini-stats > div { border: var(--bw-1) solid var(--color-line); }
-body:has(#vista > .hoje-marca) .appt { box-shadow: none; border-width: var(--bw-1); border-left-width: 10px; }
-body:has(#vista > .hoje-marca) .appt:hover { transform: none; box-shadow: none; }
+body.tela-hoje :is(.ico-tile, .mini-stats > div) { box-shadow: none; }
+body.tela-hoje .mini-stats > div { border: var(--bw-1) solid var(--color-line); }
+body.tela-hoje .appt { box-shadow: none; border-width: var(--bw-1); border-left-width: 10px; }
+body.tela-hoje .appt:hover { transform: none; box-shadow: none; }
 
 /* ---------- 5. ATALHOS (navegação): contorno 2 px, sem sombra; ao passar o mouse sobem 1 px com sombra sm ---------- */
-body:has(#vista > .hoje-marca) .qa { box-shadow: none; border-width: var(--bw-2); }
-body:has(#vista > .hoje-marca) .qa:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
+body.tela-hoje .qa { box-shadow: none; border-width: var(--bw-2); }
+body.tela-hoje .qa:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
 
 /* ---------- 6. AÇÕES DOS CARTÕES: só a principal tem sombra (sm); "Mais ações"/"Editar ou remarcar" ficam só com contorno ---------- */
-body:has(#vista > .hoje-marca) .act-btn:not(.act-primary) { box-shadow: none; }
-body:has(#vista > .hoje-marca) .act-btn:not(.act-primary):hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
-body:has(#vista > .hoje-marca) .act-primary:hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
-body:has(#vista > .hoje-marca) :is(.act-btn, .qa):active { transform: translate(2px, 2px); box-shadow: none; }
+body.tela-hoje .act-btn:not(.act-primary) { box-shadow: none; }
+body.tela-hoje .act-btn:not(.act-primary):hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
+body.tela-hoje .act-primary:hover { box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
+body.tela-hoje :is(.act-btn, .qa):active { transform: translate(2px, 2px); box-shadow: none; }
 
 /* ---------- 7. G4 local: eyebrow sem sombra; no cartão do próximo, contorno sem preenchimento (não compete com o selo de status ao lado) ---------- */
-body:has(#vista > .hoje-marca) .eyebrow { box-shadow: none; }
-body:has(#vista > .hoje-marca) .next-card .eyebrow { background: transparent; color: var(--color-text); }
+body.tela-hoje .eyebrow { box-shadow: none; }
+body.tela-hoje .next-card .eyebrow { background: transparent; color: var(--color-text); }
 
 /* ---------- 8. AC2 local: nenhum texto abaixo de 12 px nos cartões da agenda (o selo de pagamento e o valor a receber são <small> dentro de .appt-money e herdam o tamanho) ---------- */
-body:has(#vista > .hoje-marca) .appt .appt-time :is(span, small), body:has(#vista > .hoje-marca) .appt .appt-money small { font-size: var(--fs-xs); }
+body.tela-hoje .appt .appt-time :is(span, small), body.tela-hoje .appt .appt-money small { font-size: var(--fs-xs); }
 
 /* ---------- 9. CASCA visível na Hoje (aplicada só aqui no piloto; a generalização é a etapa seguinte) ---------- */
-body:has(#vista > .hoje-marca) :is(.brand-mark, .net-pill, .profile-chip, .appbar .icon-button) { box-shadow: none; }
-body:has(#vista > .hoje-marca) .global-search input:not(:focus):not(:focus-visible) { box-shadow: none; }
-body:has(#vista > .hoje-marca) .sidebar .nav-link.active { box-shadow: none; }
-body:has(#vista > .hoje-marca) .bottom-nav { box-shadow: none; }
-body:has(#vista > .hoje-marca) .bottom-nav .nav-link.active { box-shadow: none; }
-body:has(#vista > .hoje-marca) .fab { box-shadow: var(--shadow-sm); }
-body:has(#vista > .hoje-marca) .fab:active { box-shadow: none; transform: translate(2px, 2px); }
-body:has(#vista > .hoje-marca) .bottom-nav .nav-label { font-size: var(--fs-xs); }
-body:has(#vista > .hoje-marca) .bottom-nav .nav-link { margin-inline: 0; } /* devolve ao rótulo de 12 px a largura que o de 10,9 px tinha */
+body.tela-hoje :is(.brand-mark, .net-pill, .profile-chip, .appbar .icon-button) { box-shadow: none; }
+body.tela-hoje .global-search input:not(:focus):not(:focus-visible) { box-shadow: none; }
+body.tela-hoje .sidebar .nav-link.active { box-shadow: none; }
+body.tela-hoje .bottom-nav { box-shadow: none; }
+body.tela-hoje .bottom-nav .nav-link.active { box-shadow: none; }
+body.tela-hoje .fab { box-shadow: var(--shadow-sm); }
+body.tela-hoje .fab:active { box-shadow: none; transform: translate(2px, 2px); }
+body.tela-hoje .bottom-nav .nav-label { font-size: var(--fs-xs); }
+body.tela-hoje .bottom-nav .nav-link { margin-inline: 0; } /* devolve ao rótulo de 12 px a largura que o de 10,9 px tinha */

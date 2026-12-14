@@ -61,7 +61,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "c5d7f0c4d267e2fd674b516bcdd2cf5b65262020270c466b791413b93acbec9b",
+    "css/ds11.css": "50847686e7b06022c835257f8d9ed803309fc68c82d99f7fe2a2240ab2848e68",
     "css/style.css": "9558a6e13fd2666dcf6e27d3698ea5f4d9b9839b55890c8a0dd864ca18c42531",
     "css/style8.css": "749a026fb368f30f64d25a43dcd20e774dd7a6ff53427e55fd95f1e388d998fe",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",
@@ -70,7 +70,7 @@ globalThis.SALAO_VERSAO = {
     "icons/icon-512.png": "f338ad250528947f920f4fa771bca102965525eac2c9340d8499fbc488ab84f2",
     "icons/maskable-512.png": "419ff8f3580eebfad6c4043fdc6dae4406e9133a55eceda2d1cb4111d4098ccf",
     "index.html": "12bf4bc7c481b08512bb39ae58c88059c716a49ac44590965873c63493fe9e4e",
-    "js/app.js": "78be9ab001edba4ded7a9dabee597eab2c3d07ccd82d456d3a5c66286d7957cb",
+    "js/app.js": "4bbced79c4ba021efd996f30925227da2781d30d5e2354b687bf6712e7c38342",
     "js/charts.js": "57022581414b7e5c675c6bcd2282874a2aa1aa87f61d59e721a70663f8c3f179",
     "js/data/agenda.js": "e4a07a385aebc4fd3fec5a3f557033196bda2cd18829427388a3ad8d270d8eac",
     "js/data/agenda_abas.js": "3a49494b4ddde5544c37861bd85a09a335e06cde0724fb3df179fe85ecedfe3c",
@@ -101,7 +101,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/shell.js": "bc30fc93f0e30f684880a10a1004551584888c6bb86dd9fc99c1f5d8758877f3",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "b6e13aebc86b7da4ba1c7333e82aa0adac38b01184110b9b0336ab942fa4d50f",
-    "js/ui/views.js": "5c5fc5288c8d8b01afc69bf82bcbbeb040e8d37b30c82669aa1820239f3fc712",
+    "js/ui/views.js": "3af721bb123e4eaf17a07b5e8018c169aa317d808a9da2dc1f6886dfa237a6ac",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

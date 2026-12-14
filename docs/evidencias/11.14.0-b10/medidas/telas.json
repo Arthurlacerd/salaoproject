@@ -1,6 +1,8 @@
 {
  "claro|320|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 152,
   "porProp": {
    "boxShadow": 72,
@@ -28,6 +30,8 @@
  },
  "claro|320|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -38,6 +42,8 @@
  },
  "claro|320|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -48,6 +54,8 @@
  },
  "claro|320|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -58,6 +66,8 @@
  },
  "claro|320|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -68,6 +78,8 @@
  },
  "claro|320|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -78,6 +90,8 @@
  },
  "claro|320|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -88,6 +102,8 @@
  },
  "claro|320|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -98,6 +114,8 @@
  },
  "claro|320|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -108,6 +126,8 @@
  },
  "claro|320|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -118,6 +138,8 @@
  },
  "claro|320|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -128,6 +150,8 @@
  },
  "claro|320|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -138,6 +162,8 @@
  },
  "claro|320|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -148,6 +174,8 @@
  },
  "claro|320|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -158,6 +186,8 @@
  },
  "claro|320|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -168,6 +198,8 @@
  },
  "claro|320|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -178,6 +210,8 @@
  },
  "claro|320|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -188,6 +222,8 @@
  },
  "claro|320|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -198,6 +234,8 @@
  },
  "claro|320|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -208,6 +246,8 @@
  },
  "claro|320|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -218,6 +258,8 @@
  },
  "claro|320|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -228,6 +270,8 @@
  },
  "claro|320|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -238,6 +282,8 @@
  },
  "claro|320|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -248,6 +294,8 @@
  },
  "claro|320|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -258,6 +306,8 @@
  },
  "claro|320|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -268,6 +318,8 @@
  },
  "claro|320|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -278,6 +330,8 @@
  },
  "claro|320|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -288,6 +342,8 @@
  },
  "claro|320|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -298,6 +354,8 @@
  },
  "claro|320|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -308,6 +366,8 @@
  },
  "claro|320|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -318,6 +378,8 @@
  },
  "claro|320|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -328,6 +390,8 @@
  },
  "claro|320|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -338,6 +402,8 @@
  },
  "claro|320|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -348,6 +414,8 @@
  },
  "claro|320|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -358,6 +426,8 @@
  },
  "claro|390|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 147,
   "porProp": {
    "boxShadow": 72,
@@ -385,6 +455,8 @@
  },
  "claro|390|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -395,6 +467,8 @@
  },
  "claro|390|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -405,6 +479,8 @@
  },
  "claro|390|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -415,6 +491,8 @@
  },
  "claro|390|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -425,6 +503,8 @@
  },
  "claro|390|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -435,6 +515,8 @@
  },
  "claro|390|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -445,6 +527,8 @@
  },
  "claro|390|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -455,6 +539,8 @@
  },
  "claro|390|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -465,6 +551,8 @@
  },
  "claro|390|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -475,6 +563,8 @@
  },
  "claro|390|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -485,6 +575,8 @@
  },
  "claro|390|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -495,6 +587,8 @@
  },
  "claro|390|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -505,6 +599,8 @@
  },
  "claro|390|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -515,6 +611,8 @@
  },
  "claro|390|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -525,6 +623,8 @@
  },
  "claro|390|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -535,6 +635,8 @@
  },
  "claro|390|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -545,6 +647,8 @@
  },
  "claro|390|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -555,6 +659,8 @@
  },
  "claro|390|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -565,6 +671,8 @@
  },
  "claro|390|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -575,6 +683,8 @@
  },
  "claro|390|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -585,6 +695,8 @@
  },
  "claro|390|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -595,6 +707,8 @@
  },
  "claro|390|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -605,6 +719,8 @@
  },
  "claro|390|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -615,6 +731,8 @@
  },
  "claro|390|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -625,6 +743,8 @@
  },
  "claro|390|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -635,6 +755,8 @@
  },
  "claro|390|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -645,6 +767,8 @@
  },
  "claro|390|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -655,6 +779,8 @@
  },
  "claro|390|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -665,6 +791,8 @@
  },
  "claro|390|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -675,6 +803,8 @@
  },
  "claro|390|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -685,6 +815,8 @@
  },
  "claro|390|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -695,6 +827,8 @@
  },
  "claro|390|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -705,6 +839,8 @@
  },
  "claro|390|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -715,6 +851,8 @@
  },
  "claro|768|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 149,
   "porProp": {
    "boxShadow": 69,
@@ -742,6 +880,8 @@
  },
  "claro|768|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -752,6 +892,8 @@
  },
  "claro|768|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -762,6 +904,8 @@
  },
  "claro|768|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -772,6 +916,8 @@
  },
  "claro|768|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -782,6 +928,8 @@
  },
  "claro|768|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -792,6 +940,8 @@
  },
  "claro|768|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -802,6 +952,8 @@
  },
  "claro|768|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -812,6 +964,8 @@
  },
  "claro|768|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -822,6 +976,8 @@
  },
  "claro|768|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -832,6 +988,8 @@
  },
  "claro|768|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -842,6 +1000,8 @@
  },
  "claro|768|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -852,6 +1012,8 @@
  },
  "claro|768|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -862,6 +1024,8 @@
  },
  "claro|768|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -872,6 +1036,8 @@
  },
  "claro|768|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -882,6 +1048,8 @@
  },
  "claro|768|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -892,6 +1060,8 @@
  },
  "claro|768|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -902,6 +1072,8 @@
  },
  "claro|768|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -912,6 +1084,8 @@
  },
  "claro|768|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -922,6 +1096,8 @@
  },
  "claro|768|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -932,6 +1108,8 @@
  },
  "claro|768|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -942,6 +1120,8 @@
  },
  "claro|768|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -952,6 +1132,8 @@
  },
  "claro|768|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -962,6 +1144,8 @@
  },
  "claro|768|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -972,6 +1156,8 @@
  },
  "claro|768|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -982,6 +1168,8 @@
  },
  "claro|768|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -992,6 +1180,8 @@
  },
  "claro|768|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1002,6 +1192,8 @@
  },
  "claro|768|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1012,6 +1204,8 @@
  },
  "claro|768|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1022,6 +1216,8 @@
  },
  "claro|768|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1032,6 +1228,8 @@
  },
  "claro|768|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1042,6 +1240,8 @@
  },
  "claro|768|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1052,6 +1252,8 @@
  },
  "claro|768|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1062,6 +1264,8 @@
  },
  "claro|768|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1072,6 +1276,8 @@
  },
  "claro|1280|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 149,
   "porProp": {
    "boxShadow": 69,
@@ -1099,6 +1305,8 @@
  },
  "claro|1280|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1109,6 +1317,8 @@
  },
  "claro|1280|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1119,6 +1329,8 @@
  },
  "claro|1280|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1129,6 +1341,8 @@
  },
  "claro|1280|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1139,6 +1353,8 @@
  },
  "claro|1280|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1149,6 +1365,8 @@
  },
  "claro|1280|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1159,6 +1377,8 @@
  },
  "claro|1280|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1169,6 +1389,8 @@
  },
  "claro|1280|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1179,6 +1401,8 @@
  },
  "claro|1280|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1189,6 +1413,8 @@
  },
  "claro|1280|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1199,6 +1425,8 @@
  },
  "claro|1280|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1209,6 +1437,8 @@
  },
  "claro|1280|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1219,6 +1449,8 @@
  },
  "claro|1280|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1229,6 +1461,8 @@
  },
  "claro|1280|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1239,6 +1473,8 @@
  },
  "claro|1280|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1249,6 +1485,8 @@
  },
  "claro|1280|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1259,6 +1497,8 @@
  },
  "claro|1280|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1269,6 +1509,8 @@
  },
  "claro|1280|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1279,6 +1521,8 @@
  },
  "claro|1280|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1289,6 +1533,8 @@
  },
  "claro|1280|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1299,6 +1545,8 @@
  },
  "claro|1280|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1309,6 +1557,8 @@
  },
  "claro|1280|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1319,6 +1569,8 @@
  },
  "claro|1280|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1329,6 +1581,8 @@
  },
  "claro|1280|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1339,6 +1593,8 @@
  },
  "claro|1280|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1349,6 +1605,8 @@
  },
  "claro|1280|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1359,6 +1617,8 @@
  },
  "claro|1280|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1369,6 +1629,8 @@
  },
  "claro|1280|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1379,6 +1641,8 @@
  },
  "claro|1280|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1389,6 +1653,8 @@
  },
  "claro|1280|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1399,6 +1665,8 @@
  },
  "claro|1280|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1409,6 +1677,8 @@
  },
  "claro|1280|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1419,6 +1689,8 @@
  },
  "claro|1280|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1429,6 +1701,8 @@
  },
  "escuro|320|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 153,
   "porProp": {
    "boxShadow": 72,
@@ -1456,6 +1730,8 @@
  },
  "escuro|320|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1466,6 +1742,8 @@
  },
  "escuro|320|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1476,6 +1754,8 @@
  },
  "escuro|320|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1486,6 +1766,8 @@
  },
  "escuro|320|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1496,6 +1778,8 @@
  },
  "escuro|320|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1506,6 +1790,8 @@
  },
  "escuro|320|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1516,6 +1802,8 @@
  },
  "escuro|320|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1526,6 +1814,8 @@
  },
  "escuro|320|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1536,6 +1826,8 @@
  },
  "escuro|320|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1546,6 +1838,8 @@
  },
  "escuro|320|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1556,6 +1850,8 @@
  },
  "escuro|320|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1566,6 +1862,8 @@
  },
  "escuro|320|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1576,6 +1874,8 @@
  },
  "escuro|320|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1586,6 +1886,8 @@
  },
  "escuro|320|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1596,6 +1898,8 @@
  },
  "escuro|320|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1606,6 +1910,8 @@
  },
  "escuro|320|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1616,6 +1922,8 @@
  },
  "escuro|320|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1626,6 +1934,8 @@
  },
  "escuro|320|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1636,6 +1946,8 @@
  },
  "escuro|320|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1646,6 +1958,8 @@
  },
  "escuro|320|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1656,6 +1970,8 @@
  },
  "escuro|320|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1666,6 +1982,8 @@
  },
  "escuro|320|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1676,6 +1994,8 @@
  },
  "escuro|320|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1686,6 +2006,8 @@
  },
  "escuro|320|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1696,6 +2018,8 @@
  },
  "escuro|320|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1706,6 +2030,8 @@
  },
  "escuro|320|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1716,6 +2042,8 @@
  },
  "escuro|320|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1726,6 +2054,8 @@
  },
  "escuro|320|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1736,6 +2066,8 @@
  },
  "escuro|320|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1746,6 +2078,8 @@
  },
  "escuro|320|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1756,6 +2090,8 @@
  },
  "escuro|320|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1766,6 +2102,8 @@
  },
  "escuro|320|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1776,6 +2114,8 @@
  },
  "escuro|320|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1786,6 +2126,8 @@
  },
  "escuro|390|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 148,
   "porProp": {
    "boxShadow": 72,
@@ -1813,6 +2155,8 @@
  },
  "escuro|390|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1823,6 +2167,8 @@
  },
  "escuro|390|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1833,6 +2179,8 @@
  },
  "escuro|390|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1843,6 +2191,8 @@
  },
  "escuro|390|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1853,6 +2203,8 @@
  },
  "escuro|390|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1863,6 +2215,8 @@
  },
  "escuro|390|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1873,6 +2227,8 @@
  },
  "escuro|390|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1883,6 +2239,8 @@
  },
  "escuro|390|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1893,6 +2251,8 @@
  },
  "escuro|390|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1903,6 +2263,8 @@
  },
  "escuro|390|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1913,6 +2275,8 @@
  },
  "escuro|390|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1923,6 +2287,8 @@
  },
  "escuro|390|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1933,6 +2299,8 @@
  },
  "escuro|390|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1943,6 +2311,8 @@
  },
  "escuro|390|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1953,6 +2323,8 @@
  },
  "escuro|390|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1963,6 +2335,8 @@
  },
  "escuro|390|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1973,6 +2347,8 @@
  },
  "escuro|390|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1983,6 +2359,8 @@
  },
  "escuro|390|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -1993,6 +2371,8 @@
  },
  "escuro|390|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2003,6 +2383,8 @@
  },
  "escuro|390|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2013,6 +2395,8 @@
  },
  "escuro|390|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2023,6 +2407,8 @@
  },
  "escuro|390|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2033,6 +2419,8 @@
  },
  "escuro|390|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2043,6 +2431,8 @@
  },
  "escuro|390|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2053,6 +2443,8 @@
  },
  "escuro|390|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2063,6 +2455,8 @@
  },
  "escuro|390|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2073,6 +2467,8 @@
  },
  "escuro|390|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2083,6 +2479,8 @@
  },
  "escuro|390|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2093,6 +2491,8 @@
  },
  "escuro|390|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2103,6 +2503,8 @@
  },
  "escuro|390|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2113,6 +2515,8 @@
  },
  "escuro|390|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2123,6 +2527,8 @@
  },
  "escuro|390|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2133,6 +2539,8 @@
  },
  "escuro|390|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2143,6 +2551,8 @@
  },
  "escuro|768|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 150,
   "porProp": {
    "boxShadow": 69,
@@ -2170,6 +2580,8 @@
  },
  "escuro|768|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2180,6 +2592,8 @@
  },
  "escuro|768|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2190,6 +2604,8 @@
  },
  "escuro|768|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2200,6 +2616,8 @@
  },
  "escuro|768|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2210,6 +2628,8 @@
  },
  "escuro|768|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2220,6 +2640,8 @@
  },
  "escuro|768|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2230,6 +2652,8 @@
  },
  "escuro|768|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2240,6 +2664,8 @@
  },
  "escuro|768|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2250,6 +2676,8 @@
  },
  "escuro|768|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2260,6 +2688,8 @@
  },
  "escuro|768|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2270,6 +2700,8 @@
  },
  "escuro|768|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2280,6 +2712,8 @@
  },
  "escuro|768|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2290,6 +2724,8 @@
  },
  "escuro|768|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2300,6 +2736,8 @@
  },
  "escuro|768|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2310,6 +2748,8 @@
  },
  "escuro|768|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2320,6 +2760,8 @@
  },
  "escuro|768|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2330,6 +2772,8 @@
  },
  "escuro|768|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2340,6 +2784,8 @@
  },
  "escuro|768|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2350,6 +2796,8 @@
  },
  "escuro|768|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2360,6 +2808,8 @@
  },
  "escuro|768|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2370,6 +2820,8 @@
  },
  "escuro|768|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2380,6 +2832,8 @@
  },
  "escuro|768|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2390,6 +2844,8 @@
  },
  "escuro|768|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2400,6 +2856,8 @@
  },
  "escuro|768|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2410,6 +2868,8 @@
  },
  "escuro|768|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2420,6 +2880,8 @@
  },
  "escuro|768|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2430,6 +2892,8 @@
  },
  "escuro|768|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2440,6 +2904,8 @@
  },
  "escuro|768|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2450,6 +2916,8 @@
  },
  "escuro|768|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2460,6 +2928,8 @@
  },
  "escuro|768|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2470,6 +2940,8 @@
  },
  "escuro|768|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2480,6 +2952,8 @@
  },
  "escuro|768|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2490,6 +2964,8 @@
  },
  "escuro|768|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2500,6 +2976,8 @@
  },
  "escuro|1280|hoje": {
   "ehHoje": true,
+  "corpoAntes": "",
+  "corpoDepois": "tela-hoje",
   "mudou": 150,
   "porProp": {
    "boxShadow": 69,
@@ -2527,6 +3005,8 @@
  },
  "escuro|1280|agenda": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2537,6 +3017,8 @@
  },
  "escuro|1280|agenda?modo=semana": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2547,6 +3029,8 @@
  },
  "escuro|1280|agenda?modo=lista": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2557,6 +3041,8 @@
  },
  "escuro|1280|atendimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2567,6 +3053,8 @@
  },
  "escuro|1280|atendimento/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2577,6 +3065,8 @@
  },
  "escuro|1280|atendimento/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2587,6 +3077,8 @@
  },
  "escuro|1280|atendimento/6/editar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2597,6 +3089,8 @@
  },
  "escuro|1280|atendimento/8/encaixe": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2607,6 +3101,8 @@
  },
  "escuro|1280|atendimento/3": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2617,6 +3113,8 @@
  },
  "escuro|1280|atendimento/7": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2627,6 +3125,8 @@
  },
  "escuro|1280|atendimento/1": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2637,6 +3137,8 @@
  },
  "escuro|1280|atendimento/3/pagamento": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2647,6 +3149,8 @@
  },
  "escuro|1280|clientes": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2657,6 +3161,8 @@
  },
  "escuro|1280|cliente/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2667,6 +3173,8 @@
  },
  "escuro|1280|servicos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2677,6 +3185,8 @@
  },
  "escuro|1280|servico/novo": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2687,6 +3197,8 @@
  },
  "escuro|1280|painel": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2697,6 +3209,8 @@
  },
  "escuro|1280|financeiro": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2707,6 +3221,8 @@
  },
  "escuro|1280|financeiro?aba=recebimentos": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2717,6 +3233,8 @@
  },
  "escuro|1280|financeiro?aba=pendencias": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2727,6 +3245,8 @@
  },
  "escuro|1280|despesas": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2737,6 +3257,8 @@
  },
  "escuro|1280|dados": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2747,6 +3269,8 @@
  },
  "escuro|1280|desfazer": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2757,6 +3281,8 @@
  },
  "escuro|1280|privacidade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2767,6 +3293,8 @@
  },
  "escuro|1280|usuarios": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2777,6 +3305,8 @@
  },
  "escuro|1280|config": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2787,6 +3317,8 @@
  },
  "escuro|1280|minha-senha": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2797,6 +3329,8 @@
  },
  "escuro|1280|auditoria": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2807,6 +3341,8 @@
  },
  "escuro|1280|instalar": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2817,6 +3353,8 @@
  },
  "escuro|1280|integridade": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2827,6 +3365,8 @@
  },
  "escuro|1280|diagnostico": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2837,6 +3377,8 @@
  },
  "escuro|1280|manutencao": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2847,6 +3389,8 @@
  },
  "escuro|1280|sobre": {
   "ehHoje": false,
+  "corpoAntes": "",
+  "corpoDepois": "",
   "mudou": 0,
   "porProp": {},
   "exemplos": [],
@@ -2859,6 +3403,8 @@
   "telasForaDaHoje": 264,
   "comDiferenca": 0,
   "elementosAlteradosForaDaHoje": 0,
+  "classeResidualForaDaHoje": 0,
+  "hojeComClasse": 8,
   "hojeComDiferenca": 8,
   "hojeTotal": 8
  }

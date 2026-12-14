@@ -13,7 +13,7 @@
 //          flutuante × barra inferior, o texto e os controles (iguais antes e depois); capturas da primeira tela e da página.
 //   telas  as 34 telas (Hoje e as demais), os dois temas, os quatro tamanhos: "impressão digital" de estilo de TODOS os
 //          elementos (sombra, contorno, tamanho da fonte, cores, transformação, exibição) comparada antes × depois. Em
-//          toda tela que não é a Hoje, a diferença tem de ser ZERO (o piloto vale só onde há .hoje-marca).
+//          toda tela que não é a Hoje, a diferença tem de ser ZERO (o piloto vale só onde o <body> tem a classe tela-hoje, posta pelo roteador); a ferramenta também registra a classe do <body> depois de desenhar cada tela.
 // Capturas em <saida>/capturas/ (fora do repositório); pranchas: python3 tools/visual/montar_pranchas_b10.py.
 // Uso: node tools/visual/medir_b10.mjs [--antes <ref>] [--saida <pasta>] [--so hoje,telas]
 import path from "node:path";
@@ -68,13 +68,13 @@ const lerHoje = (page, vh) => page.evaluate((vh) => {
   const ind = [...document.querySelectorAll(".dash-metrics .today-card")].map((c) => getComputedStyle(c).backgroundColor);
   return { md, comSombraNaTela, comSombraNaPagina, pequenos, rolagem: document.documentElement.scrollWidth - innerWidth, papeis, fabToca, fundosDosIndicadores: ind,
     texto: document.querySelector("#vista").innerText.replace(/\s+/g, " ").trim(), controles: document.querySelectorAll("#vista a, #vista button, #vista input, #vista select").length,
-    marca: !!document.querySelector(".hoje-marca") };
+    marca: document.body.classList.contains("tela-hoje") };
 }, vh);
 /** "Impressão digital" de estilo: uma linha por elemento do <body>, na ordem do documento (o HTML é o mesmo antes e depois). */
 const impressao = (page) => page.evaluate(() => {
   const P = ["boxShadow", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderTopColor", "fontSize", "fontWeight", "color", "backgroundColor", "transform", "display", "textTransform", "opacity", "outlineStyle"];
   const lin = []; for (const e of document.querySelectorAll("body, body *")) { const s = getComputedStyle(e); lin.push({ e: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""), v: P.map((p) => s[p]) }); }
-  return { P, lin, rolagem: document.documentElement.scrollWidth - innerWidth };
+  return { P, lin, corpo: document.body.className, rolagem: document.documentElement.scrollWidth - innerWidth };
 });
 function comparar(a, b) {
   if (a.lin.length !== b.lin.length) return { mudou: -1, motivo: `número de elementos diferente: ${a.lin.length} ≠ ${b.lin.length}`, exemplos: [] };
@@ -111,12 +111,13 @@ async function main() {
       for (const t of TEMAS) for (const w of Object.keys(VP)) { await Promise.all([A, D].map(async (X) => { await tema(X.page, t); await X.page.setViewportSize({ width: +w, height: VP[w] }); }));
         for (const [ri, r] of rotas.entries()) { const f = {};
           for (const X of [A, D]) { await ir(X.page, ROTAS(X.ids)[ri]); f[X.nome] = await impressao(X.page); if (r === "hoje" && w === "1280" || r === "painel" && w === "390") await X.page.screenshot({ path: path.join(SAIDA, "capturas", `tela-${X.nome}-${slug(r)}-${t}-${w}.png`) }); }
-          const c = comparar(f.antes, f.depois), ehHoje = r === "hoje"; saida[`${t}|${w}|${r}`] = { ehHoje, mudou: c.mudou, porProp: c.porProp, exemplos: c.exemplos, rolagem: c.rolagem, motivo: c.motivo };
+          const c = comparar(f.antes, f.depois), ehHoje = r === "hoje"; saida[`${t}|${w}|${r}`] = { ehHoje, corpoAntes: f.antes.corpo, corpoDepois: f.depois.corpo, mudou: c.mudou, porProp: c.porProp, exemplos: c.exemplos, rolagem: c.rolagem, motivo: c.motivo };
+          if (f.antes.corpo !== "" || f.depois.corpo !== (ehHoje ? "tela-hoje" : "")) { falhas++; console.log(`CLASSE DO CORPO INESPERADA — ${t} ${w} ${r}: antes "${f.antes.corpo}", depois "${f.depois.corpo}"`); }
           if (!ehHoje && c.mudou !== 0) { falhas++; console.log(`DIFERENÇA FORA DA HOJE — ${t} ${w} ${r}: ${c.mudou} ${c.motivo || ""} ${c.exemplos.join(" | ")}`); } }
         console.log(`telas ${t} ${w}: ${rotas.length} telas comparadas`); }
       const fora = Object.entries(saida).filter(([k, v]) => !v.ehHoje), hoje = Object.entries(saida).filter(([k, v]) => v.ehHoje);
       saida._resumo = { telasForaDaHoje: fora.length, comDiferenca: fora.filter(([, v]) => v.mudou !== 0).length, elementosAlteradosForaDaHoje: fora.reduce((s, [, v]) => s + Math.max(0, v.mudou), 0),
-        hojeComDiferenca: hoje.filter(([, v]) => v.mudou !== 0).length, hojeTotal: hoje.length };
+        classeResidualForaDaHoje: fora.filter(([, v]) => v.corpoDepois !== "").length, hojeComClasse: hoje.filter(([, v]) => v.corpoDepois === "tela-hoje").length, hojeComDiferenca: hoje.filter(([, v]) => v.mudou !== 0).length, hojeTotal: hoje.length };
       grava("telas", saida); console.log("resumo:", JSON.stringify(saida._resumo)); if (falhas) process.exitCode = 1;
     }
   } finally { await nav.close(); await A.srv.fechar(); await D.srv.fechar(); limpar(dirAntes, dirDepois); }

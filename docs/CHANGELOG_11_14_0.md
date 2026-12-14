@@ -10,11 +10,15 @@ atendimento é o único elemento com sombra md; (3) a casca visual muda exclusiv
 
 ## Como o piloto é escopado
 
-- `js/ui/views.js`: o cabeçalho da Hoje ganha a classe `hoje-marca` (`<section class="dash-hero hoje-marca">`). É o único acréscimo ao HTML; nenhuma
-  outra tela a tem.
-- `css/ds11.css`, **seção 14** (nova, a última do arquivo): todas as regras começam por `body:has(#vista > .hoje-marca)` (no tema escuro, `html[data-theme="dark"]`
-  antes dele). `:has()` já era usado no DS11 (`body:has(#f-cfg)`). Como o escopo começa no `body`, ele alcança a casca visível ao lado (menu, cabeçalho, barra inferior,
-  botão flutuante) **somente enquanto a Hoje está aberta**; ao navegar para qualquer outra tela a casca volta ao que era.
+- **Escopo por classe própria, sem `:has()`** (ajuste após revisão da Central): o `<body>` ganha a classe `tela-hoje` **somente enquanto a Hoje está desenhada**.
+  - `js/ui/views.js`: a rota da Hoje devolve `tela: "hoje"` junto com `html` e `depois`. O HTML da tela **não muda** (o cabeçalho voltou a ser `<section class="dash-hero">`; a classe `hoje-marca` deixou de existir).
+  - `js/app.js`: um único ponto, `marcaHoje(ativa)`, altera a classe, e só `rotear()` e `tela()` o chamam. `rotear()` **retira** a classe ao começar uma navegação cujo destino não é a Hoje, quando a
+    sessão é inválida ou não há usuário, no redirecionamento e no erro de desenho (`catch`); **põe** a classe só depois de desenhar uma rota que se declara `tela: "hoje"`. Uma rota inexistente (404) não
+    se declara, então desliga. A verificação `eu !== atual` fica antes de ligar: só a navegação mais recente decide. Atualizar a própria Hoje (ação num cartão) não desliga, então não pisca.
+    As telas de entrada (`tela()`: login, configuração inicial, restauração) trocam o `<body>` inteiro e também retiram a classe.
+  - `css/ds11.css`, **seção 14** (nova, a última do arquivo): todas as regras começam por `body.tela-hoje` (no tema escuro, `html[data-theme="dark"] body.tela-hoje`). Nenhuma regra da seção usa `:has()`.
+    Como o escopo está no `body`, ele alcança a casca visível ao lado (menu, cabeçalho, barra inferior, botão flutuante) **somente enquanto a Hoje está aberta**; ao navegar para qualquer outra tela
+    a casca volta ao que era.
 - Só tokens existentes: `--shadow-md`, `--shadow-sm`, `none`, `--bw-1/2/3`, `--fs-xs`, `--color-*`. Nenhuma cor, propriedade ou `!important` novos.
 
 ## Três níveis de elevação na Hoje (G1)
@@ -74,14 +78,20 @@ transformação, exibição), antes × depois: **0 diferenças** e nenhuma mudan
 
 ## Testes
 
-- `tests/e2e/fase1_b10_elevacao_hoje.test.js` (novo, 12 casos): um md na Hoje em 8 combinações de tema e largura; zero sombra nos papéis de leitura; 12 px; rolagem e botão
-  flutuante; indicadores neutros; foco, hover e `:active`; dia vazio (no máximo um md); as demais telas e a casca ao sair da Hoje; mesmo texto e controles com e sem o piloto.
-- `tests/unit/elevacao_hoje_escopo.test.js` (novo, 5 casos, estático): toda regra da seção 14 tem o escopo da Hoje; só tokens; o único md é o `.next-card`;
-  `hoje-marca` aparece uma vez e só em `views.js`.
+- `tests/e2e/fase1_b10_elevacao_hoje.test.js` (novo, 13 casos): um md na Hoje em 8 combinações de tema e largura; zero sombra nos papéis de leitura; 12 px; rolagem e botão
+  flutuante; indicadores neutros; foco, hover e `:active`; dia vazio (no máximo um md); as demais telas e a casca ao sair da Hoje; mesmo texto e controles com e sem o piloto; **E9: ciclo de vida
+  da classe `tela-hoje`** (Hoje ↔ outras telas e rota inexistente, redesenho da própria Hoje, navegações em sequência, erro de desenho na Hoje e ao sair dela, `#/`, sessão encerrada na Hoje).
+- **Medição de sombras em todas as ocorrências (ajuste após revisão):** o auxiliar `sombras()` percorre **todas** as ocorrências visíveis de cada seletor (cartões, selos, campos, atalhos, ações,
+  tiles, casca), exige que todas tenham o valor esperado e falha dizendo quantas ocorrências e quais valores. Há ainda uma varredura da página inteira: todo elemento visível com sombra de
+  deslocamento tem de estar na lista permitida (cartão do foco, ações principais, botão flutuante e "Agendar"). Três estados medidos separadamente: **normal** (ponteiro fora, sem foco), **hover**
+  (uma ocorrência por vez, rolando até ela: atalhos e ações 0 → sm, contêineres, indicadores e linhas continuam 0, foco continua md) e **foco por teclado** (Tab até cada ocorrência: nada passa de sm;
+  atalhos e ações mostram contorno de 2 px; a busca mostra o anel de 3 px). Exceções intencionais preservadas: ação principal = sm em qualquer estado; hover = sm; o foco = md.
+- `tests/unit/elevacao_hoje_escopo.test.js` (novo, 6 casos, estático): toda regra da seção 14 tem o escopo da Hoje; só tokens; o único md é o `.next-card`;
+  a seção 14 não usa `:has()`; `tela-hoje` só é alterada em `js/app.js`; só a rota da Hoje devolve `tela: "hoje"`; `rotear()` tem os 6 pontos de controle (destino fora da Hoje, sessão inválida, sem usuário, redirecionamento, desenho, erro).
 - Controles por mutação (13 cópias descartáveis, CSS alterado e integridade refeita): tirar uma regra (botão flutuante em md, atalhos com sombra, fonte da agenda, fonte da barra
   inferior, contorno do foco no escuro, indicador neutro, sombra dos cartões de agendamento, sombra da barra inferior), pôr uma regra fora do escopo (eyebrow e casca valendo em todas as
   telas) e trocar a sombra da busca por `!important` — **12 detectadas** pelos testes novos (E2E e/ou o estático). A 13ª (a regra de 12 px do selo de pagamento) não tinha efeito, porque o
-  selo herda o tamanho do `<small>` que o contém: foi removida. A regra de sombra md do `.next-card` repete o que o `.panel` global já dá (sem efeito visual hoje); fica de propósito
+  selo herda o tamanho do `<small>` que o contém: foi removida. Depois do ajuste, mais 10 controles descartáveis: 6 no escopo (a classe não limpa no erro, no destino fora da Hoje, no redirecionamento e na tela de entrada; sempre ligada; a rota sem `tela: "hoje"`) e 4 nas sombras (selo só no último cartão, hover só no terceiro atalho, foco das ações em md, hover do cartão com sombra). **Os 4 de sombra e 3 de escopo foram detectados pelo E2E** (a medição antiga, que lia só a primeira ocorrência e não media hover nem foco nessas peças, não os veria); os demais 3 de escopo (limpeza no destino fora da Hoje, no redirecionamento e na tela de entrada) só pelo teste estático, porque o desenho seguinte já retira a classe — são defesas redundantes de propósito (evitam estado intermediário durante a navegação). A regra de sombra md do `.next-card` repete o que o `.panel` global já dá (sem efeito visual hoje); fica de propósito
   como contrato do foco e o teste estático a protege.
 
 ## Riscos e pendências
@@ -89,5 +99,6 @@ transformação, exibição), antes × depois: **0 diferenças** e nenhuma mudan
 - **Casca diferente só na Hoje:** enquanto a casca não for generalizada, o menu, o cabeçalho e a barra inferior têm menos sombra na Hoje do que nas outras telas (decisão da Central).
 - **Dia sem próximo atendimento:** não há foco; o único md possível é o botão do estado vazio (`.button` padrão, que já era md). Aceito no piloto (no máximo um); a etapa global deve decidir se esse botão vira sm.
 - **Barra inferior em 320 px:** o rótulo de 12 px só cabe ("Clientes") porque a margem lateral foi retirada; "Financeiro" segue cortado.
-- **`:has()` sobre `body`:** reavalia o escopo a cada mudança de `#vista`; o custo é pequeno (seletor filho direto, uma classe) e o DS11 já usa o padrão.
+- **Classe do `<body>` controlada pelo roteador:** a correção do escopo depende de `rotear()` chamar `marcaHoje()` em todos os desvios; o teste estático e o E9 (navegação, erro, 404, `#/`, sessão encerrada) protegem isso. Se uma tela futura trocar o `<body>` sem passar por `rotear()` ou `tela()`, ela precisa retirar a classe.
+- **Foco na busca:** enquanto o campo de busca está focado, ele mantém o anel de 3 px e a sombra de campo do DS11 (md, igual à 11.13.1), só durante a digitação; é uma exceção explícita no E6 e fica para a etapa global decidir se vira só anel.
 - **E2E de elevação** mede sombras e fontes calculadas: se a etapa global mudar `.panel`/`.qa`, o teste de escopo continua valendo e o de nível precisa ser revisto junto.

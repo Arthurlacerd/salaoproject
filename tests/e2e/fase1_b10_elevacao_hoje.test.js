@@ -13,10 +13,14 @@
 //      o contorno do foco é reforçado no escuro (a sombra quase some contra o fundo).
 //  E6  Foco, hover e :active: todo elemento focado pelo teclado na Hoje tem anel ou contorno visível; a busca mantém o anel
 //      de foco; hover dos atalhos e de "Mais ações" sobe 1 px com sombra sm (nunca md); os indicadores não "levantam".
-//  E7  As demais telas não mudam: nenhuma delas tem .hoje-marca; a casca volta ao que era ao sair da Hoje (sombras sm no
+//  E7  As demais telas não mudam: nenhuma delas tem a classe tela-hoje no <body>; a casca volta ao que era ao sair da Hoje (sombras sm no
 //      cabeçalho, md nos painéis, barra inferior e botão flutuante como antes), nos dois temas.
-//  E8  Funcionalidade: o texto da tela e o número de links, botões e campos são os mesmos com e sem o piloto (a classe é
-//      o único acréscimo ao HTML).
+//  E8  Funcionalidade: o texto da tela e o número de links, botões e campos são os mesmos com e sem o piloto (a classe do
+//      <body> é o único acréscimo; o HTML da tela não muda).
+//  E9  Ciclo de vida do escopo: a classe tela-hoje do <body> existe só com a Hoje desenhada; some ao navegar para qualquer outra
+//      tela, depois de erro de desenho, ao redirecionar, ao encerrar a sessão e nas telas de entrada; nunca fica residual.
+// As sombras são medidas em TODAS as ocorrências visíveis de cada elemento crítico (não só na primeira), em três estados:
+// normal (ponteiro fora, sem foco), hover (uma ocorrência por vez) e foco (teclado, uma ocorrência por vez).
 // Capturas em tests/e2e/saida/telas/ e medidas em tests/e2e/saida/fase1_b10_elevacao_hoje.json (fora do git).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -40,48 +44,84 @@ before(async () => {
 after(async () => { if (semNavegador) return; gravarSaida("fase1_b10_elevacao_hoje.json", resultado); await nav.close(); await srv.fechar(); limpar(dir); });
 
 const tema = (p, t) => p.evaluate(async (v) => { const D = await import("./js/data/database.js"); await D.definirConfig("tema", v); }, t);
+const HOJE = "body.tela-hoje #vista > .dash-hero"; // a Hoje desenhada E o escopo ligado pelo roteador
 async function ir(p, rota, espera = "#vista > *:not(.skeleton):not([data-anterior])") {
   await p.evaluate(() => { location.hash = "#/neutra-b10"; }); await p.waitForSelector("#vista .empty-state", { timeout: 15000 });
   await p.evaluate(() => document.querySelectorAll("#vista > *").forEach((e) => e.setAttribute("data-anterior", "")));
   await p.evaluate((h) => { location.hash = h; }, "#/" + rota); await p.waitForSelector(espera, { timeout: 15000 });
   await p.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}" });
+  await p.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    // leitor de sombra usado pelas medidas: maior deslocamento (x/y) e maior espalhamento entre as sombras da lista (vírgulas fora de parênteses)
+    window.__sb = (bs) => { if (!bs || bs === "none") return { off: 0, esp: 0 }; const partes = []; let d = 0, a = ""; for (const ch of bs) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && d === 0) { partes.push(a); a = ""; } else a += ch; } partes.push(a);
+      let off = 0, esp = 0; for (const t of partes) { const n = [...t.matchAll(/(-?[\d.]+)px/g)].map((m) => +m[1]); if (n.length >= 2) off = Math.max(off, Math.abs(n[0]), Math.abs(n[1])); if (n.length >= 4) esp = Math.max(esp, n[3]); } return { off, esp }; };
+    window.__vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; }; });
   await p.mouse.move(0, 0);
 }
 /** Mede a tela aberta: sombras por tamanho e por papel, textos pequenos, rolagem horizontal. Roda no navegador. */
 const medir = (p, vh) => p.evaluate((vh) => {
   const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
   const cls = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
-  const desloc = (s) => { const m = s.match(/(-?[\d.]+)px (-?[\d.]+)px/); return m ? Math.max(Math.abs(+m[1]), Math.abs(+m[2])) : 0; };
   const md = [], pequenos = [];
   for (const e of document.querySelectorAll("body *")) {
     if (!vis(e)) continue; const s = getComputedStyle(e), r = e.getBoundingClientRect();
-    if (s.boxShadow !== "none" && desloc(s.boxShadow) >= 4) md.push({ el: cls(e), naTela: r.bottom > 0 && r.top < vh });
+    if (window.__sb(s.boxShadow).off >= 4) md.push({ el: cls(e), naTela: r.bottom > 0 && r.top < vh });
     const f = parseFloat(s.fontSize);
     if (f > 0 && f < 12 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) pequenos.push(cls(e) + " " + f);
   }
   return { md, pequenos, sobra: document.documentElement.scrollWidth - innerWidth };
 }, vh);
-/** A sombra calculada (deslocamento em px; 0 = nenhuma) do primeiro elemento visível de cada seletor. */
+/** Sombras (deslocamento em px; 0 = nenhuma) de TODAS as ocorrências visíveis de cada seletor, no estado normal: { seletor: { n, valores: [únicos, ordenados] } }. */
 const sombras = (p, seletores) => p.evaluate((sel) => Object.fromEntries(sel.map((q) => {
-  const e = [...document.querySelectorAll(q)].find((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-  if (!e) return [q, null]; const b = getComputedStyle(e).boxShadow; const m = b.match(/(-?[\d.]+)px (-?[\d.]+)px/); return [q, b === "none" || !m ? 0 : Math.max(Math.abs(+m[1]), Math.abs(+m[2]))];
+  const todos = [...document.querySelectorAll(q)].filter(window.__vis), v = todos.map((e) => ({ e, o: window.__sb(getComputedStyle(e).boxShadow).off }));
+  const valores = [...new Set(v.map((x) => x.o))].sort((a, b) => a - b); return [q, { n: todos.length, valores }];
 })), seletores);
+/** Todas as ocorrências visíveis de cada seletor têm exatamente a sombra esperada (e, se obrigatório, existe ao menos uma). */
+function todasIguais(res, esperado, rotulo, obrigatorios = []) {
+  for (const [q, v] of Object.entries(esperado)) { const r = res[q]; if (r.n === 0) { assert.ok(!obrigatorios.includes(q), `${rotulo}: ${q} não apareceu`); continue; }
+    assert.deepEqual(r.valores, [v], `${rotulo}: ${q} (${r.n} ocorrências) tem sombras ${JSON.stringify(r.valores)}, esperado só ${v}`); }
+}
+/** Varredura da página toda, estado normal: todo elemento visível com sombra de deslocamento está na lista permitida (a ação principal e o botão flutuante; o foco é o próximo atendimento). */
+const forasDaLista = (p, permitidos) => p.evaluate((ok) => [...document.querySelectorAll("body *")].filter((e) => window.__vis(e) && window.__sb(getComputedStyle(e).boxShadow).off > 0 && !e.matches(ok))
+  .map((e) => e.tagName.toLowerCase() + (typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : "") + "=" + window.__sb(getComputedStyle(e).boxShadow).off), permitidos);
+/** Hover em cada ocorrência visível (uma por vez, rolando até ela): { seletor: [valores únicos do próprio elemento sob o ponteiro] }. O ponteiro volta ao canto no fim. */
+async function sombrasHover(p, seletores) {
+  const out = {};
+  for (const q of seletores) { const loc = p.locator(q), n = await loc.count(), vals = new Set();
+    for (let i = 0; i < n; i++) { const h = await loc.nth(i).elementHandle(); if (!(await h.evaluate((e) => window.__vis(e)))) continue;
+      await h.scrollIntoViewIfNeeded(); await h.hover(); vals.add(await h.evaluate((e) => ({ s: window.__sb(getComputedStyle(e).boxShadow).off, ok: e.matches(":hover") })).then((r) => (r.ok ? r.s : "sem-hover"))); }
+    out[q] = [...vals].sort(); await p.mouse.move(0, 0); }
+  return out;
+}
+/** Foco por teclado em cada ocorrência visível (Tab até ela): { seletor: [{ off, esp, contorno }] } — o elemento focado, depois de :focus-visible. */
+async function estadosFoco(p, seletores) {
+  const out = {}; for (const q of seletores) out[q] = [];
+  await p.evaluate(() => { window.scrollTo(0, 0); document.activeElement && document.activeElement.blur(); }); await p.focus("body");
+  for (let i = 0; i < 90; i++) { await p.keyboard.press("Tab");
+    const f = await p.evaluate((sels) => { const e = document.activeElement; if (!e || e === document.body || !e.matches(":focus-visible")) return null; const s = getComputedStyle(e), b = window.__sb(s.boxShadow);
+      return { q: sels.find((q) => e.matches(q)) || null, off: b.off, esp: b.esp, contorno: s.outlineStyle !== "none" ? parseFloat(s.outlineWidth) : 0 }; }, seletores);
+    if (f && f.q) out[f.q].push({ off: f.off, esp: f.esp, contorno: f.contorno }); }
+  return out;
+}
 
 for (const t of ["claro", "escuro"]) for (const w of Object.keys(VP)) {
   T(`E1–E5 · Hoje · ${t} · ${w} px: um md, nada de sombra nos de leitura, 12 px, sem rolagem, FAB livre, hierarquia`, async () => {
-    await tema(page, t); await page.setViewportSize({ width: +w, height: VP[w] }); await ir(page, "hoje", ".hoje-marca");
+    await tema(page, t); await page.setViewportSize({ width: +w, height: VP[w] }); await ir(page, "hoje", HOJE);
     const m = await medir(page, VP[w]);
     // E1
     assert.deepEqual(m.md.map((x) => x.el), ["section.panel.next-card"], `${t}/${w}: o único md é o próximo atendimento (${JSON.stringify(m.md)})`);
     // E3 e E4
     assert.deepEqual(m.pequenos, [], `${t}/${w}: texto abaixo de 12 px`); assert.equal(m.sobra, 0, `${t}/${w}: rolagem horizontal`);
-    // E2: zero sombra nos elementos de leitura, contêineres, atalhos e casca
+    // E2: zero sombra, em TODAS as ocorrências visíveis, nos elementos de leitura, contêineres, campos, atalhos e casca (estado normal)
+    const rot = `${t}/${w}`;
     const zero = await sombras(page, [".dash-hero", ".quick-actions .qa", ".dash-main > .panel:not(.next-card)", ".today-card", ".dash-side > .panel", ".mini-stats > div", ".ico-tile",
-      ".eyebrow", ".badge", ".appt", ".act-btn:not(.act-primary)", ".progress", ".brand-mark", ".net-pill", ".profile-chip", ".appbar .icon-button", ".global-search input", ".bottom-nav", ".bottom-nav .nav-link.active", ".sidebar .nav-link.active"]);
-    for (const [q, v] of Object.entries(zero)) if (v !== null) assert.equal(v, 0, `${t}/${w}: ${q} não deve ter sombra`);
-    const nivel = await sombras(page, [".next-card", ".next-card .act-primary", ".appt .act-primary", ".fab", ".header-new"]);
-    assert.equal(nivel[".next-card"], 4, "foco = md"); assert.equal(nivel[".next-card .act-primary"], 2.5, "Consultar = sm");
-    for (const q of [".appt .act-primary", ".fab", ".header-new"]) if (nivel[q] !== null) assert.equal(nivel[q], 2.5, `${q} = sm`);
+      ".eyebrow", ".badge", ".chip", ".tag", ".stat-label", ".stat-note", ".appt", ".act-btn:not(.act-primary)", ".progress", "input", "select", "textarea", ".brand-mark", ".net-pill", ".profile-chip", ".appbar .icon-button",
+      ".global-search input", ".bottom-nav", ".bottom-nav .nav-link", ".sidebar .nav-link", ".sidebar .nav-link.active"]);
+    todasIguais(zero, Object.fromEntries(Object.keys(zero).map((q) => [q, 0])), rot, [".dash-hero", ...(+w >= 768 ? [".quick-actions .qa"] : []), ".today-card", ".appt", ".eyebrow", ".badge", ".global-search input", ".ico-tile", ".mini-stats > div"]);
+    // níveis esperados em todas as ocorrências: foco = md; ação principal, "Agendar", botão flutuante = sm
+    const nivel = await sombras(page, [".next-card", ".next-card .act-primary", ".appt .act-primary", ".act-primary", ".fab", ".header-new"]);
+    todasIguais(nivel, { ".next-card": 4, ".next-card .act-primary": 2.5, ".appt .act-primary": 2.5, ".act-primary": 2.5, ".fab": 2.5, ".header-new": 2.5 }, rot, [".next-card", ".next-card .act-primary", ".act-primary"]);
+    // varredura da página inteira: nenhum outro elemento visível tem sombra com deslocamento além do cartão do foco e das ações principais (e do botão flutuante, quando houver)
+    assert.deepEqual(await forasDaLista(page, ".next-card, .act-primary, .fab, .header-new"), [], `${rot}: elementos com sombra fora da lista permitida`);
     // E4: o botão flutuante (só no celular) não toca a barra inferior nem cobre a última ação
     const fab = await page.evaluate(() => { const f = document.querySelector(".fab"), n = document.querySelector(".bottom-nav"); if (!f || getComputedStyle(f).display === "none") return null;
       const a = f.getBoundingClientRect(), b = n.getBoundingClientRect(); return { toca: !(a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right) }; });
@@ -102,17 +142,38 @@ for (const t of ["claro", "escuro"]) for (const w of Object.keys(VP)) {
     assert.ok(Math.round(h.focoBorda) >= Math.round(h.contBorda), "o foco tem contorno pelo menos tão grosso quanto o dos contêineres");
     if (t === "escuro") assert.notEqual(h.focoCor, h.contCor, "no escuro o foco tem contorno na cor de destaque");
     assert.equal(h.eyebrowFundo, "rgba(0, 0, 0, 0)", "o eyebrow do próximo é só contorno");
-    resultado[`${t}-${w}`] = { md: m.md, pequenos: m.pequenos, nivel, h };
+    resultado[`${t}-${w}`] = { md: m.md, pequenos: m.pequenos, zero, nivel, h };
     await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(SAIDA, "telas", `fase1-b10-hoje-${t}-${w}.png`) });
   });
 }
 
-T("E6 · foco por teclado e hover/active (1280 px, claro e escuro)", async () => {
+T("E6 · estados normal, hover e foco, em todas as ocorrências (1280 px, claro e escuro)", async () => {
   for (const t of ["claro", "escuro"]) {
-    await tema(page, t); await page.setViewportSize({ width: 1280, height: 900 }); await ir(page, "hoje", ".hoje-marca");
-    // foco: a busca mantém o anel de 3 px
-    await page.focus(".global-search input");
-    const busca = await page.evaluate(() => getComputedStyle(document.activeElement).boxShadow); assert.match(busca, /0px 0px 0px 3px/, `${t}: a busca perdeu o anel de foco`); await page.evaluate(() => document.activeElement.blur());
+    await tema(page, t); await page.setViewportSize({ width: 1280, height: 900 }); await ir(page, "hoje", HOJE); const rot = t;
+    // NORMAL: já coberto em E1–E5 para tudo; aqui só o registro dos valores de cada elemento interativo
+    const normal = await sombras(page, [".quick-actions .qa", ".appt .act-more", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".appt", ".next-card", ".dash-hero"]);
+    // HOVER, ocorrência por ocorrência: atalhos e botões de ação sobem com sombra sm (nunca md); contêineres, indicadores e linhas não levantam; o foco continua md
+    const hov = await sombrasHover(page, [".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".appt", ".dash-hero", ".dash-main > .panel:not(.next-card)", ".dash-side > .panel", ".next-card"]);
+    assert.deepEqual(hov[".quick-actions .qa"], [2.5], `${rot}: hover de cada atalho = sm`); assert.deepEqual(hov[".act-btn:not(.act-primary)"], [2.5], `${rot}: hover de cada ação (inclui "Mais ações") = sm`);
+    assert.deepEqual(hov[".act-primary"], [2.5], `${rot}: hover da ação principal continua sm`);
+    for (const q of [".today-card", ".appt", ".dash-hero", ".dash-main > .panel:not(.next-card)", ".dash-side > .panel"]) assert.deepEqual(hov[q], [0], `${rot}: ${q} não levanta no hover`);
+    assert.deepEqual(hov[".next-card"], [4], `${rot}: o foco mantém md no hover`);
+    // o hover DIFERE do normal onde deve (atalhos e ações: 0 → sm) e não difere onde não deve
+    assert.deepEqual(normal[".quick-actions .qa"].valores, [0]); assert.notDeepEqual(hov[".quick-actions .qa"], normal[".quick-actions .qa"].valores, `${rot}: hover do atalho igual ao normal`);
+    assert.deepEqual(hov[".today-card"], normal[".today-card"].valores); assert.deepEqual(hov[".appt"], normal[".appt"].valores);
+    // movimento: o indicador não sobe no hover
+    await page.hover(".today-card"); const ind = await page.evaluate(() => getComputedStyle(document.querySelector(".today-card:hover")).transform);
+    assert.ok(ind === "none" || ind === "matrix(1, 0, 0, 1, 0, 0)", `${rot}: o indicador não levanta (${ind})`); await page.mouse.move(0, 0);
+    // FOCO por teclado, ocorrência por ocorrência: nenhum elemento ganha sombra md; atalhos e ações mostram contorno; ação principal segue sm; todo elemento focado tem anel ou contorno
+    const foco = await estadosFoco(page, [".global-search input", ".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".next-card", ".appt"]);
+    for (const [q, lista] of Object.entries(foco)) for (const f of lista) // exceção documentada: a BUSCA, enquanto focada, mantém o anel de 3 px MAIS a sombra de campo do DS11 (md, igual à 11.13.1) — só durante a digitação; todo o resto não passa de sm no foco
+      assert.ok(f.off <= (q === ".global-search input" ? 4 : 2.5), `${rot}: foco em ${q} produz sombra ${f.off} (acima do permitido)`);
+    assert.ok(foco[".global-search input"].length >= 1 && foco[".global-search input"].every((f) => f.esp === 3), `${rot}: a busca mantém o anel de 3 px no foco (${JSON.stringify(foco[".global-search input"])})`);
+    for (const q of [".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary"]) { assert.ok(foco[q].length >= 1, `${rot}: o teclado não chegou em ${q}`);
+      assert.ok(foco[q].every((f) => f.contorno >= 2 || f.esp >= 2), `${rot}: ${q} sem contorno/anel no foco (${JSON.stringify(foco[q])})`); }
+    // leitor: a busca no repouso não tem sombra; no foco tem anel (o estado muda)
+    await page.focus(".global-search input"); const busca = await page.evaluate(() => window.__sb(getComputedStyle(document.activeElement).boxShadow)); assert.equal(busca.esp, 3, `${rot}: foco da busca`); assert.equal(busca.off, 4, `${rot}: foco da busca = anel + sombra de campo (exceção documentada)`);
+    await page.evaluate(() => document.activeElement.blur()); assert.equal(await page.evaluate(() => window.__sb(getComputedStyle(document.querySelector(".global-search input")).boxShadow).esp), 0, `${rot}: repouso da busca sem anel`);
     // teclado: todo elemento focado tem anel ou contorno
     await page.focus("body"); const semFoco = [];
     for (let i = 0; i < 70; i++) { await page.keyboard.press("Tab");
@@ -120,25 +181,20 @@ T("E6 · foco por teclado e hover/active (1280 px, claro e escuro)", async () =>
         return { el: e.tagName.toLowerCase() + "." + String(e.className).split(" ")[0] + " " + (e.textContent || "").trim().slice(0, 18), ok: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || /0px 0px 0px [2-9]px/.test(s.boxShadow) || s.borderTopColor !== s.backgroundColor }; });
       if (f && !f.ok) semFoco.push(f.el); }
     assert.deepEqual(semFoco, [], `${t}: elementos sem indicação de foco`);
-    // hover: atalho e "Mais ações" sobem com sombra sm; o indicador não levanta
-    await page.hover(".quick-actions .qa"); assert.deepEqual(Object.values(await sombras(page, [".quick-actions .qa:hover"])), [2.5], `${t}: hover do atalho = sm`);
-    await page.hover(".appt .act-more"); assert.deepEqual(Object.values(await sombras(page, [".appt .act-more:hover"])), [2.5], `${t}: hover de "Mais ações" = sm`);
-    await page.hover(".today-card"); const ind = await page.evaluate(() => { const s = getComputedStyle(document.querySelector(".today-card:hover")); return { sombra: s.boxShadow, mover: s.transform }; });
-    assert.equal(ind.sombra, "none"); assert.ok(ind.mover === "none" || ind.mover === "matrix(1, 0, 0, 1, 0, 0)", `${t}: o indicador não levanta (${ind.mover})`);
-    await page.mouse.move(0, 0);
+    resultado[`estados-${t}`] = { normal, hover: hov, foco: Object.fromEntries(Object.entries(foco).map(([q, l]) => [q, { n: l.length, valores: [...new Set(l.map((f) => JSON.stringify(f)))] }])) };
   }
 });
 
 T("E1 · dia vazio (sem atendimentos): no máximo um md, nada abaixo de 12 px", async () => {
   const c = await nav.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/Sao_Paulo", locale: "pt-BR" });
   const p = await c.newPage(); await p.clock.setFixedTime(new Date(AGORA_B8)); await abrir(p, srv.url); await configurarAdmin(p);
-  for (const t of ["claro", "escuro"]) { await tema(p, t); await ir(p, "hoje", ".hoje-marca"); const m = await medir(p, 844);
+  for (const t of ["claro", "escuro"]) { await tema(p, t); await ir(p, "hoje", HOJE); const m = await medir(p, 844);
     assert.equal(await p.evaluate(() => !!document.querySelector(".next-card")), false, "sem próximo atendimento");
     assert.ok(m.md.length <= 1, `${t}: no máximo um md, mesmo sem próximo atendimento (${JSON.stringify(m.md)})`); assert.deepEqual(m.pequenos, []); assert.equal(m.sobra, 0); }
   await c.close();
 });
 
-T("E7 · as demais telas não mudam: sem .hoje-marca; casca e painéis como antes, nos dois temas", async () => {
+T("E7 · as demais telas não mudam: sem a classe tela-hoje no <body>; casca e painéis como antes, nos dois temas", async () => {
   const rotas = ["agenda", "agenda?modo=semana", "agenda?modo=lista", "atendimentos", "atendimento/novo", "atendimento/encaixe", "clientes", "cliente/novo", "servicos", "servico/novo", "painel", "financeiro",
     "financeiro?aba=pendencias", "despesas", "dados", "desfazer", "privacidade", "usuarios", "config", "minha-senha", "auditoria", "instalar", "integridade", "diagnostico", "manutencao", "sobre"];
   // valores medidos na 11.13.1 (main), antes do piloto: casca sm no cabeçalho, md nos painéis, md no botão flutuante, 6 px na barra inferior
@@ -146,22 +202,56 @@ T("E7 · as demais telas não mudam: sem .hoje-marca; casca e painéis como ante
     390: { ".brand-mark": 2.5, ".net-pill": 2.5, ".profile-chip": 2.5, ".global-search input": 2.5, ".bottom-nav": 6, ".bottom-nav .nav-link.active": 2.5, ".fab": 4 } };
   for (const t of ["claro", "escuro"]) for (const w of [1280, 390]) {
     await tema(page, t); await page.setViewportSize({ width: w, height: VP[w] });
-    for (const r of rotas) { await ir(page, r); const marca = await page.evaluate(() => !!document.querySelector(".hoje-marca, .dash-hero, body:has(#vista > .hoje-marca) #vista"));
-      assert.equal(marca, false, `${t}/${w}/${r}: a marca da Hoje aparece fora dela`);
-      const s = await sombras(page, Object.keys(ESPERADO[w]));
-      for (const [q, v] of Object.entries(ESPERADO[w])) if (s[q] !== null) assert.equal(s[q], v, `${t}/${w}/${r}: ${q} mudou (${s[q]} ≠ ${v})`); }
-    await ir(page, "agenda"); const p4 = await sombras(page, [".panel"]); if (p4[".panel"] !== null) assert.equal(p4[".panel"], 4, `${t}/${w}: painel da Agenda deve manter md`);
+    for (const r of rotas) { await ir(page, r); const marca = await page.evaluate(() => ({ corpo: document.body.classList.contains("tela-hoje"), classes: document.body.className, hero: !!document.querySelector(".dash-hero") }));
+      assert.deepEqual(marca, { corpo: false, classes: "", hero: false }, `${t}/${w}/${r}: o escopo da Hoje (ou classe residual) aparece fora dela`);
+      todasIguais(await sombras(page, Object.keys(ESPERADO[w])), ESPERADO[w], `${t}/${w}/${r}`); }
+    await ir(page, "agenda"); todasIguais(await sombras(page, [".panel"]), { ".panel": 4 }, `${t}/${w}: Agenda`);
     // sair da Hoje devolve a casca: Hoje → Painel
-    await ir(page, "hoje", ".hoje-marca"); assert.equal((await sombras(page, [".net-pill"]))[".net-pill"], 0);
-    await ir(page, "painel"); assert.equal((await sombras(page, [".net-pill"]))[".net-pill"], 2.5, `${t}/${w}: a casca não voltou ao sair da Hoje`);
+    await ir(page, "hoje", HOJE); todasIguais(await sombras(page, [".net-pill"]), { ".net-pill": 0 }, `${t}/${w}: na Hoje`, [".net-pill"]); assert.equal(await page.evaluate(() => document.body.classList.contains("tela-hoje")), true);
+    await ir(page, "painel"); todasIguais(await sombras(page, [".net-pill"]), { ".net-pill": 2.5 }, `${t}/${w}: a casca não voltou ao sair da Hoje`, [".net-pill"]);
   }
 });
 
 T("E8 · mesmo texto e mesmos controles com e sem o piloto", async () => {
-  await tema(page, "claro"); await page.setViewportSize({ width: 1280, height: 900 }); await ir(page, "hoje", ".hoje-marca");
+  await tema(page, "claro"); await page.setViewportSize({ width: 1280, height: 900 }); await ir(page, "hoje", HOJE);
   const com = await page.evaluate(() => ({ texto: document.querySelector("#vista").innerText.replace(/\s+/g, " ").trim(), controles: document.querySelectorAll("#vista a, #vista button, #vista input, #vista select").length }));
-  const sem = await page.evaluate(() => { document.querySelector(".hoje-marca").classList.remove("hoje-marca"); // a classe é o único acréscimo ao HTML: sem ela o piloto não vale
+  const sem = await page.evaluate(() => { document.body.classList.remove("tela-hoje"); // a classe do <body> é o único acréscimo: sem ela o piloto não vale
     return { texto: document.querySelector("#vista").innerText.replace(/\s+/g, " ").trim(), controles: document.querySelectorAll("#vista a, #vista button, #vista input, #vista select").length, md: [...document.querySelectorAll("body *")].filter((e) => { const m = getComputedStyle(e).boxShadow.match(/(-?[\d.]+)px (-?[\d.]+)px/); return m && Math.max(Math.abs(+m[1]), Math.abs(+m[2])) >= 4; }).length }; });
   assert.equal(com.texto.replace(/\s+/g, " "), sem.texto.replace(/\s+/g, " ")); assert.equal(com.controles, sem.controles);
   assert.ok(sem.md > 1, "sem a classe a tela volta ao desenho anterior (vários md): o escopo é só a classe");
+});
+
+T("E9 · ciclo de vida do escopo: a classe tela-hoje do <body> não fica residual (navegação, erro, redirecionamento, sessão)", async () => {
+  const corpo = (p) => p.evaluate(() => ({ marca: document.body.classList.contains("tela-hoje"), classes: document.body.className }));
+  await tema(page, "claro"); await page.setViewportSize({ width: 1280, height: 900 });
+  // 1. Hoje liga; cada outra tela desliga; voltar à Hoje liga de novo; várias idas e vindas
+  await ir(page, "hoje", HOJE); assert.deepEqual(await corpo(page), { marca: true, classes: "tela-hoje" });
+  for (const r of ["agenda", "clientes", "painel", "config", "rota-que-nao-existe"]) { await ir(page, r); assert.deepEqual(await corpo(page), { marca: false, classes: "" }, `Hoje → ${r}: classe residual`);
+    await ir(page, "hoje", HOJE); assert.deepEqual(await corpo(page), { marca: true, classes: "tela-hoje" }, `${r} → Hoje: o escopo não ligou`); }
+  // 2. Atualizar a própria Hoje (redesenho no lugar) mantém ligado; navegação rápida (duas rotas seguidas) termina no estado da última
+  await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange"))); await page.waitForSelector(HOJE); assert.equal((await corpo(page)).marca, true);
+  await page.evaluate(() => { location.hash = "#/agenda"; location.hash = "#/hoje"; }); await page.waitForSelector(HOJE); await page.waitForTimeout(400); assert.deepEqual(await corpo(page), { marca: true, classes: "tela-hoje" }, "agenda → hoje em sequência: termina na Hoje");
+  await page.evaluate(() => { location.hash = "#/hoje"; location.hash = "#/agenda"; }); await page.waitForSelector("#vista > *:not(.skeleton):not(.dash-hero)"); await page.waitForTimeout(400);
+  assert.deepEqual(await corpo(page), { marca: false, classes: "" }, "hoje → agenda em sequência: termina na Agenda, sem escopo");
+  // 3. Erro durante o desenho (depois de o HTML entrar): o roteador cai no alerta de erro e o escopo desliga — na própria Hoje e ao ir da Hoje para outra tela; depois do reparo a Hoje liga de novo
+  await ir(page, "hoje", HOJE);
+  await page.evaluate(() => { window.__graf = window.desenharGraficos; window.desenharGraficos = () => { throw new Error("falha simulada de desenho"); }; });
+  await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange"))); await page.waitForSelector("#vista .alert.erro", { timeout: 15000 });
+  assert.deepEqual(await corpo(page), { marca: false, classes: "" }, "erro de desenho da Hoje: o escopo precisa desligar");
+  await page.evaluate(() => { window.desenharGraficos = window.__graf; });
+  await ir(page, "hoje", HOJE); assert.equal((await corpo(page)).marca, true, "depois do reparo a Hoje liga de novo");
+  await page.evaluate(() => { window.desenharGraficos = () => { throw new Error("falha simulada de desenho"); }; });
+  await page.evaluate(() => { location.hash = "#/clientes"; }); await page.waitForSelector("#vista .alert.erro", { timeout: 15000 }); assert.deepEqual(await corpo(page), { marca: false, classes: "" }, "Hoje → erro em Clientes");
+  await page.evaluate(() => { window.desenharGraficos = window.__graf; });
+  // 4. Rota inexistente (404) e destino sem permissão não deixam o escopo ligado
+  await ir(page, "hoje", HOJE); await page.evaluate(() => { location.hash = "#/nao-existe-b10"; }); await page.waitForSelector("#vista .empty-state"); assert.deepEqual(await corpo(page), { marca: false, classes: "" }, "Hoje → 404");
+  // 5. Redirecionamento: rota sem permissão volta para a Hoje (a classe liga só quando a Hoje é desenhada); a raiz (#/) também termina na Hoje
+  await page.evaluate(() => { location.hash = "#/"; }); await page.waitForSelector(HOJE); assert.deepEqual(await corpo(page), { marca: true, classes: "tela-hoje" }, "#/ → Hoje");
+  // 6. Sessão: encerrar na Hoje leva à tela de entrada sem o escopo (o <body> inteiro é trocado); entrar de novo religa só na Hoje
+  const c = await nav.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: "America/Sao_Paulo", locale: "pt-BR" }); const p = await c.newPage();
+  await p.clock.setFixedTime(new Date(AGORA_B8)); await abrir(p, srv.url); await configurarAdmin(p); await ir(p, "hoje", HOJE); assert.equal((await corpo(p)).marca, true);
+  await p.evaluate(async () => { (await import("./js/data/usuarios.js")).sair(); window.dispatchEvent(new HashChangeEvent("hashchange")); }); await p.waitForSelector(".login-card", { timeout: 15000 });
+  assert.deepEqual(await corpo(p), { marca: false, classes: "" }, "sessão encerrada na Hoje: a tela de entrada não pode ter o escopo");
+  assert.equal(await p.evaluate(() => !!document.querySelector(".dash-hero")), false);
+  await c.close();
 });

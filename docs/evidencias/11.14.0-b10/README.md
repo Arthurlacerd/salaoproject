@@ -40,6 +40,8 @@ os elementos do `<body>` (sombra, contorno, tamanho e peso da fonte, cor, fundo,
 | Fora da Hoje | 33 | 264 | **0** (0 elementos alterados; rolagem horizontal igual) |
 | Hoje | 1 | 8 | 8 de 8 (esperado) |
 
+Em todas as 34 rotas a ferramenta também registra a classe do `<body>` depois do desenho: **`tela-hoje` só na Hoje** (8 de 8 combinações) e **vazia em todas as outras** (264 de 264).
+
 Não existe tela, rota ou componente "Metas" nesta base (nenhuma ocorrência em `js/` ou `css/`).
 
 ## 3. Hierarquia e decisões

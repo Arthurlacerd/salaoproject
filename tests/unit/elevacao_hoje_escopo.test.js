@@ -1,7 +1,7 @@
 // 11.14.0 (B10, piloto na tela Hoje): o bloco "14 ─ ELEVAÇÃO" de css/ds11.css só pode valer na tela Hoje. Teste estático:
-//  • toda regra da seção 14 começa pelo escopo da Hoje (body:has(#vista > .hoje-marca)), com ou sem o prefixo do tema escuro;
+//  • toda regra da seção 14 começa pelo escopo da Hoje (body.tela-hoje), com ou sem o prefixo do tema escuro;
 //  • a seção usa só os tokens do DS11: nenhuma cor solta (hex/rgb), nenhum !important, nenhuma propriedade nova (--x:), nenhuma @media;
-//  • a seção 14 é a última do arquivo; o marcador .hoje-marca existe uma única vez no HTML (a tela Hoje) e em nenhum outro módulo.
+//  • a seção 14 é a última do arquivo; sem :has() no escopo; a classe tela-hoje só é posta/retirada por rotear() (js/app.js) e só a rota da Hoje se declara tela: "hoje".
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const css = readFileSync(path.join(RAIZ, "css/ds11.css"), "utf8");
-const INICIO = css.indexOf("/* 14 ─ ELEVAÇÃO"); const ESCOPO = "body:has(#vista > .hoje-marca)";
+const INICIO = css.indexOf("/* 14 ─ ELEVAÇÃO"); const ESCOPO = "body.tela-hoje";
 const secao = css.slice(INICIO).replace(/\/\*[\s\S]*?\*\//g, "");
 /** Quebra "a, b:is(c, d), e" nas vírgulas de fora dos parênteses. */
 function seletores(txt) { const r = []; let d = 0, atual = ""; for (const ch of txt) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && d === 0) { r.push(atual.trim()); atual = ""; } else atual += ch; } r.push(atual.trim()); return r; }
@@ -34,10 +34,20 @@ test("a seção 14 só põe sombra md no cartão do próximo atendimento", () =>
   const md = regras.filter((r) => /box-shadow:\s*var\(--shadow-md\)/.test(r.decl)).flatMap((r) => r.sel);
   assert.deepEqual(md, [`${ESCOPO} .next-card`]);
 });
-test(".hoje-marca: uma única ocorrência no HTML da Hoje e nenhuma em outro módulo", () => {
+test("a seção 14 não usa :has() em lugar nenhum (nem no escopo)", () => {
+  assert.ok(!/:has\(/.test(secao), "a seção 14 não pode depender de :has()"); assert.ok(!/hoje-marca/.test(css) , "o marcador antigo (.hoje-marca) não existe mais no CSS");
+});
+test("a classe tela-hoje: só js/app.js a controla, só a rota Hoje se declara tela: \"hoje\", e rotear() a retira em todos os desvios", () => {
   const acha = (d) => readdirSync(d).flatMap((n) => { const p = path.join(d, n); return statSync(p).isDirectory() ? acha(p) : p.endsWith(".js") ? [p] : []; });
-  const com = acha(path.join(RAIZ, "js")).filter((f) => !f.endsWith("versao.js") && readFileSync(f, "utf8").includes("hoje-marca")).map((f) => path.relative(RAIZ, f));
-  assert.deepEqual(com, ["js/ui/views.js"]);
-  const v = readFileSync(path.join(RAIZ, "js/ui/views.js"), "utf8"); assert.equal(v.split('class="dash-hero hoje-marca"').length - 1, 1);
-  assert.equal(v.split("dash-hero").length - 1 >= 1, true);
+  const js = acha(path.join(RAIZ, "js")).filter((f) => !f.endsWith("versao.js")), rel = (f) => path.relative(RAIZ, f);
+  assert.deepEqual(js.filter((f) => readFileSync(f, "utf8").includes("tela-hoje")).map(rel), ["js/app.js"], "tela-hoje só em js/app.js");
+  assert.deepEqual(js.filter((f) => readFileSync(f, "utf8").includes("hoje-marca")).map(rel), [], "sem o marcador antigo");
+  assert.deepEqual(js.filter((f) => /tela:\s*"hoje"/.test(readFileSync(f, "utf8"))).map(rel), ["js/ui/views.js"]);
+  const v = readFileSync(path.join(RAIZ, "js/ui/views.js"), "utf8"); assert.equal(v.split('tela: "hoje" }').length - 1, 1, "uma única rota se declara Hoje (retorno da rota)");
+  const a = readFileSync(path.join(RAIZ, "js/app.js"), "utf8");
+  assert.equal(a.split('classList.toggle("tela-hoje"').length - 1, 1, "um único ponto altera a classe"); const roteador = a.slice(a.indexOf("async function rotear()"), a.indexOf("async function marcarContagem"));
+  assert.equal(roteador.split("marcaHoje(").length - 1, 6, "rotear(): destino fora da Hoje, sessão inválida, sem usuário, redirecionamento, desenho e erro");
+  assert.ok(/marcaHoje\(r\.tela === "hoje"\)/.test(roteador), "só liga depois de desenhar uma rota que se declara Hoje");
+  assert.ok(/catch \(e\) \{ marcaHoje\(false\)/.test(roteador), "o erro de desenho retira a classe");
+  assert.ok(/function tela\(titulo, corpo\) \{\s*marcaHoje\(false\)/.test(a), "as telas de entrada retiram a classe");
 });
