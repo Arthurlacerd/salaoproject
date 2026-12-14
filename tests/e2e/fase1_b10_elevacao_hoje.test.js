@@ -19,6 +19,9 @@
 //      <body> é o único acréscimo; o HTML da tela não muda).
 //  E9  Ciclo de vida do escopo: a classe tela-hoje do <body> existe só com a Hoje desenhada; some ao navegar para qualquer outra
 //      tela, depois de erro de desenho, ao redirecionar, ao encerrar a sessão e nas telas de entrada; nunca fica residual.
+//  E10 Falha na MONTAGEM da casca (montar(), antes do desenho da rota) enquanto a Hoje está ativa — ao ir para outra tela e ao
+//      redesenhar a própria Hoje, falhando antes e depois de a casca ser trocada: a classe não fica, o erro é registrado e mostrado,
+//      e a navegação seguinte funciona; a classe só volta quando a Hoje é desenhada com sucesso.
 // As sombras são medidas em TODAS as ocorrências visíveis de cada elemento crítico (não só na primeira), em três estados:
 // normal (ponteiro fora, sem foco), hover (uma ocorrência por vez) e foco (teclado, uma ocorrência por vez).
 // Capturas em tests/e2e/saida/telas/ e medidas em tests/e2e/saida/fase1_b10_elevacao_hoje.json (fora do git).
@@ -92,15 +95,29 @@ async function sombrasHover(p, seletores) {
     out[q] = [...vals].sort(); await p.mouse.move(0, 0); }
   return out;
 }
-/** Foco por teclado em cada ocorrência visível (Tab até ela): { seletor: [{ off, esp, contorno }] } — o elemento focado, depois de :focus-visible. */
+/** Foco por teclado (Tab até dar a volta): { por: { seletor: [{ off, esp, contorno }] }, todos: [todo elemento focado, com sombra e contorno], cobertura: { seletor: { visitados, visiveis } } }.
+ *  A cobertura compara quantos elementos DISTINTOS de cada seletor receberam foco com quantos existem visíveis — uma ocorrência esquecida pelo Tab é falha, não silêncio. */
 async function estadosFoco(p, seletores) {
-  const out = {}; for (const q of seletores) out[q] = [];
-  await p.evaluate(() => { window.scrollTo(0, 0); document.activeElement && document.activeElement.blur(); }); await p.focus("body");
-  for (let i = 0; i < 90; i++) { await p.keyboard.press("Tab");
-    const f = await p.evaluate((sels) => { const e = document.activeElement; if (!e || e === document.body || !e.matches(":focus-visible")) return null; const s = getComputedStyle(e), b = window.__sb(s.boxShadow);
-      return { q: sels.find((q) => e.matches(q)) || null, off: b.off, esp: b.esp, contorno: s.outlineStyle !== "none" ? parseFloat(s.outlineWidth) : 0 }; }, seletores);
-    if (f && f.q) out[f.q].push({ off: f.off, esp: f.esp, contorno: f.contorno }); }
-  return out;
+  const por = Object.fromEntries(seletores.map((q) => [q, []])), todos = [];
+  await p.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll("[data-b10-foco]").forEach((e) => e.removeAttribute("data-b10-foco")); document.activeElement && document.activeElement.blur(); }); await p.focus("body");
+  let primeiro = null;
+  for (let i = 0; i < 200; i++) { await p.keyboard.press("Tab");
+    const f = await p.evaluate((sels) => { const e = document.activeElement; if (!e || e === document.body || !e.matches(":focus-visible")) return null; const s = getComputedStyle(e), b = window.__sb(s.boxShadow), jaVisto = e.hasAttribute("data-b10-foco"); e.setAttribute("data-b10-foco", "1");
+      return { jaVisto, el: e.tagName.toLowerCase() + "." + String(e.className).split(" ")[0] + " " + (e.textContent || "").trim().slice(0, 18), q: sels.find((q) => e.matches(q)) || null, off: b.off, esp: b.esp, contorno: s.outlineStyle !== "none" ? parseFloat(s.outlineWidth) : 0 }; }, seletores);
+    if (!f) continue; if (f.jaVisto) break; primeiro = primeiro || f.el; todos.push({ el: f.el, off: f.off, esp: f.esp, contorno: f.contorno }); if (f.q) por[f.q].push({ off: f.off, esp: f.esp, contorno: f.contorno }); }
+  const cobertura = await p.evaluate((sels) => Object.fromEntries(sels.map((q) => { const v = [...document.querySelectorAll(q)].filter(window.__vis); return [q, { visitados: v.filter((e) => e.hasAttribute("data-b10-foco")).length, visiveis: v.length }]; })), seletores);
+  await p.evaluate(() => document.querySelectorAll("[data-b10-foco]").forEach((e) => e.removeAttribute("data-b10-foco")));
+  return { por, todos, cobertura };
+}
+/** Hover em TODOS os elementos interativos visíveis da página (links, botões, campos), um por vez: devolve os que passam de sm no hover ou nos quais o hover não pegou (`fora`) e os que passam de sm mas estão na exceção documentada `permitidoMd` (`excecoes`). */
+async function hoverGeral(p, permitidoMd = "") {
+  await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); }); // o "Pular para o conteúdo" só some sem foco (senão cobre o topo)
+  const loc = p.locator("a[href], button, input, select, textarea, summary"), n = await loc.count(), fora = [], excecoes = []; let medidos = 0;
+  for (let i = 0; i < n; i++) { const h = await loc.nth(i).elementHandle(); if (!(await h.evaluate((e) => window.__vis(e) && e.getBoundingClientRect().width > 4 && !e.matches(".skip-link")))) continue; // exceção única: o link "Pular para o conteúdo" fica fora da tela sem foco (o foco dele entra na varredura de foco)
+    await h.scrollIntoViewIfNeeded(); try { await h.hover({ timeout: 3000 }); } catch (e) { fora.push({ inalcancavel: await h.evaluate((x) => x.outerHTML.slice(0, 160) + " " + JSON.stringify(x.getBoundingClientRect())), motivo: String(e.message).split("\n").slice(-3).join(" ") }); continue; } medidos++;
+    const r = await h.evaluate((e, ok) => ({ el: e.tagName.toLowerCase() + "." + String(e.className).split(" ")[0] + " " + (e.textContent || "").trim().slice(0, 18), off: window.__sb(getComputedStyle(e).boxShadow).off, hover: e.matches(":hover"), permitido: !!ok && e.matches(ok) }), permitidoMd);
+    if (r.off > 2.5 && r.permitido && r.hover) excecoes.push(r); else if (!r.hover || r.off > 2.5) fora.push(r); }
+  await p.mouse.move(0, 0); return { medidos, fora, excecoes };
 }
 
 for (const t of ["claro", "escuro"]) for (const w of Object.keys(VP)) {
@@ -147,41 +164,50 @@ for (const t of ["claro", "escuro"]) for (const w of Object.keys(VP)) {
   });
 }
 
-T("E6 · estados normal, hover e foco, em todas as ocorrências (1280 px, claro e escuro)", async () => {
-  for (const t of ["claro", "escuro"]) {
-    await tema(page, t); await page.setViewportSize({ width: 1280, height: 900 }); await ir(page, "hoje", HOJE); const rot = t;
+T("E6 · estados normal, hover e foco, em todas as ocorrências (1280, 768, 390 e 320 px, claro e escuro)", async () => {
+  for (const w of [1280, 768, 390, 320]) for (const t of ["claro", "escuro"]) {
+    await tema(page, t); await page.setViewportSize({ width: w, height: VP[w] }); await ir(page, "hoje", HOJE); const rot = `${t}/${w}`;
     // NORMAL: já coberto em E1–E5 para tudo; aqui só o registro dos valores de cada elemento interativo
     const normal = await sombras(page, [".quick-actions .qa", ".appt .act-more", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".appt", ".next-card", ".dash-hero"]);
     // HOVER, ocorrência por ocorrência: atalhos e botões de ação sobem com sombra sm (nunca md); contêineres, indicadores e linhas não levantam; o foco continua md
     const hov = await sombrasHover(page, [".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".appt", ".dash-hero", ".dash-main > .panel:not(.next-card)", ".dash-side > .panel", ".next-card"]);
-    assert.deepEqual(hov[".quick-actions .qa"], [2.5], `${rot}: hover de cada atalho = sm`); assert.deepEqual(hov[".act-btn:not(.act-primary)"], [2.5], `${rot}: hover de cada ação (inclui "Mais ações") = sm`);
+    const temQa = normal[".quick-actions .qa"].n > 0; // os atalhos só existem a partir de 768 px (no celular o botão flutuante os substitui)
+    assert.deepEqual(hov[".quick-actions .qa"], temQa ? [2.5] : [], `${rot}: hover de cada atalho = sm`); assert.deepEqual(hov[".act-btn:not(.act-primary)"], [2.5], `${rot}: hover de cada ação (inclui "Mais ações") = sm`);
     assert.deepEqual(hov[".act-primary"], [2.5], `${rot}: hover da ação principal continua sm`);
     for (const q of [".today-card", ".appt", ".dash-hero", ".dash-main > .panel:not(.next-card)", ".dash-side > .panel"]) assert.deepEqual(hov[q], [0], `${rot}: ${q} não levanta no hover`);
     assert.deepEqual(hov[".next-card"], [4], `${rot}: o foco mantém md no hover`);
     // o hover DIFERE do normal onde deve (atalhos e ações: 0 → sm) e não difere onde não deve
-    assert.deepEqual(normal[".quick-actions .qa"].valores, [0]); assert.notDeepEqual(hov[".quick-actions .qa"], normal[".quick-actions .qa"].valores, `${rot}: hover do atalho igual ao normal`);
+    if (temQa) { assert.deepEqual(normal[".quick-actions .qa"].valores, [0]); assert.notDeepEqual(hov[".quick-actions .qa"], normal[".quick-actions .qa"].valores, `${rot}: hover do atalho igual ao normal`); }
     assert.deepEqual(hov[".today-card"], normal[".today-card"].valores); assert.deepEqual(hov[".appt"], normal[".appt"].valores);
     // movimento: o indicador não sobe no hover
     await page.hover(".today-card"); const ind = await page.evaluate(() => getComputedStyle(document.querySelector(".today-card:hover")).transform);
     assert.ok(ind === "none" || ind === "matrix(1, 0, 0, 1, 0, 0)", `${rot}: o indicador não levanta (${ind})`); await page.mouse.move(0, 0);
-    // FOCO por teclado, ocorrência por ocorrência: nenhum elemento ganha sombra md; atalhos e ações mostram contorno; ação principal segue sm; todo elemento focado tem anel ou contorno
-    const foco = await estadosFoco(page, [".global-search input", ".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary", ".today-card", ".next-card", ".appt"]);
-    for (const [q, lista] of Object.entries(foco)) for (const f of lista) // exceção documentada: a BUSCA, enquanto focada, mantém o anel de 3 px MAIS a sombra de campo do DS11 (md, igual à 11.13.1) — só durante a digitação; todo o resto não passa de sm no foco
-      assert.ok(f.off <= (q === ".global-search input" ? 4 : 2.5), `${rot}: foco em ${q} produz sombra ${f.off} (acima do permitido)`);
-    assert.ok(foco[".global-search input"].length >= 1 && foco[".global-search input"].every((f) => f.esp === 3), `${rot}: a busca mantém o anel de 3 px no foco (${JSON.stringify(foco[".global-search input"])})`);
-    for (const q of [".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary"]) { assert.ok(foco[q].length >= 1, `${rot}: o teclado não chegou em ${q}`);
-      assert.ok(foco[q].every((f) => f.contorno >= 2 || f.esp >= 2), `${rot}: ${q} sem contorno/anel no foco (${JSON.stringify(foco[q])})`); }
+    // FOCO por teclado, ocorrência por ocorrência (Tab até dar a volta): cobertura completa; nenhum elemento ganha sombra md; atalhos e ações mostram contorno; a ação principal segue sm
+    const SEL_FOCO = [".global-search input", ".quick-actions .qa", ".act-btn:not(.act-primary)", ".act-primary"];
+    const { por: foco, todos, cobertura } = await estadosFoco(page, SEL_FOCO);
+    const presentes = SEL_FOCO.filter((q) => cobertura[q].visiveis > 0); assert.ok(presentes.includes(".act-primary") && presentes.includes(".act-btn:not(.act-primary)"), `${rot}: as ações dos cartões não apareceram`);
+    for (const q of presentes) { assert.equal(cobertura[q].visitados, cobertura[q].visiveis, `${rot}: o Tab não passou por todas as ocorrências de ${q} (${JSON.stringify(cobertura[q])})`); }
+    // varredura geral: TODO elemento que recebeu foco (não só os listados). Exceção única e documentada: a BUSCA focada mantém o anel de 3 px MAIS a sombra de campo do DS11 (md, igual à 11.13.1) só durante a digitação.
+    assert.ok(todos.length >= 10, `${rot}: o Tab passou por poucos elementos (${todos.length})`);
+    for (const f of todos) assert.ok(f.off <= (/^input\.?/.test(f.el) && f.esp === 3 ? 4 : 2.5), `${rot}: foco em ${f.el} produz sombra ${f.off} (acima do permitido)`);
+    assert.ok(foco[".global-search input"].every((f) => f.esp === 3), `${rot}: a busca mantém o anel de 3 px no foco (${JSON.stringify(foco[".global-search input"])})`);
+    for (const q of presentes.filter((q) => q !== ".global-search input")) { assert.ok(foco[q].length >= 1, `${rot}: o teclado não chegou em ${q}`);
+      assert.ok(foco[q].every((f) => f.off <= 2.5 && (f.contorno >= 2 || f.esp >= 2)), `${rot}: ${q} sem contorno/anel no foco ou com sombra acima de sm (${JSON.stringify(foco[q])})`); }
+    // hover geral: todo elemento interativo visível, um por vez (a única sombra acima de sm permitida no hover é a do próprio cartão do foco, que nem é interativo)
+    // Exceção documentada e restrita (fora do escopo do B10, registrada no changelog): o hover do botão "Agendar" do cabeçalho (.header-new) usa o hover padrão de .button do DS11 (md, igual à 11.13.1); em repouso ele é sm.
+    const hg = await hoverGeral(page, ".header-new"); assert.ok(hg.medidos >= 25, `${rot}: hover geral mediu poucos elementos (${hg.medidos})`); assert.deepEqual(hg.fora, [], `${rot}: elementos com sombra acima de sm no hover (ou hover que não pegou)`);
+    assert.ok(hg.excecoes.length <= 1 && hg.excecoes.every((x) => /^a\.button Agendar/.test(x.el) && x.off === 4), `${rot}: a única exceção de hover md é o "Agendar" do cabeçalho, em md exato (${JSON.stringify(hg.excecoes)})`);
     // leitor: a busca no repouso não tem sombra; no foco tem anel (o estado muda)
-    await page.focus(".global-search input"); const busca = await page.evaluate(() => window.__sb(getComputedStyle(document.activeElement).boxShadow)); assert.equal(busca.esp, 3, `${rot}: foco da busca`); assert.equal(busca.off, 4, `${rot}: foco da busca = anel + sombra de campo (exceção documentada)`);
-    await page.evaluate(() => document.activeElement.blur()); assert.equal(await page.evaluate(() => window.__sb(getComputedStyle(document.querySelector(".global-search input")).boxShadow).esp), 0, `${rot}: repouso da busca sem anel`);
+    if (cobertura[".global-search input"].visiveis > 0) { await page.focus(".global-search input"); const busca = await page.evaluate(() => window.__sb(getComputedStyle(document.activeElement).boxShadow)); assert.equal(busca.esp, 3, `${rot}: foco da busca`); assert.equal(busca.off, 4, `${rot}: foco da busca = anel + sombra de campo (exceção documentada)`);
+    await page.evaluate(() => document.activeElement.blur()); assert.equal(await page.evaluate(() => window.__sb(getComputedStyle(document.querySelector(".global-search input")).boxShadow).esp), 0, `${rot}: repouso da busca sem anel`); }
     // teclado: todo elemento focado tem anel ou contorno
     await page.focus("body"); const semFoco = [];
     for (let i = 0; i < 70; i++) { await page.keyboard.press("Tab");
       const f = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || !e.matches(":focus-visible")) return null; const s = getComputedStyle(e);
         return { el: e.tagName.toLowerCase() + "." + String(e.className).split(" ")[0] + " " + (e.textContent || "").trim().slice(0, 18), ok: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || /0px 0px 0px [2-9]px/.test(s.boxShadow) || s.borderTopColor !== s.backgroundColor }; });
       if (f && !f.ok) semFoco.push(f.el); }
-    assert.deepEqual(semFoco, [], `${t}: elementos sem indicação de foco`);
-    resultado[`estados-${t}`] = { normal, hover: hov, foco: Object.fromEntries(Object.entries(foco).map(([q, l]) => [q, { n: l.length, valores: [...new Set(l.map((f) => JSON.stringify(f)))] }])) };
+    assert.deepEqual(semFoco, [], `${rot}: elementos sem indicação de foco`);
+    resultado[`estados-${t}-${w}`] = { normal, hover: hov, hoverGeral: { medidos: hg.medidos, excecoes: hg.excecoes }, focoGeral: { elementos: todos.length }, cobertura, foco: Object.fromEntries(Object.entries(foco).map(([q, l]) => [q, { n: l.length, valores: [...new Set(l.map((f) => JSON.stringify(f)))] }])) };
   }
 });
 
@@ -190,7 +216,10 @@ T("E1 · dia vazio (sem atendimentos): no máximo um md, nada abaixo de 12 px", 
   const p = await c.newPage(); await p.clock.setFixedTime(new Date(AGORA_B8)); await abrir(p, srv.url); await configurarAdmin(p);
   for (const t of ["claro", "escuro"]) { await tema(p, t); await ir(p, "hoje", HOJE); const m = await medir(p, 844);
     assert.equal(await p.evaluate(() => !!document.querySelector(".next-card")), false, "sem próximo atendimento");
-    assert.ok(m.md.length <= 1, `${t}: no máximo um md, mesmo sem próximo atendimento (${JSON.stringify(m.md)})`); assert.deepEqual(m.pequenos, []); assert.equal(m.sobra, 0); }
+    assert.ok(m.md.length <= 1, `${t}: no máximo um md, mesmo sem próximo atendimento (${JSON.stringify(m.md)})`);
+    // exceção documentada e restrita: o único md possível sem próximo atendimento é o botão do estado vazio (.button padrão do DS11, igual à 11.13.1)
+    if (m.md.length === 1) assert.equal(await p.evaluate(() => [...document.querySelectorAll(".empty-state .button")].filter(window.__vis).some((e) => window.__sb(getComputedStyle(e).boxShadow).off >= 4)), true, `${t}: o md do dia vazio tem de ser o botão do estado vazio (${JSON.stringify(m.md)})`);
+    assert.deepEqual(await forasDaLista(p, ".next-card, .act-primary, .fab, .header-new, .empty-state .button"), [], `${t}: dia vazio: elementos com sombra fora da lista permitida`); assert.deepEqual(m.pequenos, []); assert.equal(m.sobra, 0); }
   await c.close();
 });
 
@@ -253,5 +282,39 @@ T("E9 · ciclo de vida do escopo: a classe tela-hoje do <body> não fica residua
   await p.evaluate(async () => { (await import("./js/data/usuarios.js")).sair(); window.dispatchEvent(new HashChangeEvent("hashchange")); }); await p.waitForSelector(".login-card", { timeout: 15000 });
   assert.deepEqual(await corpo(p), { marca: false, classes: "" }, "sessão encerrada na Hoje: a tela de entrada não pode ter o escopo");
   assert.equal(await p.evaluate(() => !!document.querySelector(".dash-hero")), false);
+  await c.close();
+});
+
+T("E10 · falha na montagem da casca com a Hoje ativa: sem classe residual, erro controlado e registrado, recuperação", async () => {
+  const c = await nav.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: "America/Sao_Paulo", locale: "pt-BR" }); const p = await c.newPage();
+  const erros = []; p.on("console", (m) => { if (m.type() === "error") erros.push(m.text()); });
+  await p.clock.setFixedTime(new Date(AGORA_B8)); await abrir(p, srv.url); await configurarAdmin(p); await semearDiaB8(p);
+  const corpo = () => p.evaluate(() => ({ marca: document.body.classList.contains("tela-hoje"), classes: document.body.className }));
+  const SEM = { marca: false, classes: "" }, ON = { marca: true, classes: "tela-hoje" };
+  // Falhas simuladas dentro de montar(): "antes" = a casca ainda é a da tela anterior (falha ao aplicar o tema); "depois" = a casca nova já foi posta e a montagem falha em seguida.
+  const quebrar = (quando) => p.evaluate((q) => { window.__quebrado = true;
+    if (q === "antes") { const o = document.documentElement.setAttribute; window.__restaurar = () => { delete document.documentElement.setAttribute; };
+      document.documentElement.setAttribute = function (n, v) { if (n === "data-theme") throw new Error("falha simulada na montagem (antes)"); return o.call(this, n, v); }; }
+    else { const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML"); window.__restaurar = () => { delete document.body.innerHTML; };
+      Object.defineProperty(document.body, "innerHTML", { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, v); if (String(v).includes('id="vista"')) throw new Error("falha simulada na montagem (depois)"); } }); } }, quando);
+  const consertar = () => p.evaluate(() => { window.__restaurar && window.__restaurar(); window.__quebrado = false; });
+  const hojeOk = async () => { await p.evaluate(() => { location.hash = "#/neutra-b10"; }); await p.waitForSelector("#vista .empty-state"); await p.evaluate(() => { location.hash = "#/hoje"; }); await p.waitForSelector(HOJE); };
+  for (const quando of ["antes", "depois"]) {
+    // 1. Hoje ativa → outra tela, com a montagem falhando
+    await hojeOk(); assert.deepEqual(await corpo(), ON); const antes = erros.length; await quebrar(quando);
+    await p.evaluate(() => { location.hash = "#/agenda"; }); await p.waitForSelector("#vista .alert.erro", { timeout: 15000 });
+    assert.deepEqual(await corpo(), SEM, `${quando}: Hoje → Agenda com montagem falhando: classe residual`);
+    assert.match(await p.textContent("#vista .alert.erro"), new RegExp(`falha simulada na montagem \\(${quando}\\)`), "erro controlado visível"); assert.ok(erros.length > antes, `${quando}: o erro precisa ser registrado (console.error)`);
+    assert.equal(await p.evaluate(() => !!document.querySelector(".dash-hero")), false, "a Hoje não pode continuar desenhada com o escopo desligado e conteúdo velho");
+    // 2. a navegação seguinte funciona normalmente, depois do reparo; a classe fica fora numa tela comum
+    await consertar(); await p.evaluate(() => { location.hash = "#/clientes"; }); await p.waitForSelector("#vista > *:not(.skeleton):not(.alert.erro)", { timeout: 15000 }); await p.waitForFunction(() => !document.querySelector("#vista .alert.erro"));
+    assert.deepEqual(await corpo(), SEM, `${quando}: depois do reparo, Clientes sem escopo`); assert.equal(await p.evaluate(() => !!document.querySelector("#vista .alert.erro")), false);
+    // 3. a classe volta SÓ quando a Hoje é desenhada com sucesso
+    await p.evaluate(() => { location.hash = "#/hoje"; }); await p.waitForSelector(HOJE); assert.deepEqual(await corpo(), ON, `${quando}: a Hoje voltou a ligar o escopo`);
+    // 4. a própria Hoje (redesenho no lugar) com a montagem falhando
+    const antes2 = erros.length; await quebrar(quando); await p.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange"))); await p.waitForSelector("#vista .alert.erro", { timeout: 15000 });
+    assert.deepEqual(await corpo(), SEM, `${quando}: redesenho da Hoje com montagem falhando: classe residual`); assert.ok(erros.length > antes2, `${quando}: erro registrado`);
+    await consertar(); await p.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange"))); await p.waitForSelector(HOJE); assert.deepEqual(await corpo(), ON, `${quando}: recuperou na própria Hoje`);
+  }
   await c.close();
 });

@@ -81,23 +81,37 @@ function encerrarSessao() {
   history.replaceState(null, "", "#/entrar"); location.reload(); // sem hashchange: o login é desenhado uma vez, já recarregado
 }
 quandoSessaoEncerrar(encerrarSessao);
+/** 11.14.0 (B10): estado de erro único de uma navegação que não pôde ser concluída (sessão, montagem da casca ou desenho da rota): desliga o escopo
+ *  da Hoje, REGISTRA o erro e mostra o alerta na tela. Sem #vista (a casca nunca chegou a ser montada) usa a tela de entrada com "Tentar de novo". */
+function falhaDeRota(e) {
+  marcaHoje(false); console.error(e);
+  const msg = `<div class="alert erro">${esc(e && e.message != null ? e.message : String(e))}</div>`, v = document.getElementById("vista");
+  if (v) { v.innerHTML = msg; return; }
+  const el = tela("Não foi possível abrir a tela", `${msg}<button class="button" type="button" id="tentar-de-novo">Tentar de novo</button>`); el.querySelector("#tentar-de-novo").onclick = () => location.reload();
+}
+/** Toda navegação tem número próprio desde o começo (`eu`); só a mais recente (eu === atual) pode desenhar, ligar ou desligar o escopo da Hoje e mostrar erro. */
 async function rotear() {
   if (atualizacaoPendente) return recarregarNovaVersao(); // 11.5 (C1): navegação/salvamento com nova versão à espera
+  const eu = ++atual;
+  try { await desenharRota(eu); }
+  catch (e) { if (eu === atual) falhaDeRota(e); else console.error(e); } // falha antes do desenho da rota (sessão, montar()): nada de classe residual
+}
+async function desenharRota(eu) {
   formularioSujo = false; // tela nova: nada digitado ainda
   if (!/^#\/hoje(\?.*)?$/.test(location.hash)) marcaHoje(false); // só quem vai para a Hoje a mantém durante a navegação (sem piscar ao atualizar a própria Hoje)
   if (sessao.usuario && !(await Usr.sessaoAindaValida())) { marcaHoje(false); return encerrarSessao(); }
   if (!sessao.usuario) { marcaHoje(false); const [c] = parse(); if (c === "restaurar") return restaurarPublico(); if (c === "desfazer") return desfazerPublico(); return (await Usr.existeAlgum()) ? login() : configuracaoInicial(); }
   let [caminho, q] = parse(); if (!caminho || caminho === "entrar" || caminho === "restaurar") { location.hash = "#/hoje"; return; }
   const base = caminho.split("/")[0], p = PERM[base];
-  const eu = ++atual;
   if (p && !pode(p)) { location.hash = "#/hoje"; return; }
   let ent = null; for (const [re, fn] of ROTAS) { const m = caminho.match(re); if (m) { ent = [m, fn]; break; } }
   await montar(base === "" ? "hoje" : base === "atendimento" || base === "atendimentos" || base === "cliente" || base === "servico" ? { atendimento: "agenda", atendimentos: "agenda", cliente: "clientes", servico: "servicos" }[base] : base);
+  if (eu !== atual) return; // outra navegação começou durante a montagem: ela é quem desenha
   const vista = document.getElementById("vista"), rec = () => rotear(); vista.innerHTML = esqueleto();
   try { const r = ent ? await ent[1](ent[0], q) : { html: `<div class="empty-state"><h3>Página não encontrada</h3><a class="button" href="#/hoje">Ir para Hoje</a></div>` };
     if (eu !== atual) return; if (r.redirecionar) { marcaHoje(false); location.hash = r.redirecionar; return; }
     vista.innerHTML = r.html; marcaHoje(r.tela === "hoje"); r.depois && (await r.depois(vista, rec)); window.desenharGraficos && window.desenharGraficos(); }
-  catch (e) { marcaHoje(false); vista.innerHTML = `<div class="alert erro">${esc(e.message)}</div>`; console.error(e); }
+  catch (e) { if (eu === atual) falhaDeRota(e); else console.error(e); }
   window.scrollTo(0, 0); rede(); avisos(); mostrarAvisoAtualizacao(); await marcarContagem();
 }
 async function marcarContagem() { try { Bkp.marcar(await contar("clientes")); } catch (_) {} } // 11.4: count() em vez de ler a tabela

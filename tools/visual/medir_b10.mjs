@@ -46,6 +46,8 @@ async function ir(page, rota) {
   await page.evaluate(() => document.querySelectorAll("#vista > *").forEach((e) => e.setAttribute("data-anterior", "")));
   await page.evaluate((h) => { location.hash = h; }, "#/" + rota); await page.waitForSelector("#vista > *:not(.skeleton):not([data-anterior])", { timeout: 15000 });
   await page.addStyleTag({ content: SEM_ANIMACAO }); await page.mouse.move(0, 0); await page.waitForTimeout(150);
+  // formulários de atendimento: o aviso de conflito (#conflito) é calculado depois, com atraso (debounce) — espera assentar, igual nas duas cópias, para não medir no meio da troca
+  if (await page.$("#conflito")) await page.waitForTimeout(900);
 }
 
 // ------------------------------------------------------------------------------------------------- leituras na página
@@ -53,14 +55,17 @@ async function ir(page, rota) {
 const lerHoje = (page, vh) => page.evaluate((vh) => {
   const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
   const cls = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
-  const desloc = (b) => { const m = b.match(/(-?[\d.]+)px (-?[\d.]+)px/); return m ? Math.max(Math.abs(+m[1]), Math.abs(+m[2])) : 0; };
+  // maior deslocamento (x/y) entre TODAS as sombras da lista (separadas por vírgulas fora de parênteses); o anel de foco (0 0 0 Npx) tem deslocamento 0
+  const desloc = (b) => { if (!b || b === "none") return 0; const partes = []; let d = 0, a = ""; for (const ch of b) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && d === 0) { partes.push(a); a = ""; } else a += ch; } partes.push(a);
+    return Math.max(0, ...partes.map((t) => { const n = [...t.matchAll(/(-?[\d.]+)px/g)].map((m) => +m[1]); return n.length >= 2 ? Math.max(Math.abs(n[0]), Math.abs(n[1])) : 0; })); };
   const md = [], pequenos = {}; let comSombraNaTela = 0, comSombraNaPagina = 0;
   for (const e of document.querySelectorAll("body *")) {
     if (!vis(e)) continue; const s = getComputedStyle(e), r = e.getBoundingClientRect(), naTela = r.bottom > 0 && r.top < vh;
     if (s.boxShadow !== "none" && desloc(s.boxShadow) > 0) { comSombraNaPagina++; if (naTela) comSombraNaTela++; if (desloc(s.boxShadow) >= 4) md.push({ el: cls(e), deslocamento: desloc(s.boxShadow), naTela }); }
     const f = parseFloat(s.fontSize); if (f > 0 && f < 12 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) pequenos[cls(e) + " " + f] = (pequenos[cls(e) + " " + f] || 0) + 1;
   }
-  const papel = (q) => { const e = [...document.querySelectorAll(q)].find(vis); if (!e) return null; const b = getComputedStyle(e).boxShadow; return b === "none" ? 0 : desloc(b); };
+  // TODAS as ocorrências visíveis de cada papel: { n, valores: [deslocamentos únicos, ordenados] } (antes media só a primeira)
+  const papel = (q) => { const t = [...document.querySelectorAll(q)].filter(vis); return t.length ? { n: t.length, valores: [...new Set(t.map((e) => desloc(getComputedStyle(e).boxShadow)))].sort((a, b) => a - b) } : null; };
   const papeis = Object.fromEntries([".dash-hero", ".qa", ".dash-main > .panel:not(.next-card)", ".today-card", ".dash-side > .panel", ".mini-stats > div", ".ico-tile", ".eyebrow", ".badge", ".appt", ".act-btn:not(.act-primary)",
     ".brand-mark", ".net-pill", ".profile-chip", ".appbar .icon-button", ".global-search input", ".bottom-nav", ".next-card", ".next-card .act-primary", ".appt .act-primary", ".fab", ".header-new"].map((q) => [q, papel(q)]));
   const fab = document.querySelector(".fab"), nav = document.querySelector(".bottom-nav");

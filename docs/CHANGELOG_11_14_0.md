@@ -16,6 +16,11 @@ atendimento é o único elemento com sombra md; (3) a casca visual muda exclusiv
     sessão é inválida ou não há usuário, no redirecionamento e no erro de desenho (`catch`); **põe** a classe só depois de desenhar uma rota que se declara `tela: "hoje"`. Uma rota inexistente (404) não
     se declara, então desliga. A verificação `eu !== atual` fica antes de ligar: só a navegação mais recente decide. Atualizar a própria Hoje (ação num cartão) não desliga, então não pisca.
     As telas de entrada (`tela()`: login, configuração inicial, restauração) trocam o `<body>` inteiro e também retiram a classe.
+  - **Ciclo de vida à prova de falha (correção da revisão da Central):** `montar()` roda antes do `try/catch` do desenho da rota; uma falha ali, ou na verificação da sessão, deixava a classe no `<body>`
+    com a casca da Hoje velha. Agora `rotear()` só numera a navegação (`eu = ++atual`) e entrega o trabalho a `desenharRota(eu)` dentro de **um `try/catch` que cobre a sequência inteira** (sessão, montagem
+    e desenho); o `catch` interno do desenho da rota continua, para o resto do fluxo normal (rolagem, rede, avisos) rodar como antes. As duas falhas passam por **uma única função, `falhaDeRota(e)`**:
+    desliga a classe, **registra** o erro (`console.error`) e mostra o alerta em `#vista`; sem `#vista` (a casca nunca foi montada) mostra a tela de entrada com "Tentar de novo". Só a navegação mais recente
+    (`eu === atual`) pode desenhar, ligar/desligar a classe ou pintar erro: se outra navegação começou durante `montar()`, a antiga nem desenha; o erro de uma navegação obsoleta só é registrado.
   - `css/ds11.css`, **seção 14** (nova, a última do arquivo): todas as regras começam por `body.tela-hoje` (no tema escuro, `html[data-theme="dark"] body.tela-hoje`). Nenhuma regra da seção usa `:has()`.
     Como o escopo está no `body`, ele alcança a casca visível ao lado (menu, cabeçalho, barra inferior, botão flutuante) **somente enquanto a Hoje está aberta**; ao navegar para qualquer outra tela
     a casca volta ao que era.
@@ -78,15 +83,31 @@ transformação, exibição), antes × depois: **0 diferenças** e nenhuma mudan
 
 ## Testes
 
-- `tests/e2e/fase1_b10_elevacao_hoje.test.js` (novo, 13 casos): um md na Hoje em 8 combinações de tema e largura; zero sombra nos papéis de leitura; 12 px; rolagem e botão
+- `tests/e2e/fase1_b10_elevacao_hoje.test.js` (novo, 14 casos): um md na Hoje em 8 combinações de tema e largura; zero sombra nos papéis de leitura; 12 px; rolagem e botão
   flutuante; indicadores neutros; foco, hover e `:active`; dia vazio (no máximo um md); as demais telas e a casca ao sair da Hoje; mesmo texto e controles com e sem o piloto; **E9: ciclo de vida
   da classe `tela-hoje`** (Hoje ↔ outras telas e rota inexistente, redesenho da própria Hoje, navegações em sequência, erro de desenho na Hoje e ao sair dela, `#/`, sessão encerrada na Hoje).
+- **Testes do ciclo de vida (correção da revisão da Central):**
+  - Unitário, em execução e não só no texto: o trecho **real** de `js/app.js` (`marcaHoje`, `parse`, `falhaDeRota`, `rotear`, `desenharRota`) é executado num ambiente simulado (DOM mínimo, rotas, `montar()`, sessão e
+    registro de erros falsos). Casos: a classe só liga depois de a Hoje ser desenhada; Hoje → outra tela desliga já no carregamento e voltar liga; redesenho da própria Hoje não pisca; **`montar()` falha**
+    (destino outra tela, própria Hoje, e sem `#vista`); falha de handler, de `depois()` e de `desenharGraficos()` (inclusive depois de a classe ligar); redirecionamento, sem permissão, sessão inválida,
+    sem usuário e verificação de sessão que lança; **resultados obsoletos** (Hoje lenta ultrapassada pela Agenda e o inverso, erro obsoleto, `montar()` obsoleto lento ou que falha).
+  - E2E **E10** (Chromium): com a Hoje ativa, a montagem da casca falha — antes de trocar a casca (tema) e depois de trocá-la (`#vista` nova já no DOM) — ao ir para outra tela e ao redesenhar a própria Hoje:
+    a classe não fica, o alerta controlado aparece, o erro vai para o `console.error`, a navegação seguinte funciona e a classe só volta quando a Hoje é desenhada com sucesso. **Confirmado que falha no
+    código anterior** (`5ad4eff`): sem tratamento, o alerta nunca aparece.
+- **Controles por mutação desta correção** (cópias descartáveis, integridade refeita): 7 no roteador (catch externo sem `falhaDeRota`, sem a guarda de obsoleta depois de `montar()`, catch interno sem a guarda,
+  `falhaDeRota` sem desligar a classe, sem registrar o erro, classe ligada antes de desenhar, numeração da navegação fora do começo) — **7 de 7 detectadas pelo teste unitário**; 4 nas sombras (hover do botão
+  flutuante em md, foco do 4º atalho em md, hover dos itens de menu em md, hover de "Agendar" em lg) — **4 de 4 detectadas pelo E2E**.
 - **Medição de sombras em todas as ocorrências (ajuste após revisão):** o auxiliar `sombras()` percorre **todas** as ocorrências visíveis de cada seletor (cartões, selos, campos, atalhos, ações,
   tiles, casca), exige que todas tenham o valor esperado e falha dizendo quantas ocorrências e quais valores. Há ainda uma varredura da página inteira: todo elemento visível com sombra de
   deslocamento tem de estar na lista permitida (cartão do foco, ações principais, botão flutuante e "Agendar"). Três estados medidos separadamente: **normal** (ponteiro fora, sem foco), **hover**
   (uma ocorrência por vez, rolando até ela: atalhos e ações 0 → sm, contêineres, indicadores e linhas continuam 0, foco continua md) e **foco por teclado** (Tab até cada ocorrência: nada passa de sm;
   atalhos e ações mostram contorno de 2 px; a busca mostra o anel de 3 px). Exceções intencionais preservadas: ação principal = sm em qualquer estado; hover = sm; o foco = md.
-- `tests/unit/elevacao_hoje_escopo.test.js` (novo, 6 casos, estático): toda regra da seção 14 tem o escopo da Hoje; só tokens; o único md é o `.next-card`;
+- **Auditoria de cobertura dos testes visuais (correção da revisão da Central):** (1) `sombras()` e a varredura `forasDaLista()` já eram por todas as ocorrências; `forasDaLista()` agora roda também no dia vazio. (2) O foco
+  passou a ser medido até o Tab **dar a volta**, marcando cada elemento focado, e a **cobertura é asserida** (visitados = visíveis) para busca, atalhos, ações e ação principal; antes o Tab era limitado a um número
+  fixo de passos e uma ocorrência esquecida passaria em silêncio. (3) Varredura **geral** de foco (todo elemento focado, 54 por tela) e de hover (todo link, botão e campo visível, 53 por tela, um por vez) com sombra ≤ sm.
+  (4) O E6 passou de 1280 px para **1280, 768, 390 e 320 px**, nos dois temas. (5) `tools/visual/medir_b10.mjs` medía só a **primeira** ocorrência de cada papel e lia só a primeira sombra de uma lista: agora
+  mede todas as ocorrências visíveis (`{ n, valores }`) e todas as sombras da lista. (6) O hover do "Agendar" do cabeçalho, que o novo varredor encontrou em md, ficou como exceção explícita (ver riscos).
+- `tests/unit/elevacao_hoje_escopo.test.js` (novo, 15 casos: 6 estáticos e 9 de comportamento do roteador real): toda regra da seção 14 tem o escopo da Hoje; só tokens; o único md é o `.next-card`;
   a seção 14 não usa `:has()`; `tela-hoje` só é alterada em `js/app.js`; só a rota da Hoje devolve `tela: "hoje"`; `rotear()` tem os 6 pontos de controle (destino fora da Hoje, sessão inválida, sem usuário, redirecionamento, desenho, erro).
 - Controles por mutação (13 cópias descartáveis, CSS alterado e integridade refeita): tirar uma regra (botão flutuante em md, atalhos com sombra, fonte da agenda, fonte da barra
   inferior, contorno do foco no escuro, indicador neutro, sombra dos cartões de agendamento, sombra da barra inferior), pôr uma regra fora do escopo (eyebrow e casca valendo em todas as
@@ -100,5 +121,7 @@ transformação, exibição), antes × depois: **0 diferenças** e nenhuma mudan
 - **Dia sem próximo atendimento:** não há foco; o único md possível é o botão do estado vazio (`.button` padrão, que já era md). Aceito no piloto (no máximo um); a etapa global deve decidir se esse botão vira sm.
 - **Barra inferior em 320 px:** o rótulo de 12 px só cabe ("Clientes") porque a margem lateral foi retirada; "Financeiro" segue cortado.
 - **Classe do `<body>` controlada pelo roteador:** a correção do escopo depende de `rotear()` chamar `marcaHoje()` em todos os desvios; o teste estático e o E9 (navegação, erro, 404, `#/`, sessão encerrada) protegem isso. Se uma tela futura trocar o `<body>` sem passar por `rotear()` ou `tela()`, ela precisa retirar a classe.
+- **Hover do "Agendar" do cabeçalho (`.header-new`) vai a md (4 px):** em repouso é sm; no hover usa o efeito padrão de `.button` do DS11, igual à 11.13.1. Descoberto pela nova varredura geral de hover; **fora do escopo
+  desta correção, não foi alterado**. O E6 trata como exceção restrita (só `.header-new`, md exato). Decisão da Central: manter ou reduzir a sm na etapa global (junto do botão do estado vazio).
 - **Foco na busca:** enquanto o campo de busca está focado, ele mantém o anel de 3 px e a sombra de campo do DS11 (md, igual à 11.13.1), só durante a digitação; é uma exceção explícita no E6 e fica para a etapa global decidir se vira só anel.
 - **E2E de elevação** mede sombras e fontes calculadas: se a etapa global mudar `.panel`/`.qa`, o teste de escopo continua valendo e o de nível precisa ser revisto junto.

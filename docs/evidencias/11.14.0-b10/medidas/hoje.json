@@ -64,27 +64,127 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
-    ".bottom-nav": 6,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 4,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -111,27 +211,127 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
-    ".bottom-nav": 0,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 2.5,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -214,27 +414,127 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
-    ".bottom-nav": 6,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 4,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -261,27 +561,127 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
-    ".bottom-nav": 0,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 2.5,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -379,28 +779,128 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
-    ".qa": 4,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -426,28 +926,128 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
-    ".qa": 0,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -544,28 +1144,129 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
-    ".qa": 4,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 0,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 10,
+     "valores": [
+      0,
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -591,28 +1292,128 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
-    ".qa": 0,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 10,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -695,27 +1496,127 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
-    ".bottom-nav": 6,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 4,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -742,27 +1643,127 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
-    ".bottom-nav": 0,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 2.5,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -845,27 +1846,127 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
-    ".bottom-nav": 6,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 4,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -892,27 +1993,127 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".qa": null,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
-    ".bottom-nav": 0,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
-    ".fab": 2.5,
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".bottom-nav": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".fab": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".header-new": null
    },
    "fabToca": false,
@@ -1010,28 +2211,128 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
-    ".qa": 4,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 2.5,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -1057,28 +2358,128 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
-    ".qa": 0,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -1175,28 +2576,129 @@
    },
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 6,
-    ".qa": 4,
-    ".dash-main > .panel:not(.next-card)": 4,
-    ".today-card": 4,
-    ".dash-side > .panel": 4,
-    ".mini-stats > div": 2.5,
-    ".ico-tile": 0,
-    ".eyebrow": 2.5,
-    ".badge": 0,
-    ".appt": 2.5,
-    ".act-btn:not(.act-primary)": 2.5,
-    ".brand-mark": 2.5,
-    ".net-pill": 2.5,
-    ".profile-chip": 2.5,
-    ".appbar .icon-button": 2.5,
-    ".global-search input": 2.5,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      6
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      4
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      2.5
+     ]
+    },
+    ".ico-tile": {
+     "n": 10,
+     "valores": [
+      0,
+      2.5
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      2.5
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      2.5
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [
@@ -1222,28 +2724,128 @@
    "pequenos": {},
    "rolagem": 0,
    "papeis": {
-    ".dash-hero": 0,
-    ".qa": 0,
-    ".dash-main > .panel:not(.next-card)": 0,
-    ".today-card": 0,
-    ".dash-side > .panel": 0,
-    ".mini-stats > div": 0,
-    ".ico-tile": 0,
-    ".eyebrow": 0,
-    ".badge": 0,
-    ".appt": 0,
-    ".act-btn:not(.act-primary)": 0,
-    ".brand-mark": 0,
-    ".net-pill": 0,
-    ".profile-chip": 0,
-    ".appbar .icon-button": 0,
-    ".global-search input": 0,
+    ".dash-hero": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".qa": {
+     "n": 5,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-main > .panel:not(.next-card)": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".today-card": {
+     "n": 4,
+     "valores": [
+      0
+     ]
+    },
+    ".dash-side > .panel": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".mini-stats > div": {
+     "n": 3,
+     "valores": [
+      0
+     ]
+    },
+    ".ico-tile": {
+     "n": 10,
+     "valores": [
+      0
+     ]
+    },
+    ".eyebrow": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".badge": {
+     "n": 9,
+     "valores": [
+      0
+     ]
+    },
+    ".appt": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".act-btn:not(.act-primary)": {
+     "n": 8,
+     "valores": [
+      0
+     ]
+    },
+    ".brand-mark": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".net-pill": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".profile-chip": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
+    ".appbar .icon-button": {
+     "n": 2,
+     "valores": [
+      0
+     ]
+    },
+    ".global-search input": {
+     "n": 1,
+     "valores": [
+      0
+     ]
+    },
     ".bottom-nav": null,
-    ".next-card": 4,
-    ".next-card .act-primary": 2.5,
-    ".appt .act-primary": 2.5,
+    ".next-card": {
+     "n": 1,
+     "valores": [
+      4
+     ]
+    },
+    ".next-card .act-primary": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    },
+    ".appt .act-primary": {
+     "n": 5,
+     "valores": [
+      2.5
+     ]
+    },
     ".fab": null,
-    ".header-new": 2.5
+    ".header-new": {
+     "n": 1,
+     "valores": [
+      2.5
+     ]
+    }
    },
    "fabToca": null,
    "fundosDosIndicadores": [

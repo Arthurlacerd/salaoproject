@@ -42,6 +42,8 @@ os elementos do `<body>` (sombra, contorno, tamanho e peso da fonte, cor, fundo,
 
 Em todas as 34 rotas a ferramenta também registra a classe do `<body>` depois do desenho: **`tela-hoje` só na Hoje** (8 de 8 combinações) e **vazia em todas as outras** (264 de 264).
 
+Nota de método (correção da revisão): `medidas/hoje.json` agora registra, para cada papel (hero, atalhos, painéis, selos, campos…), **todas** as ocorrências visíveis (`{ n, valores }`) e todas as sombras de cada lista; antes só a primeira ocorrência. Numa execução intermediária apareceu uma diferença fora da Hoje (`atendimento/6/editar`, escuro, 1280 px, `.conflict-box`): é o aviso de conflito do formulário, calculado com atraso (debounce) e medido no meio da troca. A ferramenta passou a esperar o aviso assentar nas duas cópias, e duas execuções seguintes deram 0 diferenças.
+
 Não existe tela, rota ou componente "Metas" nesta base (nenhuma ocorrência em `js/` ou `css/`).
 
 ## 3. Hierarquia e decisões
