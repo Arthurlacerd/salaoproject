@@ -902,7 +902,7 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
   .profile-chip .avatar { width: 32px; height: 32px; }
 
   /* Barra inferior: 56 px (era 68), margem de 8 px (era 12), alvos de 44 px, rótulo de 12 px (o de .68rem em ≤ 380 px passa a 12 px). */
-  .bottom-nav { left: var(--nav-folga); right: var(--nav-folga); bottom: calc(var(--nav-folga) + env(safe-area-inset-bottom)); padding: 0 2px; gap: 0; }
+  .bottom-nav { left: var(--nav-folga); right: var(--nav-folga); max-width: calc(100vw - 2 * var(--nav-folga)); bottom: calc(var(--nav-folga) + env(safe-area-inset-bottom)); padding: 0 2px; gap: 0; } /* o limite de style8/DS11 (100vw − 24 px) deixava a barra 16 px mais estreita e fora do centro */
   .bottom-nav .nav-link { min-height: 44px; margin: 2px 1px; padding-inline: 0; gap: 1px; min-width: 0; overflow: hidden; letter-spacing: 0; }
   .bottom-nav .nav-label { font-size: var(--fs-xs); line-height: 1.1; max-width: 100%; white-space: nowrap; }
   .bottom-nav .nav-icon .ico { width: 20px; height: 20px; }
@@ -996,7 +996,13 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
 @media (max-width: 420px) { .agenda-bar select, .agenda-filter select, .filter-panel select { font-size: var(--fs-xs); } }
 @media (max-width: 380px) {
   .agenda-bar select, .agenda-filter select, .filter-panel select { padding-left: 10px; padding-right: 32px; letter-spacing: -.02em; }
-  .bottom-nav { left: var(--space-1); right: var(--space-1); } .bottom-nav .nav-link { margin-inline: 0; letter-spacing: -.02em; border-width: 1px; } /* "Financeiro" (12 px) cabe em 360 px */
+  .bottom-nav { left: var(--space-1); right: var(--space-1); max-width: calc(100vw - 2 * var(--space-1)); } .bottom-nav .nav-link { margin-inline: 0; letter-spacing: -.02em; border-width: 1px; } /* "Financeiro" (12 px) cabe em 360 px */
+}
+@media (max-width: 359px) {
+  /* 320–359 px: a barra é uma grade de 5 colunas iguais (1fr, style8.css); em 320 px sobram 60,8 px por item e "Financeiro" (12 px) pede 63 px com a borda, então perdia ~2 px e saía com reticências.
+     As colunas passam a seguir o conteúdo (rótulos curtos cedem espaço; a sobra é repartida igualmente), com piso de 44 px por alvo de toque. Fonte, ícones e altura iguais. */
+  .bottom-nav { grid-template-columns: repeat(5, auto); }
+  .bottom-nav > .nav-link { min-width: var(--size-touch); }
 }
 
 /* 15.5 — Tablet e desktop (≥ 700 px): filtros e seletores sem texto cortado */

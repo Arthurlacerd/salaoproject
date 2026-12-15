@@ -49,6 +49,18 @@ Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.j
 - **Teste novo U14** (`ux14_responsivo_mobile.test.js`): Atendimentos em 320, 360, 390 e 430 px com o espaçamento entre letras forçado a +0, +3 e +6 % do corpo (simula o texto mais largo do runner); exige botão dentro da área de conteúdo e da tela e sem rolagem lateral. Falha sem a correção (botão terminando em 322 px contra 304 px de área) e passa com ela. Teste de estresse adicional em 320 px nas 21 telas (texto +3 % e fonte +6 %): só as faixas de chips, que rolam por desenho, passam da largura.
 - Nenhuma asserção de teste antigo foi alterada; DS11 (tokens e componentes) intocado; U13 intocado.
 
+## Correção final do celular em 320 px: rótulo «Financeiro» da barra inferior
+
+- **Sintoma:** em 320 px (e 340 px) o rótulo «Financeiro» saía com reticências («Finance…»), em Hoje, Atendimentos e nas demais telas com a barra.
+- **Causa raiz (distribuição de espaço):** dois fatores combinados.
+  1. A barra tem `max-width: calc(100vw - 2 * var(--space-3))` (24 px) desde o DS11, e a UX-14 reduziu as margens para 8 px (4 px em ≤ 380 px) sem atualizar esse limite. A barra ficava presa em 100vw − 24 px e ancorada à esquerda: **16 px mais estreita que o necessário e fora do centro** (4 px à esquerda e 20 px à direita em 320–380 px; 8 e 16 px acima disso).
+  2. A barra é uma grade de 5 colunas iguais (`repeat(5, 1fr)`, `style8.css`). Em 320 px, mesmo centrada, cada coluna tem ~58,8 px de rótulo, e «Financeiro» (12 px) pede 61 px, enquanto «Hoje» (26 px) e «Mais» (27 px) sobram.
+- **Correção (`css/ds11.css`, só abaixo de 700 px):** o limite da barra acompanha a margem (`max-width: calc(100vw - 2 * var(--nav-folga))`; em ≤ 380 px, `- 2 * var(--space-1)`), o que a centraliza e devolve os 16 px; e, abaixo de 360 px (corte de componente 359 px, o único permitido por `cortes_layout.test.js`), as colunas passam a `repeat(5, auto)` com `min-width: var(--size-touch)` (44 px) por item: a largura segue o conteúdo e a sobra é repartida igualmente. Fonte (12 px), ícones, altura, cores e sombras não mudam; nada é escondido.
+- **Efeito em 360 px ou mais:** só a barra centrada e 16 px mais larga (colunas iguais como antes); nenhum rótulo mudou. Em 320–359 px as colunas seguem o conteúdo.
+- **Tablet e desktop:** inalterados (a barra inferior não existe a partir de 700 px; as regras ficam dentro de consultas de largura de celular).
+- **Teste novo U15** (`ux14_responsivo_mobile.test.js`): 320, 330, 339, 340, 349, 350, 359, 360, 390 e 430 px × claro e escuro × Hoje, Atendimentos, Agenda, Clientes, Financeiro e Configurações. Sem tolerância: nenhum rótulo cortado, barra centrada (±1 px), alvos ≥ 44 × 44 px, rótulos de 12 px alinhados, sem rolagem horizontal; e toque em «Financeiro» em 320 px abre a tela. Antes da correção falhava (rótulo cortado em 320/340 px e barra descentrada em todas as larguras); passa depois. O U2 antigo tolera 1 px de corte e não foi alterado.
+- Evidências: `pranchas/barra-inferior-320-antes-depois.jpg`, `medidas/barra-inferior-antes.json` e `medidas/barra-inferior-depois.json` (cortes: 8 → 0; barras descentradas: 20 de 20 → 0).
+
 ## Impacto em desktop e tablet
 
 - **Desktop (1280×800):** comparação de pixels antes × depois (`medidas/desktop.json`, 20 capturas): **0,00 %** em Hoje, Novo agendamento, Clientes, Financeiro, Despesas e Configurações nos dois temas; Agenda 0,03–0,07 % (seletor de situação com 400 px, sem corte), Serviços e Novo cliente ≤ 0,08 % (uma faixa de ≤ 10 px no pé da primeira tela, fora do conteúdo) e Atendimentos 3,2–4,5 % (o filtro ocupa a largura do painel e a grade passa a ter 4 colunas). O topo (barra + avisos) tem a mesma altura de antes.
@@ -56,4 +68,4 @@ Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.j
 
 ## Testes
 
-Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U14, 15 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).
+Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U15, 16 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).

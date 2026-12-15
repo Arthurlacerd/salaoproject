@@ -19,6 +19,9 @@
 //      visíveis), no celular só a barra (os avisos rolam) —, nos três tamanhos e com os avisos ligados e desligados.
 //  U14 Cabeçalho de página em 320 px (regressão do GitHub Actions: B3, L8 e responsivo): o botão «Registrar atendimento já concluído» fica dentro da
 //      área de conteúdo (e da tela) em 320–430 px, também com o texto forçado a ficar mais largo (as fontes do runner medem mais que as locais), sem rolagem lateral.
+//  U15 Barra inferior em 320–430 px (corte de ~5 px em «Financeiro» a 320 px): em 320, 330, 339, 340, 349, 350, 359, 360, 390 e 430 px, tema claro e escuro, em Hoje, Atendimentos,
+//      Agenda, Clientes, Financeiro e Configurações: nenhum rótulo cortado (sem tolerância), barra centrada, alvos ≥ 44 × 44 px, ícones e rótulos alinhados, sem rolagem
+//      horizontal; a navegação por «Financeiro» funciona em 320 px.
 //  U12 Funcionalidade preservada: mesmos ids/rotas do topo (#busca-global, #privacidade-btn, #net-pill, #update-banner, #offline-banner,
 //      #aviso-backup), a busca abre a paleta, e Hoje (body.tela-hoje) não mudou de escopo.
 import { test, before, after } from "node:test";
@@ -209,12 +212,45 @@ T("U14 cabeçalho de página: o botão de ação encolhe e quebra o texto em vez
   for (const [w, h] of [[320, 640], [360, 800], [390, 844], [430, 932]]) for (const folga of [0, 0.03, 0.06]) {
     await ir("atendimentos", w, h);
     // simula as fontes mais largas do runner: o espaçamento entre letras cresce 0, 3 e 6 % do corpo
-    await page.addStyleTag({ content: `body *{letter-spacing:${folga}em !important}` }); await page.waitForTimeout(100);
+    const estresse = await page.addStyleTag({ content: `body *{letter-spacing:${folga}em !important}` }); await page.waitForTimeout(100);
     const r = await page.evaluate(() => { const W = document.documentElement.clientWidth, b = document.querySelector(".heading-actions .button").getBoundingClientRect(), c = document.querySelector(".main-col .container"), cs = getComputedStyle(c), cr = c.getBoundingClientRect(); return { W, esq: b.left, dir: b.right, areaDir: cr.right - parseFloat(cs.paddingRight), rolagem: document.documentElement.scrollWidth - W }; });
+    await estresse.evaluate((e) => e.remove()); // a página é compartilhada com os demais testes: o estresse não pode vazar
     medidas.push({ w, folga, ...r });
     assert.ok(r.dir <= r.areaDir + 0.5, `${w}px, +${folga}em: botão termina em ${Math.round(r.dir)} px, a área de conteúdo em ${Math.round(r.areaDir)} px`);
     assert.ok(r.dir <= r.W && r.esq >= 0, `${w}px: botão fora da tela (${Math.round(r.esq)}–${Math.round(r.dir)})`);
     assert.ok(r.rolagem <= 0, `${w}px, +${folga}em: rolagem horizontal de ${r.rolagem}px`);
   }
   resultado.U14 = medidas;
+});
+
+T("U15 barra inferior: «Financeiro» e os demais rótulos inteiros, barra centrada, alvos de 44 px e navegação (320–430 px, claro e escuro)", async () => {
+  const medidas = [], ruins = [];
+  const lerBarra = () => page.evaluate(() => {
+    const W = document.documentElement.clientWidth, n = document.querySelector(".bottom-nav"), nr = n.getBoundingClientRect();
+    const itens = [...n.querySelectorAll(".nav-link")].map((e) => { const r = e.getBoundingClientRect(), l = e.querySelector(".nav-label"), ic = e.querySelector(".nav-icon").getBoundingClientRect(), lr = l.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(l);
+      return { txt: l.textContent.trim(), w: r.width, h: r.height, ativo: e.classList.contains("active"), corte: l.scrollWidth > l.clientWidth || g.getBoundingClientRect().width > lr.width + 0.01, fonte: parseFloat(getComputedStyle(l).fontSize), icTop: ic.top - r.top, lblTop: lr.top - r.top, lblBase: lr.top }; });
+    return { W, esq: nr.left, dir: W - nr.right, itens, rolagem: document.documentElement.scrollWidth - W };
+  });
+  for (const t of ["claro", "escuro"]) { await tema(t);
+    for (const w of [320, 330, 339, 340, 349, 350, 359, 360, 390, 430]) for (const rota of ["hoje", "atendimentos", "agenda", "clientes", "financeiro", "config"]) {
+      await ir(rota, w, 700); const b = await lerBarra(), id = `${t} ${w} ${rota}`;
+      if (b.itens.length !== 5) { ruins.push(`${id}: ${b.itens.length} itens`); continue; }
+      if (Math.abs(b.esq - b.dir) > 1) ruins.push(`${id}: barra fora do centro (${Math.round(b.esq)} × ${Math.round(b.dir)} px)`);
+      if (b.rolagem > 0) ruins.push(`${id}: rolagem horizontal de ${b.rolagem}px`);
+      for (const i of b.itens) {
+        if (i.corte) ruins.push(`${id}: rótulo «${i.txt}» cortado`);
+        if (i.w < 44 || i.h < 44) ruins.push(`${id}: alvo «${i.txt}» ${Math.round(i.w)}×${Math.round(i.h)}`);
+        if (i.fonte < 12) ruins.push(`${id}: rótulo «${i.txt}» em ${i.fonte}px`);
+      }
+      const rot = b.itens.map((i) => i.lblBase), ics = b.itens.filter((i) => !i.ativo).map((i) => i.icTop);
+      if (Math.max(...rot) - Math.min(...rot) > 1) ruins.push(`${id}: rótulos desalinhados (${rot.map((x) => Math.round(x)).join(", ")})`);
+      if (Math.max(...ics) - Math.min(...ics) > 5) ruins.push(`${id}: ícones desalinhados (${ics.map((x) => Math.round(x)).join(", ")})`);
+      if (rota === "atendimentos" || rota === "hoje") medidas.push({ tema: t, w, rota, esq: Math.round(b.esq), dir: Math.round(b.dir), itens: b.itens.map((i) => `${i.txt} ${Math.round(i.w * 10) / 10}×${Math.round(i.h)}`) });
+    } }
+  await tema("claro");
+  resultado.U15 = medidas;
+  assert.deepEqual(ruins, []);
+  // navegação: o toque em «Financeiro» (o rótulo mais largo) abre a tela em 320 px
+  await ir("hoje", 320, 640); await page.click('.bottom-nav a[href="#/financeiro"]');
+  await page.waitForFunction(() => location.hash.startsWith("#/financeiro") && /Financeiro/.test(document.querySelector("#vista h1")?.textContent || ""), null, { timeout: 15000 });
 });
