@@ -915,8 +915,8 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
   .page-heading > div:first-child { flex: 1 1 12rem; min-width: 0; }
   .page-heading .eyebrow { padding: 2px 8px; margin-bottom: var(--space-1); }
   .page-heading .muted { margin-top: var(--space-1); font-size: var(--fs-sm); }
-  .heading-actions { flex: 0 0 auto; width: auto; gap: var(--space-2); }
-  .heading-actions .button { flex: none; width: auto; }
+  .heading-actions { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; gap: var(--space-2); }
+  .heading-actions .button { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; text-align: center; } /* encolhe e quebra o texto em vez de passar da tela (ex.: «Registrar atendimento já concluído» em 320 px) */
   h1, .page-heading h1 { font-size: clamp(1.4rem, 6.6vw, 1.75rem); }
 
   /* Formulários: medidas compactas e campos curtos lado a lado (data, hora, número, telefone ou .field-curto). */

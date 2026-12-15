@@ -41,6 +41,14 @@ Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.j
 - **"Ver pendências" (Agenda):** `js/ui/views.js` calculava o deslocamento pela altura de `.appbar`. No desktop/tablet o elemento fixo passou a ser `.topo` (barra + avisos); com aviso de backup ou de atualização visível o título das pendências parava atrás do topo (102 px contra um topo que ia até 111 px em 1280×800). Agora o deslocamento usa o primeiro elemento realmente fixo entre `.topo` e `.appbar` (`position: sticky`); no celular `.topo` não é fixo (os avisos rolam), então vale a barra, como antes.
 - Teste novo U13 (1280×800, 800×1280 e 390×844, com 1 e 2 avisos visíveis); falhava antes da correção. Medidas em `docs/evidencias/11.15.0-ux14/medidas/pendencias.json`. Sem mudança visual: capturas e comparação de desktop inalteradas; DS11 intocado.
 
+## Correção após a segunda revisão (GitHub Actions: 4 falhas em 320 px)
+
+- **Falhas no workflow:** B3 «320px», L8 claro, L8 escuro e «responsivo 320px» — Atendimentos com rolagem horizontal de 3 px e o botão «Registrar atendimento já concluído» indo de 16 a 323 px (largura 320).
+- **Causa estrutural (`css/ds11.css`, bloco ≤ 699 px):** o cabeçalho de página passou a ter a ação na mesma faixa do título, e as regras `.heading-actions { flex: 0 0 auto }` e `.heading-actions .button { flex: none }` impediam o grupo e o botão de encolher. O botão (texto de 34 caracteres) ficava com a largura natural do texto (~303 px) mesmo com apenas 288 px de área de conteúdo em 320 px. Já aqui ele passava 15 px da área de conteúdo e só não estourava a tela por 1 px; no runner, que renderiza o texto um pouco mais largo, passava de 320 px. Os testes antigos acusaram o que as fontes locais escondiam.
+- **Correção:** `.heading-actions` e o botão passam a `flex: 0 1 auto; max-width: 100%; min-width: 0`, então encolhem até a largura do conteúdo e o texto quebra em duas linhas (a regra `white-space: normal` do botão já existia). Em 360 px ou mais nada muda (o botão cabe em 303 px); tablet e desktop não são afetados (regra só abaixo de 700 px).
+- **Teste novo U14** (`ux14_responsivo_mobile.test.js`): Atendimentos em 320, 360, 390 e 430 px com o espaçamento entre letras forçado a +0, +3 e +6 % do corpo (simula o texto mais largo do runner); exige botão dentro da área de conteúdo e da tela e sem rolagem lateral. Falha sem a correção (botão terminando em 322 px contra 304 px de área) e passa com ela. Teste de estresse adicional em 320 px nas 21 telas (texto +3 % e fonte +6 %): só as faixas de chips, que rolam por desenho, passam da largura.
+- Nenhuma asserção de teste antigo foi alterada; DS11 (tokens e componentes) intocado; U13 intocado.
+
 ## Impacto em desktop e tablet
 
 - **Desktop (1280×800):** comparação de pixels antes × depois (`medidas/desktop.json`, 20 capturas): **0,00 %** em Hoje, Novo agendamento, Clientes, Financeiro, Despesas e Configurações nos dois temas; Agenda 0,03–0,07 % (seletor de situação com 400 px, sem corte), Serviços e Novo cliente ≤ 0,08 % (uma faixa de ≤ 10 px no pé da primeira tela, fora do conteúdo) e Atendimentos 3,2–4,5 % (o filtro ocupa a largura do painel e a grade passa a ter 4 colunas). O topo (barra + avisos) tem a mesma altura de antes.
@@ -48,4 +56,4 @@ Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.j
 
 ## Testes
 
-Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U13, 14 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).
+Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U14, 15 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).

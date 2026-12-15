@@ -1,0 +1,110 @@
+[
+ {
+  "w": 320,
+  "folga": 0,
+  "W": 320,
+  "esq": 16,
+  "dir": 304,
+  "areaDir": 304,
+  "rolagem": 0
+ },
+ {
+  "w": 320,
+  "folga": 0.03,
+  "W": 320,
+  "esq": 16,
+  "dir": 304,
+  "areaDir": 304,
+  "rolagem": 0
+ },
+ {
+  "w": 320,
+  "folga": 0.06,
+  "W": 320,
+  "esq": 16,
+  "dir": 304,
+  "areaDir": 304,
+  "rolagem": 0
+ },
+ {
+  "w": 360,
+  "folga": 0,
+  "W": 360,
+  "esq": 16,
+  "dir": 321.765625,
+  "areaDir": 344,
+  "rolagem": 0
+ },
+ {
+  "w": 360,
+  "folga": 0.03,
+  "W": 360,
+  "esq": 16,
+  "dir": 335.03125,
+  "areaDir": 344,
+  "rolagem": 0
+ },
+ {
+  "w": 360,
+  "folga": 0.06,
+  "W": 360,
+  "esq": 16,
+  "dir": 344,
+  "areaDir": 344,
+  "rolagem": 0
+ },
+ {
+  "w": 390,
+  "folga": 0,
+  "W": 390,
+  "esq": 16,
+  "dir": 321.765625,
+  "areaDir": 374,
+  "rolagem": 0
+ },
+ {
+  "w": 390,
+  "folga": 0.03,
+  "W": 390,
+  "esq": 16,
+  "dir": 335.03125,
+  "areaDir": 374,
+  "rolagem": 0
+ },
+ {
+  "w": 390,
+  "folga": 0.06,
+  "W": 390,
+  "esq": 16,
+  "dir": 348.28125,
+  "areaDir": 374,
+  "rolagem": 0
+ },
+ {
+  "w": 430,
+  "folga": 0,
+  "W": 430,
+  "esq": 16,
+  "dir": 321.765625,
+  "areaDir": 414,
+  "rolagem": 0
+ },
+ {
+  "w": 430,
+  "folga": 0.03,
+  "W": 430,
+  "esq": 16,
+  "dir": 335.03125,
+  "areaDir": 414,
+  "rolagem": 0
+ },
+ {
+  "w": 430,
+  "folga": 0.06,
+  "W": 430,
+  "esq": 16,
+  "dir": 348.28125,
+  "areaDir": 414,
+  "rolagem": 0
+ }
+]

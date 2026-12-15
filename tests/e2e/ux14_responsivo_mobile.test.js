@@ -17,6 +17,8 @@
 //  U11 Teclado e foco: busca, valores e perfil do topo recebem foco visível; Tab até o último campo do formulário não o deixa sob as ações fixas.
 //  U13 "Ver pendências" (Agenda): o título das pendências para abaixo do elemento FIXO inteiro — no desktop/tablet é .topo (barra + avisos de backup/atualização
 //      visíveis), no celular só a barra (os avisos rolam) —, nos três tamanhos e com os avisos ligados e desligados.
+//  U14 Cabeçalho de página em 320 px (regressão do GitHub Actions: B3, L8 e responsivo): o botão «Registrar atendimento já concluído» fica dentro da
+//      área de conteúdo (e da tela) em 320–430 px, também com o texto forçado a ficar mais largo (as fontes do runner medem mais que as locais), sem rolagem lateral.
 //  U12 Funcionalidade preservada: mesmos ids/rotas do topo (#busca-global, #privacidade-btn, #net-pill, #update-banner, #offline-banner,
 //      #aviso-backup), a busca abre a paleta, e Hoje (body.tela-hoje) não mudou de escopo.
 import { test, before, after } from "node:test";
@@ -200,4 +202,19 @@ T("U13 Ver pendências: o destino fica abaixo do topo fixo inteiro (barra + avis
     if (w >= 700) assert.ok(r.fixo > 72 + 20, `${w}: o topo fixo deveria incluir os avisos (${Math.round(r.fixo)} px)`);
   }
   resultado.U13 = medidas;
+});
+
+T("U14 cabeçalho de página: o botão de ação encolhe e quebra o texto em vez de passar da área de conteúdo (320–430 px, texto mais largo)", async () => {
+  const medidas = [];
+  for (const [w, h] of [[320, 640], [360, 800], [390, 844], [430, 932]]) for (const folga of [0, 0.03, 0.06]) {
+    await ir("atendimentos", w, h);
+    // simula as fontes mais largas do runner: o espaçamento entre letras cresce 0, 3 e 6 % do corpo
+    await page.addStyleTag({ content: `body *{letter-spacing:${folga}em !important}` }); await page.waitForTimeout(100);
+    const r = await page.evaluate(() => { const W = document.documentElement.clientWidth, b = document.querySelector(".heading-actions .button").getBoundingClientRect(), c = document.querySelector(".main-col .container"), cs = getComputedStyle(c), cr = c.getBoundingClientRect(); return { W, esq: b.left, dir: b.right, areaDir: cr.right - parseFloat(cs.paddingRight), rolagem: document.documentElement.scrollWidth - W }; });
+    medidas.push({ w, folga, ...r });
+    assert.ok(r.dir <= r.areaDir + 0.5, `${w}px, +${folga}em: botão termina em ${Math.round(r.dir)} px, a área de conteúdo em ${Math.round(r.areaDir)} px`);
+    assert.ok(r.dir <= r.W && r.esq >= 0, `${w}px: botão fora da tela (${Math.round(r.esq)}–${Math.round(r.dir)})`);
+    assert.ok(r.rolagem <= 0, `${w}px, +${folga}em: rolagem horizontal de ${r.rolagem}px`);
+  }
+  resultado.U14 = medidas;
 });
