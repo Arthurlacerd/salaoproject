@@ -1,0 +1,882 @@
+[
+ {
+  "w": 320,
+  "tema": "claro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 57.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 57.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 57.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 57.6,
+    "caixaRotulo": 56,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 57.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 320,
+  "tema": "claro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 57.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 57.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 57.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 57.6,
+    "caixaRotulo": 56,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 57.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 320,
+  "tema": "escuro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 57.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 57.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 57.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 57.6,
+    "caixaRotulo": 56,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 57.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 320,
+  "tema": "escuro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 57.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 57.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 57.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 57.6,
+    "caixaRotulo": 56,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 57.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 340,
+  "tema": "claro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 61.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 61.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 61.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 61.6,
+    "caixaRotulo": 60,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 61.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 340,
+  "tema": "claro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 61.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 61.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 61.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 61.6,
+    "caixaRotulo": 60,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 61.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 340,
+  "tema": "escuro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 61.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 61.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 61.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 61.6,
+    "caixaRotulo": 60,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 61.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 340,
+  "tema": "escuro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 61.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 61.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 61.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 61.6,
+    "caixaRotulo": 60,
+    "texto": 61,
+    "corta": true
+   },
+   {
+    "txt": "Mais",
+    "w": 61.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 360,
+  "tema": "claro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 65.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 65.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 65.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 65.6,
+    "caixaRotulo": 61,
+    "texto": 61,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 65.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 360,
+  "tema": "claro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 65.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 65.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 65.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 65.6,
+    "caixaRotulo": 61,
+    "texto": 61,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 65.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 360,
+  "tema": "escuro",
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 65.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 65.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 65.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 65.6,
+    "caixaRotulo": 61,
+    "texto": 61,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 65.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 360,
+  "tema": "escuro",
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 20,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 65.6,
+    "caixaRotulo": 26,
+    "texto": 25.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 65.6,
+    "caixaRotulo": 44,
+    "texto": 44.4,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 65.6,
+    "caixaRotulo": 48,
+    "texto": 47.9,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 65.6,
+    "caixaRotulo": 61,
+    "texto": 61,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 65.6,
+    "caixaRotulo": 27,
+    "texto": 27,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tema": "claro",
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 71.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 71.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 71.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 71.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 71.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tema": "claro",
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 69.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 69.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 69.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 69.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 69.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tema": "escuro",
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 71.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 71.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 71.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 71.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 71.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 390,
+  "tema": "escuro",
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 69.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 69.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 69.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 69.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 69.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 430,
+  "tema": "claro",
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 79.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 79.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 79.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 79.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 79.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 430,
+  "tema": "claro",
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 77.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 77.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 77.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 77.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 77.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 430,
+  "tema": "escuro",
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 79.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 79.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 79.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 79.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 79.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ },
+ {
+  "w": 430,
+  "tema": "escuro",
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 16,
+  "itens": [
+   {
+    "txt": "Hoje",
+    "w": 77.6,
+    "caixaRotulo": 27,
+    "texto": 26.9,
+    "corta": false
+   },
+   {
+    "txt": "Agenda",
+    "w": 77.6,
+    "caixaRotulo": 46,
+    "texto": 45.8,
+    "corta": false
+   },
+   {
+    "txt": "Clientes",
+    "w": 77.6,
+    "caixaRotulo": 50,
+    "texto": 49.8,
+    "corta": false
+   },
+   {
+    "txt": "Financeiro",
+    "w": 77.6,
+    "caixaRotulo": 63,
+    "texto": 63.4,
+    "corta": false
+   },
+   {
+    "txt": "Mais",
+    "w": 77.6,
+    "caixaRotulo": 28,
+    "texto": 27.9,
+    "corta": false
+   }
+  ]
+ }
+]

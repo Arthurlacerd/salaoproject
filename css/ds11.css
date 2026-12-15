@@ -854,10 +854,176 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
 /* A2 — Agenda no celular: ← data → numa linha (antes, cada controle ocupava uma linha inteira: 345 px a 390 px de largura);
    "Hoje" vai para a linha de baixo só se não couber; modos e situação logo abaixo. */
 @media (max-width: 699px) {
-  .agenda-bar { gap: var(--space-2); }
+  .agenda-bar { gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); }
+  .agenda-bar select, .agenda-filter select, .filter-panel select { padding-right: 34px; letter-spacing: -.01em; }
   .agenda-date-nav { gap: var(--space-2); }
   .agenda-date-nav .button { width: auto; flex: none; padding-inline: var(--space-3); }
   .agenda-date-nav input[type="date"] { flex: 1 1 9rem; width: auto; min-width: 0; }
+}
+
+/* 15 ─ UX-14 (11.15.0): REESTRUTURAÇÃO RESPONSIVA — CELULAR E TABLET (fica ANTES da seção 14, que precisa continuar a última do arquivo: tests/unit/elevacao_hoje_escopo.test.js) ---------------------------------------------
+   Auditoria na tela (tools/visual/medir_ux14.mjs; docs/evidencias/11.15.0-ux14): no celular o topo fixo ocupava 165–198 px
+   (20–23 % de uma tela de 844 px: linha da marca + linha da busca + aviso de backup dentro do topo fixo), a barra
+   inferior 68 px + botão +, a rolagem reservava ~190 px no fim da página, os formulários empilhavam tudo em uma coluna,
+   o cabeçalho da página (selo + título + subtítulo + "Voltar" em largura total) gastava ~200 px antes do primeiro campo,
+   os filtros em linha eram cortados sem aviso e os cartões da lista de clientes tinham ~200 px cada.
+   Princípio: corrigir o componente compartilhado (topo, barra inferior, cabeçalho de página, formulário, chips, cartão de
+   tabela), sem exceção por tela. Nada aqui muda cores, sombras, bordas ou fontes do DS11: só medidas, composição e
+   posição. A tela Hoje (body.tela-hoje, seção 14) não é reaberta: o que ela já define continua valendo. */
+
+/* 15.1 — .topo: envoltório do topo (barra + avisos). Desktop/tablet (≥ 700 px): é ele o elemento fixo, como era a barra com os avisos dentro;
+   o visual é o mesmo de antes. Celular: .topo some da árvore de caixas (display: contents) e só a barra fica fixa — os avisos (offline,
+   atualização, backup) rolam com o conteúdo em vez de ocupar o topo fixo. */
+.topo { display: contents; }
+@media (min-width: 700px) {
+  .topo { display: block; position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--color-background) 92%, transparent); backdrop-filter: blur(10px); border-bottom: var(--bw-3) solid var(--color-border); padding-top: env(safe-area-inset-top); }
+  .topo > .appbar, html[data-theme="dark"] .topo > .appbar { position: static; background: none; backdrop-filter: none; border: 0; padding-top: 0; }
+  html[data-theme="dark"] .topo { border-color: var(--line); }
+}
+
+/* 15.2 — Celular (< 700 px) */
+@media (max-width: 699px) {
+  :root { --size-touch: 44px; --size-nav-h: 56px; --nav-folga: var(--space-2); --fab-tam: 52px;
+    --fab-base: calc(var(--size-nav-h) + var(--nav-folga) * 2 + var(--fab-tam) + var(--space-3) + env(safe-area-inset-bottom)); }
+
+  /* Topo: uma linha de 44 px (marca · busca em ícone · rede · valores · perfil). A busca vira um botão de 44 × 44 px; tocar abre a
+     paleta de busca (já era assim: o toque no campo abre a paleta), então o campo largo da segunda linha não tinha função. */
+  .appbar-row { flex-wrap: nowrap; gap: var(--space-2); padding: var(--space-2) var(--space-4); }
+  .appbar .header-actions { gap: var(--space-1); flex: none; margin-left: 0; }
+  .mobile-brand { flex: 1 1 0; min-width: 0; } .mobile-brand .brand-mark { width: 36px; height: 36px; font-size: var(--fs-md); }
+  .appbar .global-search { order: 0; flex: none; width: 44px; max-width: 44px; margin: 0; }
+  .appbar .global-search input { width: 44px; min-width: 44px; min-height: 44px; height: 44px; padding: 0; color: transparent; caret-color: transparent; cursor: pointer; text-indent: -999px; background-position: center; border-radius: var(--radius-md); }
+  .appbar .global-search input::placeholder { color: transparent; }
+  html[data-theme="dark"] .appbar .global-search input { background-position: center; }
+  .appbar .global-search input::-webkit-search-cancel-button { display: none; }
+  .net-pill { padding: 0; min-width: 32px; min-height: 32px; justify-content: center; }
+  .icon-button { min-width: 44px; min-height: 44px; }
+  .profile-chip { min-height: 44px; min-width: 44px; justify-content: center; }
+  .profile-chip .avatar { width: 32px; height: 32px; }
+
+  /* Barra inferior: 56 px (era 68), margem de 8 px (era 12), alvos de 44 px, rótulo de 12 px (o de .68rem em ≤ 380 px passa a 12 px). */
+  .bottom-nav { left: var(--nav-folga); right: var(--nav-folga); max-width: calc(100vw - 2 * var(--nav-folga)); bottom: calc(var(--nav-folga) + env(safe-area-inset-bottom)); padding: 0 2px; gap: 0; } /* o limite de style8/DS11 (100vw − 24 px) deixava a barra 16 px mais estreita e fora do centro */
+  .bottom-nav .nav-link { min-height: 44px; margin: 2px 1px; padding-inline: 0; gap: 1px; min-width: 0; overflow: hidden; letter-spacing: 0; }
+  .bottom-nav .nav-label { font-size: var(--fs-xs); line-height: 1.1; max-width: 100%; white-space: nowrap; }
+  .bottom-nav .nav-icon .ico { width: 20px; height: 20px; }
+  .fab { right: var(--space-3); bottom: calc(var(--size-nav-h) + var(--nav-folga) * 2 + env(safe-area-inset-bottom) + var(--space-1)); }
+  .fab .ico { width: 24px; height: 24px; }
+  .main-col .container { padding-top: var(--space-3); }
+
+  /* Cabeçalho de página: selo, título e ação na mesma faixa. */
+  .page-heading { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+  .page-heading > div:first-child { flex: 1 1 12rem; min-width: 0; }
+  .page-heading .eyebrow { padding: 2px 8px; margin-bottom: var(--space-1); }
+  .page-heading .muted { margin-top: var(--space-1); font-size: var(--fs-sm); }
+  .heading-actions { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; gap: var(--space-2); }
+  .heading-actions .button { flex: 0 1 auto; width: auto; max-width: 100%; min-width: 0; text-align: center; } /* encolhe e quebra o texto em vez de passar da tela (ex.: «Registrar atendimento já concluído» em 320 px) */
+  h1, .page-heading h1 { font-size: clamp(1.4rem, 6.6vw, 1.75rem); }
+
+  /* Formulários: medidas compactas e campos curtos lado a lado (data, hora, número, telefone ou .field-curto). */
+  .form-panel { padding: var(--space-3) var(--space-4) var(--space-4); }
+  .form-section-title { margin: var(--space-4) 0 var(--space-2); padding-bottom: var(--space-1); font-size: var(--fs-sm); }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .form-grid > * { grid-column: 1 / -1; min-width: 0; }
+  .form-grid > .field:is(.field-curto, :has(> :is(input[type="date"], input[type="time"], input[type="number"], input[type="tel"], input[type="month"], input[inputmode="decimal"]))) { grid-column: auto; }
+  .form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid .field-span2 { grid-column: 1 / -1; }
+  .field { gap: var(--space-1); }
+  textarea { min-height: 72px; }
+
+  /* Alvos de toque de 44 px nos controles que ficavam entre 30 e 43 px */
+  .mobile-brand { min-height: 44px; }
+  .segmented a, .tabs a, .button-small { min-height: 44px; }
+  .agenda-date-nav .text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  /* links soltos (sozinhos num parágrafo, no aviso, no título do cartão): a área de toque cresce 14 px acima e abaixo sem mexer no desenho */
+  a.appt-client, .responsive-table td:first-child > a.text-link, p > a.text-link:only-child, .alert button.text-link { display: inline-block; padding-block: 14px; margin-block: -14px; }
+  input[type="color"] { min-width: 44px; width: 44px; height: 44px; }
+  .form-panel { overflow: visible; } /* o painel cortava o que passava da borda e, com isso, as ações fixas do formulário nunca "grudavam" (position: sticky) */
+}
+
+/* 15.3 — Telas muito estreitas (≤ 359 px): o rótulo continua em 12 px; o menu cede margem em vez de fonte. */
+@media (max-width: 359px) {
+  .appbar-row { padding-inline: var(--space-3); }
+  .mobile-brand strong { display: none; }
+}
+
+/* 15.4 — Celular: listas, filtros e ações do formulário */
+@media (max-width: 699px) {
+  /* Filtros em linha (chips): continuam rolando de lado, agora com a borda direita esmaecida (sinal de que há mais opções) e sem cortar a última. */
+  .period-chips, .status-chips { padding-inline: 4px 28px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .chip { min-height: 44px; }
+
+  /* Cartão de tabela (.responsive-table < 760 px): grade de 4 colunas — o 1º dado (nome) e a ação ficam na primeira linha, os demais em pares,
+     rótulo acima do valor (rótulo em 12 px: era 11 px). Cada cartão fica ~25 % mais baixo e o alvo da ação tem 44 px. */
+  .responsive-table tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); padding: var(--space-3); align-items: start; }
+  .responsive-table td { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; grid-column: span 6; min-width: 0; padding: 0; text-align: left; overflow-wrap: anywhere; }
+  .responsive-table td::before { font-size: var(--fs-xs); letter-spacing: .04em; }
+  .responsive-table td:first-child { grid-column: 1 / -1; grid-row: 1; }
+  .responsive-table tr:has(> td.row-actions) > td:first-child { grid-column: 1 / span 9; }
+  /* três dados (ex.: Categoria · Duração · Preço): três colunas, sem deixar um sozinho na última linha */
+  .responsive-table tr:has(> td:nth-child(5):last-child.row-actions) > td:nth-child(n+2):nth-child(-n+4), .responsive-table tr:has(> td:nth-child(4):last-child:not(.row-actions)) > td:nth-child(n+2) { grid-column: span 4; }
+  .responsive-table td.row-actions { grid-column: 10 / -1; grid-row: 1; padding: 0; justify-self: end; align-items: flex-end; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+  .responsive-table td.row-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-1); }
+  .responsive-table td[colspan] { grid-column: 1 / -1; }
+  /* duas ou mais ações (Editar · Desativar): linha própria no fim do cartão, lado a lado */
+  .responsive-table tr:has(> td.row-actions > :nth-child(2)) > td:first-child { grid-column: 1 / -1; }
+  .responsive-table td.row-actions:has(> :nth-child(2)) { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; justify-content: flex-start; align-items: center; gap: var(--space-3); border-top: var(--bw-1) dashed var(--color-line); padding-top: var(--space-1); }
+  .responsive-table td:first-child:is([data-label="Nome"], [data-label="Cliente"], [data-label="Serviço"], [data-label="Descrição"], [data-label="Usuário"]) { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+  .responsive-table td:first-child:is([data-label="Nome"], [data-label="Cliente"], [data-label="Serviço"], [data-label="Descrição"], [data-label="Usuário"])::before { display: none; }
+  /* a lista em cartões não precisa de um segundo cartão em volta: o painel que só contém a tabela perde moldura, sombra e margem */
+  .panel:has(> .responsive-table, > .table-wrap > .responsive-table) { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
+  .panel:has(> .responsive-table, > .table-wrap > .responsive-table)::before { display: none; }
+  .panel > .table-wrap > .responsive-table tr, .panel > .responsive-table tr { margin: 0 0 var(--space-3); }
+
+  /* Filtro de uma linha só (campo + botão) lado a lado; painéis de filtro mais baixos. */
+  .filter-panel { padding: var(--space-3); gap: var(--space-2); }
+  .filter-panel:has(> .field:first-child + .filter-actions:last-child) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .filter-panel:has(> .field:first-child + .filter-actions:last-child) > .filter-actions { grid-column: auto; }
+  .filter-panel:has(> .field:first-child + .filter-actions:last-child) .filter-actions .button { width: auto; }
+  /* seletores de filtro: o texto mais longo ("Compromissos (aguardando e confirmados)") cabia só até a metade em 390 px */
+  .agenda-bar select, .agenda-filter select, .filter-panel select { font-size: var(--fs-sm); padding-left: var(--space-3); padding-right: 36px; }
+  .agenda-bar { gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-3); }
+  .agenda-bar select, .agenda-filter select, .filter-panel select { padding-right: 34px; letter-spacing: -.01em; }
+
+  /* Ações do formulário: ficam sempre à vista, acima da barra inferior (o botão + sai de cena nas telas de cadastro, seção 19). */
+  form > .form-actions:last-child { position: sticky; bottom: calc(var(--size-nav-h) + var(--nav-folga) * 2 + env(safe-area-inset-bottom)); z-index: 30; margin: var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4); gap: var(--space-2); background: var(--color-surface); border-top: var(--bw-2) solid var(--color-border); border-radius: 0 0 var(--radius-card) var(--radius-card); flex-direction: row-reverse; }
+  /* uma linha só: a ação principal ocupa o que sobra; a secundária (Sair sem salvar) fica compacta */
+  form > .form-actions:last-child { flex-wrap: nowrap; }
+  form > .form-actions:last-child .button { flex: 1 1 0; min-width: 0; }
+  form > .form-actions:last-child .button-light { flex: 0 0 auto; padding-inline: var(--space-3); }
+  html:has(#vista :is(form.form-panel, form.settings-form, form.restore-form)) { scroll-padding-bottom: calc(var(--size-nav-h) + var(--nav-folga) * 2 + 5rem + env(safe-area-inset-bottom)); }
+  body:has(#vista :is(form.form-panel, form.settings-form, form.restore-form)) .main-col .container { padding-bottom: calc(var(--size-nav-h) + var(--nav-folga) * 2 + var(--space-4) + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) { .agenda-bar select, .agenda-filter select, .filter-panel select { font-size: var(--fs-xs); } }
+@media (max-width: 380px) {
+  .agenda-bar select, .agenda-filter select, .filter-panel select { padding-left: 10px; padding-right: 32px; letter-spacing: -.02em; }
+  .bottom-nav { left: var(--space-1); right: var(--space-1); max-width: calc(100vw - 2 * var(--space-1)); } .bottom-nav .nav-link { margin-inline: 0; letter-spacing: -.02em; border-width: 1px; } /* "Financeiro" (12 px) cabe em 360 px */
+}
+@media (max-width: 359px) {
+  /* 320–359 px: a barra é uma grade de 5 colunas iguais (1fr, style8.css); em 320 px sobram 60,8 px por item e "Financeiro" (12 px) pede 63 px com a borda, então perdia ~2 px e saía com reticências.
+     As colunas passam a seguir o conteúdo (rótulos curtos cedem espaço; a sobra é repartida igualmente), com piso de 44 px por alvo de toque. Fonte, ícones e altura iguais. */
+  .bottom-nav { grid-template-columns: repeat(5, auto); }
+  .bottom-nav > .nav-link { min-width: var(--size-touch); }
+}
+
+/* 15.5 — Tablet e desktop (≥ 700 px): filtros e seletores sem texto cortado */
+@media (min-width: 700px) {
+  /* o filtro de Atendimentos ocupa a largura do painel (a grade ficava numa coluna de ~430 px com os botões ao lado e cortava "Em andamento e realizados" e as datas) */
+  .filter-panel:has(> .form-grid-3) { grid-template-columns: minmax(0, 1fr); }
+  .filter-panel > .form-grid-3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .filter-panel > .form-actions { margin-top: 0; }
+  /* "Compromissos (aguardando e confirmados)" precisa de ~400 px */
+  .agenda-bar select, .agenda-filter select { min-width: min(100%, 25rem); }
+}
+/* Tablet (700–1099 px): formulário com 4 campos curtos numa linha (Data, Início, Término, Duração) em vez de 3 + 1 sozinho. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .form-panel .form-grid-3 { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  .form-panel .form-grid-3 > .field-span2 { grid-column: 1 / -1; }
+}
+
+/* 15.6 — Legibilidade em celular e tablet (< 1100 px): nenhum texto de cartão abaixo de 12 px (a Hoje já tinha, seção 14; as demais telas
+   mostravam 10,4–11,5 px em "até 11:00", duração, "A receber", selos de cliente e no rótulo das células). O desktop não muda. */
+@media (max-width: 1099px) {
+  .appt .appt-time :is(span, small), .appt .appt-money small, .appt-pg, .tag, .badge, .responsive-table td::before { font-size: max(var(--fs-xs), 12px); }
 }
 
 /* 14 ─ ELEVAÇÃO E POLUIÇÃO VISUAL — PILOTO NA TELA HOJE (11.14.0, B10) ------------------------------------
@@ -920,3 +1086,4 @@ body.tela-hoje .fab { box-shadow: var(--shadow-sm); }
 body.tela-hoje .fab:active { box-shadow: none; transform: translate(2px, 2px); }
 body.tela-hoje .bottom-nav .nav-label { font-size: var(--fs-xs); }
 body.tela-hoje .bottom-nav .nav-link { margin-inline: 0; } /* devolve ao rótulo de 12 px a largura que o de 10,9 px tinha */
+

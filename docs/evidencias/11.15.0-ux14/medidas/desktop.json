@@ -1,0 +1,82 @@
+{
+ "claro|hoje": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "claro|agenda": {
+  "pixelsDiferentes_pct": 0.07,
+  "tamanhoIgual": true
+ },
+ "claro|atendimentos": {
+  "pixelsDiferentes_pct": 4.51,
+  "tamanhoIgual": true
+ },
+ "claro|novo-agendamento": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "claro|novo-cliente": {
+  "pixelsDiferentes_pct": 0.01,
+  "tamanhoIgual": true
+ },
+ "claro|clientes": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "claro|servicos": {
+  "pixelsDiferentes_pct": 0.07,
+  "tamanhoIgual": true
+ },
+ "claro|financeiro": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "claro|despesas": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "claro|config": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|hoje": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|agenda": {
+  "pixelsDiferentes_pct": 0.03,
+  "tamanhoIgual": true
+ },
+ "escuro|atendimentos": {
+  "pixelsDiferentes_pct": 3.2,
+  "tamanhoIgual": true
+ },
+ "escuro|novo-agendamento": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|novo-cliente": {
+  "pixelsDiferentes_pct": 0.01,
+  "tamanhoIgual": true
+ },
+ "escuro|clientes": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|servicos": {
+  "pixelsDiferentes_pct": 0.08,
+  "tamanhoIgual": true
+ },
+ "escuro|financeiro": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|despesas": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ },
+ "escuro|config": {
+  "pixelsDiferentes_pct": 0.0,
+  "tamanhoIgual": true
+ }
+}

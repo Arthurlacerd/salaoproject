@@ -1,0 +1,562 @@
+[
+ {
+  "tema": "claro",
+  "w": 320,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 55.3×49",
+   "Agenda 57.7×49",
+   "Clientes 61.2×49",
+   "Financeiro 74.3×49",
+   "Mais 55.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 320,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 55.3×49",
+   "Agenda 57.7×49",
+   "Clientes 61.2×49",
+   "Financeiro 74.3×49",
+   "Mais 55.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 330,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 57.3×49",
+   "Agenda 59.7×49",
+   "Clientes 63.2×49",
+   "Financeiro 76.3×49",
+   "Mais 57.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 330,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 57.3×49",
+   "Agenda 59.7×49",
+   "Clientes 63.2×49",
+   "Financeiro 76.3×49",
+   "Mais 57.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 339,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.2×49",
+   "Agenda 61.5×49",
+   "Clientes 65×49",
+   "Financeiro 78.1×49",
+   "Mais 59.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 339,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.2×49",
+   "Agenda 61.5×49",
+   "Clientes 65×49",
+   "Financeiro 78.1×49",
+   "Mais 59.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 340,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.3×49",
+   "Agenda 61.7×49",
+   "Clientes 65.2×49",
+   "Financeiro 78.3×49",
+   "Mais 59.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 340,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.3×49",
+   "Agenda 61.7×49",
+   "Clientes 65.2×49",
+   "Financeiro 78.3×49",
+   "Mais 59.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 349,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.2×49",
+   "Agenda 63.5×49",
+   "Clientes 67×49",
+   "Financeiro 80.1×49",
+   "Mais 61.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 349,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.2×49",
+   "Agenda 63.5×49",
+   "Clientes 67×49",
+   "Financeiro 80.1×49",
+   "Mais 61.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 350,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.3×49",
+   "Agenda 63.7×49",
+   "Clientes 67.2×49",
+   "Financeiro 80.3×49",
+   "Mais 61.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 350,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.3×49",
+   "Agenda 63.7×49",
+   "Clientes 67.2×49",
+   "Financeiro 80.3×49",
+   "Mais 61.4×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 359,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 63.2×49",
+   "Agenda 65.5×49",
+   "Clientes 69×49",
+   "Financeiro 82.1×49",
+   "Mais 63.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 359,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 63.2×49",
+   "Agenda 65.5×49",
+   "Clientes 69×49",
+   "Financeiro 82.1×49",
+   "Mais 63.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 360,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 68.8×49",
+   "Agenda 68.8×49",
+   "Clientes 68.8×49",
+   "Financeiro 68.8×49",
+   "Mais 68.8×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 360,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 68.8×49",
+   "Agenda 68.8×49",
+   "Clientes 68.8×49",
+   "Financeiro 68.8×49",
+   "Mais 68.8×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 390,
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 73.2×51",
+   "Agenda 73.2×51",
+   "Clientes 73.2×51",
+   "Financeiro 73.2×51",
+   "Mais 73.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 390,
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 71.2×51",
+   "Agenda 71.2×51",
+   "Clientes 71.2×51",
+   "Financeiro 71.2×51",
+   "Mais 71.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 430,
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 81.2×51",
+   "Agenda 81.2×51",
+   "Clientes 81.2×51",
+   "Financeiro 81.2×51",
+   "Mais 81.2×44"
+  ]
+ },
+ {
+  "tema": "claro",
+  "w": 430,
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 79.2×51",
+   "Agenda 79.2×51",
+   "Clientes 79.2×51",
+   "Financeiro 79.2×51",
+   "Mais 79.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 320,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 55.3×49",
+   "Agenda 57.7×49",
+   "Clientes 61.2×49",
+   "Financeiro 74.3×49",
+   "Mais 55.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 320,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 55.3×49",
+   "Agenda 57.7×49",
+   "Clientes 61.2×49",
+   "Financeiro 74.3×49",
+   "Mais 55.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 330,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 57.3×49",
+   "Agenda 59.7×49",
+   "Clientes 63.2×49",
+   "Financeiro 76.3×49",
+   "Mais 57.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 330,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 57.3×49",
+   "Agenda 59.7×49",
+   "Clientes 63.2×49",
+   "Financeiro 76.3×49",
+   "Mais 57.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 339,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.2×49",
+   "Agenda 61.5×49",
+   "Clientes 65×49",
+   "Financeiro 78.1×49",
+   "Mais 59.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 339,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.2×49",
+   "Agenda 61.5×49",
+   "Clientes 65×49",
+   "Financeiro 78.1×49",
+   "Mais 59.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 340,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.3×49",
+   "Agenda 61.7×49",
+   "Clientes 65.2×49",
+   "Financeiro 78.3×49",
+   "Mais 59.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 340,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 59.3×49",
+   "Agenda 61.7×49",
+   "Clientes 65.2×49",
+   "Financeiro 78.3×49",
+   "Mais 59.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 349,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.2×49",
+   "Agenda 63.5×49",
+   "Clientes 67×49",
+   "Financeiro 80.1×49",
+   "Mais 61.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 349,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.2×49",
+   "Agenda 63.5×49",
+   "Clientes 67×49",
+   "Financeiro 80.1×49",
+   "Mais 61.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 350,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.3×49",
+   "Agenda 63.7×49",
+   "Clientes 67.2×49",
+   "Financeiro 80.3×49",
+   "Mais 61.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 350,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 61.3×49",
+   "Agenda 63.7×49",
+   "Clientes 67.2×49",
+   "Financeiro 80.3×49",
+   "Mais 61.4×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 359,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 63.2×49",
+   "Agenda 65.5×49",
+   "Clientes 69×49",
+   "Financeiro 82.1×49",
+   "Mais 63.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 359,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 63.2×49",
+   "Agenda 65.5×49",
+   "Clientes 69×49",
+   "Financeiro 82.1×49",
+   "Mais 63.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 360,
+  "rota": "hoje",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 68.8×49",
+   "Agenda 68.8×49",
+   "Clientes 68.8×49",
+   "Financeiro 68.8×49",
+   "Mais 68.8×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 360,
+  "rota": "atendimentos",
+  "esq": 4,
+  "dir": 4,
+  "itens": [
+   "Hoje 68.8×49",
+   "Agenda 68.8×49",
+   "Clientes 68.8×49",
+   "Financeiro 68.8×49",
+   "Mais 68.8×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 390,
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 73.2×51",
+   "Agenda 73.2×51",
+   "Clientes 73.2×51",
+   "Financeiro 73.2×51",
+   "Mais 73.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 390,
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 71.2×51",
+   "Agenda 71.2×51",
+   "Clientes 71.2×51",
+   "Financeiro 71.2×51",
+   "Mais 71.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 430,
+  "rota": "hoje",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 81.2×51",
+   "Agenda 81.2×51",
+   "Clientes 81.2×51",
+   "Financeiro 81.2×51",
+   "Mais 81.2×44"
+  ]
+ },
+ {
+  "tema": "escuro",
+  "w": 430,
+  "rota": "atendimentos",
+  "esq": 8,
+  "dir": 8,
+  "itens": [
+   "Hoje 79.2×51",
+   "Agenda 79.2×51",
+   "Clientes 79.2×51",
+   "Financeiro 79.2×51",
+   "Mais 79.2×44"
+  ]
+ }
+]
