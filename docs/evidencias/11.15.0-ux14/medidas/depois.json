@@ -1,0 +1,5741 @@
+{
+ "claro|360x800|hoje": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 3700,
+  "telas": 4.63,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 164,
+   "w": 328,
+   "h": 3274,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 1,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.text-link «Abrir agenda»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2674,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|agenda": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2294,
+  "telas": 2.87,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1884,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1246,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|atendimentos": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2500,
+  "telas": 3.13,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 2090,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 44,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1452,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|novo-agendamento": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1373,
+  "telas": 1.72,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1035,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|360x800|novo-cliente": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 902,
+  "telas": 1.13,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 564,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 60,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|360x800|clientes": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2181,
+  "telas": 2.73,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1771,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 509,
+    "largura": 336
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1043,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|servicos": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1582,
+  "telas": 1.98,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1172,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -536,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|financeiro": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 4037,
+  "telas": 5.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 3627,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 33,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 422,
+    "largura": 292
+   },
+   {
+    "el": "div.finance-group.period-chips «Agrupar:DiárioSemanalM»",
+    "sobra": 69,
+    "largura": 292
+   },
+   {
+    "el": "nav.tabs «AnáliseRecebimentosA r»",
+    "sobra": 26,
+    "largura": 328
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 155,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|360x800|despesas": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1138,
+  "telas": 1.42,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 800,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -164,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|360x800|config": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2849,
+  "telas": 3.56,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 2511,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1902,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|360x800|hoje": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 3650,
+  "telas": 4.56,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 3240,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 3,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.text-link «Ver valores a receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2624,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|agenda": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2294,
+  "telas": 2.87,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1884,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1246,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|atendimentos": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2500,
+  "telas": 3.13,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 2090,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 44,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1452,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|novo-agendamento": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1373,
+  "telas": 1.72,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1035,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|360x800|novo-cliente": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 902,
+  "telas": 1.13,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 564,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 60,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|360x800|clientes": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2181,
+  "telas": 2.73,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1771,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 509,
+    "largura": 336
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1043,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|servicos": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1582,
+  "telas": 1.98,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 1172,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -536,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|financeiro": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 4037,
+  "telas": 5.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 296,
+   "y": 672,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 3627,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 33,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 422,
+    "largura": 292
+   },
+   {
+    "el": "div.finance-group.period-chips «Agrupar:DiárioSemanalM»",
+    "sobra": 69,
+    "largura": 292
+   },
+   {
+    "el": "nav.tabs «AnáliseRecebimentosA r»",
+    "sobra": 26,
+    "largura": 328
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 155,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|360x800|despesas": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 1138,
+  "telas": 1.42,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 800,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -164,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|360x800|config": {
+  "vw": 360,
+  "vh": 800,
+  "docAltura": 2849,
+  "telas": 3.56,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 4,
+   "y": 736,
+   "w": 336,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 148,
+   "w": 328,
+   "h": 2511,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 682,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1902,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|390x844|hoje": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 3583,
+  "telas": 4.25,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 147,
+   "w": 358,
+   "h": 3174,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 1,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.text-link «Abrir agenda»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2513,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|agenda": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2204,
+  "telas": 2.61,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1811,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1112,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|atendimentos": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2384,
+  "telas": 2.82,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1991,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 44,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1292,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|novo-agendamento": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1341,
+  "telas": 1.59,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1020,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|390x844|novo-cliente": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 888,
+  "telas": 1.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 567,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 118,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|390x844|clientes": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2167,
+  "telas": 2.57,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1774,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 479,
+    "largura": 366
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -985,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|servicos": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1548,
+  "telas": 1.83,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1155,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -458,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|financeiro": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 3918,
+  "telas": 4.64,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 3525,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 33,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 392,
+    "largura": 322
+   },
+   {
+    "el": "div.finance-group.period-chips «Agrupar:DiárioSemanalM»",
+    "sobra": 39,
+    "largura": 322
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 214,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|390x844|despesas": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1123,
+  "telas": 1.33,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 802,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -105,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|390x844|config": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2569,
+  "telas": 3.04,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 2248,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1578,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|390x844|hoje": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 3516,
+  "telas": 4.17,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 3123,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 3,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.text-link «Ver valores a receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2446,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|agenda": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2204,
+  "telas": 2.61,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1811,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1112,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|atendimentos": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2384,
+  "telas": 2.82,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1991,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 44,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1292,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|novo-agendamento": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1341,
+  "telas": 1.59,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1020,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|390x844|novo-cliente": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 888,
+  "telas": 1.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 567,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 118,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|390x844|clientes": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2167,
+  "telas": 2.57,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1774,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 479,
+    "largura": 366
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -985,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|servicos": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1548,
+  "telas": 1.83,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 1155,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -458,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|financeiro": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 3918,
+  "telas": 4.64,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 326,
+   "y": 716,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 3525,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 33,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 392,
+    "largura": 322
+   },
+   {
+    "el": "div.finance-group.period-chips «Agrupar:DiárioSemanalM»",
+    "sobra": 39,
+    "largura": 322
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 214,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|390x844|despesas": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 1123,
+  "telas": 1.33,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 802,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -105,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|390x844|config": {
+  "vw": 390,
+  "vh": 844,
+  "docAltura": 2569,
+  "telas": 3.04,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 780,
+   "w": 366,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 358,
+   "h": 2248,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 726,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1578,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|430x932|hoje": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 3520,
+  "telas": 3.78,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 147,
+   "w": 398,
+   "h": 3111,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 2,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.text-link «Abrir agenda»",
+   "a.text-link «Ver valores a receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2362,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|agenda": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2148,
+  "telas": 2.3,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1755,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -968,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|atendimentos": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2331,
+  "telas": 2.5,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1938,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 45,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1151,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|novo-agendamento": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1313,
+  "telas": 1.41,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 992,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|430x932|novo-cliente": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 932,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 569,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 204,
+  "rodapeAcimaDaBarra": 66
+ },
+ "claro|430x932|clientes": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2124,
+  "telas": 2.28,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1731,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 439,
+    "largura": 406
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -854,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|servicos": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1516,
+  "telas": 1.63,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1123,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -338,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|financeiro": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 3452,
+  "telas": 3.7,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 3059,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 36,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 352,
+    "largura": 362
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 299,
+  "rodapeAcimaDaBarra": 96
+ },
+ "claro|430x932|despesas": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1126,
+  "telas": 1.21,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 805,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|430x932|config": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2374,
+  "telas": 2.55,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 2053,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1295,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|430x932|hoje": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 3470,
+  "telas": 3.72,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 3077,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 3,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.text-link «Ver valores a receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -2312,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|agenda": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2148,
+  "telas": 2.3,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1755,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 1,
+  "alvosTotal": 36,
+  "alvosExemplos": [
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -968,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|atendimentos": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2331,
+  "telas": 2.5,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1938,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 33,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 45,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1151,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|novo-agendamento": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1313,
+  "telas": 1.41,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 992,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 22,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|430x932|novo-cliente": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 932,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 569,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 16,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 204,
+  "rodapeAcimaDaBarra": 66
+ },
+ "escuro|430x932|clientes": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2124,
+  "telas": 2.28,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1731,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 34,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.status-chips «TodasSem visita há 30+»",
+    "sobra": 439,
+    "largura": 406
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -854,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|servicos": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1516,
+  "telas": 1.63,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 1123,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 23,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -338,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|financeiro": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 3452,
+  "telas": 3.7,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": {
+   "x": 366,
+   "y": 804,
+   "w": 52,
+   "h": 52,
+   "pos": "fixed"
+  },
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 3059,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed",
+   "fab:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 26,
+  "alvosExemplos": [],
+  "miudos": 36,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.period-chips «Hoje7 dias30 diasEste »",
+    "sobra": 352,
+    "largura": 362
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 299,
+  "rodapeAcimaDaBarra": 96
+ },
+ "escuro|430x932|despesas": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 1126,
+  "telas": 1.21,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 805,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 0,
+  "alvosTotal": 17,
+  "alvosExemplos": [],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -20,
+  "rodapeAcimaDaBarra": 24
+ },
+ "escuro|430x932|config": {
+  "vw": 430,
+  "vh": 932,
+  "docAltura": 2374,
+  "telas": 2.55,
+  "sobra": 0,
+  "appbar": {
+   "x": 0,
+   "y": 0,
+   "w": 430,
+   "h": 62,
+   "pos": "sticky"
+  },
+  "nav": {
+   "x": 8,
+   "y": 868,
+   "w": 406,
+   "h": 56,
+   "pos": "fixed"
+  },
+  "fab": null,
+  "vista": {
+   "x": 16,
+   "y": 131,
+   "w": 398,
+   "h": 2053,
+   "pos": "static"
+  },
+  "alturaCabecalho": 62,
+  "alturaNav": 56,
+  "fixosFixos": [
+   "appbar:sticky",
+   "bottom-nav:fixed"
+  ],
+  "areaUtil": 814,
+  "alvosPequenos": 6,
+  "alvosTotal": 24,
+  "alvosExemplos": [
+   "input «Escolher cor principal»",
+   "input «Escolher cor de fundo»",
+   "input «claro»",
+   "input «escuro»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "output «#A85E70»",
+   "output «#F7EFE4»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1295,
+  "rodapeAcimaDaBarra": 24
+ },
+ "claro|800x1280|hoje": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2770,
+  "telas": 2.16,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 166,
+   "w": 678,
+   "h": 2471,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 10,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.text-link «Abrir agenda»",
+   "a.appt-client «Gabriela Nunes»",
+   "a.appt-client «Beatriz Santos»",
+   "a.appt-client «Helena Prado»",
+   "a.appt-client «Carla Mendes»",
+   "a.appt-client «Daniela Rocha»",
+   "a.appt-client «Eduarda Lima»",
+   "a.appt-client «Fernanda Souza»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -261,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|800x1280|agenda": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1761,
+  "telas": 1.38,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1478,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 22,
+  "alvosTotal": 31,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.active «Agendamentos»",
+   "a «Atendimentos»",
+   "a.text-link «Hoje»",
+   "a.active «Dia»",
+   "a «Semana»",
+   "a «Lista»",
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -290,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|800x1280|atendimentos": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1915,
+  "telas": 1.5,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1631,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 15,
+  "alvosTotal": 28,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a «Agendamentos»",
+   "a.active «Atendimentos»",
+   "a.text-link «Limpar filtros»",
+   "a.appt-client «Carla Mendes»",
+   "button.act-btn.act-primary «Concluir»",
+   "button.act-btn.act-more «Mais ações — Carla Men»",
+   "a.appt-client «Helena Prado»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -444,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|800x1280|novo-agendamento": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 990,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 1,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 188,
+  "rodapeAcimaDaBarra": 55
+ },
+ "claro|800x1280|novo-cliente": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 572,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 1,
+  "alvosTotal": 12,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 605,
+  "rodapeAcimaDaBarra": 472
+ },
+ "claro|800x1280|clientes": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1374,
+  "telas": 1.07,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1090,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 14,
+  "alvosTotal": 29,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip.active «Todas»",
+   "a.chip «Sem visita há 30+ dias»",
+   "a.chip «Sem visita há 45+ dias»",
+   "a.chip «Sem visita há 60+ dias»",
+   "a.chip «Sem visita há 90+ dias»",
+   "a.text-link «Agendar»",
+   "a.text-link «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 90,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|800x1280|servicos": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 584,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 13,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 590,
+  "rodapeAcimaDaBarra": 461
+ },
+ "claro|800x1280|financeiro": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2569,
+  "telas": 2.01,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 2285,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 14,
+  "alvosTotal": 21,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip «Hoje»",
+   "a.chip «7 dias»",
+   "a.chip «30 dias»",
+   "a.chip.active «Este mês»",
+   "a.chip «Mês anterior»",
+   "a.chip «Este ano»",
+   "a.chip «Ano anterior»"
+  ],
+  "miudos": 41,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»",
+   "text «R$ 0»",
+   "text «R$ 500»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 723,
+  "rodapeAcimaDaBarra": 49
+ },
+ "claro|800x1280|despesas": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 718,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 3,
+  "alvosTotal": 13,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Excluir»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 456,
+  "rodapeAcimaDaBarra": 327
+ },
+ "claro|800x1280|config": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2159,
+  "telas": 1.69,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1876,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 6,
+  "alvosTotal": 20,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "input «claro»",
+   "input «escuro»",
+   "a.button.button-light «Gerenciar»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 10,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -718,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|800x1280|hoje": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2670,
+  "telas": 2.09,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 2387,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 24,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.appt-client «Gabriela Nunes»",
+   "a.act-btn «Editar ou remarcar»",
+   "button.act-btn.act-more «Mais ações — Ana Paula»",
+   "a.appt-client «Beatriz Santos»",
+   "a.act-btn.act-primary «Receber»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -212,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|800x1280|agenda": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1761,
+  "telas": 1.38,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1478,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 22,
+  "alvosTotal": 31,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.active «Agendamentos»",
+   "a «Atendimentos»",
+   "a.text-link «Hoje»",
+   "a.active «Dia»",
+   "a «Semana»",
+   "a «Lista»",
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -290,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|800x1280|atendimentos": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1915,
+  "telas": 1.5,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1631,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 15,
+  "alvosTotal": 28,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a «Agendamentos»",
+   "a.active «Atendimentos»",
+   "a.text-link «Limpar filtros»",
+   "a.appt-client «Carla Mendes»",
+   "button.act-btn.act-primary «Concluir»",
+   "button.act-btn.act-more «Mais ações — Carla Men»",
+   "a.appt-client «Helena Prado»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -444,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|800x1280|novo-agendamento": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 990,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 1,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 188,
+  "rodapeAcimaDaBarra": 55
+ },
+ "escuro|800x1280|novo-cliente": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 572,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 1,
+  "alvosTotal": 12,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 605,
+  "rodapeAcimaDaBarra": 472
+ },
+ "escuro|800x1280|clientes": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1374,
+  "telas": 1.07,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1090,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 14,
+  "alvosTotal": 29,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip.active «Todas»",
+   "a.chip «Sem visita há 30+ dias»",
+   "a.chip «Sem visita há 45+ dias»",
+   "a.chip «Sem visita há 60+ dias»",
+   "a.chip «Sem visita há 90+ dias»",
+   "a.text-link «Agendar»",
+   "a.text-link «Agendar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 90,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|800x1280|servicos": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 584,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 13,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 590,
+  "rodapeAcimaDaBarra": 461
+ },
+ "escuro|800x1280|financeiro": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2569,
+  "telas": 2.01,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 2285,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 14,
+  "alvosTotal": 21,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip «Hoje»",
+   "a.chip «7 dias»",
+   "a.chip «30 dias»",
+   "a.chip.active «Este mês»",
+   "a.chip «Mês anterior»",
+   "a.chip «Este ano»",
+   "a.chip «Ano anterior»"
+  ],
+  "miudos": 41,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»",
+   "text «R$ 0»",
+   "text «R$ 500»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 723,
+  "rodapeAcimaDaBarra": 49
+ },
+ "escuro|800x1280|despesas": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 1280,
+  "telas": 1,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 718,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 3,
+  "alvosTotal": 13,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Excluir»"
+  ],
+  "miudos": 3,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 456,
+  "rodapeAcimaDaBarra": 327
+ },
+ "escuro|800x1280|config": {
+  "vw": 800,
+  "vh": 1280,
+  "docAltura": 2159,
+  "telas": 1.69,
+  "sobra": 0,
+  "appbar": {
+   "x": 74,
+   "y": 0,
+   "w": 726,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 98,
+   "y": 150,
+   "w": 678,
+   "h": 1876,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 1280,
+  "alvosPequenos": 6,
+  "alvosTotal": 20,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "input «claro»",
+   "input «escuro»",
+   "a.button.button-light «Gerenciar»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 10,
+  "miudosExemplos": [
+   "div.nav-group «Operação»",
+   "div.nav-group «Financeiro»",
+   "div.nav-group «Sistema»",
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -718,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|hoje": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2333,
+  "telas": 2.92,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 2038,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 24,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.appt-client «Gabriela Nunes»",
+   "a.act-btn «Editar ou remarcar»",
+   "button.act-btn.act-more «Mais ações — Ana Paula»",
+   "a.appt-client «Beatriz Santos»",
+   "a.act-btn.act-primary «Receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -716,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|agenda": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1759,
+  "telas": 2.2,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1464,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 22,
+  "alvosTotal": 31,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.active «Agendamentos»",
+   "a «Atendimentos»",
+   "a.text-link «Hoje»",
+   "a.active «Dia»",
+   "a «Semana»",
+   "a «Lista»",
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 16,
+  "miudosExemplos": [
+   "span «até 12:00»",
+   "small «60 min»",
+   "small.appt-pg «A receber R$ 60,00»",
+   "span.money «R$ 60,00»",
+   "span «até 15:00»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -768,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|atendimentos": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1843,
+  "telas": 2.3,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1549,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 15,
+  "alvosTotal": 28,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a «Agendamentos»",
+   "a.active «Atendimentos»",
+   "a.text-link «Limpar filtros»",
+   "a.appt-client «Carla Mendes»",
+   "button.act-btn.act-primary «Concluir»",
+   "button.act-btn.act-more «Mais ações — Carla Men»",
+   "a.appt-client «Helena Prado»"
+  ],
+  "miudos": 15,
+  "miudosExemplos": [
+   "span «até 11:00»",
+   "small «60 min»",
+   "small.appt-pg «A receber R$ 90,00»",
+   "span.money «R$ 90,00»",
+   "span «até 10:00»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -852,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|novo-agendamento": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1368,
+  "telas": 1.71,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1074,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 1,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -387,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|novo-cliente": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 876,
+  "telas": 1.09,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 582,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 1,
+  "alvosTotal": 12,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 105,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|clientes": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1136,
+  "telas": 1.42,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 842,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 14,
+  "alvosTotal": 29,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip.active «Todas»",
+   "a.chip «Sem visita há 30+ dias»",
+   "a.chip «Sem visita há 45+ dias»",
+   "a.chip «Sem visita há 60+ dias»",
+   "a.chip «Sem visita há 90+ dias»",
+   "a.text-link «Agendar»",
+   "a.text-link «Agendar»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "span.tag.tag-vip «VIP»",
+   "span.tag.tag-nova «Nova»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.table-wrap «Tabela com rolagem hor»",
+    "sobra": 94,
+    "largura": 964
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -156,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|servicos": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 840,
+  "telas": 1.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 545,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 13,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 133,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|financeiro": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2246,
+  "telas": 2.81,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1952,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 14,
+  "alvosTotal": 21,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip «Hoje»",
+   "a.chip «7 dias»",
+   "a.chip «30 dias»",
+   "a.chip.active «Este mês»",
+   "a.chip «Mês anterior»",
+   "a.chip «Este ano»",
+   "a.chip «Ano anterior»"
+  ],
+  "miudos": 41,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 268,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|despesas": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1014,
+  "telas": 1.27,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 719,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 3,
+  "alvosTotal": 13,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Excluir»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -41,
+  "rodapeAcimaDaBarra": 48
+ },
+ "claro|1280x800|config": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2161,
+  "telas": 2.7,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1866,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 6,
+  "alvosTotal": 20,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "input «claro»",
+   "input «escuro»",
+   "a.button.button-light «Gerenciar»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 7,
+  "miudosExemplos": [
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»",
+   "small «Gerencie quem pode ace»",
+   "small «Cria uma cópia local d»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1200,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|hoje": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2333,
+  "telas": 2.92,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 2038,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 24,
+  "alvosTotal": 35,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.act-btn.act-primary «Consultar»",
+   "a.text-link «Abrir agenda»",
+   "a.appt-client «Gabriela Nunes»",
+   "a.act-btn «Editar ou remarcar»",
+   "button.act-btn.act-more «Mais ações — Ana Paula»",
+   "a.appt-client «Beatriz Santos»",
+   "a.act-btn.act-primary «Receber»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Ana Paula Ferreira d»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»"
+  ],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -716,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|agenda": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1759,
+  "telas": 2.2,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1464,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 22,
+  "alvosTotal": 31,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.active «Agendamentos»",
+   "a «Atendimentos»",
+   "a.text-link «Hoje»",
+   "a.active «Dia»",
+   "a «Semana»",
+   "a «Lista»",
+   "button.text-link «Ver pendências»"
+  ],
+  "miudos": 16,
+  "miudosExemplos": [
+   "span «até 12:00»",
+   "small «60 min»",
+   "small.appt-pg «A receber R$ 60,00»",
+   "span.money «R$ 60,00»",
+   "span «até 15:00»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Daniela Rocha, 11:00»",
+   "span.sr-only «— Eduarda Lima, 13:00»",
+   "span.sr-only «— Helena Prado, 14:00»",
+   "span.sr-only «— Beatriz Santos, 17:0»"
+  ],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -768,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|atendimentos": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1843,
+  "telas": 2.3,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1549,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 15,
+  "alvosTotal": 28,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a «Agendamentos»",
+   "a.active «Atendimentos»",
+   "a.text-link «Limpar filtros»",
+   "a.appt-client «Carla Mendes»",
+   "button.act-btn.act-primary «Concluir»",
+   "button.act-btn.act-more «Mais ações — Carla Men»",
+   "a.appt-client «Helena Prado»"
+  ],
+  "miudos": 15,
+  "miudosExemplos": [
+   "span «até 11:00»",
+   "small «60 min»",
+   "small.appt-pg «A receber R$ 90,00»",
+   "span.money «R$ 90,00»",
+   "span «até 10:00»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [
+   "span.sr-only «— Carla Mendes, 10:00»",
+   "span.sr-only «— Helena Prado, 09:30»",
+   "span.sr-only «— Beatriz Santos, 09:0»",
+   "span.sr-only «— Ana Paula Ferreira d»"
+  ],
+  "campos": 7,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -852,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|novo-agendamento": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1368,
+  "telas": 1.71,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1074,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 1,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 12,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -387,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|novo-cliente": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 876,
+  "telas": 1.09,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 582,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 1,
+  "alvosTotal": 12,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 105,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|clientes": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1136,
+  "telas": 1.42,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 842,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 14,
+  "alvosTotal": 29,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip.active «Todas»",
+   "a.chip «Sem visita há 30+ dias»",
+   "a.chip «Sem visita há 45+ dias»",
+   "a.chip «Sem visita há 60+ dias»",
+   "a.chip «Sem visita há 90+ dias»",
+   "a.text-link «Agendar»",
+   "a.text-link «Agendar»"
+  ],
+  "miudos": 9,
+  "miudosExemplos": [
+   "span.tag.tag-vip «VIP»",
+   "span.tag.tag-nova «Nova»"
+  ],
+  "selectsCortados": [],
+  "roladores": [
+   {
+    "el": "div.table-wrap «Tabela com rolagem hor»",
+    "sobra": 94,
+    "largura": 964
+   }
+  ],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 1,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -156,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|servicos": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 840,
+  "telas": 1.05,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 545,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 13,
+  "alvosTotal": 18,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Desativar»",
+   "a.text-link «Editar»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 0,
+  "alturaCampo": null,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 133,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|financeiro": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2246,
+  "telas": 2.81,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1952,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 14,
+  "alvosTotal": 21,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.chip «Hoje»",
+   "a.chip «7 dias»",
+   "a.chip «30 dias»",
+   "a.chip.active «Este mês»",
+   "a.chip «Mês anterior»",
+   "a.chip «Este ano»",
+   "a.chip «Ano anterior»"
+  ],
+  "miudos": 41,
+  "miudosExemplos": [
+   "text «R$ 0»",
+   "text «R$ 500»",
+   "text «R$ 1 mil»",
+   "text «R$ 1,5 mil»",
+   "text «R$ 2 mil»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 2,
+  "alturaCampo": 50,
+  "coberto": [],
+  "ultimoAcimaDaBarra": 268,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|despesas": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 1014,
+  "telas": 1.27,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 719,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 3,
+  "alvosTotal": 13,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "a.text-link «Editar»",
+   "button.text-link.text-link-danger «Excluir»"
+  ],
+  "miudos": 0,
+  "miudosExemplos": [],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 5,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -41,
+  "rodapeAcimaDaBarra": 48
+ },
+ "escuro|1280x800|config": {
+  "vw": 1280,
+  "vh": 800,
+  "docAltura": 2161,
+  "telas": 2.7,
+  "sobra": 0,
+  "appbar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 72,
+   "pos": "static"
+  },
+  "nav": null,
+  "fab": null,
+  "vista": {
+   "x": 280,
+   "y": 162,
+   "w": 968,
+   "h": 1866,
+   "pos": "static"
+  },
+  "alturaCabecalho": 72,
+  "alturaNav": 0,
+  "fixosFixos": [],
+  "areaUtil": 800,
+  "alvosPequenos": 6,
+  "alvosTotal": 20,
+  "alvosExemplos": [
+   "a.button.button-small «Agendar»",
+   "input «claro»",
+   "input «escuro»",
+   "a.button.button-light «Gerenciar»",
+   "input «on»",
+   "input «on»"
+  ],
+  "miudos": 7,
+  "miudosExemplos": [
+   "small «Visual leve para ambie»",
+   "small «Conforto visual em amb»",
+   "small.settings-field-help «Use 0 para desativar o»",
+   "small «Gerencie quem pode ace»",
+   "small «Cria uma cópia local d»"
+  ],
+  "selectsCortados": [],
+  "roladores": [],
+  "transbordam": [],
+  "cortes": [],
+  "campos": 10,
+  "alturaCampo": 48,
+  "coberto": [],
+  "ultimoAcimaDaBarra": -1200,
+  "rodapeAcimaDaBarra": 48
+ }
+}

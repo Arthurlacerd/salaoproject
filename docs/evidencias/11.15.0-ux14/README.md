@@ -1,0 +1,26 @@
+# Evidências — 11.15.0 (UX-14: reestruturação responsiva, celular e tablet)
+
+Gerado por `tools/visual/medir_ux14.mjs` (antes = `main` em `09a73c1`; depois = esta versão) e `tools/visual/montar_pranchas_ux14.py`.
+Mesmo dia de teste do B8 (`tests/e2e/_dia_b8.js`, relógio 10/12/2026 10:40), Chromium, 10 telas × 5 larguras (360×800, 390×844, 430×932, 800×1280, 1280×800) × tema claro e escuro.
+As capturas completas (PNG) ficam fora do git (`capturas/`); entram no repositório as pranchas "antes | depois" (JPEG) e as medidas (JSON).
+As capturas reais citadas na missão não vieram anexadas: a auditoria usou capturas do próprio app.
+
+- `pranchas/` — `claro-390x844-1tela.jpg` (10 telas, primeira tela), `claro-390x844-completa.jpg` (página toda: formulários, Clientes, Serviços, Agenda), `escuro-390x844-1tela.jpg`, `claro-360x800-1tela.jpg`, `claro-430x932-1tela.jpg`, `claro-800x1280-1tela.jpg` (tablet), `claro-1280x800-1tela.jpg` (desktop).
+- `medidas/antes.json`, `medidas/depois.json` — por tela e largura: telas de rolagem, altura do topo e da barra inferior, área útil, alvos < 44 px, textos < 12 px, seletores cortados, conteúdo encoberto por elementos fixos, rolagem horizontal. `medidas/desktop.json` — % de pixels diferentes em 1280×800.
+
+## Resumo (soma das 10 telas, tema claro e escuro)
+
+| Largura | Alvos < 44 px (antes → depois) | Seletores cortados | Encobertos | Textos < 12 px | Rolagem horizontal |
+|---|---|---|---|---|---|
+| 360×800 | 186 → 18 | 2 → 0 | 0 → 0 | 254 → 84 | 0 → 0 |
+| 390×844 | 188 → 18 | 2 → 0 | 0 → 0 | 164 → 84 | 0 → 0 |
+| 430×932 | 189 → 19 | 4 → 0 | 0 → 0 | 170 → 90 | 0 → 0 |
+| 800×1280 | 213 → 212 | 4 → 0 | 0 → 0 | 230 → 150 | 0 → 0 |
+| 1280×800 | 226 → 226 | 4 → 0 | 0 → 0 | 176 → 176 | 0 → 0 |
+
+Celular: topo fixo 165–198 px → 62 px; barra inferior 68 → 56 px; área útil (altura – topo – barra) em 390×844: 611 → 726 px.
+Rolagem (telas de 844 px, 390 px de largura, claro): Novo agendamento 2,34 → 1,65; Novo cliente 1,53 → 1,05; Clientes 3,30 → 2,57; Serviços 2,30 → 1,83; Despesas 1,75 → 1,33; Agenda 2,76 → 2,61.
+O que sobra de "< 12 px" no celular são rótulos de gráficos (SVG do Financeiro) e textos pequenos de Configurações — pendências registradas no PR. Desktop e tablet (alvos de toque): o desktop não foi alvo da missão e permanece como estava.
+Desktop: ver `medidas/desktop.json` e o changelog (`docs/CHANGELOG_11_15_0.md`).
+
+Observações de método: "encobertos" considera só a barra inferior e o botão + (o topo fixo cobre, por definição, o que já rolou para cima); a folga de 6 px na medida de seletores cortados absorve arredondamento de fonte. A linha "antes" foi medida com a mesma ferramenta em uma cópia de `main` (`09a73c1`).

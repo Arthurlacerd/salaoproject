@@ -39,17 +39,17 @@ export async function montar(rota) {
    </aside>
    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
    <div class="main-col">
-    <header class="appbar"><div class="appbar-row">
+    <div class="topo"><header class="appbar"><div class="appbar-row">
       <a class="mobile-brand" href="#/hoje"><span class="brand-mark">${esc(marca)}</span><strong>${esc(cfg.nome_sistema)}</strong></a>
       <button class="icon-button" type="button" id="menu-toggle" aria-label="Abrir ou recolher menu">${ic("menu", 22)}</button>
       <form class="global-search" role="search" id="busca-form" autocomplete="off"><label class="sr-only" for="busca-global">Buscar</label><input id="busca-global" type="search" placeholder="Buscar cliente, telefone, serviço…  (Ctrl+K)" maxlength="60"><div class="search-results" id="busca-resultados" hidden></div></form>
       <div class="header-actions"><span class="net-pill" id="net-pill" data-estado="online" role="status"><span class="net-dot"></span><span id="net-texto">Online</span></span>
        <button class="icon-button" type="button" id="privacidade-btn" aria-pressed="false" aria-label="Ocultar valores" title="Ocultar valores">${ic("eye", 22)}</button>
        <a class="profile-chip" href="#/minha-senha" title="Minha senha"><span class="avatar">${esc((u.nome || "?")[0].toUpperCase())}</span><span class="nm">${esc(u.nome.split(" ")[0])}</span></a>
-       ${pode("agenda.gravar") ? `<a class="button button-small header-new" href="#/atendimento/novo">${ic("plus", 18)}<span class="header-new-label"> Agendar</span></a>` : ""}</div></div>
+       ${pode("agenda.gravar") ? `<a class="button button-small header-new" href="#/atendimento/novo">${ic("plus", 18)}<span class="header-new-label"> Agendar</span></a>` : ""}</div></div></header>
      <div class="offline-banner" id="offline-banner" role="status" hidden>Modo offline. Seus dados estão sendo salvos neste dispositivo.</div>
      <div class="update-banner" id="update-banner" hidden>Nova versão do aplicativo pronta. <button class="text-link" type="button" id="botao-atualizar">Atualizar agora</button></div>
-     <div class="update-banner" id="aviso-backup" hidden style="background:var(--warn-bg);color:var(--warn)"></div></header>
+     <div class="update-banner" id="aviso-backup" hidden style="background:var(--warn-bg);color:var(--warn)"></div></div>
     <main class="container" id="conteudo-principal"><div class="alerts" id="alertas" role="status" aria-live="polite"></div><div id="vista"></div>
      <footer class="footer">${esc(cfg.nome_sistema)} · versão ${esc(INFO.versao)} · Seus dados são armazenados neste dispositivo</footer></main>
    </div></div>
