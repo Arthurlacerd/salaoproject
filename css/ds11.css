@@ -1026,6 +1026,37 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
   .appt .appt-time :is(span, small), .appt .appt-money small, .appt-pg, .tag, .badge, .responsive-table td::before { font-size: max(var(--fs-xs), 12px); }
 }
 
+/* 15.7 — UX-15 (11.16.0): card de cliente inteiro clicável (Clientes). A linha <tr class="cliente-card"> é o card (≤ 760 px) ou a linha da tabela (≥ 761 px).
+   O link do nome (.cliente-card-link) é o ÚNICO link para a ficha: o ::after dele cobre a linha toda (padrão "link esticado", sem JavaScript, sem stopPropagation e
+   sem elementos interativos aninhados). O link «Agendar» fica por cima (z-index) e continua independente. Teclado, leitor de tela, clique do meio e «abrir em nova
+   aba» seguem nativos. Só Clientes: as demais .responsive-table não têm a classe. */
+.responsive-table .cliente-card { position: relative; cursor: pointer; }
+.responsive-table .cliente-card .cliente-card-link, .responsive-table .cliente-card .cliente-card-link:hover, .responsive-table .cliente-card .cliente-card-link:active { color: var(--color-text); text-decoration: none; }
+.responsive-table .cliente-card .cliente-card-link strong { font-weight: var(--fw-black); }
+.responsive-table .cliente-card .cliente-card-link::after { content: ""; position: absolute; inset: 0; }
+.responsive-table .cliente-card td.row-actions a { position: relative; z-index: 1; }
+/* foco por teclado: o anel vai para a linha inteira, por DENTRO (o .table-wrap tem overflow e cortaria um anel externo nas laterais) */
+.responsive-table .cliente-card .cliente-card-link:focus-visible { outline: none; box-shadow: none; }
+.responsive-table .cliente-card:has(.cliente-card-link:focus-visible) { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
+/* card (≤ 760 px): mesma linguagem de .qa — sobe no hover (só com mouse), afunda ao pressionar; o .table-wrap não corta a sombra nem o deslocamento */
+@media (max-width: 760px) {
+  .table-wrap:has(> .responsive-table .cliente-card) { overflow: visible; }
+  .responsive-table .cliente-card { transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) ease; }
+}
+@media (max-width: 760px) and (hover: hover) {
+  .responsive-table .cliente-card:has(.cliente-card-link:hover) { transform: translate(-2px, -2px); box-shadow: var(--shadow-md); }
+}
+@media (max-width: 760px) {
+  .responsive-table .cliente-card:has(.cliente-card-link:active) { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+}
+/* tabela (≥ 761 px): o fundo no hover já vem de "tbody tr:hover"; ao pressionar, um tom do destaque. Em tela de toque o «Agendar» ganha alvo de 44 px (era ~24 px). */
+@media (min-width: 761px) {
+  .responsive-table .cliente-card:has(.cliente-card-link:active) { background: color-mix(in srgb, var(--accent) 18%, var(--color-surface)); }
+}
+@media (pointer: coarse) and (min-width: 700px) {
+  .responsive-table .cliente-card td.row-actions > a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+}
+
 /* 14 ─ ELEVAÇÃO E POLUIÇÃO VISUAL — PILOTO NA TELA HOJE (11.14.0, B10) ------------------------------------
    Vale SÓ na tela Hoje: o escopo é a classe tela-hoje no <body>, posta e retirada por rotear() (js/app.js) — só existe enquanto a Hoje está desenhada.
    Isso inclui a casca visível ao lado (menu, cabeçalho, barra inferior e botão flutuante) — somente enquanto a Hoje está aberta.

@@ -1,0 +1,125 @@
+{
+  "390x844-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 875,
+    "percentual": 0.2658,
+    "area_da_diferenca": [
+      60,
+      767,
+      322,
+      778
+    ]
+  },
+  "390x844-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 247,
+    "percentual": 0.0241,
+    "area_da_diferenca": [
+      538,
+      796,
+      997,
+      800
+    ]
+  },
+  "1280x800-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 1326,
+    "percentual": 0.1295,
+    "area_da_diferenca": [
+      537,
+      760,
+      999,
+      773
+    ]
+  },
+  "1280x800-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  }
+}
