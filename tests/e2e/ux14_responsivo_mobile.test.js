@@ -15,6 +15,8 @@
 //  U9  Filtros em linha (chips): rolagem lateral com a borda direita esmaecida e todos os chips alcançáveis.
 //  U10 Tablet: Data/Início/Término/Duração na mesma linha; filtro de Atendimentos usa a largura do painel.
 //  U11 Teclado e foco: busca, valores e perfil do topo recebem foco visível; Tab até o último campo do formulário não o deixa sob as ações fixas.
+//  U13 "Ver pendências" (Agenda): o título das pendências para abaixo do elemento FIXO inteiro — no desktop/tablet é .topo (barra + avisos de backup/atualização
+//      visíveis), no celular só a barra (os avisos rolam) —, nos três tamanhos e com os avisos ligados e desligados.
 //  U12 Funcionalidade preservada: mesmos ids/rotas do topo (#busca-global, #privacidade-btn, #net-pill, #update-banner, #offline-banner,
 //      #aviso-backup), a busca abre a paleta, e Hoje (body.tela-hoje) não mudou de escopo.
 import { test, before, after } from "node:test";
@@ -177,4 +179,25 @@ T("U12 funcionalidade: ids do topo, busca abre a paleta, escopo da Hoje", async 
   await ir("agenda", 390, 844); assert.equal(await page.evaluate(() => document.body.classList.contains("tela-hoje")), false);
   // privacidade continua funcionando
   await page.click("#privacidade-btn"); assert.equal(await page.getAttribute("#privacidade-btn", "aria-pressed"), "true"); await page.click("#privacidade-btn");
+});
+
+const fixoDoTopo = () => page.evaluate(() => { const e = [".topo", ".appbar"].map((s) => document.querySelector(s)).find((x) => x && getComputedStyle(x).position === "sticky"); return { el: e && e.className, bottom: e ? e.getBoundingClientRect().bottom : 0 }; });
+T("U13 Ver pendências: o destino fica abaixo do topo fixo inteiro (barra + avisos) em desktop, tablet e celular", async () => {
+  const casos = [[1280, 800, ".topo"], [800, 1280, ".topo"], [390, 844, ".appbar"]], medidas = [];
+  for (const [w, h, esperado] of casos) for (const avisos of [["#aviso-backup"], ["#aviso-backup", "#update-banner"]]) {
+    await ir("agenda", w, h);
+    // a página precisa poder rolar além do destino, senão o fim do documento mascara o deslocamento
+    await page.evaluate((ids) => { document.querySelector("#vista").style.paddingBottom = "1600px"; for (const s of ["#aviso-backup", "#update-banner", "#offline-banner"]) document.querySelector(s).hidden = !ids.includes(s); document.querySelector("#aviso-backup").textContent = "Você ainda não baixou nenhum backup. Fazer backup"; }, avisos);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 0); }); await page.waitForTimeout(80);
+    const fixo = await fixoDoTopo(); assert.ok(fixo.el.includes(esperado.slice(1)), `${w}: o elemento fixo é ${fixo.el}, esperado ${esperado}`);
+    await page.click("[data-ir-pendencias]");
+    await page.waitForFunction(() => new Promise((r) => { const y = scrollY; setTimeout(() => r(scrollY === y && y > 0), 300); }), null, { timeout: 8000 });
+    const r = await page.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(), f = [".topo", ".appbar"].map((s) => document.querySelector(s)).find((x) => x && getComputedStyle(x).position === "sticky"); return { pend: !!e.closest("[data-pendencias]") && e.tagName === "H2", top: b.top, fixo: f.getBoundingClientRect().bottom, avisoBaixo: document.querySelector("#aviso-backup").getBoundingClientRect().bottom, vh: innerHeight }; });
+    medidas.push({ w, avisos: avisos.length, ...r });
+    assert.equal(r.pend, true, `${w}: foco no título das pendências`);
+    assert.ok(r.top >= r.fixo - 0.5, `${w} (${avisos.length} aviso(s)): título em ${Math.round(r.top)} px, escondido atrás do topo fixo (até ${Math.round(r.fixo)} px)`);
+    assert.ok(r.top < r.fixo + 40, `${w}: título longe demais do topo fixo (${Math.round(r.top)} × ${Math.round(r.fixo)})`);
+    if (w >= 700) assert.ok(r.fixo > 72 + 20, `${w}: o topo fixo deveria incluir os avisos (${Math.round(r.fixo)} px)`);
+  }
+  resultado.U13 = medidas;
 });

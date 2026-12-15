@@ -36,6 +36,11 @@ Tudo em componentes compartilhados (seção 15 no fim de `css/ds11.css`), sem ex
 
 Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.js` (duas classes `field-curto`), `js/versao.js`, `package.json`, `README.md`, ferramentas `tools/visual/medir_ux14.mjs` e `montar_pranchas_ux14.py`, teste `tests/e2e/ux14_responsivo_mobile.test.js`, evidências em `docs/evidencias/11.15.0-ux14`.
 
+## Correção após a revisão de Design & UX (PR #27)
+
+- **"Ver pendências" (Agenda):** `js/ui/views.js` calculava o deslocamento pela altura de `.appbar`. No desktop/tablet o elemento fixo passou a ser `.topo` (barra + avisos); com aviso de backup ou de atualização visível o título das pendências parava atrás do topo (102 px contra um topo que ia até 111 px em 1280×800). Agora o deslocamento usa o primeiro elemento realmente fixo entre `.topo` e `.appbar` (`position: sticky`); no celular `.topo` não é fixo (os avisos rolam), então vale a barra, como antes.
+- Teste novo U13 (1280×800, 800×1280 e 390×844, com 1 e 2 avisos visíveis); falhava antes da correção. Medidas em `docs/evidencias/11.15.0-ux14/medidas/pendencias.json`. Sem mudança visual: capturas e comparação de desktop inalteradas; DS11 intocado.
+
 ## Impacto em desktop e tablet
 
 - **Desktop (1280×800):** comparação de pixels antes × depois (`medidas/desktop.json`, 20 capturas): **0,00 %** em Hoje, Novo agendamento, Clientes, Financeiro, Despesas e Configurações nos dois temas; Agenda 0,03–0,07 % (seletor de situação com 400 px, sem corte), Serviços e Novo cliente ≤ 0,08 % (uma faixa de ≤ 10 px no pé da primeira tela, fora do conteúdo) e Atendimentos 3,2–4,5 % (o filtro ocupa a largura do painel e a grade passa a ter 4 colunas). O topo (barra + avisos) tem a mesma altura de antes.
@@ -43,4 +48,4 @@ Arquivos: `css/ds11.css`, `js/ui/shell.js` (envoltório `.topo`), `js/ui/views.j
 
 ## Testes
 
-Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U12, 13 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).
+Novo `tests/e2e/ux14_responsivo_mobile.test.js` (U1–U13, 14 casos): topo, barra inferior, rolagem horizontal (10 telas × 5 larguras × 2 temas), nada atrás da barra/botão, alvos de 44 px, formulários, seletores, cartões, chips, tablet, teclado e funcionalidade. Ajustes em testes existentes: nenhum (nenhuma asserção foi alterada ou removida).

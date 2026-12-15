@@ -1,0 +1,59 @@
+{
+ "descricao": "U13 — 'Ver pendências' na Agenda: posição (px) do título das pendências depois do clique vs. fundo do elemento fixo do topo (.topo em >= 700 px, .appbar no celular); avisos = quantos avisos visíveis (1 = backup; 2 = backup + atualização)",
+ "medidas": [
+  {
+   "w": 1280,
+   "avisos": 1,
+   "pend": true,
+   "top": 140.984375,
+   "fixo": 111,
+   "avisoBaixo": 109,
+   "vh": 800
+  },
+  {
+   "w": 1280,
+   "avisos": 2,
+   "pend": true,
+   "top": 193.875,
+   "fixo": 163.890625,
+   "avisoBaixo": 161.890625,
+   "vh": 800
+  },
+  {
+   "w": 800,
+   "avisos": 1,
+   "pend": true,
+   "top": 141.171875,
+   "fixo": 111,
+   "avisoBaixo": 109,
+   "vh": 1280
+  },
+  {
+   "w": 800,
+   "avisos": 2,
+   "pend": true,
+   "top": 194.0625,
+   "fixo": 163.890625,
+   "avisoBaixo": 161.890625,
+   "vh": 1280
+  },
+  {
+   "w": 390,
+   "avisos": 1,
+   "pend": true,
+   "top": 87.796875,
+   "fixo": 62,
+   "avisoBaixo": -1089,
+   "vh": 844
+  },
+  {
+   "w": 390,
+   "avisos": 2,
+   "pend": true,
+   "top": 87.6875,
+   "fixo": 62,
+   "avisoBaixo": -1089.109375,
+   "vh": 844
+  }
+ ]
+}

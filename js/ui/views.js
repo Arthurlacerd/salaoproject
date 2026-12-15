@@ -245,7 +245,7 @@ rota(/^agenda$/, async (_, q) => {
     (pendencias.length ? `<p class="agenda-aviso-pend">${ic("alert", 16)}<span>${plural(pendencias.length, "agendamento de dia anterior", "agendamentos de dias anteriores", true)} sem conclusão. <button class="text-link" type="button" data-ir-pendencias>Ver pendências</button></span></p>` : "") +
     (livres.length ? `<div class="free-slots"><span class="muted">Horários livres:</span>${livres.map((l) => `<a class="chip" href="#/atendimento/novo?data=${esc(sel)}&inicio=${esc(l[0])}">${l[0]}–${l[1]}</a>`).join("")}</div>` : "") + corpo + blocoPend;
   return { html, depois: (el, rec) => { ligarStatus(el, rec);
-    const ir = el.querySelector("[data-ir-pendencias]"); if (ir) ir.onclick = () => { const alvo = el.querySelector("[data-pendencias]"), topo = document.querySelector(".appbar")?.getBoundingClientRect().bottom || 0;
+    const ir = el.querySelector("[data-ir-pendencias]"); if (ir) ir.onclick = () => { const alvo = el.querySelector("[data-pendencias]"), topo = [".topo", ".appbar"].map((q) => document.querySelector(q)).find((e) => e && getComputedStyle(e).position === "sticky")?.getBoundingClientRect().bottom || 0; /* 11.15.0: o elemento fixo é .topo (barra + avisos) em ≥ 700 px e .appbar no celular, onde os avisos rolam */
       window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - topo - 12 }); alvo.querySelector("h2").focus({ preventScroll: true }); };
     el.querySelector("#agenda-data").onchange = (e) => (location.hash = `#/agenda?modo=${modo}&data=${e.target.value}`); el.querySelector("#agenda-sit").onchange = (e) => (location.hash = `#/agenda?modo=${modo}&data=${sel}&situacao=${encodeURIComponent(e.target.value)}`); } };
 });

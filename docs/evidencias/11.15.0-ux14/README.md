@@ -6,7 +6,7 @@ As capturas completas (PNG) ficam fora do git (`capturas/`); entram no repositó
 As capturas reais citadas na missão não vieram anexadas: a auditoria usou capturas do próprio app.
 
 - `pranchas/` — `claro-390x844-1tela.jpg` (10 telas, primeira tela), `claro-390x844-completa.jpg` (página toda: formulários, Clientes, Serviços, Agenda), `escuro-390x844-1tela.jpg`, `claro-360x800-1tela.jpg`, `claro-430x932-1tela.jpg`, `claro-800x1280-1tela.jpg` (tablet), `claro-1280x800-1tela.jpg` (desktop).
-- `medidas/antes.json`, `medidas/depois.json` — por tela e largura: telas de rolagem, altura do topo e da barra inferior, área útil, alvos < 44 px, textos < 12 px, seletores cortados, conteúdo encoberto por elementos fixos, rolagem horizontal. `medidas/desktop.json` — % de pixels diferentes em 1280×800.
+- `medidas/antes.json`, `medidas/depois.json` — por tela e largura: telas de rolagem, altura do topo e da barra inferior, área útil, alvos < 44 px, textos < 12 px, seletores cortados, conteúdo encoberto por elementos fixos, rolagem horizontal. `medidas/desktop.json` — % de pixels diferentes em 1280×800. `medidas/pendencias.json` — correção pós-revisão: posição do título das pendências depois de "Ver pendências" × fundo do topo fixo (desktop, tablet e celular, com 1 e 2 avisos visíveis).
 
 ## Resumo (soma das 10 telas, tema claro e escuro)
 
