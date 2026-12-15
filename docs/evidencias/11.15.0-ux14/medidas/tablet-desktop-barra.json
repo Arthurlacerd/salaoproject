@@ -1,0 +1,168 @@
+{
+ "comparado": "9997dae × versão atual (tablet 800×1280 e desktop 1280×800, 10 telas × 2 temas)",
+ "total": 40,
+ "com_diferenca": 2,
+ "telas": [
+  {
+   "tela": "1280-claro-agenda",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-atendimento_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-atendimentos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-cliente_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-clientes",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-config",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-despesas",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-financeiro",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-hoje",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-claro-servicos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-agenda",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-atendimento_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-atendimentos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-cliente_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-clientes",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-config",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-despesas",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-financeiro",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-hoje",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "1280-escuro-servicos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-agenda",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-atendimento_novo",
+   "pixels_diferentes": 2
+  },
+  {
+   "tela": "800-claro-atendimentos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-cliente_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-clientes",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-config",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-despesas",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-financeiro",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-hoje",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-claro-servicos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-agenda",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-atendimento_novo",
+   "pixels_diferentes": 1
+  },
+  {
+   "tela": "800-escuro-atendimentos",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-cliente_novo",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-clientes",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-config",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-despesas",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-financeiro",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-hoje",
+   "pixels_diferentes": 0
+  },
+  {
+   "tela": "800-escuro-servicos",
+   "pixels_diferentes": 0
+  }
+ ],
+ "nota": "As 2 telas com 1–2 px de diferença (800 claro/escuro, Novo agendamento, região de ~3×1 px em x≈98) são ruído de renderização: duas execuções da MESMA versão também diferem em 1 px no mesmo ponto (800 claro Despesas, 800 escuro Despesas e Novo agendamento). As regras novas ficam em @media (max-width: 699px) e a barra inferior tem display: none a partir de 700 px."
+}
