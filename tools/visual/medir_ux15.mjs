@@ -2,8 +2,8 @@
 // Uso: node tools/visual/medir_ux15.mjs --rotulo antes|depois --saida <pasta> [--ref cad369b]
 //   antes  = a referência git --ref (padrão: a main da 11.15.0); depois = a árvore de trabalho.
 // Para cada largura (320, 390, 760, 761, 800 e 1280 px) e tema (claro, escuro) fotografa o 1º cartão/linha de Clientes em repouso, com o mouse sobre o telefone,
-// pressionado e com o foco do teclado (mouse apenas onde há mouse; 800 px é tela de toque), e mede os estilos. Também fotografa 9 outras telas em 390×844 e
-// 1280×800 (tema claro) — montar_pranchas_ux15.py compara pixel a pixel antes × depois. Mesmo dia e relógio do B8 (tests/e2e/_dia_b8.js).
+// pressionado e com o foco do teclado (mouse apenas onde há mouse; 800 px é tela de toque), e mede os estilos. Também fotografa 9 outras telas (página inteira, tema claro, rótulo de versão mascarado) em 390×844, 760×1000, 800×1280 e
+// 1280×800 — montar_pranchas_ux15.py compara pixel a pixel antes × depois. Mesmo dia e relógio do B8 (tests/e2e/_dia_b8.js).
 import path from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { servidor, navegador, abrir, configurarAdmin, versaoAtual, versaoGit, limpar } from "../../tests/e2e/_ambiente.js";
@@ -23,6 +23,8 @@ const medir = (page) => page.evaluate(() => {
   const tr = document.querySelector("#vista tbody tr"), c = getComputedStyle(tr), a = tr.querySelector("a[href^='#/cliente/']"), s = getComputedStyle(a), ag = tr.querySelector(".row-actions a"), r = ag.getBoundingClientRect();
   return { modo: c.display, transform: c.transform, sombra: c.boxShadow, fundo: c.backgroundColor, cursor: c.cursor, nomeSublinhado: s.textDecorationLine, nomeCor: s.color, anel: `${c.outlineStyle} ${c.outlineWidth} offset ${c.outlineOffset}`, agendarAlvo: [Math.round(r.width), Math.round(r.height)], agendarAria: ag.getAttribute("aria-label") };
 });
+/** Os rótulos de versão (rodapé «versão 11.15.0 / 11.16.0» e o campo Versão de Configurações) mudam a cada versão por definição; é mascarado para a comparação de pixels medir só o que importa. */
+const mascararVersao = (page) => page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) n.textContent = n.textContent.replace(/versão\s+\d+\.\d+\.\d+/g, "versão X.Y.Z").replace(/\b11\.1[56]\.0\b/g, "X.Y.Z"); });
 const ir = async (page, rota) => { await page.evaluate((r) => { location.hash = "#/" + r; }, rota); await page.waitForTimeout(700); await page.addStyleTag({ content: "caret-color:transparent!important;scroll-behavior:auto!important" }); };
 
 for (const vp of VPS) for (const tema of ["claro", "escuro"]) {
@@ -45,10 +47,10 @@ for (const vp of VPS) for (const tema of ["claro", "escuro"]) {
   await page.mouse.move(0, 0); await ctx.close();
 }
 // demais telas (claro): 390×844 (toque) e 1280×800
-for (const [w, h, toque] of [[390, 844, true], [1280, 800, false]]) {
+for (const [w, h, toque] of [[390, 844, true], [760, 1000, false], [800, 1280, true], [1280, 800, false]]) {
   const ctx = await nav.newContext({ viewport: { width: w, height: h }, timezoneId: "America/Sao_Paulo", locale: "pt-BR", hasTouch: toque });
   const page = await ctx.newPage(); await page.clock.setFixedTime(new Date(AGORA_B8)); await abrir(page, srv.url); await configurarAdmin(page); await semearDiaB8(page);
-  for (const [nome, rota] of OUTRAS) { await ir(page, rota); await page.mouse.move(0, 0); await page.waitForTimeout(500); await page.screenshot({ path: path.join(CAP, `outra-${w}x${h}-${nome}.png`) }); }
+  for (const [nome, rota] of OUTRAS) { await ir(page, rota); await page.mouse.move(0, 0); await page.waitForTimeout(500); await mascararVersao(page); await page.screenshot({ path: path.join(CAP, `outra-${w}x${h}-${nome}.png`), fullPage: true }); }
   await ctx.close();
 }
 writeFileSync(path.join(SAIDA, `medidas-${ROTULO}.json`), JSON.stringify(medidas, null, 2));

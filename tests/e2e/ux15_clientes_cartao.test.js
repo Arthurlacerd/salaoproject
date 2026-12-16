@@ -9,6 +9,7 @@
 //  C5 Semântica: nenhum elemento interativo aninhado, 2 links por linha, nenhum tabindex, aria-label «Agendar para NOME» contendo o texto visível.
 //  C6 Responsivo (320, 390, 760, 761, 800 e 1280 px, claro e escuro): modo certo (grid ≤ 760; table-row ≥ 761), sem rolagem horizontal, sem texto cortado, «Agendar» sem sobrepor
 //     os dados e com alvo ≥ 44 px (card; tablet em tela de toque), linha dentro do .table-wrap.
+//  C9 Isolamento: Serviços e Despesas (mesma .responsive-table) não ganham classe, ponteiro, posição, overflow nem alvo do cartão de Clientes.
 //  C7 Perfis recepção e funcionária abrem a ficha pelo card (permissões inalteradas).
 //  C8 Nenhum dado muda: impressão digital do banco igual antes e depois dos cliques.
 import { test, before, after } from "node:test";
@@ -184,7 +185,9 @@ T("C6 responsivo (320, 390, 760, 761, 800 e 1280 px, claro e escuro): modo certo
       medidas.push({ id, ...r });
       const esperado = w <= 699 ? "grid" : w <= 760 ? "block" : "table-row"; if (r.modo !== esperado) falhas.push(`${id}: modo ${r.modo}, esperado ${esperado}`);
       if (r.rolagem > 0) falhas.push(`${id}: rolagem horizontal de ${r.rolagem}px`); if (r.sobrepoe) falhas.push(`${id}: «Agendar» sobre os dados em ${r.sobrepoe} linhas`); if (r.cortado) falhas.push(`${id}: texto cortado em ${r.cortado} linhas`); if (r.fora && w <= 760) falhas.push(`${id}: ${r.fora} cartões fora do .table-wrap`);
-      if ((w <= 699 || p === pt) && (r.agendarMin[1] < 43.5 || r.agendarMin[0] < 43.5)) falhas.push(`${id}: alvo de «Agendar» ${Math.round(r.agendarMin[0])}×${Math.round(r.agendarMin[1])} px`);
+      // alvo de 44 × 44 px: cartão (≤ 699), toda a faixa de tablet (700–1099, QUALQUER ponteiro) e qualquer largura em tela de toque; desktop com mouse (≥ 1100) não cresce
+      const exige44 = w <= 1099 || p === pt; if (!exige44 && r.agendarMin[1] >= 44) falhas.push(`${id}: «Agendar» cresceu no desktop com mouse (${Math.round(r.agendarMin[1])} px de altura)`);
+      if (exige44 && (r.agendarMin[1] < 43.5 || r.agendarMin[0] < 43.5)) falhas.push(`${id}: alvo de «Agendar» ${Math.round(r.agendarMin[0])}×${Math.round(r.agendarMin[1])} px`);
     } }
   resultado.C6 = medidas; assert.deepEqual(falhas, []);
 });
@@ -210,4 +213,18 @@ T("C8 nenhum dado muda: a impressão digital do banco é a mesma antes e depois 
   await lista(pm, 390, 844); const d = await ponto(pm, "agendar"); await pm.mouse.click(...d.xy); await pm.waitForFunction(() => location.hash.startsWith("#/atendimento/novo")); await pm.waitForSelector("#f-at");
   await lista(pm, 390, 844); const depois = await impressao(pm);
   assert.deepEqual(depois, antes);
+});
+
+T("C9 isolamento: Serviços e Despesas (também .responsive-table) não recebem nada do cartão de Clientes", async () => {
+  const falhas = [], medidas = [];
+  for (const rota of ["servicos", "despesas"]) for (const [w, h] of [[390, 844], [760, 1000], [800, 1280], [1280, 800]]) for (const p of [pm, pt]) {
+    await tema(p, "claro"); await ir(p, rota, w, h); await p.waitForSelector("#vista .responsive-table tbody tr");
+    const r = await p.evaluate(() => { const tr = document.querySelector("#vista .responsive-table tbody tr"), wr = tr.closest(".table-wrap"), a = [...tr.querySelectorAll("a, button")], ac = a[0] && getComputedStyle(a[0]); const out = { comClasse: document.querySelectorAll("#vista .cliente-card, #vista .cliente-card-link").length, trPos: getComputedStyle(tr).position, trCursor: getComputedStyle(tr).cursor, overflowX: wr ? getComputedStyle(wr).overflowX : null, esticado: [...tr.querySelectorAll("a")].filter((x) => getComputedStyle(x, "::after").position === "absolute").length, acaoZ: ac ? ac.zIndex : null };
+      return out; });
+    const id = `${p === pt ? "toque" : "mouse"} ${rota} ${w}×${h}`; medidas.push({ id, ...r });
+    if (r.comClasse) falhas.push(`${id}: ${r.comClasse} elementos com a classe do cartão de Clientes`); if (r.trPos !== "static") falhas.push(`${id}: <tr> com position ${r.trPos}`); if (r.trCursor === "pointer") falhas.push(`${id}: <tr> com cursor pointer`);
+    if (r.esticado) falhas.push(`${id}: link esticado em ${r.esticado} links`); if (w <= 760 && r.overflowX === "visible") falhas.push(`${id}: .table-wrap com overflow visível`); if (r.acaoZ && r.acaoZ !== "auto") falhas.push(`${id}: ação com z-index ${r.acaoZ}`);
+    if (w <= 760) { await p.mouse.move(0, 0); const t0 = await p.evaluate(() => getComputedStyle(document.querySelector("#vista .responsive-table tbody tr")).transform); const bb = await p.locator("#vista .responsive-table tbody tr").first().boundingBox(); if (p === pm) { await p.mouse.move(bb.x + 20, bb.y + 20); await p.waitForTimeout(350); const t1 = await p.evaluate(() => getComputedStyle(document.querySelector("#vista .responsive-table tbody tr")).transform); if (t1 !== t0) falhas.push(`${id}: o cartão levantou no hover (${t0} → ${t1})`); } }
+  }
+  resultado.C9 = medidas; assert.deepEqual(falhas, []);
 });

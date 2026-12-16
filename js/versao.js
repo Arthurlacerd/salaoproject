@@ -13,7 +13,7 @@ globalThis.SALAO_VERSAO = {
   "schema": 2,
   "alteracoes": [
     "Clientes: o cartão inteiro abre a ficha da cliente (nome, telefone, visitas, total e área vazia); o nome deixa de ser sublinhado e a lista ganha retorno visual ao passar o mouse, ao pressionar e ao navegar pelo teclado",
-    "«Agendar» continua independente e agora se identifica por «Agendar para NOME» para leitores de tela; em telas de toque, o alvo tem 44 px"
+    "«Agendar» continua independente e agora se identifica por «Agendar para NOME» para leitores de tela; o alvo tem 44 × 44 px no tablet (700–1099 px) e em telas de toque"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -60,7 +60,7 @@ globalThis.SALAO_VERSAO = {
     "manifest.webmanifest"
   ],
   "integridade": {
-    "css/ds11.css": "de5980adef437edfd3efab5b23a2510a2256ae9b397cb8a524fd1af458494c80",
+    "css/ds11.css": "bddb121baffb03bcb1c9e768f2413826572102272ca653c10f99bc73286a1863",
     "css/style.css": "9558a6e13fd2666dcf6e27d3698ea5f4d9b9839b55890c8a0dd864ca18c42531",
     "css/style8.css": "749a026fb368f30f64d25a43dcd20e774dd7a6ff53427e55fd95f1e388d998fe",
     "fonts/dmsans-latin.woff": "17466801f4591f07e98e138f2e6c53c4539df36ed215444ef975425a2a779e26",

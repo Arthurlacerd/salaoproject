@@ -3,8 +3,9 @@
 
 Uso: python3 tools/visual/montar_pranchas_ux15.py PASTA   (requer Pillow)
 PASTA contém capturas/antes e capturas/depois (PNG de tools/visual/medir_ux15.mjs) e recebe pranchas/*.jpg e medidas/outras-telas.json
-(pixels diferentes entre antes e depois nas 9 telas fora de Clientes, 390×844 e 1280×800, com a área da diferença). A única diferença esperada é o rótulo
-«versão 11.15.0 → 11.16.0» no rodapé (faixa de ~12 px de altura, no fim da tela): nada além de Clientes mudou.
+(pixels diferentes entre antes e depois nas 9 telas fora de Clientes, página inteira, 390×844, 760×1000, 800×1280 e 1280×800, com o rótulo de versão do rodapé mascarado nas duas capturas, e a área da diferença). Esperado: 0 pixel diferente. Sem a máscara,
+o único pixel que muda é o rótulo
+«versão 11.15.0 → 11.16.0» do rodapé.
 """
 import json
 import sys
@@ -57,7 +58,7 @@ def main(pasta):
             img.save(raiz / f"pranchas/clientes-{vp}-{tema}.jpg", quality=82)
     # demais telas: pixels diferentes
     res = {}
-    for dim in ("390x844", "1280x800"):
+    for dim in ("390x844", "760x1000", "800x1280", "1280x800"):
         for t in OUTRAS:
             a, d = raiz / f"capturas/antes/outra-{dim}-{t}.png", raiz / f"capturas/depois/outra-{dim}-{t}.png"
             if not (a.exists() and d.exists()):

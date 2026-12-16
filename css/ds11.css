@@ -1049,11 +1049,11 @@ html[data-theme="dark"] .settings-theme-option:has(input:checked) { border-color
 @media (max-width: 760px) {
   .responsive-table .cliente-card:has(.cliente-card-link:active) { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
 }
-/* tabela (≥ 761 px): o fundo no hover já vem de "tbody tr:hover"; ao pressionar, um tom do destaque. Em tela de toque o «Agendar» ganha alvo de 44 px (era ~24 px). */
+/* tabela (≥ 761 px): o fundo no hover já vem de "tbody tr:hover"; ao pressionar, um tom do destaque.  */
 @media (min-width: 761px) {
   .responsive-table .cliente-card:has(.cliente-card-link:active) { background: color-mix(in srgb, var(--accent) 18%, var(--color-surface)); }
 }
-@media (pointer: coarse) and (min-width: 700px) {
+@media (min-width: 700px) and (max-width: 1099px), (pointer: coarse) and (min-width: 700px) {
   .responsive-table .cliente-card td.row-actions > a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 }
 
