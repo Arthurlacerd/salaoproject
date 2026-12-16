@@ -1,0 +1,686 @@
+{
+  "320x640-claro": {
+    "repouso": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(43, 17, 25) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(255, 255, 255)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(43, 17, 25) 4px 4px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(43, 17, 25) 0px 0px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(43, 17, 25) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(255, 255, 255)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "320x640-escuro": {
+    "repouso": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(16, 12, 13) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(37, 31, 30)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(16, 12, 13) 4px 4px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(16, 12, 13) 0px 0px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(16, 12, 13) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(37, 31, 30)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        56,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "390x844-claro": {
+    "repouso": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(43, 17, 25) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(255, 255, 255)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(43, 17, 25) 4px 4px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(43, 17, 25) 0px 0px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(43, 17, 25) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(255, 255, 255)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "390x844-escuro": {
+    "repouso": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(16, 12, 13) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(37, 31, 30)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(16, 12, 13) 4px 4px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "grid",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(16, 12, 13) 0px 0px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "grid",
+      "transform": "none",
+      "sombra": "rgb(16, 12, 13) 2.5px 2.5px 0px 0px",
+      "fundo": "rgb(37, 31, 30)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "760x1000-claro": {
+    "repouso": {
+      "modo": "block",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "block",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(43, 17, 25) 4px 4px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "block",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(43, 17, 25) 0px 0px 0px 0px",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "block",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "760x1000-escuro": {
+    "repouso": {
+      "modo": "block",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "block",
+      "transform": "matrix(1, 0, 0, 1, -2, -2)",
+      "sombra": "rgb(16, 12, 13) 4px 4px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "block",
+      "transform": "matrix(1, 0, 0, 1, 2, 2)",
+      "sombra": "rgb(16, 12, 13) 0px 0px 0px 0px",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "block",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "761x1000-claro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "color(srgb 0.938588 0.886353 0.899059)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "761x1000-escuro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "color(srgb 0.237569 0.166039 0.175529)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "800x1280-claro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "800x1280-escuro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        62,
+        44
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "1280x800-claro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgb(251, 231, 234)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "color(srgb 0.938588 0.886353 0.899059)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(43, 17, 25)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  },
+  "1280x800-escuro": {
+    "repouso": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "hover": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgb(45, 39, 36)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "pressionado": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "color(srgb 0.237569 0.166039 0.175529)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "none 3px offset 0px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    },
+    "foco": {
+      "modo": "table-row",
+      "transform": "none",
+      "sombra": "none",
+      "fundo": "rgba(0, 0, 0, 0)",
+      "cursor": "pointer",
+      "nomeSublinhado": "none",
+      "nomeCor": "rgb(244, 237, 235)",
+      "anel": "solid 3px offset -3px",
+      "agendarAlvo": [
+        54,
+        17
+      ],
+      "agendarAria": "Agendar para Ana Paula Ferreira de Albuquerque"
+    }
+  }
+}

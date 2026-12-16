@@ -1,0 +1,218 @@
+{
+  "390x844-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "390x844-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "760x1000-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "800x1280-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-hoje": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-agenda": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-atendimentos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-novo-agendamento": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-novo-cliente": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-servicos": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-financeiro": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-despesas": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  },
+  "1280x800-config": {
+    "mesmo_tamanho": true,
+    "pixels_diferentes": 0,
+    "percentual": 0.0,
+    "area_da_diferenca": null
+  }
+}
