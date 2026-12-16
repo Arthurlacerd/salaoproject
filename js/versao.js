@@ -7,13 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.16.0",
-  "data": "2026-12-15",
+  "versao": "11.17.0",
+  "data": "2026-12-16",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Clientes: o cartão inteiro abre a ficha da cliente (nome, telefone, visitas, total e área vazia); o nome deixa de ser sublinhado e a lista ganha retorno visual ao passar o mouse, ao pressionar e ao navegar pelo teclado",
-    "«Agendar» continua independente e agora se identifica por «Agendar para NOME» para leitores de tela; o alvo tem 44 × 44 px no tablet (700–1099 px) e em telas de toque"
+    "Agenda: ao trocar o serviço, o valor que veio do catálogo passa a acompanhar o preço do novo serviço (agendamento e encaixe)",
+    "Valor alterado à mão é mantido ao trocar o serviço, com aviso mostrando o preço de tabela do novo serviço; na edição, o valor registrado e o já recebido nunca são trocados automaticamente",
+    "Pagamento ao agendar: com «Pago», o valor recebido acompanha o valor do atendimento; «Pago» com recebido diferente do valor e «Parcial» com recebido igual ou maior que o valor são recusados, para a situação gravada ser a escolhida"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -100,7 +101,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/shell.js": "e0fb2c5e71ca7f8157484114eae5c7b12557a6241598a1e77391977238fb4593",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "b6e13aebc86b7da4ba1c7333e82aa0adac38b01184110b9b0336ab942fa4d50f",
-    "js/ui/views.js": "c2991d78b08ba7d2155071adb04b80755f3756a98abacab1f6a6ec8fd32f4575",
+    "js/ui/views.js": "3cbd8e19fd7092da27a0bae7615ac89641fd65518fb470f208cf7614516f33bf",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

@@ -276,6 +276,28 @@ rota(/^atendimentos$/, async (_, q) => {
       for (const [k, v] of f.entries()) if (String(v).trim()) p.set(k, String(v).trim()); location.hash = "#/atendimentos" + (p.toString() ? "?" + p : ""); }; } };
 });
 // ============================ ENCAIXE (11.8) ============================
+/* 11.17.0 (UX-16.1, AG-04): preço do serviço ao trocar o serviço, nos dois formulários (agendamento e encaixe).
+ *  Preço herdado (campo vazio ou ainda igual ao último preço de tabela preenchido aqui) acompanha o novo serviço.
+ *  Preço digitado pela usuária é mantido, com aviso e o preço de tabela do novo serviço. Em edição, o valor
+ *  registrado nunca é trocado automaticamente. Devolve a função da troca (que retorna a opção do catálogo ou null). */
+function ligarPrecoServico(el, editando, aposPreco = () => {}) {
+  const $ = (s) => el.querySelector(s), campo = $("#valor"), aviso = $("#aviso-preco");
+  let auto = null; // centavos do último preço de tabela preenchido automaticamente nesta tela (null: nenhum)
+  const avisar = (t) => { aviso.textContent = t; aviso.hidden = !t; };
+  campo.addEventListener("input", () => avisar("")); // a usuária assumiu o valor: o aviso anterior deixa de valer
+  return () => {
+    const nome = $("#servico").value.trim(), o = [...el.querySelectorAll("#lista-servicos option")].find((x) => x.value.toLowerCase() === nome.toLowerCase());
+    const txt = campo.value.trim(), atual = txt ? parseMoeda(txt) : null, herdado = !editando && (atual === null || atual === auto);
+    if (!o) { avisar(herdado && atual !== null && nome ? `«${nome}» não está no catálogo de serviços. O valor ${reais(atual)} veio do serviço escolhido antes: confira antes de salvar.` : ""); return null; }
+    const tabela = parseMoeda(o.dataset.p);
+    if (atual === tabela) { if (!editando) auto = tabela; avisar(""); return o; }
+    if (herdado) { campo.value = o.dataset.p; auto = tabela; avisar(""); aposPreco(); return o; }
+    const mantido = Number.isNaN(atual) ? `"${txt}"` : reais(atual);
+    avisar(editando ? `Valor registrado mantido: ${mantido}. Preço de tabela de «${o.value}»: ${reais(tabela)}. Altere o valor se quiser cobrar o preço de tabela.`
+      : `Valor mantido: ${mantido} (alterado manualmente). Preço de tabela de «${o.value}»: ${reais(tabela)}.`);
+    return o;
+  };
+}
 /** Atendimento sem agendamento, registrado já concluído: nasce Realizado, origem encaixe, horários reais próprios e só os
  *  pagamentos informados. Nenhum agendamento é criado. Em edição: dados do serviço (pagamentos: tela de pagamento). */
 async function formEncaixe(id) {
@@ -289,14 +311,14 @@ async function formEncaixe(id) {
   `<form class="panel form-panel" id="f-enc"><h2 class="form-section-title">Cliente</h2><div class="form-grid"><label class="field field-full">Cliente cadastrada<select name="cliente_id" id="cliente-existente"><option value="">Selecione uma cliente</option>${cs.map((c) => `<option value="${c.id}" ${v.cliente_id == c.id ? "selected" : ""}>${esc(c.nome)} — ${esc(c.telefone)}</option>`).join("")}</select></label>
    ${id ? "" : `<div class="field field-full"><button class="button button-light" type="button" id="toggle-nova">${ic("plus", 18)} Cadastrar nova cliente aqui</button></div><div class="form-grid field-full" id="nova-fields" hidden><label class="field">Nome<input name="novo_nome" maxlength="120"></label><label class="field">Telefone<input name="novo_tel" type="tel" maxlength="30"></label></div>`}</div>
    <h2 class="form-section-title">Serviço realizado</h2><div class="form-grid"><label class="field field-full">Serviço<input name="servico" id="servico" list="lista-servicos" required maxlength="120" autocomplete="off" value="${esc(v.servico)}"><datalist id="lista-servicos">${ss.map((s) => `<option value="${esc(s.nome)}" data-p="${(s.preco_centavos / 100).toFixed(2).replace(".", ",")}"></option>`).join("")}</datalist></label>
-   <label class="field">Valor do serviço (R$)<input name="valor" id="valor" required inputmode="decimal" placeholder="0,00" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label></div>
+   <label class="field">Valor do serviço (R$)<input name="valor" id="valor" required inputmode="decimal" placeholder="0,00" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label><div class="alert aviso field-full" id="aviso-preco" role="status" hidden></div></div>
    <h2 class="form-section-title">Quando aconteceu</h2><div class="form-grid form-grid-3"><label class="field">Data do serviço<input type="date" name="data" id="data" required value="${esc(v.data)}" ${limitesAteHoje("operacao", id ? a.data : null)}></label>
    <label class="field">Início real (opcional)<input type="time" name="inicio_real" value="${esc(v.inicio_real || "")}"></label><label class="field">Término real (opcional)<input type="time" name="fim_real" value="${esc(v.fim_real || "")}"></label></div>
    ${id ? `<p class="muted">Pagamentos e estornos deste atendimento: <a class="text-link" href="#/atendimento/${a.id}/pagamento">tela de pagamento</a>.</p>` : `<h2 class="form-section-title">Pagamentos recebidos</h2><p class="muted">Informe só o que foi efetivamente recebido. O que faltar fica como saldo a receber.</p><div id="pagamentos">${linhaPg()}</div><div class="form-actions"><button class="button button-light" type="button" id="mais-pg">${ic("plus", 18)} Outro pagamento</button></div>`}
    <div class="form-actions"><button class="button" type="submit">${id ? "Salvar alterações" : "Registrar atendimento concluído"}</button><a class="button button-light" href="#/atendimentos">Sair sem salvar</a></div></form>`;
   return { html, depois: (el) => {
     const $ = (s) => el.querySelector(s);
-    $("#servico").onchange = () => { const o = [...el.querySelectorAll("#lista-servicos option")].find((x) => x.value.toLowerCase() === $("#servico").value.trim().toLowerCase()); if (o && !$("#valor").value) $("#valor").value = o.dataset.p; };
+    $("#servico").onchange = ligarPrecoServico(el, !!id); // 11.17.0 (UX-16.1): herdado x manual; edição preserva
     const tg = $("#toggle-nova"); if (tg) tg.onclick = () => { const a2 = $("#nova-fields").hidden; $("#nova-fields").hidden = !a2; $("#cliente-existente").disabled = a2; tg.innerHTML = a2 ? `${ic("x", 18)} Usar cliente já cadastrada` : `${ic("plus", 18)} Cadastrar nova cliente aqui`; };
     const mais = $("#mais-pg"); if (mais) mais.onclick = () => $("#pagamentos").insertAdjacentHTML("beforeend", linhaPg());
     ligarForm("#f-enc", async (d, f) => {
@@ -328,7 +350,7 @@ async function formAtendimento(id, q) {
   `<form class="panel form-panel" id="f-at"><h2 class="form-section-title">Cliente</h2><div class="form-grid"><label class="field field-full">Cliente cadastrada<select name="cliente_id" id="cliente-existente"><option value="">Selecione uma cliente</option>${cs.map((c) => `<option value="${c.id}" ${v.cliente_id == c.id ? "selected" : ""}>${esc(c.nome)} — ${esc(c.telefone)}</option>`).join("")}</select></label>
    ${id ? "" : `<div class="field field-full"><button class="button button-light" type="button" id="toggle-nova">${ic("plus", 18)} Cadastrar nova cliente aqui</button></div><div class="form-grid field-full" id="nova-fields" hidden><label class="field">Nome<input name="novo_nome" maxlength="120"></label><label class="field">Telefone<input name="novo_tel" type="tel" maxlength="30"></label></div>`}</div>
    <h2 class="form-section-title">Serviço</h2><div class="form-grid"><label class="field field-full">Serviço<input name="servico" id="servico" list="lista-servicos" required maxlength="120" autocomplete="off" value="${esc(v.servico)}"><datalist id="lista-servicos">${ss.map((s) => `<option value="${esc(s.nome)}" data-d="${s.duracao_min}" data-p="${(s.preco_centavos / 100).toFixed(2).replace(".", ",")}"></option>`).join("")}</datalist></label>
-   <label class="field">Valor (R$)<input name="valor" id="valor" required inputmode="decimal" placeholder="0,00" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label></div>
+   <label class="field">Valor (R$)<input name="valor" id="valor" required inputmode="decimal" placeholder="0,00" value="${v.valor_centavos ? (v.valor_centavos / 100).toFixed(2).replace(".", ",") : ""}"></label><div class="alert aviso field-full" id="aviso-preco" role="status" hidden></div></div>
    <h2 class="form-section-title">Horário</h2><div class="form-grid form-grid-3">${id ? avisoDataGravada(a.data) : ""}<label class="field">Data<input type="date" name="data" id="data" required value="${esc(v.data)}" ${limitesData("operacao", id ? a.data : null)}></label><label class="field">Início<input type="time" name="horario_agendado" id="inicio" required step="300" value="${esc(v.horario_agendado)}"></label><label class="field">Término<input type="time" id="termino"></label>
    <label class="field">Duração (min)<input type="number" name="duracao_min" id="duracao" min="5" max="720" step="5" value="${v.duracao_min || 60}"></label><div class="field field-span2"><span class="conflict-box" id="conflito" role="status" hidden></span></div></div>
    <h2 class="form-section-title">Pagamento</h2><div class="form-grid"><label class="field field-curto">Forma<select name="forma_pagamento" id="forma" required><option value="">Selecione</option>${opts(Ag.FORMAS, v.forma_pagamento)}</select></label>
@@ -339,15 +361,21 @@ async function formAtendimento(id, q) {
     const $ = (s) => el.querySelector(s), min = Ag.min, hhmm = Ag.hhmm; let tm;
     const sinc = () => { if ($("#inicio").value && +$("#duracao").value > 0) $("#termino").value = hhmm(min($("#inicio").value) + +$("#duracao").value); };
     const checar = () => { clearTimeout(tm); tm = setTimeout(async () => { const b = $("#conflito"); if (!$("#data").value || !$("#inicio").value) return (b.hidden = true); const c = await Ag.checarConflito($("#data").value, $("#inicio").value, +$("#duracao").value || 60, id); const cl = c && (await Cli.detalhe(c.cliente_id)); b.hidden = false; b.className = "conflict-box" + (c ? "" : " is-ok"); b.textContent = c ? `Conflito: este horário se sobrepõe a ${cl?.nome || "outro atendimento"} (${c.horario_agendado}–${Ag.fim(c)}). Escolha outro horário.` : "Horário livre."; }, 250); };
-    $("#servico").onchange = () => { const o = [...el.querySelectorAll("#lista-servicos option")].find((x) => x.value.toLowerCase() === $("#servico").value.trim().toLowerCase()); if (!o) return; if (!$("#valor").value) $("#valor").value = o.dataset.p; $("#duracao").value = o.dataset.d; sinc(); checar(); };
+    // 11.17.0 (UX-16.1): com "Pago", o recebido acompanha o valor sempre que ele muda (digitado ou herdado do catálogo).
+    const recPago = () => { const s = $("#stpg"); if (s && s.value === "Pago") $("#valor-rec").value = $("#valor").value; };
+    const trocarServico = ligarPrecoServico(el, !!id, recPago); $("#valor").addEventListener("input", recPago);
+    $("#servico").onchange = () => { const o = trocarServico(); if (!o) return; $("#duracao").value = o.dataset.d; sinc(); checar(); };
     $("#inicio").oninput = () => { sinc(); checar(); }; $("#duracao").oninput = () => { sinc(); checar(); }; $("#data").onchange = checar;
     $("#termino").oninput = () => { const i = min($("#inicio").value), t = min($("#termino").value || "00:00"); if ($("#inicio").value && t > i) { $("#duracao").value = t - i; checar(); } }; sinc(); if ($("#inicio").value) checar();
     const tg = $("#toggle-nova"); if (tg) tg.onclick = () => { const a2 = $("#nova-fields").hidden; $("#nova-fields").hidden = !a2; $("#cliente-existente").disabled = a2; tg.innerHTML = a2 ? `${ic("x", 18)} Usar cliente já cadastrada` : `${ic("plus", 18)} Cadastrar nova cliente aqui`; };
-    const pg = () => { const comb = $("#forma").value === "A combinar", s = $("#stpg"); if (!s) return; if (comb) s.value = "Pendente"; [...s.options].forEach((o) => (o.disabled = comb && o.value !== "Pendente")); $("#campo-rec").hidden = !["Pago", "Parcial"].includes(s.value); if (s.value === "Pago") $("#valor-rec").value = $("#valor").value; }; if ($("#stpg")) { $("#forma").onchange = pg; $("#stpg").onchange = pg; }
+    const pg = () => { const comb = $("#forma").value === "A combinar", s = $("#stpg"); if (!s) return; if (comb) s.value = "Pendente"; [...s.options].forEach((o) => (o.disabled = comb && o.value !== "Pendente")); $("#campo-rec").hidden = !["Pago", "Parcial"].includes(s.value); recPago(); }; if ($("#stpg")) { $("#forma").onchange = pg; $("#stpg").onchange = pg; }
     ligarForm("#f-at", async (d) => {
       const nova = !id && $("#nova-fields") && !$("#nova-fields").hidden ? { nome: d.novo_nome, telefone: d.novo_tel } : null, cid = nova ? null : +d.cliente_id; // 11.5 (B2): cliente nova vai junto, na mesma transação
       const valor = parseMoeda(d.valor); if (Number.isNaN(valor)) throw new Error("Informe um valor válido, ex.: 90,00.");
-      let rec = 0; if (!id && ["Pago", "Parcial"].includes(d.status_pagamento)) { rec = parseMoeda(d.valor_recebido); if (Number.isNaN(rec) || rec <= 0) throw new Error("Informe quanto já foi recebido."); }
+      let rec = 0; if (!id && ["Pago", "Parcial"].includes(d.status_pagamento)) { rec = parseMoeda(d.valor_recebido); if (Number.isNaN(rec) || rec <= 0) throw new Error("Informe quanto já foi recebido.");
+        // 11.17.0 (UX-16.1): a situação escolhida precisa ser a que será gravada (Fin.statusPagamento: Pago se recebido >= valor).
+        if (d.status_pagamento === "Pago" && rec !== valor) throw new Error("Situação Pago: o valor já recebido precisa ser igual ao valor do atendimento.");
+        if (d.status_pagamento === "Parcial" && rec >= valor) throw new Error("Situação Parcial: o valor já recebido precisa ser menor que o valor do atendimento. Se recebeu tudo, escolha Pago."); }
       const novoId = await Ag.salvar({ id, cliente_id: cid, data: d.data, horario_agendado: d.horario_agendado, duracao_min: +d.duracao_min || 60, servico: d.servico, valor_centavos: valor, forma_pagamento: d.forma_pagamento }, rec, { versaoLida: vLida, novaCliente: nova }); // 11.6: sem observações (registradas ao concluir) // 11.5 (B1, B2)
       toast(id ? "Atendimento atualizado." : "Agendamento salvo."); location.hash = id ? `#/atendimento/${id}` : `#/agenda?data=${d.data}`; return novoId; });
   } };
