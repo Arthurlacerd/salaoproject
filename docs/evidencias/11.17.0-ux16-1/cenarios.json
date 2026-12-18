@@ -1,0 +1,244 @@
+{
+  "antes": {
+    "390x844": {
+      "S1_herdado_A_B": {
+        "valor": "220,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S2_manual": {
+        "valor": "250,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S3_pago_tela": {
+        "valor": "1.500",
+        "recebido": "1250,00",
+        "situacao": "Pago",
+        "aviso": null
+      },
+      "S3_pago_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 150000,
+          "recebido": 125000,
+          "situacao": "Parcial",
+          "servico": "Mechas com tratamento"
+        }
+      },
+      "S4_parcial_tela": {
+        "valor": "220,00",
+        "recebido": "300,00",
+        "situacao": "Parcial",
+        "aviso": null
+      },
+      "S4_parcial_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 22000,
+          "recebido": 22000,
+          "situacao": "Pago",
+          "servico": "Corte feminino"
+        }
+      },
+      "S5_edicao": {
+        "valor": "320,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_herdado": {
+        "valor": "220,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_manual": {
+        "valor": "95,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      }
+    },
+    "1280x900": {
+      "S1_herdado_A_B": {
+        "valor": "220,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S2_manual": {
+        "valor": "250,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S3_pago_tela": {
+        "valor": "1.500",
+        "recebido": "1250,00",
+        "situacao": "Pago",
+        "aviso": null
+      },
+      "S3_pago_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 150000,
+          "recebido": 125000,
+          "situacao": "Parcial",
+          "servico": "Mechas com tratamento"
+        }
+      },
+      "S4_parcial_tela": {
+        "valor": "220,00",
+        "recebido": "300,00",
+        "situacao": "Parcial",
+        "aviso": null
+      },
+      "S4_parcial_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 22000,
+          "recebido": 22000,
+          "situacao": "Pago",
+          "servico": "Corte feminino"
+        }
+      },
+      "S5_edicao": {
+        "valor": "320,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_herdado": {
+        "valor": "220,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_manual": {
+        "valor": "95,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      }
+    }
+  },
+  "depois": {
+    "390x844": {
+      "S1_herdado_A_B": {
+        "valor": "90,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S2_manual": {
+        "valor": "250,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": "Valor mantido: R$ 250,00 (alterado manualmente). Preço de tabela de «Escova modelada»: R$ 90,00."
+      },
+      "S3_pago_tela": {
+        "valor": "1.500",
+        "recebido": "1.500",
+        "situacao": "Pago",
+        "aviso": null
+      },
+      "S3_pago_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 150000,
+          "recebido": 150000,
+          "situacao": "Pago",
+          "servico": "Mechas com tratamento"
+        }
+      },
+      "S4_parcial_tela": {
+        "valor": "220,00",
+        "recebido": "300,00",
+        "situacao": "Parcial",
+        "aviso": null
+      },
+      "S4_parcial_salvo": {
+        "erro": "Situação Parcial: o valor já recebido precisa ser menor que o valor do atendimento. Se recebeu tudo, escolha Pago.",
+        "gravado": null
+      },
+      "S5_edicao": {
+        "valor": "320,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": "Valor registrado mantido: R$ 320,00. Preço de tabela de «Corte feminino»: R$ 220,00. Altere o valor se quiser cobrar o preço de tabela."
+      },
+      "S6_encaixe_herdado": {
+        "valor": "90,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_manual": {
+        "valor": "95,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": "Valor mantido: R$ 95,00 (alterado manualmente). Preço de tabela de «Corte feminino»: R$ 220,00."
+      }
+    },
+    "1280x900": {
+      "S1_herdado_A_B": {
+        "valor": "90,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": null
+      },
+      "S2_manual": {
+        "valor": "250,00",
+        "recebido": "",
+        "situacao": "Pendente",
+        "aviso": "Valor mantido: R$ 250,00 (alterado manualmente). Preço de tabela de «Escova modelada»: R$ 90,00."
+      },
+      "S3_pago_tela": {
+        "valor": "1.500",
+        "recebido": "1.500",
+        "situacao": "Pago",
+        "aviso": null
+      },
+      "S3_pago_salvo": {
+        "erro": null,
+        "gravado": {
+          "valor": 150000,
+          "recebido": 150000,
+          "situacao": "Pago",
+          "servico": "Mechas com tratamento"
+        }
+      },
+      "S4_parcial_tela": {
+        "valor": "220,00",
+        "recebido": "300,00",
+        "situacao": "Parcial",
+        "aviso": null
+      },
+      "S4_parcial_salvo": {
+        "erro": "Situação Parcial: o valor já recebido precisa ser menor que o valor do atendimento. Se recebeu tudo, escolha Pago.",
+        "gravado": null
+      },
+      "S5_edicao": {
+        "valor": "320,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": "Valor registrado mantido: R$ 320,00. Preço de tabela de «Corte feminino»: R$ 220,00. Altere o valor se quiser cobrar o preço de tabela."
+      },
+      "S6_encaixe_herdado": {
+        "valor": "90,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": null
+      },
+      "S6_encaixe_manual": {
+        "valor": "95,00",
+        "recebido": null,
+        "situacao": null,
+        "aviso": "Valor mantido: R$ 95,00 (alterado manualmente). Preço de tabela de «Corte feminino»: R$ 220,00."
+      }
+    }
+  }
+}
