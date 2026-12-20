@@ -7,14 +7,14 @@
  * "banco" = versão NATIVA do IndexedDB; "schema" = versão lógica das migrations. */
 globalThis.SALAO_VERSAO = {
   "sistema": "Salão.gestão",
-  "versao": "11.17.0",
-  "data": "2026-12-16",
+  "versao": "11.18.0",
+  "data": "2026-12-20",
   "banco": 1,
   "schema": 2,
   "alteracoes": [
-    "Agenda: ao trocar o serviço, o valor que veio do catálogo passa a acompanhar o preço do novo serviço (agendamento e encaixe)",
-    "Valor alterado à mão é mantido ao trocar o serviço, com aviso mostrando o preço de tabela do novo serviço; na edição, o valor registrado e o já recebido nunca são trocados automaticamente",
-    "Pagamento ao agendar: com «Pago», o valor recebido acompanha o valor do atendimento; «Pago» com recebido diferente do valor e «Parcial» com recebido igual ou maior que o valor são recusados, para a situação gravada ser a escolhida"
+    "Atendimento (administrador): «Corrigir data» de um recebimento registrado com a data errada — muda só a data do lançamento; valor, forma, tipo, atendimento e cliente ficam como estão",
+    "A correção pede o motivo e fica na auditoria com a data anterior e a nova; aparece no histórico do atendimento",
+    "Os relatórios do Financeiro passam a contar o recebimento no dia corrigido; estornos continuam sem correção"
   ],
   "arquivos": [
     "css/ds11.css",
@@ -82,7 +82,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "cc9f059e1d0e1187075ff7d1c2af0bb3af7154b66fd08dfe3661ab4e193d95c5",
     "js/data/esquema_backup.js": "a2e67e1be220d2d8923bc4f2c843c3370edc52779af9da3ac551f3ed23bd888f",
-    "js/data/financeiro.js": "4419723e37edf6300a8f8833257b8638c9beb20151636d41a63797fd647bf9cb",
+    "js/data/financeiro.js": "f9b71cb4a7f383da0f3a3af6ec99450e7be7c667f3e8fb443fe1620954781668",
     "js/data/financeiro_analise.js": "18e51de50ae704fd732419761c57f4815bb6d489dc397902de0204efca940b08",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
     "js/data/integridade.js": "babcaaf9122f5c5d7ab35a9f931d2126c0a88400cf6a661c8a0fa5fefa74f05d",
@@ -101,7 +101,7 @@ globalThis.SALAO_VERSAO = {
     "js/ui/shell.js": "e0fb2c5e71ca7f8157484114eae5c7b12557a6241598a1e77391977238fb4593",
     "js/ui/tabelas.js": "de4cf39e8801ff9291f6af24360ab29fdfe46a88fe18c704d1b01b97d857d87a",
     "js/ui/util.js": "b6e13aebc86b7da4ba1c7333e82aa0adac38b01184110b9b0336ab942fa4d50f",
-    "js/ui/views.js": "3cbd8e19fd7092da27a0bae7615ac89641fd65518fb470f208cf7614516f33bf",
+    "js/ui/views.js": "ec5267ad0879efa26820171079cb3105e94716c31867eef51647e2481c690ce5",
     "manifest.webmanifest": "4d3c7261f77eb7044c34be68fd3ae34cbd5edfa06e0e4fb651707acb8ae50674",
     "sw.js": "550dee2aaf2e1d742811b1af931028dc293e3837b94bb664d2f6d6b0aa3552e4"
   }

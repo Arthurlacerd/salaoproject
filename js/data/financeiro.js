@@ -1,7 +1,7 @@
 import { transacao, ler, agora, auditar, hoje, sessao, lerPorIndice, chaveSimples } from "./database.js";
 import { exigir } from "./permissoes.js";
 import { validarData, dataValida } from "./datas.js";
-import { conferirVersao } from "./concorrencia.js";
+import { conferirVersao, erroConflito } from "./concorrencia.js";
 import { agruparFinanceiro } from "./financeiro_analise.js";
 export const FORMAS_DESP = ["Dinheiro", "Pix", "Débito", "Crédito", "Transferência", "Boleto", "Não informado"];
 export const CATEGORIAS_DESP = ["Produtos e materiais", "Aluguel", "Água e energia", "Internet e telefone", "Manutenção", "Marketing", "Taxas e tarifas", "Equipamentos", "Outras despesas"];
@@ -47,6 +47,32 @@ export async function corrigirDataLancamento(id, nova) {
     if (dataValida(p.data)) throw new Error("Este lançamento já tem uma data válida: a correção só vale para datas inválidas.");
     await t.pagamentos.salvar({ ...p, data: nova });
     await auditar(t, "correcao", "pagamento", id, `Data inválida do ${p.tipo === "estorno" ? "estorno" : "recebimento"} de ${(p.valor_centavos / 100).toFixed(2)} (atendimento ${p.atendimento_id}) corrigida pelo administrador`, "data", p.data, nova);
+  });
+}
+/** 11.18.0 (CMD-003): corrige a DATA de um RECEBIMENTO válido gravado com a data errada (ex.: a data do dia no lugar
+ *  da data real do Pix). Só o administrador. Muda apenas `data` do lançamento: valor, tipo, forma, observação,
+ *  atendimento e cliente ficam como estão. Os relatórios leem a data dos lançamentos, então passam a contar o
+ *  recebimento no dia certo. Uma transação só (lançamento + auditoria com data anterior, data nova e motivo).
+ *  - dataLida (obrigatória): a data que a tela mostrou; sem ela a chamada é recusada; se mudou em outra aba, nada é gravado (conflito de edição).
+ *  - estornos não são corrigidos por aqui (fora do escopo inicial); recebimentos parciais sim, um por vez.
+ *  - a nova data não pode ser futura nem deixar um estorno do mesmo atendimento antes do dinheiro que ele devolve. */
+export const MOTIVO_MIN = 5, MOTIVO_MAX = 200;
+export async function corrigirDataRecebimento(id, nova, { dataLida, motivo = "" } = {}) {
+  exigir("dados.gerir"); if (sessao.usuario?.perfil !== "admin") throw new Error("Só o administrador pode corrigir lançamentos.");
+  if (typeof dataLida !== "string" || !dataValida(dataLida)) throw new Error("Faltou a data que a tela mostrou (dataLida). Reabra o atendimento e tente de novo. Nada foi alterado.");
+  const ef = validarData(nova, "operacao", { nome: "nova data do recebimento" }); if (ef) throw new Error(ef);
+  if (nova > hoje()) throw new Error("A nova data do recebimento não pode ser depois de hoje.");
+  const m = String(motivo || "").trim(); if (m.length < MOTIVO_MIN || m.length > MOTIVO_MAX) throw new Error(`Informe o motivo da correção (de ${MOTIVO_MIN} a ${MOTIVO_MAX} caracteres).`);
+  return transacao(["pagamentos", "auditoria"], "readwrite", async (t) => {
+    const p = await t.pagamentos.get(id); if (!p) throw erroConflito(true);
+    if (p.data !== dataLida) throw erroConflito(false);
+    if (p.tipo !== "recebimento") throw new Error("Só a data de recebimentos pode ser corrigida aqui. Estornos continuam sem correção.");
+    if (!dataValida(p.data)) throw new Error("A data gravada é inválida: use a revisão de registros inválidos em Dados e backup.");
+    if (p.data === nova) throw new Error("A nova data é igual à data gravada. Nada foi alterado.");
+    const ps = (await t.pagamentos.porIndice("atendimento_id", p.atendimento_id)).map((x) => (x.id === id ? { ...x, data: nova } : x)).sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.id - b.id));
+    let saldo = 0; for (const x of ps) { saldo += x.tipo === "recebimento" ? x.valor_centavos : -x.valor_centavos; if (saldo < 0) throw new Error("Com essa data, um estorno deste atendimento ficaria antes do recebimento que ele devolve. Nada foi alterado."); }
+    await t.pagamentos.salvar({ ...p, data: nova }); // só a data muda
+    await auditar(t, "correcao", "pagamento", id, `Data do recebimento de ${(p.valor_centavos / 100).toFixed(2)} (${p.forma_pagamento}, atendimento ${p.atendimento_id}) corrigida pelo administrador: ${p.data} → ${nova}. Motivo: ${m}`, "data", p.data, nova);
   });
 }
 export async function pagamentosDe(aid) { exigir("agenda.ler"); return (chaveSimples(aid) ? await lerPorIndice("pagamentos", "atendimento_id", aid) : await ler("pagamentos")).filter((p) => p.atendimento_id === aid) /* 11.4: índice atendimento_id */.sort((a, b) => a.id - b.id); }
