@@ -66,6 +66,19 @@ T("indicadores financeiros recalculados: o recebimento sai de dezembro e entra e
   await ctx.close();
 });
 
+T("dataLida é obrigatória: ausente, vazia ou inválida é recusada e nada é gravado; desatualizada gera conflito", async () => {
+  const { ctx, page, ids } = await aparelho(), antes = await foto(page, ids), motivo = "Motivo de teste";
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { motivo }), /dataLida/, "sem dataLida");
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: null, motivo }), /dataLida/, "null");
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: "", motivo }), /dataLida/, "vazia");
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: "2026-02-30", motivo }), /dataLida/, "inválida");
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: 20261220, motivo }), /dataLida/, "não é texto");
+  assert.match(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: "2026-12-19", motivo }), /alterado em outra aba/, "desatualizada");
+  assert.deepEqual(await foto(page, ids), antes, "nada gravado (nem auditoria)");
+  assert.equal(await corrigir(page, ids.pgOut, "2026-10-15", { dataLida: HOJE, motivo }), "ok", "com a referência correta funciona");
+  await ctx.close();
+});
+
 T("rejeições: data inválida, fora da faixa, futura, igual, sem motivo, lançamento inexistente e conflito — nada gravado", async () => {
   const { ctx, page, ids } = await aparelho(), antes = await foto(page, ids), m = { dataLida: HOJE, motivo: "Motivo de teste" };
   assert.match(await corrigir(page, ids.pgOut, "2026-02-30", m), /válida/);

@@ -26,7 +26,7 @@ Os relatórios (`Fin.resumo` e `Fin.analise`) leem a data de cada lançamento. C
   - **estornos são recusados** nesta versão (escopo inicial);
   - lançamento com data inválida é recusado e encaminhado para a revisão de registros inválidos.
 - **Coerência com estornos:** a nova data não pode deixar um estorno do mesmo atendimento antes do dinheiro que ele devolve (saldo acumulado em ordem de data nunca negativo).
-- **Concorrência:** `dataLida` é a data que a tela mostrou. Se ela mudou em outra aba, o erro é `CONFLITO_EDICAO` e nada é gravado. Lançamento inexistente também resulta em conflito (excluído).
+- **Concorrência:** `dataLida` é **obrigatória** e é a data que a tela mostrou; sem ela (ausente, vazia ou inválida) a chamada é recusada antes de abrir a transação. Se ela mudou em outra aba, o erro é `CONFLITO_EDICAO` e nada é gravado. Lançamento inexistente também resulta em conflito (excluído).
 - **Atomicidade:** uma transação `pagamentos` + `auditoria`.
   - Grava `{ ...lançamento, data: nova }`: valor, tipo, forma, observação, atendimento e `criado_em` iguais.
   - Atendimento e cliente não são lidos para escrita.

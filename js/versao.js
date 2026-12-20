@@ -82,7 +82,7 @@ globalThis.SALAO_VERSAO = {
     "js/data/datas.js": "95fa455387e2ee9ebb3a8ec3128198ef3c264ab38f9e10a5f29312d9f3731e8f",
     "js/data/diagnostico.js": "cc9f059e1d0e1187075ff7d1c2af0bb3af7154b66fd08dfe3661ab4e193d95c5",
     "js/data/esquema_backup.js": "a2e67e1be220d2d8923bc4f2c843c3370edc52779af9da3ac551f3ed23bd888f",
-    "js/data/financeiro.js": "70ced7f0b34720535634bf5fb71af724c454e40fe32fea274aeaf90e274a2643",
+    "js/data/financeiro.js": "f9b71cb4a7f383da0f3a3af6ec99450e7be7c667f3e8fb443fe1620954781668",
     "js/data/financeiro_analise.js": "18e51de50ae704fd732419761c57f4815bb6d489dc397902de0204efca940b08",
     "js/data/formatos_backup.js": "ff0fffe303439d9a0d5d365dae9ca646b4d6c63acf1a7b356c6fbb58ffd044e2",
     "js/data/integridade.js": "babcaaf9122f5c5d7ab35a9f931d2126c0a88400cf6a661c8a0fa5fefa74f05d",
