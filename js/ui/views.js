@@ -385,19 +385,34 @@ rota(/^atendimento\/(\d+)\/editar$/, (m, q) => formAtendimento(+m[1], q));
 rota(/^atendimento\/(\d+)$/, async (m) => {
   const id = +m[1], a = await Ag.obter(id); if (!a) return { html: vazio("Atendimento não encontrado", "", "#/agenda", "Voltar à agenda") };
   const podeObs = a.status_atendimento === "Realizado" && (pode("agenda.gravar") || pode("agenda.andamento")); // 11.6: mesma autorização de concluir
-  const pgs = await Fin.pagamentosDe(id), aud = pode("config.gerir") ? (await ler("auditoria")).filter((x) => x.entidade === "atendimento" && x.entidade_id === id).slice(-8).reverse() : [];
+  const pgs = await Fin.pagamentosDe(id), idsPg = new Set(pgs.map((p) => p.id)), corrigePg = pode("dados.gerir") && sessao.usuario?.perfil === "admin"; // 11.18.0 (CMD-003): correção da data de recebimento
+  const aud = pode("config.gerir") ? (await ler("auditoria")).filter((x) => (x.entidade === "atendimento" && x.entidade_id === id) || (x.entidade === "pagamento" && idsPg.has(x.entidade_id))).slice(-8).reverse() : [];
   const html = cab("Atendimento", esc(a.cliente_nome), `${esc(a.servico)} · ${esc(dataBR(a.data))} ${esc(horarioTexto(a, a.fim))}`, `<button class="button button-light" onclick="history.back()">${ic("left", 16)} Voltar</button>`) +
   `<div class="detail-grid"><section class="panel panel-pad"><div class="appt-list">${cartao(a, "", { detalhe: true })}</div><dl class="facts"><div><dt>Cliente</dt><dd><a class="text-link" href="#/cliente/${a.cliente_id}">${esc(a.cliente_nome)}</a> · ${esc(a.telefone)}</dd></div><div><dt>Origem</dt><dd>${ehEncaixe(a) ? `Encaixe (atendimento sem agendamento)${a.inicio_real ? ` · horário real ${esc(horarioTexto(a))}` : ""}` : "Agendamento"}</dd></div><div><dt>Forma de pagamento</dt><dd>${esc(a.forma_pagamento)}</dd></div><div><dt>Observações</dt><dd>${esc(a.observacoes) || "—"}${podeObs ? ` <button type="button" class="text-link" data-obs>${a.observacoes ? "Editar observações" : "Registrar observações"}</button>` : ""}</dd></div></dl></section>
   <section class="panel panel-pad money-box"><h2>Pagamento</h2><div class="money-line"><span>Valor</span><strong>${moeda(a.valor_centavos)}</strong></div><div class="money-line ok"><span>Recebido</span><strong>${moeda(a.valor_recebido_centavos)}</strong></div>${semAReceber(a) ? "" : `<div class="money-line warn"><span>A receber</span><strong>${moeda(a.saldo)}</strong></div>`}<p>${badgeP(a.status_pagamento)}</p>
-  ${pgs.length ? `<ul class="mini-list">${pgs.map((p) => `<li><div>${p.tipo === "estorno" ? "Estorno" : "Recebimento"} · ${esc(p.forma_pagamento)}<small>${esc(dataBR(p.data))}${p.observacao ? " · " + esc(p.observacao) : ""}</small></div><strong>${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</strong></li>`).join("")}</ul>` : ""}
+  ${pgs.length ? `<ul class="mini-list">${pgs.map((p) => `<li><div>${p.tipo === "estorno" ? "Estorno" : "Recebimento"} · ${esc(p.forma_pagamento)}<small>${esc(dataBR(p.data))}${p.observacao ? " · " + esc(p.observacao) : ""}</small></div><strong>${p.tipo === "estorno" ? "−" : ""}${moeda(p.valor_centavos)}</strong>${corrigePg && p.tipo === "recebimento" && dataValida(p.data) ? ` <button type="button" class="text-link" data-corrigir-pg="${p.id}">Corrigir data</button>` : ""}</li>`).join("")}</ul>` : ""}
   ${pode("pagamentos.gravar") ? `<a class="button" href="#/atendimento/${id}/pagamento">Registrar pagamento ou estorno</a>` : ""}</section></div>
   ${aud.length ? `<section class="panel"><div class="panel-heading"><h2>Histórico de alterações</h2></div><ul class="audit-list">${aud.map((x) => `<li><time>${esc(x.quando)}</time><span class="audit-act">${esc(x.acao)}</span><span>${esc(x.resumo)} <em>${esc(x.usuario)}</em></span></li>`).join("")}</ul></section>` : ""}`;
   return { html, depois: (el, rec) => { ligarStatus(el, rec);
+    el.querySelectorAll("[data-corrigir-pg]").forEach((b) => (b.onclick = () => corrigirDataRecebimento(pgs.find((x) => x.id === +b.dataset.corrigirPg), a, rec)));
     const bo = el.querySelector("[data-obs]"); // 11.6: registrar/editar depois da conclusão, sem concluir de novo
     if (bo) bo.onclick = async () => { bo.disabled = true; let r = null; try { r = await Ag.obter(id); } catch (_) {}
       if (!r || r.status_atendimento !== "Realizado") { toast("Este atendimento não está mais realizado; as observações não podem ser editadas.", "erro"); await rec(); return; }
       const aviso = await editarObservacoes(r); await rec(); if (aviso) aviso(); }; } };
 });
+/** 11.18.0 (CMD-003): o administrador corrige a data de um recebimento válido registrado com a data errada. Pede a data
+ *  correta e o motivo, confirma e grava pela camada de dados (Fin.corrigirDataRecebimento): só a data muda; valor,
+ *  forma, tipo, atendimento e cliente ficam como estão, e a correção fica na auditoria. */
+async function corrigirDataRecebimento(lanc, atd, rec) {
+  if (!lanc) return; const lim = faixa("operacao"), quando = dataBR(lanc.data), quanto = reais(lanc.valor_centavos), forma = lanc.forma_pagamento, diaAtd = dataBR(atd.data);
+  const nova = await pedir("Corrigir data do recebimento", { rotulo: "Data correta do recebimento", tipo: "date", valor: lanc.data, min: lim.min, max: hojeISO(), ok: "Continuar",
+    corpo: `Recebimento de ${quanto} (${forma}) registrado com a data ${quando}. Atendimento em ${diaAtd}. O valor, a forma e o tipo do lançamento não mudam.` }); if (!nova) return;
+  const motivo = await pedir("Motivo da correção", { rotulo: "Motivo (fica na auditoria)", tipo: "textarea", maxlength: Fin.MOTIVO_MAX, ok: "Continuar", corpo: "Explique por que a data está sendo corrigida. Ex.: Pix recebido no dia do atendimento, registrado com a data de hoje." });
+  if (motivo == null) return;
+  if (!(await confirmar(`Trocar a data do recebimento de ${quanto} (${forma}) de ${quando} para ${dataBR(nova)}? O valor, a forma e o atendimento não mudam. A correção fica registrada na auditoria.`, { perigo: false, titulo: "Confirmar correção", ok: "Corrigir data" }))) return;
+  try { await Fin.corrigirDataRecebimento(lanc.id, nova, { dataLida: lanc.data, motivo }); toast("Data do recebimento corrigida."); } catch (e) { toast(e.message, "erro"); }
+  await rec();
+}
 rota(/^atendimento\/(\d+)\/pagamento$/, async (m) => {
   const id = +m[1], a = await Ag.obter(id); if (!a) return { html: vazio("Atendimento não encontrado") };
   const html = cab("Atendimento", "Registrar pagamento", `${esc(a.cliente_nome)} · ${esc(a.servico)}${semAReceber(a) ? "" : ` · a receber ${moeda(a.saldo)}`}`, `<a class="button button-light" href="#/atendimento/${id}">${ic("left", 16)} Voltar</a>`) +
